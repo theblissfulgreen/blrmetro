@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.blrmetro.app",
+        "sha256_cert_fingerprints": ["35:AA:4F:63:78:44:44:85:A8:C9:EF:B6:CA:2D:3E:B7:8A:A5:8A:6D:3B:B7:99:C1:12:FD:48:65:F6:F9:8C:00"]
+      }
+    }]
