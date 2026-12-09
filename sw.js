@@ -1,8 +1,8 @@
-/* BLR Metro service worker: works offline, always prefers fresh content when online. */
-const V = 'blr-v2';
-// Only the small app shell is cached at install. The big data files are cached
-// the first time the app loads them, so a first visit downloads them only once.
+/* BLR Metro service worker: opens fast from the phone's saved copy, refreshes in the background. */
+const V = 'blr-v3';
 const CORE = ['/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
+// Big data files that rarely change: show the saved copy instantly, update it quietly.
+const DATA = ['/metro.json', '/places.json', '/bus.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -12,20 +12,40 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
 });
 
-// Network first (fresh news, new app versions), cache as offline fallback.
-async function networkFirst(req) {
-  const c = await caches.open(V);
+const keyOf = req => {
+  const u = new URL(req.url);
+  return req.mode === 'navigate' ? '/index.html' : u.pathname;
+};
+
+async function refresh(req, key) {
+  const res = await fetch(req, { cache: 'no-cache' });
+  if (res && res.ok) (await caches.open(V)).put(key, res.clone());
+  return res;
+}
+
+// Saved copy first; fetch a fresh one in the background for next time.
+async function staleWhileRevalidate(e, req, key) {
+  const hit = await caches.match(key);
+  const fresh = refresh(req, key).catch(() => null);
+  if (hit) { e.waitUntil(fresh); return hit; }
+  return (await fresh) || Response.error();
+}
+
+// Try the network for a few seconds (latest app and news), else use the saved copy.
+async function networkWithTimeout(e, req, key, ms) {
+  const net = refresh(req, key);
+  e.waitUntil(net.catch(() => null));
+  const hit = await caches.match(key);
+  if (!hit) return net;
+  const timer = new Promise(r => setTimeout(() => r(null), ms));
   try {
-    const res = await fetch(req, { cache: 'no-store' });
-    if (res && res.ok) c.put(req.url.split('?')[0], res.clone());
-    return res;
+    const res = await Promise.race([net, timer]);
+    return res || hit;
   } catch (err) {
-    const hit = await c.match(req.url.split('?')[0]) || (req.mode === 'navigate' && await c.match('/index.html'));
-    if (hit) return hit;
-    throw err;
+    return hit;
   }
 }
-// Fonts: cache first.
+
 async function cacheFirst(req) {
   const c = await caches.open(V);
   const hit = await c.match(req);
@@ -39,6 +59,11 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
-  if (u.origin === location.origin) { e.respondWith(networkFirst(req)); return; }
+  if (u.origin === location.origin) {
+    const key = keyOf(req);
+    if (DATA.includes(u.pathname)) { e.respondWith(staleWhileRevalidate(e, req, key)); return; }
+    e.respondWith(networkWithTimeout(e, req, key, 2500));
+    return;
+  }
   if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') { e.respondWith(cacheFirst(req)); return; }
 });
