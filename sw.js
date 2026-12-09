@@ -1,7 +1,8 @@
 /* BLR Metro service worker: works offline, always prefers fresh content when online. */
-const V = 'blr-v1';
-const CORE = ['/', '/index.html', '/metro.json', '/places.json', '/bus.json', '/news.json',
-  '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
+const V = 'blr-v2';
+// Only the small app shell is cached at install. The big data files are cached
+// the first time the app loads them, so a first visit downloads them only once.
+const CORE = ['/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
