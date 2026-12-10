@@ -44,6 +44,12 @@ input:focus{outline:2px solid var(--acc);outline-offset:1px}
 .who div{min-width:0}.who small{color:var(--mut);display:block}
 .who b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .soon{border-style:dashed}
+.ph{display:flex;gap:8px}.ph span{min-height:50px;display:flex;align-items:center;padding:0 12px;border-radius:14px;border:1px solid var(--ln);background:var(--bg);font-weight:600;flex:none}
+.ph{margin-bottom:10px}.ph input{flex:1;margin-bottom:0}
+.otp{letter-spacing:.5em;text-align:center;font-size:1.3rem;font-weight:700}
+.unlock{background:linear-gradient(135deg,var(--band),#8e2c90 60%,var(--pink));color:#fff;border:0}
+.unlock h2,.unlock p{color:#fff}.unlock p{opacity:.92}
+.unlock .btn{background:#fff;color:var(--band);text-decoration:none}
 .foot{color:var(--mut);font-size:.8rem;text-align:center;margin-top:18px}
 .foot a{color:var(--acc)}
 [hidden]{display:none!important}
@@ -105,12 +111,35 @@ input:focus{outline:2px solid var(--acc);outline-offset:1px}
 <section id="vIn" hidden>
  <div class="card">
   <div class="who"><span class="av" id="tAv"></span><div><small>Email verified</small><b id="tEmail"></b></div></div>
-  <p class="msg ok" style="margin:0">✓ Step 1 done.</p>
+  <p class="msg ok" style="margin:0">✓ Email verified.</p>
  </div>
- <div class="card soon">
+ <div class="card" id="cPhone">
   <h2>Step 2: Verify your phone</h2>
-  <p>Coming next: you'll enter your mobile number and the 6-digit OTP we send by SMS. Life on a Metro unlocks after that.</p>
-  <button class="p" type="button" disabled>Verify phone (coming soon)</button>
+  <div id="pNum">
+   <p>We’ll send a 6-digit OTP by SMS. Indian mobile numbers only.</p>
+   <form id="fPhone" novalidate>
+    <label for="iPhone">Mobile number</label>
+    <div class="ph"><span>+91</span><input id="iPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="98765 43210"></div>
+    <button class="p" id="bOtp" type="submit">Send OTP</button>
+   </form>
+  </div>
+  <div id="pCode" hidden>
+   <p>Enter the 6-digit OTP sent to <b id="tPhone"></b>.</p>
+   <form id="fCode" novalidate>
+    <label for="iCode">OTP</label>
+    <input id="iCode" class="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
+    <button class="p" id="bVerify" type="submit">Verify OTP</button>
+   </form>
+   <button class="l" id="bResendOtp" type="button" disabled>Resend OTP</button>
+   <button class="l" id="bChangeNum" type="button">Change number</button>
+  </div>
+  <p class="msg" id="mPhone" role="status"></p>
+  <div id="recap"></div>
+ </div>
+ <div class="card unlock" id="cDone" hidden>
+  <h2>🎉 Life on a Metro unlocked</h2>
+  <p>Email and phone verified (<span id="tPhoneDone"></span>). In the real app, this is where your profile setup begins.</p>
+  <a class="btn" href="/#buddy">Open Life on a Metro</a>
  </div>
  <div class="card">
   <button class="l" id="bOut" type="button">Sign out</button>
@@ -124,7 +153,7 @@ input:focus{outline:2px solid var(--acc);outline-offset:1px}
 
 <script type="module">
 import {initializeApp,getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,
- sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink,signOut,deleteUser} from './fb.js';
+ sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink,signOut,deleteUser,RecaptchaVerifier,linkWithPhoneNumber} from './fb.js';
 
 const app=initializeApp({
  apiKey:"AIzaSyC-7u0v3Wmv5Kqgvdlipn5MiAr2JCdKc-M",
@@ -139,8 +168,9 @@ auth.useDeviceLanguage();
 
 const $=id=>document.getElementById(id);
 const VIEWS=['vLoading','vStart','vSent','vConfirm','vIn'];
+let PHONE_OK=false;
 const show=v=>{VIEWS.forEach(x=>$(x).hidden=x!==v);
- $('s1').className='step'+(v==='vIn'?' done':' now');$('s2').className='step'+(v==='vIn'?' now':'')};
+ $('s1').className='step'+(v==='vIn'?' done':' now');$('s2').className='step'+(v==='vIn'?(PHONE_OK?' done':' now'):'')};
 const say=(id,t,kind)=>{const m=$(id);m.textContent=t||'';m.className='msg'+(kind?' '+kind:'')};
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},
  set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
@@ -157,6 +187,14 @@ const ERR={
  'auth/unauthorized-domain':'Sign-in isn’t switched on for this website yet.',
  'auth/operation-not-allowed':'This sign-in method isn’t switched on yet.',
  'auth/quota-exceeded':'Daily email limit reached. Please try again tomorrow.',
+ 'auth/invalid-phone-number':'That mobile number doesn’t look right.',
+ 'auth/invalid-verification-code':'That OTP is incorrect. Please check and try again.',
+ 'auth/code-expired':'This OTP has expired. Tap Resend OTP.',
+ 'auth/credential-already-in-use':'This mobile number is already linked to another account.',
+ 'auth/provider-already-linked':'A phone number is already verified on this account.',
+ 'auth/captcha-check-failed':'Security check failed. Please reload the page and try again.',
+ 'auth/missing-phone-number':'Please enter your mobile number.',
+ 'auth/requires-recent-login':'For safety, please sign out and sign in again, then verify your phone.',
  'auth/account-exists-with-different-credential':'This email already has an account. Sign in with the email link instead.'
 };
 const errText=e=>ERR[e&&e.code]||'Something went wrong. Please try again.';
@@ -204,7 +242,7 @@ $('fConfirm').addEventListener('submit',async ev=>{
 });
 
 // Signed in
-$('bOut').addEventListener('click',async()=>{await signOut(auth)});
+$('bOut').addEventListener('click',async()=>{confirmRes=null;resetVerifier();$('pCode').hidden=true;$('pNum').hidden=false;say('mPhone','');await signOut(auth)});
 $('bDel').addEventListener('click',async()=>{
  if(!confirm('Delete your Life on a Metro account? This can’t be undone.'))return;
  try{await deleteUser(auth.currentUser);say('mStart','Your account was deleted.','ok')}
@@ -214,13 +252,59 @@ $('bDel').addEventListener('click',async()=>{
  }
 });
 
+// ---- Step 2: phone OTP ----
+let verifier=null,confirmRes=null,cooldown=0,cdTimer=null;
+function getVerifier(){
+ if(!verifier){verifier=new RecaptchaVerifier(auth,'recap',{size:'invisible'})}
+ return verifier;
+}
+function resetVerifier(){try{verifier&&verifier.clear()}catch(e){}verifier=null;$('recap').innerHTML=''}
+function startCooldown(){
+ cooldown=30;const b=$('bResendOtp');b.disabled=true;clearInterval(cdTimer);
+ const tick=()=>{if(cooldown<=0){clearInterval(cdTimer);b.disabled=false;b.textContent='Resend OTP';return}b.textContent=`Resend OTP in ${cooldown}s`;cooldown--};
+ tick();cdTimer=setInterval(tick,1000);
+}
+async function sendOtp(num){
+ const u=auth.currentUser;if(!u)return;
+ say('mPhone','Sending OTP…');
+ try{
+  confirmRes=await linkWithPhoneNumber(u,'+91'+num,getVerifier());
+  $('tPhone').textContent='+91 '+num.slice(0,5)+' '+num.slice(5);
+  $('pNum').hidden=true;$('pCode').hidden=false;$('iCode').value='';$('iCode').focus();
+  say('mPhone','OTP sent. It can take up to a minute to arrive.','ok');startCooldown();
+ }catch(e){resetVerifier();say('mPhone',errText(e),'err')}
+}
+$('fPhone').addEventListener('submit',async ev=>{
+ ev.preventDefault();const num=$('iPhone').value.replace(/\D/g,'');
+ if(!/^[6-9]\d{9}$/.test(num)){say('mPhone','Please enter a valid 10-digit Indian mobile number.','err');return}
+ const b=$('bOtp');b.disabled=true;await sendOtp(num);b.disabled=false;
+});
+$('bResendOtp').addEventListener('click',async()=>{const num=$('iPhone').value.replace(/\D/g,'');resetVerifier();await sendOtp(num)});
+$('bChangeNum').addEventListener('click',()=>{confirmRes=null;clearInterval(cdTimer);resetVerifier();$('pCode').hidden=true;$('pNum').hidden=false;say('mPhone','');$('iPhone').focus()});
+$('iCode').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)});
+$('iPhone').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,10)});
+$('fCode').addEventListener('submit',async ev=>{
+ ev.preventDefault();const code=$('iCode').value.trim();
+ if(!/^\d{6}$/.test(code)){say('mPhone','Please enter the 6-digit OTP.','err');return}
+ if(!confirmRes){say('mPhone','Please request an OTP first.','err');return}
+ const b=$('bVerify');b.disabled=true;say('mPhone','Verifying…');
+ try{await confirmRes.confirm(code);await auth.currentUser.reload();say('mPhone','');renderIn(auth.currentUser)}
+ catch(e){say('mPhone',errText(e),'err')}finally{b.disabled=false}
+});
+function renderIn(u){
+ PHONE_OK=!!u.phoneNumber;
+ $('tEmail').textContent=u.email||'';
+ $('tAv').textContent=((u.displayName||u.email||'?').trim()[0]||'?').toUpperCase();
+ $('cPhone').hidden=PHONE_OK;$('cDone').hidden=!PHONE_OK;
+ if(PHONE_OK)$('tPhoneDone').textContent=u.phoneNumber.replace(/^\+91(\d{5})(\d{5})$/,'+91 $1 $2');
+ say('mIn','');show('vIn');
+}
+
 let ready=false;
 onAuthStateChanged(auth,u=>{
  ready=true;
  if(u&&u.emailVerified){
-  $('tEmail').textContent=u.email||'';
-  $('tAv').textContent=((u.displayName||u.email||'?').trim()[0]||'?').toUpperCase();
-  say('mIn','');show('vIn');
+  renderIn(u);
  }else if(!$('vConfirm').hidden||!$('vSent').hidden){/* keep current view */}
  else show('vStart');
 });
