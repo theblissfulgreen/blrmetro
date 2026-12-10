@@ -1221,6 +1221,7 @@ select.lm-in{appearance:auto}
 .lm-ver{background:var(--lc);border:1px solid var(--ll);border-radius:16px;padding:12px;margin-bottom:12px;transition:border-color .3s}
 .lm-ver.ok{border-color:rgb(87 214 146/.45)}
 .lm-ver label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.lm-gbtn{background:#fff!important;color:#1f1f1f!important;border:1px solid #c9c7d1!important;width:100%;box-shadow:none}.lm-or{display:flex;align-items:center;gap:10px;color:var(--lm);font-size:13px;margin:14px 0}.lm-or::before,.lm-or::after{content:"";flex:1;height:1px;background:var(--ll)}.lm-link{background:none;border:0;color:var(--lm);text-decoration:underline;font:inherit;cursor:pointer;padding:8px}.lm-aok{color:#57d692!important}.lm-mail{word-break:break-all}.lm-so{text-align:center}.lm-ver form.lm-vrow{margin:0}.lm-vcol{display:grid;gap:8px;margin-top:6px}.lm-vcol .lm-btn{width:100%}
 .lm-okb{color:#57d692;font-size:13px;font-weight:800;animation:lmRise .4s both}
 .lm-vrow{display:flex;gap:8px;align-items:center;margin-top:6px}
 .lm-vrow .lm-in{flex:1;min-width:0}
@@ -2935,6 +2936,88 @@ function vibeForm(v){const q=t('q'),ch=(key,val,lbl)=>`<button class="lm-chip" d
  <label class="lm-q"><b>${q.station}</b><select class="lm-in" id="lmSt"><option value="">${q.stationNone}</option>${STATIONS.map(s=>`<option value="${e_(s[0])}" ${v.st===s[0]?'selected':''}>${e_(LK()==='kn'?s[1]:s[0])}</option>`).join('')}</select></label>`}
 function photoSlots(arr,who){return `<div class="lm-slots">${[0,1,2].map(i=>arr[i]?`<div class="lm-slot has"><img src="${arr[i]}" alt=""><button class="lm-slx" data-lmphdel="${who}:${i}" aria-label="${t('remove')}">✕</button>${i===0?'<em>1</em>':''}</div>`:i===arr.length?`<label class="lm-slot add"><span>+</span><input type="file" class="lm-phin" data-who="${who}" accept="image/*" hidden></label>`:`<div class="lm-slot"></div>`).join('')}</div>`}
 function blurToggle(on,who){return `<label class="lm-switch"><input type="checkbox" data-lmblur="${who}" ${on?'checked':''}><i></i><span><b>${t('blurMine')}</b><small>${on?t('blurOnH'):t('blurOffH')}</small></span></label>`}
+/* ---------- real sign-up: Google or email link, then phone OTP (Firebase) ---------- */
+const LMA={
+ en:{google:'Continue with Google',or:'or use any email',emailL:'Email address',sendLink:'Send me a sign-in link',
+  sentT:'Check your email',sentB:e=>`We sent a sign-in link to ${e}. Open the email on this phone and tap the link. Check Spam too.`,
+  again:'Send again',changeE:'Use a different email',confT:'Confirm your email',confB:'Type the email address you used to request this link.',confBtn:'Verify',
+  emailV:'Email verified',phoneV:'Phone verified',phoneL:'Mobile number',
+  phH:'We’ll send a 6-digit OTP by SMS (Indian numbers only). The SMS mentions ridevibe.live, BLR Metro’s website.',
+  sendOtp:'Send OTP',otpH:n=>`Enter the 6-digit OTP sent to ${n}.`,otpL:'OTP',verOtp:'Verify OTP',resendOtp:'Resend OTP',
+  changeN:'Change number',signOut:'Sign out',loading:'Connecting…',offline:'Can’t connect right now. Check your internet and open this tab again.',
+  gateT:'Verify to continue',gateS:'Life on a Metro is for verified riders. Sign in with your email and phone to continue.',
+  badEmail:'Please enter a valid email address.',badPhone:'Please enter a valid 10-digit Indian mobile number.',badOtp:'Please enter the 6-digit OTP.',
+  sentOk:'Sent. Check your inbox.',otpOk:'OTP sent. It can take up to a minute.',
+  err:{'auth/network-request-failed':'No internet connection. Please try again.','auth/too-many-requests':'Too many tries. Please wait a few minutes.',
+   'auth/popup-closed-by-user':'Google sign-in was closed before finishing.','auth/cancelled-popup-request':'Google sign-in was closed before finishing.',
+   'auth/invalid-action-code':'This link has expired or was already used. Please request a new one.','auth/expired-action-code':'This link has expired. Please request a new one.',
+   'auth/invalid-email':'That email address doesn’t look right.','auth/invalid-phone-number':'That mobile number doesn’t look right.',
+   'auth/invalid-verification-code':'That OTP is incorrect. Please check and try again.','auth/code-expired':'This OTP has expired. Tap Resend OTP.',
+   'auth/credential-already-in-use':'This mobile number is already linked to another account.','auth/captcha-check-failed':'Security check failed. Please try again.',
+   'auth/quota-exceeded':'Daily limit reached. Please try again tomorrow.','auth/requires-recent-login':'For safety, please sign out and sign in again.',
+   'auth/account-exists-with-different-credential':'This email already has an account. Use the email link instead.',x:'Something went wrong. Please try again.'}},
+ kn:{google:'Google ಮೂಲಕ ಮುಂದುವರಿಸಿ',or:'ಅಥವಾ ಯಾವುದೇ ಇಮೇಲ್ ಬಳಸಿ',emailL:'ಇಮೇಲ್ ವಿಳಾಸ',sendLink:'ಸೈನ್-ಇನ್ ಲಿಂಕ್ ಕಳುಹಿಸಿ',
+  sentT:'ನಿಮ್ಮ ಇಮೇಲ್ ನೋಡಿ',sentB:e=>`${e} ಗೆ ಸೈನ್-ಇನ್ ಲಿಂಕ್ ಕಳುಹಿಸಿದ್ದೇವೆ. ಇದೇ ಫೋನ್‌ನಲ್ಲಿ ಇಮೇಲ್ ತೆರೆದು ಲಿಂಕ್ ಒತ್ತಿ. ಸ್ಪ್ಯಾಮ್ ಫೋಲ್ಡರ್ ಕೂಡ ನೋಡಿ.`,
+  again:'ಮತ್ತೆ ಕಳುಹಿಸಿ',changeE:'ಬೇರೆ ಇಮೇಲ್ ಬಳಸಿ',confT:'ಇಮೇಲ್ ಖಚಿತಪಡಿಸಿ',confB:'ಈ ಲಿಂಕ್ ಕೇಳಲು ಬಳಸಿದ ಇಮೇಲ್ ವಿಳಾಸ ಟೈಪ್ ಮಾಡಿ.',confBtn:'ದೃಢೀಕರಿಸಿ',
+  emailV:'ಇಮೇಲ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ',phoneV:'ಫೋನ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ',phoneL:'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ',
+  phH:'SMS ಮೂಲಕ 6 ಅಂಕೆಯ OTP ಕಳುಹಿಸುತ್ತೇವೆ (ಭಾರತೀಯ ಸಂಖ್ಯೆಗಳು ಮಾತ್ರ). SMS ನಲ್ಲಿ BLR Metro ವೆಬ್‌ಸೈಟ್ ridevibe.live ಎಂದು ಇರುತ್ತದೆ.',
+  sendOtp:'OTP ಕಳುಹಿಸಿ',otpH:n=>`${n} ಗೆ ಕಳುಹಿಸಿದ 6 ಅಂಕೆಯ OTP ನಮೂದಿಸಿ.`,otpL:'OTP',verOtp:'OTP ದೃಢೀಕರಿಸಿ',resendOtp:'OTP ಮತ್ತೆ ಕಳುಹಿಸಿ',
+  changeN:'ಸಂಖ್ಯೆ ಬದಲಿಸಿ',signOut:'ಸೈನ್ ಔಟ್',loading:'ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…',offline:'ಈಗ ಸಂಪರ್ಕ ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ತೆರೆಯಿರಿ.',
+  gateT:'ಮುಂದುವರಿಯಲು ದೃಢೀಕರಿಸಿ',gateS:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ ದೃಢೀಕೃತ ಪ್ರಯಾಣಿಕರಿಗೆ ಮಾತ್ರ. ಮುಂದುವರಿಯಲು ಇಮೇಲ್ ಮತ್ತು ಫೋನ್ ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ.',
+  badEmail:'ಸರಿಯಾದ ಇಮೇಲ್ ನಮೂದಿಸಿ.',badPhone:'ಸರಿಯಾದ 10 ಅಂಕೆಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.',badOtp:'6 ಅಂಕೆಯ OTP ನಮೂದಿಸಿ.',
+  sentOk:'ಕಳುಹಿಸಲಾಗಿದೆ. ಇನ್‌ಬಾಕ್ಸ್ ನೋಡಿ.',otpOk:'OTP ಕಳುಹಿಸಲಾಗಿದೆ. ಒಂದು ನಿಮಿಷ ತೆಗೆದುಕೊಳ್ಳಬಹುದು.',
+  err:{'auth/network-request-failed':'ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಇಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.','auth/too-many-requests':'ಹಲವು ಪ್ರಯತ್ನಗಳು. ಕೆಲವು ನಿಮಿಷ ಕಾಯಿರಿ.',
+   'auth/invalid-action-code':'ಈ ಲಿಂಕ್ ಅವಧಿ ಮುಗಿದಿದೆ ಅಥವಾ ಬಳಸಲಾಗಿದೆ. ಹೊಸದನ್ನು ಕೇಳಿ.','auth/expired-action-code':'ಈ ಲಿಂಕ್ ಅವಧಿ ಮುಗಿದಿದೆ. ಹೊಸದನ್ನು ಕೇಳಿ.',
+   'auth/invalid-verification-code':'OTP ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ.','auth/code-expired':'OTP ಅವಧಿ ಮುಗಿದಿದೆ. ಮತ್ತೆ ಕಳುಹಿಸಿ ಒತ್ತಿ.',
+   'auth/credential-already-in-use':'ಈ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಈಗಾಗಲೇ ಬೇರೆ ಖಾತೆಗೆ ಜೋಡಣೆಯಾಗಿದೆ.','auth/quota-exceeded':'ಇಂದಿನ ಮಿತಿ ಮುಗಿದಿದೆ. ನಾಳೆ ಪ್ರಯತ್ನಿಸಿ.',
+   x:'ಏನೋ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'}}};
+const at=k=>(LMA[LK()]||LMA.en)[k]??LMA.en[k];
+const aerr=c=>{const m=(LMA[LK()]||LMA.en).err;return m[c]||LMA.en.err[c]||m.x};
+const AU=()=>window.BLRAUTH||null;
+const authOk=()=>{const A=AU();return !!(A&&A.ready&&A.emailOk()&&A.phoneOk())};
+function authStep(gate){const A=AU();let h='';
+ const head2=gate?`<h2 class="lm-h">${at('gateT')}</h2><p class="lm-sub">${at('gateS')}</p>`:`<h2 class="lm-h">${t('vT')}</h2><p class="lm-sub">${t('vS')}</p>`;
+ const msg=A&&A.msg?`<p class="${A.msg.ok?'lm-hint lm-aok':'lm-err'}">${e_(A.msg.ok?at(A.msg.k):aerr(A.msg.c))}</p>`:'';
+ if(!A||!A.ready){h=`<div class="lm-ver"><p class="lm-hint">${A&&A.failed?at('offline'):at('loading')}</p></div>`}
+ else if(!A.emailOk()){
+  if(A.needConfirm){h=`<div class="lm-ver"><label><b>${at('confT')}</b></label><p class="lm-hint">${at('confB')}</p>
+   <form class="lm-vrow" data-lmaform="confirm" novalidate><input class="lm-in" id="lmaConf" type="email" inputmode="email" autocomplete="email" maxlength="80"><button class="lm-btn sm" type="submit" ${A.busy?'disabled':''}>${at('confBtn')}</button></form>${msg}</div>`}
+  else if(A.sent&&!A.user){h=`<div class="lm-ver"><label><b>${at('sentT')}</b></label><p class="lm-hint">${e_(at('sentB')(A.sent))}</p>
+   <div class="lm-vrow"><button class="lm-btn sm" data-lmauth="again" ${A.busy?'disabled':''}>${at('again')}</button><button class="lm-btn sm ghost" data-lmauth="changeE">${at('changeE')}</button></div>${msg}</div>`}
+  else{h=`<div class="lm-ver"><button class="lm-btn wide lm-gbtn" data-lmauth="google" ${A.busy?'disabled':''}><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>${at('google')}</button>
+   <p class="lm-or">${at('or')}</p>
+   <label for="lmaEmail"><b>${at('emailL')}</b></label>
+   <form class="lm-vcol" data-lmaform="email" novalidate><input class="lm-in" id="lmaEmail" type="email" inputmode="email" autocomplete="email" maxlength="80" placeholder="name@example.com" value="${e_(A.emailDraft||'')}"><button class="lm-btn sm" type="submit" ${A.busy?'disabled':''}>${at('sendLink')}</button></form>${msg}</div>`}
+ }else{
+  h=`<div class="lm-ver ok"><label><b>${at('emailV')}</b><span class="lm-okb">✓</span></label><p class="lm-hint lm-mail">${e_(A.user.email||'')}</p></div>`;
+  if(A.phoneOk()){h+=`<div class="lm-ver ok"><label><b>${at('phoneV')}</b><span class="lm-okb">✓</span></label><p class="lm-hint">${e_(A.user.phoneNumber||'')}</p></div>`}
+  else if(A.otpTo){h+=`<div class="lm-ver"><label><b>${at('otpL')}</b></label><p class="lm-hint">${e_(at('otpH')(A.otpTo))}</p>
+   <form class="lm-vrow" data-lmaform="otp" novalidate><input class="lm-in code" id="lmaOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"><button class="lm-btn sm" type="submit" ${A.busy?'disabled':''}>${at('verOtp')}</button></form>
+   <div class="lm-vrow"><button class="lm-btn sm ghost" id="lmaResend" data-lmauth="resendOtp" ${A.cool>0||A.busy?'disabled':''}>${A.cool>0?`${at('resendOtp')} (${A.cool}s)`:at('resendOtp')}</button><button class="lm-btn sm ghost" data-lmauth="changeN">${at('changeN')}</button></div>${msg}</div>`}
+  else{h+=`<div class="lm-ver"><label for="lmaPhone"><b>${at('phoneL')}</b></label><p class="lm-hint">${at('phH')}</p>
+   <form class="lm-vrow" data-lmaform="phone" novalidate><span class="lm-pre">+91</span><input class="lm-in" id="lmaPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="98765 43210" value="${e_(A.phoneDraft||'')}"><button class="lm-btn sm" type="submit" ${A.busy?'disabled':''}>${at('sendOtp')}</button></form>${msg}</div>`}
+  h+=`<p class="lm-hint lm-so"><button class="lm-link" data-lmauth="signOut">${at('signOut')}</button></p>`;
+ }
+ const ok=authOk();
+ if(gate)return `${head2}${h}${ok?`<div class="lm-nav"><button class="lm-btn pri" data-lmauth="enter">${t('next')}</button></div>`:''}`;
+ return `${head2}${h}<div class="lm-nav"><button class="lm-btn ghost" data-lmprev="1">${t('back')}</button><button class="lm-btn pri" data-lmnext="1" ${ok?'':'disabled'}>${t('next')}</button></div>`;
+}
+function renderGate(v){v.innerHTML=`<div class="lm">${head(false)}<div class="lm-pane lm-rise">${authStep(true)}</div></div>`}
+/* auth events */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lmauth]');if(!b||!b.closest('.lm'))return;e.preventDefault();e.stopPropagation();const A=AU();if(!A)return;
+ const k=b.dataset.lmauth;
+ if(k==='google')A.google();else if(k==='again')A.sendLink(A.sent);else if(k==='changeE')A.changeEmail();
+ else if(k==='resendOtp')A.sendOtp(A.phoneDraft);else if(k==='changeN')A.changeNum();else if(k==='signOut')A.signOut();
+ else if(k==='enter')render();
+},true);
+document.addEventListener('submit',e=>{const f=e.target.closest&&e.target.closest('[data-lmaform]');if(!f)return;e.preventDefault();const A=AU();if(!A)return;const k=f.dataset.lmaform;
+ const bad=c=>{A.msg=null;const p=document.createElement('p');p.className='lm-err';p.textContent=at(c);f.parentNode.querySelectorAll('.lm-err,.lm-aok').forEach(x=>x.remove());f.after(p)};
+ if(k==='email'){const v=(L$('#lmaEmail')?.value||'').trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return bad('badEmail');A.emailDraft=v;A.sendLink(v)}
+ else if(k==='confirm'){const v=(L$('#lmaConf')?.value||'').trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return bad('badEmail');A.confirmLink(v)}
+ else if(k==='phone'){const v=(L$('#lmaPhone')?.value||'').replace(/\D/g,'');if(!/^[6-9]\d{9}$/.test(v))return bad('badPhone');A.phoneDraft=v;A.sendOtp(v)}
+ else if(k==='otp'){const v=(L$('#lmaOtp')?.value||'').replace(/\D/g,'');if(!/^\d{6}$/.test(v))return bad('badOtp');A.confirmOtp(v)}
+},true);
+document.addEventListener('input',e=>{const el=e.target;if(el.id==='lmaPhone')el.value=el.value.replace(/\D/g,'').slice(0,10);else if(el.id==='lmaOtp')el.value=el.value.replace(/\D/g,'').slice(0,6)});
 function renderSetup(v){const D=S.draft,i=D.step||0;let body='';
  if(i===0){body=`<div class="lm-hero"><div class="lm-tunnel" aria-hidden="true"><i></i><i></i><i></i><span class="lm-tr">${logo(56)}</span></div></div>
   <ol class="lm-how"><li><b>1</b>${t('how1')}</li><li><b>2</b>${t('how2')}</li><li><b>3</b>${t('how3')}</li></ol>
@@ -2942,11 +3025,7 @@ function renderSetup(v){const D=S.draft,i=D.step||0;let body='';
   <label class="lm-check"><input type="checkbox" id="lmAge" ${D.age18?'checked':''}><span>${t('ageC')(today())}</span></label>
   <label class="lm-check"><input type="checkbox" id="lmTerms" ${D.terms?'checked':''}><span>${t('termsC')}</span></label>
   <button class="lm-btn pri wide" data-lmnext="0" ${D.age18&&D.terms?'':'disabled'}>${t('next')}</button>`}
- else if(i===1){const row=(k,lbl,type,ph,pre)=>{const ok=D[k+'Ok'];return `<div class="lm-ver ${ok?'ok':''}"><label><b>${lbl}</b>${ok?`<span class="lm-okb">✓ ${t('verified')}</span>`:''}</label>
-   <div class="lm-vrow">${pre?`<span class="lm-pre">+91</span>`:''}<input class="lm-in" id="lm_${k}" type="${type}" inputmode="${type==='tel'?'numeric':'email'}" maxlength="${type==='tel'?10:80}" placeholder="${ph}" value="${e_(D[k]||'')}" ${ok||D[k+'Code']?'disabled':''}>${ok?'':D[k+'Code']?`<button class="lm-btn sm ghost" data-lmredo="${k}">${t('resend')}</button>`:`<button class="lm-btn sm" data-lmsend="${k}">${t('send')}</button>`}</div>
-   ${!ok&&D[k+'Code']?`<p class="lm-hint">${t('prevCode')(D[k+'Code'])}</p><div class="lm-vrow"><input class="lm-in code" id="lm_${k}C" inputmode="numeric" maxlength="4" placeholder="${t('code')}"><button class="lm-btn sm" data-lmcheck="${k}">${t('verify')}</button></div>`:''}<p class="lm-err" id="lm_${k}E" hidden></p></div>`};
-  body=`<h2 class="lm-h">${t('vT')}</h2><p class="lm-sub">${t('vS')}</p>${row('email',t('email'),'email','name@example.com')}${row('phone',t('phone'),'tel','98765 43210',1)}
-  <div class="lm-nav"><button class="lm-btn ghost" data-lmprev="1">${t('back')}</button><button class="lm-btn pri" data-lmnext="1" ${D.emailOk&&D.phoneOk?'':'disabled'}>${t('next')}</button></div>`}
+ else if(i===1){body=authStep(false)}
  else if(i===2){body=`<h2 class="lm-h">${t('yT')}</h2>
   <label class="lm-q"><b>${t('name')}</b><input class="lm-in" id="lmName" maxlength="20" autocomplete="given-name" value="${e_(D.name||'')}"><small class="lm-hint">${t('nameH')}</small></label>
   <div class="lm-q"><b>${t('gender')}</b>${D.gLocked?`<div class="lm-locked">🔒 ${gName(D.gender)} · ${t('gLock')}</div>`:`<div class="lm-pair">${['f','m'].map(g=>`<button class="lm-chip big" data-lmgender="${g}">${gName(g)}</button>`).join('')}</div><small class="lm-hint">${t('gLock')}</small>`}</div>
@@ -3069,7 +3148,7 @@ function addStrike(r){const s=S.strikes;s.n++;s.reasons.push(r);const R=t('reaso
  if(s.n===1){save();render();dialog(t('w1T'),`<p>${t('w1B')(e_(R))}</p>`,[{label:t('ok'),cls:'pri'}])}
  else if(s.n===2){s.banUntil=Date.now()+BAN_DAYS*DAY;save();render();dialog(t('w2T'),`<p>${t('w2B')(e_(reasonsTxt()),fmtD(s.banUntil))}</p>`,[{label:t('ok'),cls:'pri'}])}
  else{s.perma=true;save();render();dialog(t('w3T'),`<p>${t('w3B')}</p>`,[{label:t('ok'),cls:'pri'}])}}
-function render(){const v=L$('#buddyV');if(!v)return;if(!S.prof||!S.prof.done)renderSetup(v);else if([2,3].includes(standI()))renderBan(v);else renderMain(v)}
+function render(){const v=L$('#buddyV');if(!v)return;if(!S.prof||!S.prof.done)renderSetup(v);else if(!authOk())renderGate(v);else if([2,3].includes(standI()))renderBan(v);else renderMain(v)}
 /* ---------- events ---------- */
 document.addEventListener('change',e=>{const el=e.target;if(!el.closest||!el.closest('.lm'))return;const D=S.draft;
  if(el.id==='lmAge'||el.id==='lmTerms'){D[el.id==='lmAge'?'age18':'terms']=el.checked;save();const b=L$('[data-lmnext="0"]');if(b)b.disabled=!(D.age18&&D.terms)}
@@ -3085,6 +3164,7 @@ document.addEventListener('click',e=>{const d=L$('#lmDlg');if(d&&!d.hidden){cons
   if(i===2){const n=(L$('#lmName')?.value||'').replace(/\s+/g,' ').trim(),err=L$('#lmYouE');D.name=n;save();
    const bad=n.length<2||!/^[\p{L}\p{M} .'-]+$/u.test(n)?t('nameH'):!D.gLocked?t('gender'):!D.age?t('age'):!D.see?t('see'):'';if(bad){err.textContent='⚠ '+bad;err.hidden=false;return}
    dialog(e_(t('nConfT')(n)),`<p>${t('nConfB')}</p>`,[{label:t('edit'),cls:'ghost'},{label:t('confirm'),cls:'pri',fn:()=>{D.nameAt=Date.now();D.step=3;save();render()}}]);return}
+  if(i===1){if(!authOk())return;const u=AU().user;D.email=u.email||'';D.phone=u.phoneNumber||'';D.emailOk=D.phoneOk=1}
   if(i===3)readVibeInputs(D.v);
   D.step=i+1;save();render();window.scrollTo({top:0,behavior:'smooth'})}
  else if(ds.lmprev!==undefined){if(+ds.lmprev===3)readVibeInputs(D.v);if(+ds.lmprev===2)D.name=(L$('#lmName')?.value||'').trim();D.step=+ds.lmprev-1;save();render()}
@@ -3126,12 +3206,68 @@ document.addEventListener('click',e=>{const d=L$('#lmDlg');if(d&&!d.hidden){cons
  else if(ds.lmvsave){readVibeInputs(EDITV);S.prof.v=EDITV;EDITV=null;save();render();toast(t('saved'))}
  else if(ds.lmvcancel){EDITV=null;render()}
  else if(ds.lmpause!==undefined){S.paused=ds.lmpause==='1';save();render()}
- else if(ds.lmdel){dialog(t('delT'),`<p>${t('delB')}</p>`,[{label:t('cancel'),cls:'ghost'},{label:t('delGo'),cls:'danger',fn:()=>{S=fresh();save();render()}}])}
+ else if(ds.lmdel){dialog(t('delT'),`<p>${t('delB')}</p>`,[{label:t('cancel'),cls:'ghost'},{label:t('delGo'),cls:'danger',fn:()=>{S=fresh();save();if(AU())AU().del();render()}}])}
 },true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDlg();const mo=L$('#lmMatch');if(mo){mo.classList.remove('on');mo.hidden=true}}});
 window.__nmLM={render};
 }
 </script>
+<script type="module">
+/* BLR Metro sign-in (Firebase): Google or email link, then phone OTP. Used by Life on a Metro only. */
+import {initializeApp,getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,
+ sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink,signOut,deleteUser,RecaptchaVerifier,linkWithPhoneNumber} from '/js/fb.js';
+const st={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const A={ready:false,failed:false,user:null,busy:false,msg:null,sent:st.get('blr_email_for_link'),needConfirm:false,otpTo:'',cool:0,emailDraft:'',phoneDraft:''};
+A.emailOk=()=>!!(A.user&&A.user.emailVerified);
+A.phoneOk=()=>!!(A.user&&A.user.phoneNumber);
+const redraw=()=>{try{if(document.body.dataset.view==='buddy'&&window.__nmLM)window.__nmLM.render()}catch(e){}};
+const set=o=>{Object.assign(A,o);redraw()};
+const fail=e=>set({busy:false,msg:{c:(e&&e.code)||'x'}});
+window.BLRAUTH=A;
+let auth;
+try{
+ const app=initializeApp({apiKey:"AIzaSyC-7u0v3Wmv5Kqgvdlipn5MiAr2JCdKc-M",authDomain:"blr-metro.firebaseapp.com",projectId:"blr-metro",
+  storageBucket:"blr-metro.firebasestorage.app",messagingSenderId:"2388468951",appId:"1:2388468951:web:27d1ff0ac49f39cec27c92"});
+ auth=getAuth(app);auth.useDeviceLanguage();
+}catch(e){A.failed=true;redraw()}
+const LINK={url:location.origin+'/?lmlink=1',handleCodeInApp:true};
+let verifier=null,conf=null,cdT=null;
+const recapEl=()=>{let d=document.getElementById('blrRecap');if(!d){d=document.createElement('div');d.id='blrRecap';document.body.appendChild(d)}return d};
+const resetV=()=>{try{verifier&&verifier.clear()}catch(e){}verifier=null;const d=document.getElementById('blrRecap');if(d)d.innerHTML=''};
+const fmt=n=>'+91 '+n.slice(0,5)+' '+n.slice(5);
+const goBuddy=()=>{history.replaceState(null,'',location.pathname);if(location.hash!=='#buddy')location.hash='#buddy';else redraw()};
+A.google=async()=>{set({busy:true,msg:null});const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+ try{await signInWithPopup(auth,p);set({busy:false})}
+ catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported'].includes(e.code)){try{await signInWithRedirect(auth,p)}catch(e2){fail(e2)}}else fail(e)}};
+A.sendLink=async email=>{if(!email)return;set({busy:true,msg:null});
+ try{await sendSignInLinkToEmail(auth,email,LINK);st.set('blr_email_for_link',email);set({busy:false,sent:email,msg:{ok:1,k:'sentOk'}})}catch(e){fail(e)}};
+A.changeEmail=()=>{st.del('blr_email_for_link');set({sent:null,msg:null,needConfirm:false})};
+A.confirmLink=async email=>{set({busy:true,msg:null});
+ try{await signInWithEmailLink(auth,email,location.href);st.del('blr_email_for_link');A.needConfirm=false;A.sent=null;A.busy=false;goBuddy()}catch(e){fail(e)}};
+function cooldown(){A.cool=30;clearInterval(cdT);cdT=setInterval(()=>{A.cool--;const b=document.getElementById('lmaResend');
+ if(b){b.disabled=A.cool>0||A.busy;b.textContent=b.textContent.replace(/\s*\(\d+s\)$/,'')+(A.cool>0?` (${A.cool}s)`:'')}
+ if(A.cool<=0){clearInterval(cdT);A.cool=0}},1000)}
+A.sendOtp=async num=>{if(!num||!auth.currentUser)return;set({busy:true,msg:null});
+ try{if(!verifier)verifier=new RecaptchaVerifier(auth,recapEl(),{size:'invisible'});
+  conf=await linkWithPhoneNumber(auth.currentUser,'+91'+num,verifier);cooldown();set({busy:false,otpTo:fmt(num),msg:{ok:1,k:'otpOk'}});
+  setTimeout(()=>document.getElementById('lmaOtp')?.focus(),80)}
+ catch(e){resetV();fail(e)}};
+A.confirmOtp=async code=>{if(!conf){A.otpTo='';redraw();return}set({busy:true,msg:null});
+ try{await conf.confirm(code);await auth.currentUser.reload();conf=null;resetV();set({busy:false,otpTo:'',user:auth.currentUser})}catch(e){fail(e)}};
+A.changeNum=()=>{conf=null;clearInterval(cdT);A.cool=0;resetV();set({otpTo:'',msg:null})};
+A.signOut=async()=>{conf=null;resetV();try{await signOut(auth)}catch(e){}set({otpTo:'',msg:null})};
+A.del=async()=>{const u=auth&&auth.currentUser;if(!u)return;try{await deleteUser(u)}catch(e){try{await signOut(auth)}catch(_){}}};
+if(auth){
+ onAuthStateChanged(auth,u=>{set({ready:true,user:u})});
+ getRedirectResult(auth).catch(fail);
+ if(isSignInWithEmailLink(auth,location.href)){
+  const email=st.get('blr_email_for_link');
+  if(email)A.confirmLink(email);else{A.needConfirm=true;goBuddy()}
+ }
+ setTimeout(()=>{if(!A.ready)set({failed:true})},10000);
+}
+</script>
+
 <script>
 /* Installable app: offline support. Updates to the site reach users automatically. */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{})})}
