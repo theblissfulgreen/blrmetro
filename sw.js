@@ -1,5 +1,5 @@
 /* BLR Metro service worker: opens fast from the phone's saved copy, refreshes in the background. */
-const V = 'blr-v3';
+const V = 'blr-v4';
 const CORE = ['/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 // Big data files that rarely change: show the saved copy instantly, update it quietly.
 const DATA = ['/metro.json', '/places.json', '/bus.json'];
@@ -13,8 +13,8 @@ self.addEventListener('activate', e => {
 });
 
 const keyOf = req => {
-  const u = new URL(req.url);
-  return req.mode === 'navigate' ? '/index.html' : u.pathname;
+  const p = new URL(req.url).pathname;
+  return p.endsWith('/') ? p + 'index.html' : p;
 };
 
 async function refresh(req, key) {
