@@ -254,11 +254,8 @@ $('bDel').addEventListener('click',async()=>{
 
 // ---- Step 2: phone OTP ----
 let verifier=null,confirmRes=null,cooldown=0,cdTimer=null;
-function getVerifier(){
- if(!verifier){verifier=new RecaptchaVerifier(auth,'recap',{size:'invisible'})}
- return verifier;
-}
-function resetVerifier(){try{verifier&&verifier.clear()}catch(e){}verifier=null;$('recap').innerHTML=''}
+function resetVerifier(){try{verifier&&verifier.clear()}catch(e){}verifier=null;document.querySelectorAll('.blr-recap').forEach(d=>d.remove())}
+function getVerifier(){resetVerifier();const d=document.createElement('div');d.className='blr-recap';document.body.appendChild(d);verifier=new RecaptchaVerifier(auth,d,{size:'invisible'});return verifier}
 function startCooldown(){
  cooldown=30;const b=$('bResendOtp');b.disabled=true;clearInterval(cdTimer);
  const tick=()=>{if(cooldown<=0){clearInterval(cdTimer);b.disabled=false;b.textContent='Resend OTP';return}b.textContent=`Resend OTP in ${cooldown}s`;cooldown--};

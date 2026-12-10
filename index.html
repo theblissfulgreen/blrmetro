@@ -3232,8 +3232,9 @@ try{
 }catch(e){A.failed=true;redraw()}
 const LINK={url:location.origin+'/?lmlink=1',handleCodeInApp:true};
 let verifier=null,conf=null,cdT=null;
-const recapEl=()=>{let d=document.getElementById('blrRecap');if(!d){d=document.createElement('div');d.id='blrRecap';document.body.appendChild(d)}return d};
-const resetV=()=>{try{verifier&&verifier.clear()}catch(e){}verifier=null;const d=document.getElementById('blrRecap');if(d)d.innerHTML=''};
+/* a brand-new container for every security check, so changing the number or resending never reuses an old one */
+const resetV=()=>{try{verifier&&verifier.clear()}catch(e){}verifier=null;document.querySelectorAll('.blr-recap').forEach(d=>d.remove())};
+const recapEl=()=>{const d=document.createElement('div');d.className='blr-recap';document.body.appendChild(d);return d};
 const fmt=n=>'+91 '+n.slice(0,5)+' '+n.slice(5);
 const goBuddy=()=>{history.replaceState(null,'',location.pathname);if(location.hash!=='#buddy')location.hash='#buddy';else redraw()};
 A.google=async()=>{set({busy:true,msg:null});const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
@@ -3248,13 +3249,13 @@ function cooldown(){A.cool=30;clearInterval(cdT);cdT=setInterval(()=>{A.cool--;c
  if(b){b.disabled=A.cool>0||A.busy;b.textContent=b.textContent.replace(/\s*\(\d+s\)$/,'')+(A.cool>0?` (${A.cool}s)`:'')}
  if(A.cool<=0){clearInterval(cdT);A.cool=0}},1000)}
 A.sendOtp=async num=>{if(!num||!auth.currentUser)return;set({busy:true,msg:null});
- try{if(!verifier)verifier=new RecaptchaVerifier(auth,recapEl(),{size:'invisible'});
+ try{resetV();verifier=new RecaptchaVerifier(auth,recapEl(),{size:'invisible'});
   conf=await linkWithPhoneNumber(auth.currentUser,'+91'+num,verifier);cooldown();set({busy:false,otpTo:fmt(num),msg:{ok:1,k:'otpOk'}});
   setTimeout(()=>document.getElementById('lmaOtp')?.focus(),80)}
  catch(e){resetV();fail(e)}};
 A.confirmOtp=async code=>{if(!conf){A.otpTo='';redraw();return}set({busy:true,msg:null});
  try{await conf.confirm(code);await auth.currentUser.reload();conf=null;resetV();set({busy:false,otpTo:'',user:auth.currentUser})}catch(e){fail(e)}};
-A.changeNum=()=>{conf=null;clearInterval(cdT);A.cool=0;resetV();set({otpTo:'',msg:null})};
+A.changeNum=()=>{conf=null;clearInterval(cdT);A.cool=0;resetV();set({otpTo:'',msg:null,busy:false});setTimeout(()=>{const i=document.getElementById('lmaPhone');if(i){i.focus();i.select()}},80)};
 A.signOut=async()=>{conf=null;resetV();try{await signOut(auth)}catch(e){}set({otpTo:'',msg:null})};
 A.del=async()=>{const u=auth&&auth.currentUser;if(!u)return;try{await deleteUser(u)}catch(e){try{await signOut(auth)}catch(_){}}};
 if(auth){
