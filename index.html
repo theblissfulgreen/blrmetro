@@ -2941,7 +2941,7 @@ const LMA={
  en:{google:'Continue with Google',or:'or use any email',emailL:'Email address',sendLink:'Send me a sign-in link',
   sentT:'Check your email',sentB:e=>`We sent a sign-in link to ${e}. Open the email on this phone and tap the link. Check Spam too.`,
   again:'Send again',changeE:'Use a different email',confT:'Confirm your email',confB:'Type the email address you used to request this link.',confBtn:'Verify',
-  emailV:'Email verified',phoneV:'Phone verified',phoneL:'Mobile number',
+  emailV:'Email verified',phoneV:'Phone verified',phoneL:'Mobile number',backApp:'If this opened in your browser, you can close it and go back to the BLR Metro app. You’re signed in there too.',
   phH:'We’ll send a 6-digit OTP by SMS (Indian numbers only). The SMS mentions ridevibe.live, BLR Metro’s website.',
   sendOtp:'Send OTP',otpH:n=>`Enter the 6-digit OTP sent to ${n}.`,otpL:'OTP',verOtp:'Verify OTP',resendOtp:'Resend OTP',
   changeN:'Change number',signOut:'Sign out',loading:'Connecting…',offline:'Can’t connect right now. Check your internet and open this tab again.',
@@ -2959,7 +2959,7 @@ const LMA={
  kn:{google:'Google ಮೂಲಕ ಮುಂದುವರಿಸಿ',or:'ಅಥವಾ ಯಾವುದೇ ಇಮೇಲ್ ಬಳಸಿ',emailL:'ಇಮೇಲ್ ವಿಳಾಸ',sendLink:'ಸೈನ್-ಇನ್ ಲಿಂಕ್ ಕಳುಹಿಸಿ',
   sentT:'ನಿಮ್ಮ ಇಮೇಲ್ ನೋಡಿ',sentB:e=>`${e} ಗೆ ಸೈನ್-ಇನ್ ಲಿಂಕ್ ಕಳುಹಿಸಿದ್ದೇವೆ. ಇದೇ ಫೋನ್‌ನಲ್ಲಿ ಇಮೇಲ್ ತೆರೆದು ಲಿಂಕ್ ಒತ್ತಿ. ಸ್ಪ್ಯಾಮ್ ಫೋಲ್ಡರ್ ಕೂಡ ನೋಡಿ.`,
   again:'ಮತ್ತೆ ಕಳುಹಿಸಿ',changeE:'ಬೇರೆ ಇಮೇಲ್ ಬಳಸಿ',confT:'ಇಮೇಲ್ ಖಚಿತಪಡಿಸಿ',confB:'ಈ ಲಿಂಕ್ ಕೇಳಲು ಬಳಸಿದ ಇಮೇಲ್ ವಿಳಾಸ ಟೈಪ್ ಮಾಡಿ.',confBtn:'ದೃಢೀಕರಿಸಿ',
-  emailV:'ಇಮೇಲ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ',phoneV:'ಫೋನ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ',phoneL:'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ',
+  emailV:'ಇಮೇಲ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ',phoneV:'ಫೋನ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ',phoneL:'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ',backApp:'ಇದು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆದರೆ, ಅದನ್ನು ಮುಚ್ಚಿ BLR Metro ಆ್ಯಪ್‌ಗೆ ಹಿಂತಿರುಗಿ. ಅಲ್ಲೂ ನೀವು ಸೈನ್ ಇನ್ ಆಗಿದ್ದೀರಿ.',
   phH:'SMS ಮೂಲಕ 6 ಅಂಕೆಯ OTP ಕಳುಹಿಸುತ್ತೇವೆ (ಭಾರತೀಯ ಸಂಖ್ಯೆಗಳು ಮಾತ್ರ). SMS ನಲ್ಲಿ BLR Metro ವೆಬ್‌ಸೈಟ್ ridevibe.live ಎಂದು ಇರುತ್ತದೆ.',
   sendOtp:'OTP ಕಳುಹಿಸಿ',otpH:n=>`${n} ಗೆ ಕಳುಹಿಸಿದ 6 ಅಂಕೆಯ OTP ನಮೂದಿಸಿ.`,otpL:'OTP',verOtp:'OTP ದೃಢೀಕರಿಸಿ',resendOtp:'OTP ಮತ್ತೆ ಕಳುಹಿಸಿ',
   changeN:'ಸಂಖ್ಯೆ ಬದಲಿಸಿ',signOut:'ಸೈನ್ ಔಟ್',loading:'ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…',offline:'ಈಗ ಸಂಪರ್ಕ ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ತೆರೆಯಿರಿ.',
@@ -2989,7 +2989,7 @@ function authStep(gate){const A=AU();let h='';
    <label for="lmaEmail"><b>${at('emailL')}</b></label>
    <form class="lm-vcol" data-lmaform="email" novalidate><input class="lm-in" id="lmaEmail" type="email" inputmode="email" autocomplete="email" maxlength="80" placeholder="name@example.com" value="${e_(A.emailDraft||'')}"><button class="lm-btn sm" type="submit" ${A.busy?'disabled':''}>${at('sendLink')}</button></form>${msg}</div>`}
  }else{
-  h=`<div class="lm-ver ok"><label><b>${at('emailV')}</b><span class="lm-okb">✓</span></label><p class="lm-hint lm-mail">${e_(A.user.email||'')}</p></div>`;
+  h=`<div class="lm-ver ok"><label><b>${at('emailV')}</b><span class="lm-okb">✓</span></label><p class="lm-hint lm-mail">${e_(A.user.email||'')}</p>${A.viaBrowser?`<p class="lm-hint lm-aok">${at('backApp')}</p>`:''}</div>`;
   if(A.phoneOk()){h+=`<div class="lm-ver ok"><label><b>${at('phoneV')}</b><span class="lm-okb">✓</span></label><p class="lm-hint">${e_(A.user.phoneNumber||'')}</p></div>`}
   else if(A.otpTo){h+=`<div class="lm-ver"><label><b>${at('otpL')}</b></label><p class="lm-hint">${e_(at('otpH')(A.otpTo))}</p>
    <form class="lm-vrow" data-lmaform="otp" novalidate><input class="lm-in code" id="lmaOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"><button class="lm-btn sm" type="submit" ${A.busy?'disabled':''}>${at('verOtp')}</button></form>
@@ -3244,7 +3244,9 @@ A.sendLink=async email=>{if(!email)return;set({busy:true,msg:null});
  try{await sendSignInLinkToEmail(auth,email,LINK);st.set('blr_email_for_link',email);set({busy:false,sent:email,msg:{ok:1,k:'sentOk'}})}catch(e){fail(e)}};
 A.changeEmail=()=>{st.del('blr_email_for_link');set({sent:null,msg:null,needConfirm:false})};
 A.confirmLink=async email=>{set({busy:true,msg:null});
- try{await signInWithEmailLink(auth,email,location.href);st.del('blr_email_for_link');A.needConfirm=false;A.sent=null;A.busy=false;goBuddy()}catch(e){fail(e)}};
+ try{await signInWithEmailLink(auth,email,location.href);st.del('blr_email_for_link');A.needConfirm=false;A.sent=null;A.busy=false;
+  const inApp=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||document.referrer.startsWith('android-app://');
+  A.viaBrowser=!inApp;goBuddy()}catch(e){fail(e)}};
 function cooldown(){A.cool=30;clearInterval(cdT);cdT=setInterval(()=>{A.cool--;const b=document.getElementById('lmaResend');
  if(b){b.disabled=A.cool>0||A.busy;b.textContent=b.textContent.replace(/\s*\(\d+s\)$/,'')+(A.cool>0?` (${A.cool}s)`:'')}
  if(A.cool<=0){clearInterval(cdT);A.cool=0}},1000)}
