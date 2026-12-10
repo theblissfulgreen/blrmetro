@@ -178,7 +178,21 @@ nav.tabs svg{width:26px;height:26px}
 .ov .opts button{min-height:56px;border-radius:14px;border:1px solid rgb(255 255 255/.35);background:rgb(255 255 255/.1);color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer;text-align:left;padding:10px 16px}
 .ov .opts button:hover{background:rgb(255 255 255/.2)}
 .ov .skip{background:none;border:0;color:#fff;opacity:.8;font:inherit;text-decoration:underline;cursor:pointer;min-height:44px}
-.ov .prog{display:flex;gap:6px;margin-bottom:18px}.ov .prog i{flex:1;height:5px;border-radius:3px;background:rgb(255 255 255/.25)}.ov .prog i.on{background:#ffd84a}
+.ov .prog{display:flex;gap:6px;margin-bottom:18px}
+.opts2{grid-template-columns:1fr 1fr}
+.opts button[aria-pressed="true"]{background:rgb(255 255 255/.28);border-color:#ffd84a}
+.obnav{display:flex;justify-content:space-between;margin-top:6px}
+.obintro{background:rgb(255 255 255/.12);border-radius:14px;padding:12px 14px;margin:0 0 14px}.obintro b{display:block;font-size:17px;margin-bottom:2px}.obintro span{font-size:15px;opacity:.9}
+.obpriv{font-size:13px;opacity:.85;margin:10px 0 0;text-align:center}
+.obloc{width:100%;min-height:54px;border-radius:14px;border:0;background:#ffd84a;color:#2b0b30;font:inherit;font-size:17px;font-weight:800;cursor:pointer;margin-top:6px}
+.obmsg{min-height:1.2em;font-size:15px;margin:8px 0 0;color:#fff}
+.obor{display:flex;align-items:center;gap:10px;opacity:.8;font-size:14px;margin:12px 0 8px}.obor::before,.obor::after{content:"";flex:1;height:1px;background:rgb(255 255 255/.35)}
+.obq{width:100%;min-height:50px;border-radius:14px;border:0;padding:0 14px;font:inherit;font-size:16px;background:#fff;color:#1d1b22}
+.stl{max-height:34vh;overflow:auto;margin:8px 0 4px;border-radius:14px;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.2)}
+.sto{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgb(255 255 255/.12);color:#fff;font:inherit;font-size:16px;padding:12px 14px;cursor:pointer;min-height:48px}
+.sto small{display:block;opacity:.7;font-size:13px}.sto.on{background:rgb(255 216 74/.25);box-shadow:inset 4px 0 0 #ffd84a}
+.stnone{padding:14px;margin:0;opacity:.85}
+.go:disabled{opacity:.45;cursor:default}.ov .prog i{flex:1;height:5px;border-radius:3px;background:rgb(255 255 255/.25)}.ov .prog i.on{background:#ffd84a}
 .ov .fact{background:rgb(255 255 255/.1);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:16px}
 .ov .fact b{color:#ffd84a;display:block;font-size:14px;margin-bottom:2px}
 .ov .go{background:#ffd84a;color:#2b0b30;width:100%;min-height:56px;border:0;border-radius:14px;font:inherit;font-size:19px;font-weight:800;cursor:pointer;margin-top:8px}
@@ -1981,7 +1995,7 @@ function stationBody(id){const di=dayInfo(0),n=istNow(),now=+n.hour*60+ +n.minut
  return`<div style="padding:4px 4px 16px">${arr.length?`<div class="box" style="margin:0 0 10px"><b>${LANG==='kn'?'ಮುಂದಿನ ರೈಲು ಬರುವುದು':'Next train arrives in'}</b><br>${arr.join('<br>')}</div>`:''}${feedHtml(id,1)}${M.LM&&M.LM[id]?`<b style="display:block;margin-top:8px">${t('nearSt')}</b>${lmHtml(id)}`:''}<p class="note" style="margin:6px 0 6px">${ST[id].l.map(l=>lname(l)).join(' · ')}${ST[id].l.length>1?' · '+t('interchange'):''}${ST[id].ent?' · '+ST[id].ent+' '+t('exits'):''}</p><div class="scroll"><table class="tt"><thead><tr><th>${t('dir')}</th><th>${t('first')}</th><th>${t('last')}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="row2"><button class="btn sec" data-from="${id}">${t('planFrom')}</button><button class="btn sec" data-to="${id}">${t('planTo')}</button></div>${poiHtml(id)}${park}${F.length?`<h3>${t('busesNear')}</h3>${F.slice(0,8).map(([r,nm,c])=>`<div class="bus"><b>${esc(r)}</b><span>${esc(nm)}<br><small class="note" style="margin:0">${t('busEvery')} ${Math.max(5,Math.min(90,Math.round(17*60/Math.max(1,c/2))))} ${t('min')}</small></span></div>`).join('')}`:''}</div>`}
 
 /* ---------- news ---------- */
-function myArea(){return PROFILE&&PROFILE.area}
+function myArea(){if(!PROFILE)return null;if(PROFILE.area)return PROFILE.area;const s=PROFILE.st&&ST[PROFILE.st];if(!s||!P||!P.A)return null;let b=null,bd=1e9;P.A.forEach(x=>{const d=hav(s.lat,s.lon,x[2],x[3]);if(d<bd){bd=d;b=x[0]}});return bd<=4?b:null}
 function renderTicker(){const a=myArea();const items=[...NEWS].sort((x,y)=>(y.areas.includes(a)?1:0)-(x.areas.includes(a)?1:0));$('#ticker').innerHTML=items.map(n=>`<span><b>${esc(n.d)}</b>${esc(n[LANG])}</span>`).join('')}
 function pickFacts(){let i=store.get('nm_factIdx')||0;const f=[FACTS[i%FACTS.length],FACTS[(i+1)%FACTS.length]];return f}
 function advanceFacts(){let i=store.get('nm_factIdx')||0;store.set('nm_factIdx',(i+2)%FACTS.length)}
@@ -1993,21 +2007,57 @@ function renderNews(){const a=myArea();const fs=FACTS_NOW||pickFacts();const ops
  <div class="scroll"><table class="tt"><tbody>${ops.map(([k,L])=>`<tr><td><span class="pill ${k}" style="background:${L.color}">${lname(k)}</span></td><td>${esc(sshort(L.seq[0][0]))} – ${esc(sshort(L.seq[L.seq.length-1][0]))}</td><td class="n">${L.seq.length}</td></tr>`).join('')}</tbody></table></div>
  <h3>${t('comingNext')}</h3><div class="news"><p>${LANG==='kn'?'ಗುಲಾಬಿ ಮಾರ್ಗ ಸುರಂಗ ಭಾಗ (ಡೇರಿ ವೃತ್ತ–ನಾಗವಾರ) ಮತ್ತು ನೀಲಿ ಮಾರ್ಗ (ಸಿಲ್ಕ್ ಬೋರ್ಡ್–ಕೆ.ಆರ್. ಪುರಂ): ಮೇ 2027 ಗುರಿ. ವಿಮಾನ ನಿಲ್ದಾಣ ಮಾರ್ಗ: ಡಿಸೆಂಬರ್ 2027 ಗುರಿ.':'Pink Line underground (Dairy Circle–Nagawara) and Blue Line (Silk Board–KR Puram): May 2027 target. Airport section: Dec 2027 target.'}</p></div>
  <h3>${t('help')}</h3><div class="card">${[[t('metroHelp'),'1800-425-12345'],[t('police'),'112'],[t('amb'),'108']].map(([n,num])=>`<div class="bus" style="align-items:center"><b>${esc(num)}</b><span>${esc(n)} <button class="chip" data-copy="${num}" style="min-height:34px;margin-left:6px">${t('copy')}</button></span></div>`).join('')}</div>
- <h3>${t('profile')}</h3><div class="card">${PROFILE?esc([PROFILE.g,PROFILE.age,PROFILE.freq,PROFILE.area].filter(Boolean).join(' · ')):'—'} <button class="chip" id="editProf" style="margin-left:6px">${t('edit')}</button><p class="note">${LANG==='kn'?'ಈ ಫೋನ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ.':'Saved on this phone only.'}</p></div>`;
+ <h3>${t('profile')}</h3><div class="card">${esc(profSummary(PROFILE))} <button class="chip" id="editProf" style="margin-left:6px">${t('edit')}</button><p class="note">${LANG==='kn'?'ಈ ಫೋನ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ.':'Saved on this phone only.'}</p></div>`;
  const svg=$('#map svg');const ro=new ResizeObserver(()=>drawMap(svg));ro.observe(svg)}
 function drawMap(svg){const W_=svg.clientWidth,H=svg.clientHeight;if(!W_)return;let la0=90,la1=-90,lo0=180,lo1=-180;for(const id of ORDER){const s=ST[id];la0=Math.min(la0,s.lat);la1=Math.max(la1,s.lat);lo0=Math.min(lo0,s.lon);lo1=Math.max(lo1,s.lon)}const k=Math.cos(12.95*Math.PI/180),pad=28,sx=(lo1-lo0)*k,sy=la1-la0,sc=Math.min((W_-2*pad)/sx,(H-2*pad)/sy),ox=(W_-sx*sc)/2,oy=(H-sy*sc)/2,X=lo=>ox+(lo-lo0)*k*sc,Y=la=>oy+(la1-la)*sc;let s='';for(const L of Object.values(M.lines))s+=`<path d="${L.seq.map(([id],i)=>(i?'L':'M')+X(ST[id].lon).toFixed(1)+' '+Y(ST[id].lat).toFixed(1)).join('')}" fill="none" stroke="${L.color}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;for(const[id,side]of[['KGWA','l'],['RVR','l'],['JDHP','r'],['WHTM','l'],['CLGA','r'],['BIET','r'],['APTS','r'],['BMSD','l'],['PKKA','r']]){const x=X(ST[id].lon),y=Y(ST[id].lat);s+=`<circle cx="${x}" cy="${y}" r="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="${side==='r'?x+9:x-9}" y="${y+4}" text-anchor="${side==='r'?'start':'end'}">${esc(sshort(id))}</text>`}svg.innerHTML=s}
 
 /* ---------- overlays ---------- */
 function greetIdx(){const h=+istNow().hour%24;return h>=5&&h<12?0:h>=12&&h<17?1:h>=17&&h<22?2:3}
 function renderHeader(){const g=GREET[LANG][greetIdx()];$('#greet').textContent=g[0]+'!';$('#greetSub').textContent=g[1];$('#langBtn').textContent=LANG==='kn'?'English':'ಕನ್ನಡ';document.body.classList.toggle('kn',LANG==='kn');document.documentElement.lang=LANG;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));$('#foot').textContent=t('dataNote')}
-const Q=[{k:'lang'},{k:'area',en:'Where do you live?',kn:'ನೀವು ಎಲ್ಲಿ ವಾಸಿಸುತ್ತೀರಿ?'}];
-let QI=0,ANS={};
+const Q=[{k:'lang'},
+ {k:'g',en:'You are',kn:'ನೀವು',o:[['m','Male','ಪುರುಷ'],['f','Female','ಮಹಿಳೆ']]},
+ {k:'age',en:'Your age group',kn:'ನಿಮ್ಮ ವಯೋಮಾನ',o:[['u18','Under 18','18 ಕ್ಕಿಂತ ಕಡಿಮೆ'],['18-24','18–24','18–24'],['25-34','25–34','25–34'],['35-44','35–44','35–44'],['45-54','45–54','45–54'],['55+','55+','55+']]},
+ {k:'freq',en:'How do you use the metro?',kn:'ಮೆಟ್ರೋವನ್ನು ಹೇಗೆ ಬಳಸುತ್ತೀರಿ?',o:[['daily','Daily or frequent rider','ಪ್ರತಿದಿನ / ಆಗಾಗ್ಗೆ ಪ್ರಯಾಣ'],['some','Now and then','ಅಪರೂಪಕ್ಕೆ'],['first','First time on the metro','ಮೆಟ್ರೋದಲ್ಲಿ ಮೊದಲ ಬಾರಿ'],['explore','Just exploring Namma Metro','ನಮ್ಮ ಮೆಟ್ರೋ ನೋಡಲು ಬಂದಿದ್ದೇನೆ']]},
+ {k:'home',en:'Your nearest metro station',kn:'ನಿಮ್ಮ ಹತ್ತಿರದ ಮೆಟ್ರೋ ನಿಲ್ದಾಣ',s:'Near where you live. Use your location or pick from the list.',skn:'ನೀವು ವಾಸಿಸುವ ಸ್ಥಳದ ಹತ್ತಿರ. ನಿಮ್ಮ ಸ್ಥಳ ಬಳಸಿ ಅಥವಾ ಪಟ್ಟಿಯಿಂದ ಆರಿಸಿ.'}];
+let QI=0,ANS={},HSEL=null,HSRC='list';
+const OBT={en:{loc:'Use my current location',locWait:'Finding the nearest station…',locNo:'Location isn’t available. Please pick from the list.',
+  near:(n,d)=>`Nearest station: ${n} (${d} km)`,search:'Search a station',none:'No station matches. Try another spelling.',done:'Done',next:'Next',skip:'Skip',back:'Back',or:'or pick from the list',introT:'A few quick questions to make BLR Metro yours.',introB:'We’ll show news and updates for your area first. Takes 10 seconds.',priv:'🔒 Saved only on this phone · Skip anytime'},
+ kn:{loc:'ನನ್ನ ಪ್ರಸ್ತುತ ಸ್ಥಳ ಬಳಸಿ',locWait:'ಹತ್ತಿರದ ನಿಲ್ದಾಣ ಹುಡುಕಲಾಗುತ್ತಿದೆ…',locNo:'ಸ್ಥಳ ಲಭ್ಯವಿಲ್ಲ. ಪಟ್ಟಿಯಿಂದ ಆರಿಸಿ.',
+  near:(n,d)=>`ಹತ್ತಿರದ ನಿಲ್ದಾಣ: ${n} (${d} ಕಿ.ಮೀ)`,search:'ನಿಲ್ದಾಣ ಹುಡುಕಿ',none:'ಯಾವುದೇ ನಿಲ್ದಾಣ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಕಾಗುಣಿತ ಪ್ರಯತ್ನಿಸಿ.',done:'ಮುಗಿಯಿತು',next:'ಮುಂದೆ',skip:'ಬಿಟ್ಟುಬಿಡಿ',back:'ಹಿಂದೆ',or:'ಅಥವಾ ಪಟ್ಟಿಯಿಂದ ಆರಿಸಿ',introT:'BLR Metro ನಿಮಗೆ ತಕ್ಕಂತೆ ಮಾಡಲು ಕೆಲವು ಸಣ್ಣ ಪ್ರಶ್ನೆಗಳು.',introB:'ನಿಮ್ಮ ಪ್ರದೇಶದ ಸುದ್ದಿ ಮತ್ತು ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಮೊದಲು ತೋರಿಸುತ್ತೇವೆ. 10 ಸೆಕೆಂಡ್ ಸಾಕು.',priv:'🔒 ಈ ಫೋನ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ · ಯಾವಾಗ ಬೇಕಾದರೂ ಬಿಟ್ಟುಬಿಡಿ'}};
+const ot=k=>OBT[LANG==='kn'?'kn':'en'][k];
+const stAll=()=>ORDER.map(id=>({id,en:ST[id].n,kn:ST[id].kn||ST[id].n})).sort((a,b)=>a.en.localeCompare(b.en));
+function stListHtml(q){q=(q||'').trim().toLowerCase();const L=stAll().filter(s=>!q||s.en.toLowerCase().includes(q)||s.kn.includes(q));
+ if(!L.length)return `<p class="stnone">${ot('none')}</p>`;
+ return L.map(s=>`<button class="sto${s.id===HSEL?' on':''}" data-hst="${esc(s.id)}"><b>${esc(LANG==='kn'?s.kn:s.en)}</b>${LANG==='kn'?`<small>${esc(s.en)}</small>`:''}</button>`).join('')}
 function onboard(){$('#ov').hidden=false;const q=Q[QI];const prog=`<div class="prog">${Q.map((_,i)=>`<i class="${i<=QI?'on':''}"></i>`).join('')}</div>`;let h='';
  if(q.k==='lang')h=`${prog}<h2>ನಮಸ್ಕಾರ! Welcome!</h2><p>BLR Metro · ಬಿಎಲ್‌ಆರ್ ಮೆಟ್ರೋ</p><p>${'No sign-up · ಲಾಗಿನ್ ಬೇಕಿಲ್ಲ'}</p><div class="opts"><button data-ans="en">English</button><button data-ans="kn">ಕನ್ನಡ</button></div>`;
- else if(q.k==='area')h=`${prog}<h2>${q[LANG]}</h2><select id="areaSel"><option value="">—</option>${P.A.map(a=>`<option value="${esc(a[0])}">${esc(LANG==='kn'?a[1]:a[0])}</option>`).join('')}</select><button class="go" id="areaGo">${LANG==='kn'?'ಮುಗಿಯಿತು':'Done'}</button>`;
- else h=`${prog}<h2>${q[LANG]}</h2><div class="opts">${q.o.map(o=>`<button data-ans="${esc(o[0])}">${esc(o[LANG==='kn'?1:0])}</button>`).join('')}</div>`;
- h+=QI?`<button class="skip" id="skipQ">${LANG==='kn'?'ಬಿಟ್ಟುಬಿಡಿ':'Skip'}</button>`:'';$('#ovIn').innerHTML=h}
-function ansQ(v){const q=Q[QI];if(q.k==='lang'){LANG=v;store.set('nm_lang',v);renderHeader()}else if(v)ANS[q.k]=v;QI++;if(QI>=Q.length){PROFILE=ANS;store.set('nm_profile',ANS);welcome(true)}else onboard()}
+ else if(q.k==='home'){if(HSEL===null&&ANS.st)HSEL=ANS.st;
+  h=`${prog}<h2>${q[LANG]}</h2><p>${LANG==='kn'?q.skn:q.s}</p>
+  <button class="obloc" id="useLoc">📍 ${ot('loc')}</button><p class="obmsg" id="locMsg" role="status"></p>
+  <p class="obor">${ot('or')}</p>
+  <input class="obq" id="stQ" type="search" placeholder="🔍 ${ot('search')}" autocomplete="off" aria-label="${ot('search')}">
+  <div class="stl" id="stL">${stListHtml('')}</div>
+  <button class="go" id="homeGo" ${HSEL?'':'disabled'}>${ot('done')}</button>`}
+ else h=`${prog}${QI===1?`<div class="obintro"><b>${ot('introT')}</b><span>${ot('introB')}</span></div>`:''}<h2>${q[LANG]}</h2><div class="opts${q.o.length>4?' opts2':''}">${q.o.map(o=>`<button data-ans="${esc(o[0])}" ${ANS[q.k]===o[0]?'aria-pressed="true"':''}>${esc(o[LANG==='kn'?2:1])}</button>`).join('')}</div>`;
+ h+=QI?`<p class="obpriv">${ot('priv')}</p><div class="obnav"><button class="skip" id="backQ">${ot('back')}</button><button class="skip" id="skipQ">${ot('skip')}</button></div>`:'';$('#ovIn').innerHTML=h;$('#ovIn').scrollTop=0}
+function ansQ(v){const q=Q[QI];if(q.k==='lang'){LANG=v;store.set('nm_lang',v);renderHeader()}
+ else if(q.k==='home'){if(v){ANS.st=v;ANS.stSrc=HSRC}}
+ else if(v)ANS[q.k]=v;
+ QI++;if(QI>=Q.length){PROFILE=ANS;store.set('nm_profile',ANS);HSEL=null;welcome(true)}else onboard()}
+function profSummary(p){if(!p)return '—';const out=[];
+ for(const k of ['g','age','freq']){const q=Q.find(x=>x.k===k),o=q&&q.o.find(x=>x[0]===p[k]);if(o)out.push(o[LANG==='kn'?2:1])}
+ if(p.st&&ST[p.st])out.push('🚉 '+sname(p.st));return out.length?out.join(' · '):'—'}
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('#ov [data-hst],#useLoc,#homeGo,#backQ');if(!el)return;e.stopPropagation();
+ if(el.dataset.hst){HSEL=el.dataset.hst;HSRC='list';$('#stL').querySelectorAll('.sto').forEach(b=>b.classList.toggle('on',b.dataset.hst===HSEL));$('#homeGo').disabled=false;$('#locMsg').textContent=''}
+ else if(el.id==='homeGo'){if(HSEL)ansQ(HSEL)}
+ else if(el.id==='backQ'){if(QI>0){QI--;onboard()}}
+ else if(el.id==='useLoc'){const m=$('#locMsg');m.textContent=ot('locWait');
+  try{navigator.geolocation.getCurrentPosition(pos=>{const n=nearSt(pos.coords.latitude,pos.coords.longitude);if(!n){m.textContent=ot('locNo');return}
+   HSEL=n[0];HSRC='gps';m.textContent=ot('near')(sname(n[0]),n[1].toFixed(1));$('#stQ').value='';$('#stL').innerHTML=stListHtml('');$('#homeGo').disabled=false;
+   const b=$('#stL').querySelector('.sto.on');if(b)b.scrollIntoView({block:'nearest'})},()=>{m.textContent=ot('locNo')},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
+  catch(err){m.textContent=ot('locNo')}}
+},true);
+document.addEventListener('input',e=>{if(e.target.id==='stQ')$('#stL').innerHTML=stListHtml(e.target.value)});
 function welcome(first){FACTS_NOW=pickFacts();advanceFacts();const g=GREET[LANG][greetIdx()];$('#ov').hidden=false;$('#ovIn').innerHTML=`<h2>${esc(g[0])}!</h2><p>${esc(g[1])}</p>${FACTS_NOW.slice(0,1).map(f=>`<div class="fact"><b>${t('facts')}</b>${esc(f[LANG==='kn'?1:0])}</div>`).join('')}<button class="go" id="goBtn">${LANG==='kn'?'ಹೋಗೋಣ':'Let’s go'}</button>`;ss.set('nm_seen','1')}
 let tT=null;function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(tT);tT=setTimeout(()=>e.hidden=true,3200)}
 
@@ -2267,7 +2317,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('button,[data-wh
  else if(el.id==='langBtn'){LANG=LANG==='kn'?'en':'kn';store.set('nm_lang',LANG);rerender()}
  else if(d.ans!==undefined){ansQ(d.ans)}else if(el.id==='skipQ'){ansQ(null)}else if(el.id==='areaGo'){ansQ($('#areaSel').value||null)}
  else if(el.id==='goBtn'){$('#ov').hidden=true;if(location.hash!=='#trip')history.replaceState(null,'','#trip');rerender()}
- else if(el.id==='editProf'){QI=1;ANS={...(PROFILE||{})};onboard()}
+ else if(el.id==='editProf'){QI=1;ANS={...(PROFILE||{})};HSEL=null;onboard()}
  else if(d.from||d.to){$('#stSheet').hidden=true;const p={type:'st',id:d.from||d.to};if(d.from)FROM=p;else TO=p;MODESEL={};location.hash='#trip';renderTrip()}});
 function shareTrip(){if(!PLAN||!PLAN.summary)return;const s=PLAN.summary;const legs=[...document.querySelectorAll('.rail h4')].map(h=>h.textContent.trim());const txt=`${plName(FROM)} → ${plName(TO)}\n${dur(s.tot)} · ${t('fare')} ₹${s.metro}\n`+legs.map(x=>'• '+x).join('\n')+`\n— ${t('app')}`;try{navigator.clipboard.writeText(txt).then(()=>toast(t('copied')),()=>toast(t('copied')))}catch(e){toast(t('copied'))}}
 Object.assign(W.en,{stopT:'Stop',ttsOff:'Reading aloud is turned off for this page.',ttsNo:'Can’t play sound here.',ttsBusy:'Try again in a moment.',ttsMute:'No sound? Check the phone isn’t on silent.',ttsKn:'This phone has no Kannada voice.',ttsPlan:'Plan a trip first.'});
