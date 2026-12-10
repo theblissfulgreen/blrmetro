@@ -616,6 +616,14 @@
   ],
   "sports": [
    {
+    "sub": "india",
+    "d": "10 Dec 2026",
+    "en": "In the women's Test in Gqeberha, Smriti Mandhana made 95 and Harmanpreet Kaur's unbeaten 51 took India to 219/5 at tea on day two.",
+    "kn": "ಗೆಬೆರಾದಲ್ಲಿ ನಡೆಯುತ್ತಿರುವ ಮಹಿಳಾ ಟೆಸ್ಟ್‌ನ ಎರಡನೇ ದಿನ ಸ್ಮೃತಿ ಮಂಧಾನ 95 ರನ್ ಗಳಿಸಿದರು; ಹರ್ಮನ್‌ಪ್ರೀತ್ ಕೌರ್ ಅಜೇಯ 51 ರನ್‌ಗಳೊಂದಿಗೆ ಚಹಾ ವಿರಾಮಕ್ಕೆ ಭಾರತವನ್ನು 219/5ಕ್ಕೆ ತಲುಪಿಸಿದರು.",
+    "src": "IANS",
+    "url": "https://ianslive.in/one-off-test-wyngaards-triple-strike-keeps-sa-in-hunt-harmanpreet-steers-india-to-2195-at-tea--20261210184512"
+   },
+   {
     "d": "9 Dec 2026",
     "sub": "blr",
     "en": "Bengaluru FC beat Mohun Bagan 1–0 in Kolkata, helped by a 41st-minute own goal, to go top of the ISL table.",
@@ -638,14 +646,6 @@
     "src": "Al Jazeera",
     "url": "https://aljazeera.com/sports/liveblog/2026/12/9/arsenal-vs-real-madrid-live-uefa-champions-league",
     "sub": "world"
-   },
-   {
-    "d": "9 Dec 2026",
-    "sub": "world",
-    "en": "Real Madrid won 4–2 at Arsenal in the Champions League to clinch a Round of 16 place; Porto stunned Liverpool.",
-    "kn": "ಚಾಂಪಿಯನ್ಸ್ ಲೀಗ್‌ನಲ್ಲಿ ರಿಯಲ್ ಮ್ಯಾಡ್ರಿಡ್ ಆರ್ಸೆನಲ್ ವಿರುದ್ಧ 4–2 ಜಯ ಸಾಧಿಸಿ 16ರ ಘಟ್ಟ ತಲುಪಿತು; ಪೋರ್ಟೊ ಲಿವರ್‌ಪೂಲ್‌ಗೆ ಆಘಾತ ನೀಡಿತು.",
-    "src": "Yahoo Sports",
-    "url": "https://sports.yahoo.com/soccer/live/champions-league-live-scores-updates-highlights-arsenal-vs-real-madrid-liverpool-vs-porto-190000904.html"
    }
   ]
  },
