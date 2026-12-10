@@ -119,6 +119,14 @@
  "top": [
   {
    "cat": "india",
+   "d": "10 Dec 2026",
+   "en": "A Nipah outbreak in Telangana's Jagtial and Karimnagar districts has killed five people; nearly 700 contacts are in quarantine or isolation.",
+   "kn": "ತೆಲಂಗಾಣದ ಜಗತ್ಯಾಲ ಮತ್ತು ಕರೀಂನಗರ ಜಿಲ್ಲೆಗಳಲ್ಲಿ ನಿಪಾ ಸೋಂಕಿನಿಂದ ಐವರು ಮೃತಪಟ್ಟಿದ್ದು, ಸುಮಾರು 700 ಸಂಪರ್ಕಿತರು ಕ್ವಾರಂಟೈನ್ ಅಥವಾ ಐಸೋಲೇಷನ್‌ನಲ್ಲಿದ್ದಾರೆ.",
+   "src": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/10/nipah-virus-india-death-quarantine.html"
+  },
+  {
+   "cat": "india",
    "d": "9 Dec 2026",
    "en": "Chhattisgarh and Rajasthan assemblies took up ratification of the 132nd Amendment on women's quota and delimitation; 14 states must ratify.",
    "kn": "ಮಹಿಳಾ ಮೀಸಲಾತಿ ಮತ್ತು ಕ್ಷೇತ್ರ ಪುನರ್ವಿಂಗಡಣೆ ಕುರಿತ 132ನೇ ತಿದ್ದುಪಡಿ ಅನುಮೋದನೆಯನ್ನು ಛತ್ತೀಸಗಢ ಮತ್ತು ರಾಜಸ್ಥಾನ ವಿಧಾನಸಭೆಗಳು ಕೈಗೆತ್ತಿಕೊಂಡವು; 14 ರಾಜ್ಯಗಳ ಅನುಮೋದನೆ ಅಗತ್ಯ.",
@@ -127,27 +135,27 @@
   },
   {
    "cat": "world",
-   "d": "9 Dec 2026",
-   "en": "Israel's Knesset voted 65–44 to repeal the 2025 law that changed how judges are selected, a day before a confidence vote.",
-   "kn": "ನ್ಯಾಯಾಧೀಶರ ಆಯ್ಕೆ ವಿಧಾನ ಬದಲಿಸಿದ್ದ 2025ರ ಕಾನೂನನ್ನು ಇಸ್ರೇಲ್ ಕ್ನೆಸೆಟ್ 65–44 ಮತಗಳಿಂದ ರದ್ದುಪಡಿಸಿತು; ಮರುದಿನ ವಿಶ್ವಾಸಮತ ನಡೆಯಲಿದೆ.",
-   "src": "Al Jazeera",
-   "url": "https://www.aljazeera.com/news/2026/12/9/israels-knesset-overturns-netanyahus-judicial-reforms"
+   "d": "10 Dec 2026",
+   "en": "Israel's Knesset scheduled a confidence vote on Thursday on a new government led by Gadi Eisenkot, which would end Netanyahu's term.",
+   "kn": "ಗಾದಿ ಐಸೆನ್‌ಕೋಟ್ ನೇತೃತ್ವದ ಹೊಸ ಸರ್ಕಾರದ ಮೇಲೆ ಇಸ್ರೇಲ್ ಕ್ನೆಸೆಟ್ ಗುರುವಾರ ವಿಶ್ವಾಸಮತ ನಿಗದಿಪಡಿಸಿದೆ; ಗೆದ್ದರೆ ನೆತನ್ಯಾಹು ಅವಧಿ ಕೊನೆಗೊಳ್ಳಲಿದೆ.",
+   "src": "Times of Israel",
+   "url": "https://www.timesofisrael.com/pivotal-knesset-vote-on-eisenkot-government-set-for-2-p-m-thursday-with-much-up-in-the-air/"
   },
   {
    "cat": "world",
    "d": "9 Dec 2026",
-   "en": "Putin said Russia will take all of Zaporizhzhia and Donetsk regions, as US, European and Ukrainian officials prepared to meet.",
-   "kn": "ಝಪೊರಿಝಿಯಾ ಮತ್ತು ಡೊನೆಟ್ಸ್ಕ್ ಪ್ರದೇಶಗಳನ್ನು ರಷ್ಯಾ ಸಂಪೂರ್ಣ ವಶಪಡಿಸಿಕೊಳ್ಳಲಿದೆ ಎಂದು ಪುಟಿನ್ ಹೇಳಿದರು; ಅಮೆರಿಕ, ಯುರೋಪ್ ಮತ್ತು ಉಕ್ರೇನ್ ಅಧಿಕಾರಿಗಳ ಸಭೆ ನಿಗದಿಯಾಗಿತ್ತು.",
-   "src": "Al Jazeera",
-   "url": "https://www.aljazeera.com/news/2026/12/9/putin-says-russia-will-take-all-of-zaporizhzhia-donetsk-regions"
+   "en": "The US Federal Reserve raised its key rate by a quarter point to 4.00–4.25%, its second hike this cycle, in a unanimous vote.",
+   "kn": "ಅಮೆರಿಕದ ಫೆಡರಲ್ ರಿಸರ್ವ್ ಸರ್ವಾನುಮತದಿಂದ ಬಡ್ಡಿ ದರವನ್ನು ಕಾಲು ಶೇಕಡಾ ಏರಿಸಿ 4.00–4.25%ಕ್ಕೆ ನಿಗದಿಪಡಿಸಿತು; ಈ ಹಂತದಲ್ಲಿ ಇದು ಎರಡನೇ ಏರಿಕೆ.",
+   "src": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
   },
   {
-   "cat": "india",
-   "d": "9 Dec 2026",
-   "en": "India's MEA rejected Pakistan's allegations over an attack in Balochistan and denied Bangladesh's claims of Indian drones in its airspace.",
-   "kn": "ಬಲೂಚಿಸ್ತಾನ ದಾಳಿ ಕುರಿತ ಪಾಕಿಸ್ತಾನದ ಆರೋಪಗಳನ್ನು ಭಾರತದ ವಿದೇಶಾಂಗ ಸಚಿವಾಲಯ ತಿರಸ್ಕರಿಸಿತು; ಬಾಂಗ್ಲಾದೇಶದ ಡ್ರೋನ್ ಆರೋಪವನ್ನೂ ನಿರಾಕರಿಸಿತು.",
-   "src": "News On AIR",
-   "url": "https://newsonair.gov.in/india-rejects-pakistans-baseless-allegations-regarding-attack-in-balochistan-mea/"
+   "cat": "metro",
+   "d": "5 Dec 2026",
+   "en": "Namma Metro began trial runs on the Pink Line's underground stretch, starting between SG Palya and Shivajinagar.",
+   "kn": "ನಮ್ಮ ಮೆಟ್ರೋ ಗುಲಾಬಿ ಮಾರ್ಗದ ಸುರಂಗ ವಿಭಾಗದಲ್ಲಿ ಎಸ್‌ಜಿ ಪಾಳ್ಯ–ಶಿವಾಜಿನಗರ ನಡುವೆ ಪ್ರಾಯೋಗಿಕ ಸಂಚಾರ ಆರಂಭಿಸಿದೆ.",
+   "src": "The South First",
+   "url": "https://thesouthfirst.com/karnataka/namma-metro-begins-trial-runs-on-pink-lines-longest-underground-stretch/"
   },
   {
    "cat": "bengaluru",
@@ -159,43 +167,35 @@
   },
   {
    "cat": "bengaluru",
-   "d": "9 Dec 2026",
-   "en": "Encroachments were cleared along about 1,400 km of Bengaluru roads and 2.5 lakh tonnes of debris removed, the minister told the Assembly.",
-   "kn": "ಬೆಂಗಳೂರಿನ ಸುಮಾರು 1,400 ಕಿ.ಮೀ. ರಸ್ತೆಗಳಲ್ಲಿ ಒತ್ತುವರಿ ತೆರವು ಹಾಗೂ 2.5 ಲಕ್ಷ ಟನ್ ಕಟ್ಟಡ ತ್ಯಾಜ್ಯ ತೆರವು ಮಾಡಲಾಗಿದೆ ಎಂದು ಸಚಿವರು ವಿಧಾನಸಭೆಗೆ ತಿಳಿಸಿದರು.",
-   "src": "PTI via Oneindia",
-   "url": "https://www.oneindia.com/bengaluru/bengaluru-civic-drive-1-400-km-of-roads-cleared-of-encroachments-2-5-lakh-tonnes-of-debris-removed-8283959.html"
-  },
-  {
-   "cat": "business",
-   "d": "9 Dec 2026",
-   "en": "After a choppy session, Sensex rose about 100 points to 84,507.89 and Nifty gained 28 points to 25,963.35, led by IT.",
-   "kn": "ಏರಿಳಿತದ ವಹಿವಾಟಿನ ನಂತರ ಸೆನ್ಸೆಕ್ಸ್ ಸುಮಾರು 100 ಅಂಕ ಏರಿ 84,507.89ಕ್ಕೆ, ನಿಫ್ಟಿ 28 ಅಂಕ ಏರಿ 25,963.35ಕ್ಕೆ ಮುಕ್ತಾಯ; ಐಟಿ ಷೇರುಗಳು ಮುಂಚೂಣಿಯಲ್ಲಿ.",
-   "src": "Kotak Neo",
-   "url": "https://www.kotakneo.com/news/market-news/closing-bell-9-december-2026-markets-witness-choppy-session-bse-sensex-and-nifty-50-end-in-green/"
+   "d": "10 Dec 2026",
+   "en": "A 70-year-old pedestrian died after a Foxconn company bus allegedly hit him near Devanahalli on Wednesday night; a crowd set the bus on fire.",
+   "kn": "ದೇವನಹಳ್ಳಿ ಬಳಿ ಬುಧವಾರ ರಾತ್ರಿ ಫಾಕ್ಸ್‌ಕಾನ್ ಕಂಪನಿ ಬಸ್ ಡಿಕ್ಕಿ ಹೊಡೆದು 70 ವರ್ಷದ ಪಾದಚಾರಿ ಮೃತಪಟ್ಟಿದ್ದು, ಜನರ ಗುಂಪು ಬಸ್‌ಗೆ ಬೆಂಕಿ ಹಚ್ಚಿತು.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/pedestrian-killed-in-foxconn-bus-accident-in-devanahalli-mob-sets-vehicle-ablaze-4248941"
   },
   {
    "cat": "bollywood",
-   "d": "9 Dec 2026",
-   "en": "The MP High Court barred Zee's YouTube channel from posting the teaser of Sunny Deol's 'Suryaa' until the film is certified.",
-   "kn": "ಸನ್ನಿ ಡಿಯೋಲ್ ಅವರ 'ಸೂರ್ಯ' ಚಿತ್ರಕ್ಕೆ ಪ್ರಮಾಣಪತ್ರ ಸಿಗುವವರೆಗೆ ಟೀಸರ್ ಅನ್ನು ಝೀ ಯೂಟ್ಯೂಬ್ ಚಾನೆಲ್‌ನಲ್ಲಿ ಹಾಕದಂತೆ ಮಧ್ಯಪ್ರದೇಶ ಹೈಕೋರ್ಟ್ ತಡೆ ನೀಡಿದೆ.",
+   "d": "10 Dec 2026",
+   "en": "Rani Mukerji moved the Bombay High Court to protect her personality rights over alleged misuse of her identity and morphed content online.",
+   "kn": "ತಮ್ಮ ಗುರುತಿನ ದುರುಪಯೋಗ ಮತ್ತು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ತಿರುಚಿದ ವಿಷಯದ ವಿರುದ್ಧ ವ್ಯಕ್ತಿತ್ವ ಹಕ್ಕು ರಕ್ಷಣೆಗೆ ರಾಣಿ ಮುಖರ್ಜಿ ಬಾಂಬೆ ಹೈಕೋರ್ಟ್ ಮೊರೆ ಹೋಗಿದ್ದಾರೆ.",
    "src": "Bollywood Hungama",
-   "url": "https://www.bollywoodhungama.com/news/bollywood/sunny-deols-suryaa-faces-legal-hurdle-as-mp-high-court-blocks-teaser-release-on-youtube-report/"
+   "url": "https://bollywoodhungama.com/news/bollywood/rani-mukerji-moves-bombay-high-court-over-alleged-circulation-of-morphed-and-obscene-content"
   },
   {
    "cat": "hollywood",
-   "d": "8 Dec 2026",
-   "en": "Comic creator Frank Miller, whose work inspired the films 'Sin City' and '300', has died in New York at 69.",
-   "kn": "'ಸಿನ್ ಸಿಟಿ' ಮತ್ತು '300' ಚಿತ್ರಗಳಿಗೆ ಪ್ರೇರಣೆಯಾದ ಕಾಮಿಕ್ ಸೃಷ್ಟಿಕರ್ತ ಫ್ರಾಂಕ್ ಮಿಲ್ಲರ್ 69ನೇ ವಯಸ್ಸಿನಲ್ಲಿ ನ್ಯೂಯಾರ್ಕ್‌ನಲ್ಲಿ ನಿಧನರಾದರು.",
+   "d": "7 Dec 2026",
+   "en": "Christopher Nolan's 'The Odyssey' leads the 2027 Golden Globe nominations with nine, followed by 'The Invite' with seven.",
+   "kn": "2027ರ ಗೋಲ್ಡನ್ ಗ್ಲೋಬ್ ನಾಮನಿರ್ದೇಶನಗಳಲ್ಲಿ ಕ್ರಿಸ್ಟೋಫರ್ ನೋಲನ್ ಅವರ 'ದಿ ಒಡಿಸ್ಸಿ' ಒಂಬತ್ತು ನಾಮನಿರ್ದೇಶನಗಳೊಂದಿಗೆ ಮುಂಚೂಣಿಯಲ್ಲಿದೆ; 'ದಿ ಇನ್ವೈಟ್'ಗೆ ಏಳು.",
    "src": "AP via PBS NewsHour",
-   "url": "https://www.pbs.org/newshour/arts/comic-book-icon-frank-miller-creator-of-sin-city-and-300-dies-at-69"
+   "url": "https://www.pbs.org/newshour/arts/heres-the-full-list-of-nominees-for-the-2027-golden-globes"
   },
   {
-   "cat": "metro",
-   "d": "5 Dec 2026",
-   "en": "Namma Metro began trial runs on the Pink Line's underground stretch, starting between SG Palya and Shivajinagar.",
-   "kn": "ನಮ್ಮ ಮೆಟ್ರೋ ಗುಲಾಬಿ ಮಾರ್ಗದ ಸುರಂಗ ವಿಭಾಗದಲ್ಲಿ ಎಸ್‌ಜಿ ಪಾಳ್ಯ–ಶಿವಾಜಿನಗರ ನಡುವೆ ಪ್ರಾಯೋಗಿಕ ಸಂಚಾರ ಆರಂಭಿಸಿದೆ.",
-   "src": "The South First",
-   "url": "https://thesouthfirst.com/karnataka/namma-metro-begins-trial-runs-on-pink-lines-longest-underground-stretch/"
+   "cat": "business",
+   "d": "10 Dec 2026",
+   "en": "Sensex fell 672.68 points to 83,839.77 and Nifty lost 243.90 points to 25,719.45, dragged by IT stocks, Reliance and a hawkish US Fed.",
+   "kn": "ಐಟಿ ಷೇರುಗಳು, ರಿಲಯನ್ಸ್ ಮತ್ತು ಅಮೆರಿಕ ಫೆಡ್ ನಿರ್ಧಾರದ ಒತ್ತಡದಿಂದ ಸೆನ್ಸೆಕ್ಸ್ 672.68 ಅಂಕ ಕುಸಿದು 83,839.77ಕ್ಕೆ, ನಿಫ್ಟಿ 243.90 ಅಂಕ ಇಳಿದು 25,719.45ಕ್ಕೆ ಮುಕ್ತಾಯ.",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/markets/news/stock-market-live-december-10-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-us-fed-rate-hike-ipo-today-126121000027_1.html"
   }
  ],
  "events": [
@@ -484,21 +484,42 @@
     "url": "https://www.oneindia.com/bengaluru/karnataka-issues-public-health-advisory-on-nipah-urges-people-not-to-panic-8284607.html"
    },
    {
+    "d": "10 Dec 2026",
+    "en": "A 70-year-old pedestrian died after a Foxconn company bus allegedly hit him near Devanahalli on Wednesday night; a crowd set the bus on fire.",
+    "kn": "ದೇವನಹಳ್ಳಿ ಬಳಿ ಬುಧವಾರ ರಾತ್ರಿ ಫಾಕ್ಸ್‌ಕಾನ್ ಕಂಪನಿ ಬಸ್ ಡಿಕ್ಕಿ ಹೊಡೆದು 70 ವರ್ಷದ ಪಾದಚಾರಿ ಮೃತಪಟ್ಟಿದ್ದು, ಜನರ ಗುಂಪು ಬಸ್‌ಗೆ ಬೆಂಕಿ ಹಚ್ಚಿತು.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/pedestrian-killed-in-foxconn-bus-accident-in-devanahalli-mob-sets-vehicle-ablaze-4248941"
+   },
+   {
+    "d": "10 Dec 2026",
+    "en": "The state government's proposal to repeal Karnataka's anti-conversion law led to a clash between Congress and BJP members in the Assembly at Belagavi.",
+    "kn": "ಕರ್ನಾಟಕದ ಮತಾಂತರ ನಿಷೇಧ ಕಾಯ್ದೆ ರದ್ದತಿ ಪ್ರಸ್ತಾವದಿಂದ ಬೆಳಗಾವಿಯ ವಿಧಾನಸಭೆಯಲ್ಲಿ ಕಾಂಗ್ರೆಸ್ ಮತ್ತು ಬಿಜೆಪಿ ಸದಸ್ಯರ ನಡುವೆ ವಾಗ್ವಾದ ನಡೆಯಿತು.",
+    "src": "Asianet Newsable",
+    "url": "https://newsable.asianetnews.com/india/congress-and-bjp-clash-in-belagavi-over-anti-conversion-law-repeal-articleshow-bnfzf7a"
+   },
+   {
     "d": "9 Dec 2026",
     "en": "Encroachments were cleared along about 1,400 km of Bengaluru roads and 2.5 lakh tonnes of debris removed, the minister told the Assembly.",
     "kn": "ಬೆಂಗಳೂರಿನ ಸುಮಾರು 1,400 ಕಿ.ಮೀ. ರಸ್ತೆಗಳಲ್ಲಿ ಒತ್ತುವರಿ ತೆರವು ಹಾಗೂ 2.5 ಲಕ್ಷ ಟನ್ ಕಟ್ಟಡ ತ್ಯಾಜ್ಯ ತೆರವು ಮಾಡಲಾಗಿದೆ ಎಂದು ಸಚಿವರು ವಿಧಾನಸಭೆಗೆ ತಿಳಿಸಿದರು.",
     "src": "PTI via Oneindia",
     "url": "https://www.oneindia.com/bengaluru/bengaluru-civic-drive-1-400-km-of-roads-cleared-of-encroachments-2-5-lakh-tonnes-of-debris-removed-8283959.html"
-   },
-   {
-    "d": "5 Dec 2026",
-    "en": "Namma Metro began trial runs on the Pink Line's underground stretch, starting between SG Palya and Shivajinagar.",
-    "kn": "ನಮ್ಮ ಮೆಟ್ರೋ ಗುಲಾಬಿ ಮಾರ್ಗದ ಸುರಂಗ ವಿಭಾಗದಲ್ಲಿ ಎಸ್‌ಜಿ ಪಾಳ್ಯ–ಶಿವಾಜಿನಗರ ನಡುವೆ ಪ್ರಾಯೋಗಿಕ ಸಂಚಾರ ಆರಂಭಿಸಿದೆ.",
-    "src": "The South First",
-    "url": "https://thesouthfirst.com/karnataka/namma-metro-begins-trial-runs-on-pink-lines-longest-underground-stretch/"
    }
   ],
   "india": [
+   {
+    "d": "10 Dec 2026",
+    "en": "A Nipah outbreak in Telangana's Jagtial and Karimnagar districts has killed five people; nearly 700 contacts are in quarantine or isolation.",
+    "kn": "ತೆಲಂಗಾಣದ ಜಗತ್ಯಾಲ ಮತ್ತು ಕರೀಂನಗರ ಜಿಲ್ಲೆಗಳಲ್ಲಿ ನಿಪಾ ಸೋಂಕಿನಿಂದ ಐವರು ಮೃತಪಟ್ಟಿದ್ದು, ಸುಮಾರು 700 ಸಂಪರ್ಕಿತರು ಕ್ವಾರಂಟೈನ್ ಅಥವಾ ಐಸೋಲೇಷನ್‌ನಲ್ಲಿದ್ದಾರೆ.",
+    "src": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/10/nipah-virus-india-death-quarantine.html"
+   },
+   {
+    "d": "10 Dec 2026",
+    "en": "Sensex fell 672.68 points to 83,839.77 and Nifty lost 243.90 points to 25,719.45, dragged by IT stocks, Reliance and a hawkish US Fed.",
+    "kn": "ಐಟಿ ಷೇರುಗಳು, ರಿಲಯನ್ಸ್ ಮತ್ತು ಅಮೆರಿಕ ಫೆಡ್ ನಿರ್ಧಾರದ ಒತ್ತಡದಿಂದ ಸೆನ್ಸೆಕ್ಸ್ 672.68 ಅಂಕ ಕುಸಿದು 83,839.77ಕ್ಕೆ, ನಿಫ್ಟಿ 243.90 ಅಂಕ ಇಳಿದು 25,719.45ಕ್ಕೆ ಮುಕ್ತಾಯ.",
+    "src": "Business Standard",
+    "url": "https://www.business-standard.com/markets/news/stock-market-live-december-10-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-us-fed-rate-hike-ipo-today-126121000027_1.html"
+   },
    {
     "d": "9 Dec 2026",
     "en": "Chhattisgarh and Rajasthan assemblies took up ratification of the 132nd Amendment on women's quota and delimitation; 14 states must ratify.",
@@ -512,22 +533,29 @@
     "kn": "ಬಲೂಚಿಸ್ತಾನ ದಾಳಿ ಕುರಿತ ಪಾಕಿಸ್ತಾನದ ಆರೋಪಗಳನ್ನು ಭಾರತದ ವಿದೇಶಾಂಗ ಸಚಿವಾಲಯ ತಿರಸ್ಕರಿಸಿತು; ಬಾಂಗ್ಲಾದೇಶದ ಡ್ರೋನ್ ಆರೋಪವನ್ನೂ ನಿರಾಕರಿಸಿತು.",
     "src": "News On AIR",
     "url": "https://newsonair.gov.in/india-rejects-pakistans-baseless-allegations-regarding-attack-in-balochistan-mea/"
-   },
-   {
-    "d": "9 Dec 2026",
-    "en": "After a choppy session, Sensex rose about 100 points to 84,507.89 and Nifty gained 28 points to 25,963.35, led by IT.",
-    "kn": "ಏರಿಳಿತದ ವಹಿವಾಟಿನ ನಂತರ ಸೆನ್ಸೆಕ್ಸ್ ಸುಮಾರು 100 ಅಂಕ ಏರಿ 84,507.89ಕ್ಕೆ, ನಿಫ್ಟಿ 28 ಅಂಕ ಏರಿ 25,963.35ಕ್ಕೆ ಮುಕ್ತಾಯ; ಐಟಿ ಷೇರುಗಳು ಮುಂಚೂಣಿಯಲ್ಲಿ.",
-    "src": "Kotak Neo",
-    "url": "https://www.kotakneo.com/news/market-news/closing-bell-9-december-2026-markets-witness-choppy-session-bse-sensex-and-nifty-50-end-in-green/"
    }
   ],
   "world": [
    {
+    "d": "10 Dec 2026",
+    "en": "Israel's Knesset scheduled a confidence vote on Thursday on a new government led by Gadi Eisenkot, which would end Netanyahu's term.",
+    "kn": "ಗಾದಿ ಐಸೆನ್‌ಕೋಟ್ ನೇತೃತ್ವದ ಹೊಸ ಸರ್ಕಾರದ ಮೇಲೆ ಇಸ್ರೇಲ್ ಕ್ನೆಸೆಟ್ ಗುರುವಾರ ವಿಶ್ವಾಸಮತ ನಿಗದಿಪಡಿಸಿದೆ; ಗೆದ್ದರೆ ನೆತನ್ಯಾಹು ಅವಧಿ ಕೊನೆಗೊಳ್ಳಲಿದೆ.",
+    "src": "Times of Israel",
+    "url": "https://www.timesofisrael.com/pivotal-knesset-vote-on-eisenkot-government-set-for-2-p-m-thursday-with-much-up-in-the-air/"
+   },
+   {
     "d": "9 Dec 2026",
-    "en": "Israel's Knesset voted 65–44 to repeal the 2025 law that changed how judges are selected, a day before a confidence vote.",
-    "kn": "ನ್ಯಾಯಾಧೀಶರ ಆಯ್ಕೆ ವಿಧಾನ ಬದಲಿಸಿದ್ದ 2025ರ ಕಾನೂನನ್ನು ಇಸ್ರೇಲ್ ಕ್ನೆಸೆಟ್ 65–44 ಮತಗಳಿಂದ ರದ್ದುಪಡಿಸಿತು; ಮರುದಿನ ವಿಶ್ವಾಸಮತ ನಡೆಯಲಿದೆ.",
-    "src": "Al Jazeera",
-    "url": "https://www.aljazeera.com/news/2026/12/9/israels-knesset-overturns-netanyahus-judicial-reforms"
+    "en": "The US Federal Reserve raised its key rate by a quarter point to 4.00–4.25%, its second hike this cycle, in a unanimous vote.",
+    "kn": "ಅಮೆರಿಕದ ಫೆಡರಲ್ ರಿಸರ್ವ್ ಸರ್ವಾನುಮತದಿಂದ ಬಡ್ಡಿ ದರವನ್ನು ಕಾಲು ಶೇಕಡಾ ಏರಿಸಿ 4.00–4.25%ಕ್ಕೆ ನಿಗದಿಪಡಿಸಿತು; ಈ ಹಂತದಲ್ಲಿ ಇದು ಎರಡನೇ ಏರಿಕೆ.",
+    "src": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
+   },
+   {
+    "d": "9 Dec 2026",
+    "en": "A US Senate funding package failed a procedural vote as a shutdown deadline neared; the House passed a stopgap bill 344–74.",
+    "kn": "ಸರ್ಕಾರದ ಸ್ಥಗಿತದ ಗಡುವು ಸಮೀಪಿಸುತ್ತಿರುವಾಗ ಅಮೆರಿಕ ಸೆನೆಟ್‌ನ ಅನುದಾನ ಮಸೂದೆ ಕಾರ್ಯವಿಧಾನದ ಮತದಲ್ಲಿ ವಿಫಲವಾಯಿತು; ಹೌಸ್ 344–74 ಮತಗಳಿಂದ ತಾತ್ಕಾಲಿಕ ಮಸೂದೆ ಅಂಗೀಕರಿಸಿತು.",
+    "src": "US News (Reuters)",
+    "url": "https://www.usnews.com/news/politics/articles/2026-12-09/us-senate-fails-to-advance-its-own-government-funding-bill-to-avert-a-shutdown"
    },
    {
     "d": "9 Dec 2026",
@@ -535,9 +563,24 @@
     "kn": "ಝಪೊರಿಝಿಯಾ ಮತ್ತು ಡೊನೆಟ್ಸ್ಕ್ ಪ್ರದೇಶಗಳನ್ನು ರಷ್ಯಾ ಸಂಪೂರ್ಣ ವಶಪಡಿಸಿಕೊಳ್ಳಲಿದೆ ಎಂದು ಪುಟಿನ್ ಹೇಳಿದರು; ಅಮೆರಿಕ, ಯುರೋಪ್ ಮತ್ತು ಉಕ್ರೇನ್ ಅಧಿಕಾರಿಗಳ ಸಭೆ ನಿಗದಿಯಾಗಿತ್ತು.",
     "src": "Al Jazeera",
     "url": "https://www.aljazeera.com/news/2026/12/9/putin-says-russia-will-take-all-of-zaporizhzhia-donetsk-regions"
+   },
+   {
+    "d": "9 Dec 2026",
+    "en": "Israel's Knesset voted 65–44 to repeal the 2025 law that changed how judges are selected, a day before a confidence vote.",
+    "kn": "ನ್ಯಾಯಾಧೀಶರ ಆಯ್ಕೆ ವಿಧಾನ ಬದಲಿಸಿದ್ದ 2025ರ ಕಾನೂನನ್ನು ಇಸ್ರೇಲ್ ಕ್ನೆಸೆಟ್ 65–44 ಮತಗಳಿಂದ ರದ್ದುಪಡಿಸಿತು; ಮರುದಿನ ವಿಶ್ವಾಸಮತ ನಡೆಯಲಿದೆ.",
+    "src": "Al Jazeera",
+    "url": "https://www.aljazeera.com/news/2026/12/9/israels-knesset-overturns-netanyahus-judicial-reforms"
    }
   ],
   "page3": [
+   {
+    "d": "10 Dec 2026",
+    "en": "Rani Mukerji moved the Bombay High Court to protect her personality rights over alleged misuse of her identity and morphed content online.",
+    "kn": "ತಮ್ಮ ಗುರುತಿನ ದುರುಪಯೋಗ ಮತ್ತು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ತಿರುಚಿದ ವಿಷಯದ ವಿರುದ್ಧ ವ್ಯಕ್ತಿತ್ವ ಹಕ್ಕು ರಕ್ಷಣೆಗೆ ರಾಣಿ ಮುಖರ್ಜಿ ಬಾಂಬೆ ಹೈಕೋರ್ಟ್ ಮೊರೆ ಹೋಗಿದ್ದಾರೆ.",
+    "src": "Bollywood Hungama",
+    "url": "https://bollywoodhungama.com/news/bollywood/rani-mukerji-moves-bombay-high-court-over-alleged-circulation-of-morphed-and-obscene-content",
+    "sub": "bollywood"
+   },
    {
     "d": "9 Dec 2026",
     "en": "The MP High Court barred Zee's YouTube channel from posting the teaser of Sunny Deol's 'Suryaa' until the film is certified.",
@@ -555,12 +598,20 @@
     "sub": "hollywood"
    },
    {
-    "d": "2 Dec 2026",
-    "sub": "tollywood",
-    "en": "Ram Charan's 'Peddi' is set to stay Tollywood's top-grossing film of 2026, with about ₹341 crore worldwide.",
-    "kn": "ರಾಮ್ ಚರಣ್ ಅವರ 'ಪೆದ್ದಿ' ಸುಮಾರು ₹341 ಕೋಟಿ ವಿಶ್ವದಾದ್ಯಂತ ಗಳಿಕೆಯೊಂದಿಗೆ 2026ರ ಟಾಲಿವುಡ್‌ನ ಅತಿ ಹೆಚ್ಚು ಗಳಿಕೆಯ ಚಿತ್ರವಾಗಿ ಉಳಿಯುವ ನಿರೀಕ್ಷೆ.",
+    "d": "9 Dec 2026",
+    "en": "Naga Chaitanya's 'Vrushakarma' grossed about ₹52 crore worldwide in five days, becoming his seventh highest-grossing film.",
+    "kn": "ನಾಗಚೈತನ್ಯ ಅವರ 'ವೃಷಕರ್ಮ' ಐದು ದಿನಗಳಲ್ಲಿ ವಿಶ್ವದಾದ್ಯಂತ ಸುಮಾರು ₹52 ಕೋಟಿ ಗಳಿಸಿ, ಅವರ ಏಳನೇ ಅತಿ ಹೆಚ್ಚು ಗಳಿಕೆಯ ಚಿತ್ರವಾಯಿತು.",
     "src": "Koimoi",
-    "url": "https://www.koimoi.com/box-office/box-office-ram-charans-peddi-to-remain-tollywoods-highest-grossing-film-of-2026-despite-underperforming/"
+    "url": "https://www.koimoi.com/box-office/vrushakarma-worldwide-box-office-day-5-becomes-naga-chaitanyas-7th-highest-grossing-film/",
+    "sub": "tollywood"
+   },
+   {
+    "d": "7 Dec 2026",
+    "en": "Christopher Nolan's 'The Odyssey' leads the 2027 Golden Globe nominations with nine, followed by 'The Invite' with seven.",
+    "kn": "2027ರ ಗೋಲ್ಡನ್ ಗ್ಲೋಬ್ ನಾಮನಿರ್ದೇಶನಗಳಲ್ಲಿ ಕ್ರಿಸ್ಟೋಫರ್ ನೋಲನ್ ಅವರ 'ದಿ ಒಡಿಸ್ಸಿ' ಒಂಬತ್ತು ನಾಮನಿರ್ದೇಶನಗಳೊಂದಿಗೆ ಮುಂಚೂಣಿಯಲ್ಲಿದೆ; 'ದಿ ಇನ್ವೈಟ್'ಗೆ ಏಳು.",
+    "src": "AP via PBS NewsHour",
+    "url": "https://www.pbs.org/newshour/arts/heres-the-full-list-of-nominees-for-the-2027-golden-globes",
+    "sub": "hollywood"
    }
   ],
   "sports": [
@@ -574,6 +625,22 @@
    },
    {
     "d": "9 Dec 2026",
+    "en": "In the one-off women's Test in Gqeberha, India bowled South Africa out for 276 on day one, with Satghare taking 4/52.",
+    "kn": "ಗ್ಕೆಬರ್ಹಾದಲ್ಲಿ ನಡೆಯುತ್ತಿರುವ ಏಕೈಕ ಮಹಿಳಾ ಟೆಸ್ಟ್‌ನ ಮೊದಲ ದಿನ ಭಾರತ ದಕ್ಷಿಣ ಆಫ್ರಿಕಾವನ್ನು 276ಕ್ಕೆ ಆಲೌಟ್ ಮಾಡಿತು; ಸತ್ಘರೆ 52ಕ್ಕೆ 4 ವಿಕೆಟ್ ಪಡೆದರು.",
+    "src": "Outlook India",
+    "url": "https://www.outlookindia.com/sports/cricket/south-africa-women-vs-india-women-only-test-day-1-live-score-sa-w-vs-ind-w-scorecard-commentary-latest",
+    "sub": "india"
+   },
+   {
+    "d": "9 Dec 2026",
+    "en": "Kylian Mbappé scored twice as Real Madrid won 4–2 at Arsenal, becoming the first team into the Champions League Round of 16.",
+    "kn": "ಕಿಲಿಯನ್ ಎಂಬಾಪೆ ಎರಡು ಗೋಲು ಗಳಿಸಿದ ಪಂದ್ಯದಲ್ಲಿ ರಿಯಲ್ ಮ್ಯಾಡ್ರಿಡ್ ಆರ್ಸೆನಲ್ ವಿರುದ್ಧ 4–2 ಜಯ ಸಾಧಿಸಿ ಚಾಂಪಿಯನ್ಸ್ ಲೀಗ್ 16ರ ಘಟ್ಟ ತಲುಪಿದ ಮೊದಲ ತಂಡವಾಯಿತು.",
+    "src": "Al Jazeera",
+    "url": "https://aljazeera.com/sports/liveblog/2026/12/9/arsenal-vs-real-madrid-live-uefa-champions-league",
+    "sub": "world"
+   },
+   {
+    "d": "9 Dec 2026",
     "sub": "world",
     "en": "Real Madrid won 4–2 at Arsenal in the Champions League to clinch a Round of 16 place; Porto stunned Liverpool.",
     "kn": "ಚಾಂಪಿಯನ್ಸ್ ಲೀಗ್‌ನಲ್ಲಿ ರಿಯಲ್ ಮ್ಯಾಡ್ರಿಡ್ ಆರ್ಸೆನಲ್ ವಿರುದ್ಧ 4–2 ಜಯ ಸಾಧಿಸಿ 16ರ ಘಟ್ಟ ತಲುಪಿತು; ಪೋರ್ಟೊ ಲಿವರ್‌ಪೂಲ್‌ಗೆ ಆಘಾತ ನೀಡಿತು.",
@@ -583,9 +650,9 @@
   ]
  },
  "fuel": {
-  "petrol": 110.82,
-  "d": "9 Dec 2026",
-  "src": "Business Today",
-  "url": "https://www.businesstoday.in/fuel-price/petrol-price-in-bangalore-today"
+  "petrol": 111.68,
+  "d": "10 Dec 2026",
+  "src": "Goodreturns",
+  "url": "https://www.goodreturns.in/petrol-price-in-bangalore.html"
  }
 }
