@@ -432,7 +432,7 @@ main{padding:16px}
 .hero div{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--sh);position:relative;overflow:hidden}
 .hero div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--acc)}
 .hero div:nth-child(2)::before{background:#1f8a4c}.hero div:nth-child(3)::before{background:#d08a00}.hero div:nth-child(4)::before{background:#1f5fbf}
-.hero b{font-size:clamp(26px,7vw,32px)}
+.hero b{font-size:clamp(20px,5.6vw,32px)}
 .hero span{font-size:14px;font-weight:600}
 .btn{min-height:56px;border-radius:18px;font-size:17px}
 .btn.pri{background:linear-gradient(135deg,#7a2384,#b03a8e);box-shadow:0 8px 20px rgb(142 44 144/.35);font-size:19px}
@@ -457,6 +457,12 @@ details.more>summary::-webkit-details-marker{display:none}
 details.more>summary::after{content:"▾";color:var(--acc);font-size:20px;transition:transform .15s}
 details.more[open]>summary::after{transform:rotate(180deg)}
 details.more>.card{margin-top:10px}
+.more.fixed>summary{cursor:default;justify-content:flex-start}
+.nstabs2{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin:0 0 4px;scrollbar-width:none;position:sticky;top:0;z-index:2;background:var(--page)}.nstabs2::-webkit-scrollbar{display:none}.nstabs2 .chip{flex:none;white-space:nowrap}.nstabs2 .chip[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.nsh{margin:16px 0 8px}.nsnone{margin:14px 0}.more.fixed>summary::after{display:none}
+.cmp div{flex-wrap:wrap}.cmp div>span{min-width:0;flex:1 1 9em}.cmp b{white-space:normal;text-align:right;margin-left:auto}
+.bdg{flex:1 1 auto;min-width:0;max-width:100%}.bdg i{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+main{overflow-wrap:break-word}
 nav.tabs{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border:0;border-radius:24px;background:var(--card);box-shadow:0 10px 30px rgb(40 10 50/.18);padding:0;max-width:560px;margin:0 auto}
 nav.tabs a{min-height:64px;padding:8px 2px 8px;font-size:12px;font-weight:700;border-radius:18px;margin:4px 2px}
 nav.tabs svg{width:28px;height:28px}
@@ -1585,7 +1591,7 @@ body[data-view=buddy] footer{display:none}
 <a href="#trip"><svg><use href="#i-train"/></svg><span data-nav="navTrip">Trip</span></a>
 <a href="#lines"><svg><use href="#i-list"/></svg><span data-nav="navLines">Lines</span></a>
 <a href="#buddy" class="ns"><span class="nsb" aria-hidden="true"><svg><use href="#i-buddy"/></svg><i></i></span><span data-nav="navNS">Next Stop</span></a>
-<a href="#home"><svg aria-hidden="true"><use href="#i-grid"/></svg><span data-nav="navSvc">Services</span></a>
+<a href="#home"><svg aria-hidden="true"><use href="#i-grid"/></svg><span data-nav="navSvc">Features</span></a>
 <a href="#zone"><svg aria-hidden="true"><use href="#i-game"/></svg><span data-nav="navZone">Game Zone</span></a>
 </div></nav>
 <div class="gz-sheet" id="gzSheet" hidden></div>
@@ -1714,7 +1720,7 @@ function metroPlan(a,b,tm,di){if(a===b)return{legs:[],hops:0,ok:true,out:[],star
 function firstTrain(a,b,di){const p=path(a,b);if(!p)return null;for(let tm=240;tm<=900;tm+=3){const r=metroPlan(a,b,tm,di);if(r.ok)return r.out[0].dep}return null}
 function lastTrain(a,b,di){const p=path(a,b);if(!p)return null;const g=p.legs[0],ia=LI[g.line][g.st[0]],ib=LI[g.line][g.st[g.st.length-1]];const ds=deps(g.line,ia,ib,0,di,999).map(x=>x[0]).reverse();for(const tm of ds){const r=metroPlan(a,b,tm,di);if(r.ok)return tm}return null}
 /* road legs */
-const PETROL=111,KMPL_CAR=12,KMPL_2W=45;
+let PETROL=111,RAWNEWS=null;const KMPL_CAR=12,KMPL_2W=45;
 const busFareKm=km=>{const f=M.BF||{};let v=10;for(const k of Object.keys(f).map(Number).sort((a,b)=>a-b))if(km>=k)v=f[k];if(km>12)v=Math.min(45,v+Math.round((km-12)*1.2));return v};
 const kmpl=(veh,rush)=>veh==='car'?(rush?9:13):(rush?36:48);
 const fuel=(km,veh,rush)=>Math.round(km/kmpl(veh,rush)*PETROL);
@@ -1919,7 +1925,7 @@ function renderTripInner(){const R=$('#result');
  <div class="row2"><button class="btn pri bookq" id="bookQ" data-fare="${metro}" data-from="${esc(sname(B.a))}" data-to="${esc(sname(B.b))}"><span class="bq1">${ico('ticket')} ${LANG==='kn'?'ಈಗ ಟಿಕೆಟ್ ಬುಕ್ ಮಾಡಿ':'Book ticket now'} · ₹${metro}</span><span class="bq2">${LANG==='kn'?'QR ಟಿಕೆಟ್‌ನೊಂದಿಗೆ ಪ್ರಯಾಣಿಸಿ':'Travel with a QR ticket'}</span></button></div><div id="myQr"></div>
  <div class="row3"><button class="btn sec" id="startJ">${ico('train')} ${t('safe')}</button><button class="btn sec" id="speak">${ico('speak')} ${t('listen')}</button><button class="btn sec" id="shareBtn">${ico('change')} ${t('share')}</button></div>
  <ol class="rail">${li}</ol>
-<details class="more"><summary>${ico('list')} ${LANG==='kn'?'ಬೇರೆ ದಾರಿಗಳು ಮತ್ತು ಉಳಿತಾಯ':'Other ways & money saved'}</summary>${CMP}</details>
+<details class="more fixed" open><summary onclick="event.preventDefault()">${ico('list')} ${LANG==='kn'?'ಬೇರೆ ದಾರಿಗಳು ಮತ್ತು ಉಳಿತಾಯ':'Other ways & money saved'}</summary>${CMP}</details>
  ${mon>0?`<div class="card" style="margin-top:8px"><b>${t('save')}</b><div style="font-size:28px;font-weight:800">₹${mon.toLocaleString('en-IN')}</div><span class="note">${t('saveTxt')}</span></div>`:''}
  <p class="note">${t('estNote')}</p>`;
  PLAN.summary={tot:inMetro,metro,cost,first:P2.out[0],a:B.a,b:B.b,accSel,egSel};PLAN.chgAt=P2.out.slice(1).map(g=>sname(g.st[0]));listenBtn()}
@@ -2001,12 +2007,36 @@ function pickFacts(){let i=store.get('nm_factIdx')||0;const f=[FACTS[i%FACTS.len
 function advanceFacts(){let i=store.get('nm_factIdx')||0;store.set('nm_factIdx',(i+2)%FACTS.length)}
 let FACTS_NOW=null;let HF=(()=>{let i=store.get('nm_hf');i=(i==null?Math.floor(Math.random()*FACTS.length):i+1)%FACTS.length;store.set('nm_hf',i);return i})();
 function renderHomeFact(){const e=$('#homeFact');if(!e)return;e.innerHTML=`<b>${t('factT')}</b><div style="font-size:16px;margin:2px 0 6px">${esc(FACTS[HF%FACTS.length][LANG==='kn'?1:0])}</div><button class="chip" id="nextFact">${t('nextFact')} →</button>`}
-function renderNews(){const a=myArea();const fs=FACTS_NOW||pickFacts();const ops=Object.entries(M.lines);$('#newsV').innerHTML=`<button class="chip hubback" data-hub="1">← ${t('tabHub')}</button><h2>${t('newsT')}</h2>${NEWS.map(n=>`<div class="news"><div class="d">${esc(n.d)} · ${/^https:\/\//.test(n.url)?`<a href="${esc(n.url)}" style="color:var(--acc)">${esc(n.src)}</a>`:esc(n.src)}${a&&n.areas.includes(a)?`<span class="tag">${t('yourArea')}</span>`:''}</div><p>${esc(n[LANG])}</p></div>`).join('')}<p class="note">${LANG==='kn'?`ನವೀಕರಣ: ${esc(NEWS_UPD)}`:`Updated ${esc(NEWS_UPD)}`}</p>
+/* news sections: Namma Bengaluru · India · International · Page 3 · Sports */
+let NSEC='blr';
+const NS_T={en:{blr:'Namma Bengaluru',india:'India',world:'International',page3:'Page 3',sports:'Sports',
+  commute:'Metro, traffic & commute',city:'City stories',bollywood:'Bollywood',hollywood:'Hollywood',tollywood:'Tollywood',sandalwood:'Sandalwood (Kannada)',
+  sblr:'Bengaluru',sindia:'India',sworld:'International',none:'No stories here yet. Updated every morning.',title:'News'},
+ kn:{blr:'ನಮ್ಮ ಬೆಂಗಳೂರು',india:'ಭಾರತ',world:'ಅಂತರರಾಷ್ಟ್ರೀಯ',page3:'ಪೇಜ್ 3',sports:'ಕ್ರೀಡೆ',
+  commute:'ಮೆಟ್ರೋ, ಸಂಚಾರ ಮತ್ತು ಪ್ರಯಾಣ',city:'ನಗರದ ಸುದ್ದಿ',bollywood:'ಬಾಲಿವುಡ್',hollywood:'ಹಾಲಿವುಡ್',tollywood:'ಟಾಲಿವುಡ್',sandalwood:'ಸ್ಯಾಂಡಲ್‌ವುಡ್ (ಕನ್ನಡ)',
+  sblr:'ಬೆಂಗಳೂರು',sindia:'ಭಾರತ',sworld:'ಅಂತರರಾಷ್ಟ್ರೀಯ',none:'ಇನ್ನೂ ಸುದ್ದಿ ಇಲ್ಲ. ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ ನವೀಕರಣ.',title:'ಸುದ್ದಿ'}};
+const nsx=k=>NS_T[LANG==='kn'?'kn':'en'][k];
+function newsSecs(){const n=RAWNEWS||{},sec=n.sec;const ok=a=>Array.isArray(a)?a.filter(x=>x&&x.en&&/^https:\/\//.test(String(x.url||''))):[];
+ if(sec)return {blr:ok(sec.blr),india:ok(sec.india),world:ok(sec.world),page3:ok(sec.page3),sports:ok(sec.sports)};
+ const top=ok(n.top),by=c=>top.filter(x=>x.cat===c);
+ return {blr:[...by('bengaluru'),...by('metro')],india:[...by('india'),...by('business')],world:by('world'),
+  page3:[...by('bollywood').map(x=>({...x,sub:'bollywood'})),...by('hollywood').map(x=>({...x,sub:'hollywood'}))],sports:by('sports')}}
+const nCard=x=>`<div class="news"><div class="d">${esc(String(x.d||''))} · <a href="${esc(x.url)}" style="color:var(--acc)">${esc(String(x.src||''))}</a></div><p>${esc(String(x[LANG]||x.en))}</p></div>`;
+function newsBody(a){const S=newsSecs(),none=`<p class="note nsnone">${nsx('none')}</p>`;
+ const grp=(arr,keys,pre)=>keys.map(k=>{const L=arr.filter(x=>(x.sub||'')===k);return L.length?`<h3 class="nsh">${nsx(pre+k)}</h3>${L.map(nCard).join('')}`:''}).join('')||none;
+ if(NSEC==='blr')return `<h3 class="nsh">${nsx('commute')}</h3>${NEWS.map(n=>`<div class="news"><div class="d">${esc(n.d)} · ${/^https:\/\//.test(n.url)?`<a href="${esc(n.url)}" style="color:var(--acc)">${esc(n.src)}</a>`:esc(n.src)}${a&&n.areas.includes(a)?`<span class="tag">${t('yourArea')}</span>`:''}</div><p>${esc(n[LANG])}</p></div>`).join('')}${S.blr.length?`<h3 class="nsh">${nsx('city')}</h3>${S.blr.map(nCard).join('')}`:''}`;
+ if(NSEC==='page3')return grp(S.page3,['bollywood','hollywood','tollywood','sandalwood'],'');
+ if(NSEC==='sports')return grp(S.sports,['blr','india','world'],'s');
+ const L=S[NSEC]||[];return L.length?L.map(nCard).join(''):none}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-nsec]');if(!b)return;NSEC=b.dataset.nsec;
+ document.querySelectorAll('[data-nsec]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.nsec===NSEC)));
+ const box=document.getElementById('nsBody');if(box)box.innerHTML=newsBody(myArea());const tabs=document.getElementById('nsTabs');if(tabs)tabs.scrollIntoView({block:'nearest'})});
+function renderNews(){const a=myArea();const fs=FACTS_NOW||pickFacts();const ops=Object.entries(M.lines);$('#newsV').innerHTML=`<button class="chip hubback" data-hub="1">← ${t('tabHub')}</button><h2>${nsx('title')}</h2><div class="chips nstabs2" id="nsTabs" role="tablist">${['blr','india','world','page3','sports'].map(k=>`<button class="chip" data-nsec="${k}" aria-pressed="${NSEC===k}">${nsx(k)}</button>`).join('')}</div><div id="nsBody">${newsBody(a)}</div><p class="note">${LANG==='kn'?`ನವೀಕರಣ: ${esc(NEWS_UPD)}`:`Updated ${esc(NEWS_UPD)}`}</p>
  <h3>${t('facts')}</h3>${fs.map(f=>`<div class="factc"><b>${t('facts')}</b>${esc(f[LANG==='kn'?1:0])}</div>`).join('')}
  <h3>${t('network')}: ${ops.length} ${t('lines')}</h3><div class="fig" id="map"><svg role="img" aria-label="Metro map"></svg></div>
  <div class="scroll"><table class="tt"><tbody>${ops.map(([k,L])=>`<tr><td><span class="pill ${k}" style="background:${L.color}">${lname(k)}</span></td><td>${esc(sshort(L.seq[0][0]))} – ${esc(sshort(L.seq[L.seq.length-1][0]))}</td><td class="n">${L.seq.length}</td></tr>`).join('')}</tbody></table></div>
  <h3>${t('comingNext')}</h3><div class="news"><p>${LANG==='kn'?'ಗುಲಾಬಿ ಮಾರ್ಗ ಸುರಂಗ ಭಾಗ (ಡೇರಿ ವೃತ್ತ–ನಾಗವಾರ) ಮತ್ತು ನೀಲಿ ಮಾರ್ಗ (ಸಿಲ್ಕ್ ಬೋರ್ಡ್–ಕೆ.ಆರ್. ಪುರಂ): ಮೇ 2027 ಗುರಿ. ವಿಮಾನ ನಿಲ್ದಾಣ ಮಾರ್ಗ: ಡಿಸೆಂಬರ್ 2027 ಗುರಿ.':'Pink Line underground (Dairy Circle–Nagawara) and Blue Line (Silk Board–KR Puram): May 2027 target. Airport section: Dec 2027 target.'}</p></div>
- <h3>${t('help')}</h3><div class="card">${[[t('metroHelp'),'1800-425-12345'],[t('police'),'112'],[t('amb'),'108']].map(([n,num])=>`<div class="bus" style="align-items:center"><b>${esc(num)}</b><span>${esc(n)} <button class="chip" data-copy="${num}" style="min-height:34px;margin-left:6px">${t('copy')}</button></span></div>`).join('')}</div>
+ <h3>${t('help')}</h3><div class="card">${[[t('metroHelp'),'1800-425-12345'],[t('police'),'112'],[t('amb'),'108']].map(([n,num])=>`<div class="bus" style="align-items:center"><b style="white-space:nowrap">${esc(num)}</b><span>${esc(n)} <button class="chip" data-copy="${num}" style="min-height:34px;margin-left:6px">${t('copy')}</button></span></div>`).join('')}</div>
  <h3>${t('profile')}</h3><div class="card">${esc(profSummary(PROFILE))} <button class="chip" id="editProf" style="margin-left:6px">${t('edit')}</button><p class="note">${LANG==='kn'?'ಈ ಫೋನ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ.':'Saved on this phone only.'}</p></div>`;
  const svg=$('#map svg');const ro=new ResizeObserver(()=>drawMap(svg));ro.observe(svg)}
 function drawMap(svg){const W_=svg.clientWidth,H=svg.clientHeight;if(!W_)return;let la0=90,la1=-90,lo0=180,lo1=-180;for(const id of ORDER){const s=ST[id];la0=Math.min(la0,s.lat);la1=Math.max(la1,s.lat);lo0=Math.min(lo0,s.lon);lo1=Math.max(lo1,s.lon)}const k=Math.cos(12.95*Math.PI/180),pad=28,sx=(lo1-lo0)*k,sy=la1-la0,sc=Math.min((W_-2*pad)/sx,(H-2*pad)/sy),ox=(W_-sx*sc)/2,oy=(H-sy*sc)/2,X=lo=>ox+(lo-lo0)*k*sc,Y=la=>oy+(la1-la)*sc;let s='';for(const L of Object.values(M.lines))s+=`<path d="${L.seq.map(([id],i)=>(i?'L':'M')+X(ST[id].lon).toFixed(1)+' '+Y(ST[id].lat).toFixed(1)).join('')}" fill="none" stroke="${L.color}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;for(const[id,side]of[['KGWA','l'],['RVR','l'],['JDHP','r'],['WHTM','l'],['CLGA','r'],['BIET','r'],['APTS','r'],['BMSD','l'],['PKKA','r']]){const x=X(ST[id].lon),y=Y(ST[id].lat);s+=`<circle cx="${x}" cy="${y}" r="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="${side==='r'?x+9:x-9}" y="${y+4}" text-anchor="${side==='r'?'start':'end'}">${esc(sshort(id))}</text>`}svg.innerHTML=s}
@@ -2077,7 +2107,7 @@ Object.assign(W.kn,{tabPlay:'ಆಟ',playT:'ಮೆಟ್ರೋದಲ್ಲಿ �
  wdHint:'ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರಗಳು. ಹಸಿರು: ಸರಿಯಾದ ಸ್ಥಾನ. ಹಳದಿ: ಪದದಲ್ಲಿದೆ, ಸ್ಥಾನ ಬೇರೆ.',wdWin:'ಸರಿಯಾಗಿ ಊಹಿಸಿದಿರಿ!',wdLose:'ಪದ ಇದು',wdNext:'ನಾಳೆ ಹೊಸ ಪದ ಬರುತ್ತದೆ.',wdPractice:'ಅಭ್ಯಾಸ ಪದ ಆಡಿ',wdShort:'5 ಅಕ್ಷರ ಟೈಪ್ ಮಾಡಿ',
  knQ:'ಇದನ್ನು ಕನ್ನಡದಲ್ಲಿ ಹೇಗೆ ಹೇಳುವುದು?',knQk:'ಇದರ ಇಂಗ್ಲಿಷ್ ಅರ್ಥ ಏನು?',enter:'ಸರಿ',del:'⌫'});
 
-Object.assign(W.en,{tabGuide:'Route',chooseBoth:'Pick start and end',estNote:'Road prices are approximate.',dataNote:'Unofficial app · Times may vary a few minutes.',safe:'Start',buyT:'Ticket',share:'Share',am9:'9 AM',pm6:'6 PM',allWays:'All ways, side by side',savings:'Money you save',retTrip:'Daily return trip',assume:'Petrol ₹111/litre. Parking at your destination not included.',playSub:'Games for your ride',g_nextD:'Guess the next stop',g_lineD:'Pick the line colour',g_stopD:'Stop at the board',g_wordD:'Guess the word',g_kanD:'Easy Kannada words',rideOff:'Plan a trip, then tap Start. We alert you before your stop.',keepOpen:'Keep the screen on for alerts.',rideOn:'Alert on. Enjoy the ride!',rideNone:'Plan a trip first.',lastAlert:'Last train:',firstLast:'This trip',noParkSt:'No parking here',busNone:'No direct bus. Take an auto or walk.',noTrain:'No trains now. Showing tomorrow’s first train.',inside:'Same ticket. Stay inside.',wdHint:'Green = right spot · Yellow = wrong spot'});Object.assign(W.kn,{tabGuide:'ದಾರಿ',chooseBoth:'ಎಲ್ಲಿಂದ, ಎಲ್ಲಿಗೆ ಆರಿಸಿ',estNote:'ರಸ್ತೆ ದರ ಅಂದಾಜು.',dataNote:'ಅನಧಿಕೃತ ಆ್ಯಪ್ · ಸಮಯ ಸ್ವಲ್ಪ ಬದಲಾಗಬಹುದು.',safe:'ಶುರು',buyT:'ಟಿಕೆಟ್',share:'ಹಂಚಿ',am9:'ಬೆಳಿಗ್ಗೆ 9',pm6:'ಸಂಜೆ 6',allWays:'ಎಲ್ಲಾ ದಾರಿಗಳ ಹೋಲಿಕೆ',savings:'ನಿಮ್ಮ ಉಳಿತಾಯ',retTrip:'ದಿನವೂ ಹೋಗಿ-ಬರುವುದು',assume:'ಪೆಟ್ರೋಲ್ ₹111/ಲೀ. ತಲುಪುವ ಸ್ಥಳದ ನಿಲುಗಡೆ ಸೇರಿಲ್ಲ.',playSub:'ಪ್ರಯಾಣದಲ್ಲಿ ಆಟ',g_nextD:'ಮುಂದಿನ ನಿಲ್ದಾಣ ಊಹಿಸಿ',g_lineD:'ಮಾರ್ಗದ ಬಣ್ಣ ಆರಿಸಿ',g_stopD:'ಫಲಕದ ಬಳಿ ನಿಲ್ಲಿಸಿ',g_wordD:'ಪದ ಊಹಿಸಿ',g_kanD:'ಸುಲಭ ಕನ್ನಡ ಪದಗಳು',rideOff:'ಪ್ರಯಾಣ ಆರಿಸಿ, ಶುರು ಒತ್ತಿ. ನಿಲ್ದಾಣಕ್ಕೆ ಮೊದಲೇ ಎಚ್ಚರಿಸುತ್ತೇವೆ.',keepOpen:'ಎಚ್ಚರಿಕೆಗೆ ಸ್ಕ್ರೀನ್ ಆನ್ ಇಡಿ.',rideOn:'ಎಚ್ಚರಿಕೆ ಆನ್. ಶುಭ ಪ್ರಯಾಣ!',rideNone:'ಮೊದಲು ಪ್ರಯಾಣ ಆರಿಸಿ.',lastAlert:'ಕೊನೆಯ ರೈಲು:',firstLast:'ಈ ಪ್ರಯಾಣ',noParkSt:'ಇಲ್ಲಿ ನಿಲುಗಡೆ ಇಲ್ಲ',busNone:'ನೇರ ಬಸ್ ಇಲ್ಲ. ಆಟೋ ಅಥವಾ ನಡಿಗೆ.',noTrain:'ಈಗ ರೈಲು ಇಲ್ಲ. ನಾಳೆಯ ಮೊದಲ ರೈಲು ತೋರಿಸಲಾಗಿದೆ.',inside:'ಅದೇ ಟಿಕೆಟ್. ಒಳಗೇ ಇರಿ.',wdHint:'ಹಸಿರು = ಸರಿ ಸ್ಥಾನ · ಹಳದಿ = ಬೇರೆ ಸ್ಥಾನ'});
+Object.assign(W.en,{tabGuide:'Route',chooseBoth:'Pick start and end',estNote:'Road prices are approximate.',dataNote:'Unofficial app · Times may vary a few minutes.',safe:'Start',buyT:'Ticket',share:'Share',am9:'9 AM',pm6:'6 PM',allWays:'All ways, side by side',savings:'Money you save',retTrip:'Daily return trip',assume:'Petrol ₹111/litre (Bengaluru, Nov 2026). Parking at your destination not included.',playSub:'Games for your ride',g_nextD:'Guess the next stop',g_lineD:'Pick the line colour',g_stopD:'Stop at the board',g_wordD:'Guess the word',g_kanD:'Easy Kannada words',rideOff:'Plan a trip, then tap Start. We alert you before your stop.',keepOpen:'Keep the screen on for alerts.',rideOn:'Alert on. Enjoy the ride!',rideNone:'Plan a trip first.',lastAlert:'Last train:',firstLast:'This trip',noParkSt:'No parking here',busNone:'No direct bus. Take an auto or walk.',noTrain:'No trains now. Showing tomorrow’s first train.',inside:'Same ticket. Stay inside.',wdHint:'Green = right spot · Yellow = wrong spot'});Object.assign(W.kn,{tabGuide:'ದಾರಿ',chooseBoth:'ಎಲ್ಲಿಂದ, ಎಲ್ಲಿಗೆ ಆರಿಸಿ',estNote:'ರಸ್ತೆ ದರ ಅಂದಾಜು.',dataNote:'ಅನಧಿಕೃತ ಆ್ಯಪ್ · ಸಮಯ ಸ್ವಲ್ಪ ಬದಲಾಗಬಹುದು.',safe:'ಶುರು',buyT:'ಟಿಕೆಟ್',share:'ಹಂಚಿ',am9:'ಬೆಳಿಗ್ಗೆ 9',pm6:'ಸಂಜೆ 6',allWays:'ಎಲ್ಲಾ ದಾರಿಗಳ ಹೋಲಿಕೆ',savings:'ನಿಮ್ಮ ಉಳಿತಾಯ',retTrip:'ದಿನವೂ ಹೋಗಿ-ಬರುವುದು',assume:'ಪೆಟ್ರೋಲ್ ₹111/ಲೀ (ಬೆಂಗಳೂರು, ನವೆಂಬರ್ 2026). ತಲುಪುವ ಸ್ಥಳದ ನಿಲುಗಡೆ ಸೇರಿಲ್ಲ.',playSub:'ಪ್ರಯಾಣದಲ್ಲಿ ಆಟ',g_nextD:'ಮುಂದಿನ ನಿಲ್ದಾಣ ಊಹಿಸಿ',g_lineD:'ಮಾರ್ಗದ ಬಣ್ಣ ಆರಿಸಿ',g_stopD:'ಫಲಕದ ಬಳಿ ನಿಲ್ಲಿಸಿ',g_wordD:'ಪದ ಊಹಿಸಿ',g_kanD:'ಸುಲಭ ಕನ್ನಡ ಪದಗಳು',rideOff:'ಪ್ರಯಾಣ ಆರಿಸಿ, ಶುರು ಒತ್ತಿ. ನಿಲ್ದಾಣಕ್ಕೆ ಮೊದಲೇ ಎಚ್ಚರಿಸುತ್ತೇವೆ.',keepOpen:'ಎಚ್ಚರಿಕೆಗೆ ಸ್ಕ್ರೀನ್ ಆನ್ ಇಡಿ.',rideOn:'ಎಚ್ಚರಿಕೆ ಆನ್. ಶುಭ ಪ್ರಯಾಣ!',rideNone:'ಮೊದಲು ಪ್ರಯಾಣ ಆರಿಸಿ.',lastAlert:'ಕೊನೆಯ ರೈಲು:',firstLast:'ಈ ಪ್ರಯಾಣ',noParkSt:'ಇಲ್ಲಿ ನಿಲುಗಡೆ ಇಲ್ಲ',busNone:'ನೇರ ಬಸ್ ಇಲ್ಲ. ಆಟೋ ಅಥವಾ ನಡಿಗೆ.',noTrain:'ಈಗ ರೈಲು ಇಲ್ಲ. ನಾಳೆಯ ಮೊದಲ ರೈಲು ತೋರಿಸಲಾಗಿದೆ.',inside:'ಅದೇ ಟಿಕೆಟ್. ಒಳಗೇ ಇರಿ.',wdHint:'ಹಸಿರು = ಸರಿ ಸ್ಥಾನ · ಹಳದಿ = ಬೇರೆ ಸ್ಥಾನ'});
 const PGAMES=['next','line','stop','word','kan'];
 const pBest=()=>store.get('nm_best')||{},pPts=()=>+(store.get('nm_pts')||0);
 function pSave(g,sc){const b=pBest(),nb=sc>(b[g]||0);if(nb){b[g]=sc;store.set('nm_best',b)}store.set('nm_pts',pPts()+Math.max(0,sc));const w=wkPts();store.set('nm_wk',{k:wkKey(),pts:w+Math.max(0,sc)});return nb}
@@ -2566,7 +2596,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.i
 document.addEventListener('change',e=>{const el=e.target;if(!el)return;if(el.id==='bd20'){BD.prof.ok20=el.checked;bdSave()}if(el.id==='bdBio'){BD.prof.bio=el.value.slice(0,80);bdSave()}if(el.dataset&&el.dataset.nspr){BD.prof.prompts[el.dataset.nspr]=el.value.slice(0,60);bdSave()}if(el.dataset&&el.dataset.nsup){nsAddPhoto(el.files&&el.files[0]);el.value=''}});
 addEventListener('hashchange',()=>{if(location.hash!=='#buddy'&&BV==='chat'){bdLeaveChat()}});
 
-Promise.all([fetch('metro.json').then(r=>r.json()),fetch('places.json').then(r=>r.json()),fetch('bus.json').then(r=>r.json()).catch(()=>({})),fetch('news.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>null)]).then(([m,p,b,n])=>{M=m;P=p;BUS=b;if(n&&Array.isArray(n.items)&&n.items.length){NEWS=n.items.map(x=>({d:String(x.d||''),en:String(x.en||''),kn:String(x.kn||x.en||''),src:String(x.src||''),url:String(x.url||''),areas:Array.isArray(x.areas)?x.areas.map(String):[]}));if(n.updated)NEWS_UPD=String(n.updated)}init()}).catch(e=>{console.error('INIT',e&&e.stack||e);const l=$('#loading');if(l)l.textContent='Could not load data. Please reload.'})
+Promise.all([fetch('metro.json').then(r=>r.json()),fetch('places.json').then(r=>r.json()),fetch('bus.json').then(r=>r.json()).catch(()=>({})),fetch('news.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>null)]).then(([m,p,b,n])=>{M=m;P=p;BUS=b;if(n&&Array.isArray(n.items)&&n.items.length){NEWS=n.items.map(x=>({d:String(x.d||''),en:String(x.en||''),kn:String(x.kn||x.en||''),src:String(x.src||''),url:String(x.url||''),areas:Array.isArray(x.areas)?x.areas.map(String):[]}));if(n.updated)NEWS_UPD=String(n.updated)}if(n){RAWNEWS=n;const f=n.fuel;if(f&&+f.petrol>50&&+f.petrol<300){PETROL=+f.petrol;const pr='₹'+(+f.petrol).toFixed(2).replace(/\.00$/,''),dt=String(f.d||'');for(const L of ['en','kn']){if(W[L].assume)W[L].assume=W[L].assume.replace(/₹\d+(\.\d+)?/,pr).replace(/\((Bengaluru|ಬೆಂಗಳೂರು), [^)]*\)/,m=>dt?`(${L==='kn'?'ಬೆಂಗಳೂರು':'Bengaluru'}, ${dt})`:m)}}}init()}).catch(e=>{console.error('INIT',e&&e.stack||e);const l=$('#loading');if(l)l.textContent='Could not load data. Please reload.'})
 }
 </script>
 <script>
@@ -2575,17 +2605,17 @@ const H$=s=>document.querySelector(s);
 const hesc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HL=()=>document.documentElement.lang==='kn'?'kn':'en';
 const HT={
- en:{home:'Home',from:'From',to:'To',fromPh:'Station, area or bus stop',toPh:'Where do you want to go?',services:'Services',
+ en:{home:'Home',from:'From',to:'To',fromPh:'Station, area or bus stop',toPh:'Where do you want to go?',services:'Features',
   plan:'Plan trip',dir:'Directions',lines:'Metro lines',ticket:'Ticket',news:'News',buddy:'Life on a Metro',games:'Games',events:'Events & jobs',
   linesH:'Metro lines',timings:'Timings',st:'stations',open:'Open',updates:'Latest updates',all:'See all',evH:'Coming up in Bengaluru',more:'More',
   help:'Help numbers',hl:'Namma Metro helpline',pol:'Police',amb:'Ambulance',upd:'Updated',
-  ride:'Stop alert',mytk:'My tickets',zone:'Game Zone',navTrip:'Trip',navLines:'Lines',navNS:'Life on a Metro',navSvc:'Services',navZone:'Game Zone',
+  ride:'Stop alert',mytk:'My tickets',zone:'Game Zone',navTrip:'Trip',navLines:'Lines',navNS:'Life on a Metro',navSvc:'Features',navZone:'Game Zone',
   vt:{trip:'Plan trip',lines:'Metro lines',guide:'Directions',ticket:'My QR tickets',news:'News',buddy:'Life on a Metro',hub:'Game Zone',play:'Ride mode',zone:'Game Zone',city:'Events, jobs & more'}},
- kn:{home:'ಮುಖಪುಟ',from:'ಎಲ್ಲಿಂದ',to:'ಎಲ್ಲಿಗೆ',fromPh:'ನಿಲ್ದಾಣ, ಪ್ರದೇಶ ಅಥವಾ ಬಸ್ ನಿಲ್ದಾಣ',toPh:'ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕು?',services:'ಸೇವೆಗಳು',
+ kn:{home:'ಮುಖಪುಟ',from:'ಎಲ್ಲಿಂದ',to:'ಎಲ್ಲಿಗೆ',fromPh:'ನಿಲ್ದಾಣ, ಪ್ರದೇಶ ಅಥವಾ ಬಸ್ ನಿಲ್ದಾಣ',toPh:'ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕು?',services:'ವೈಶಿಷ್ಟ್ಯಗಳು',
   plan:'ಪ್ರಯಾಣ',dir:'ದಾರಿ',lines:'ಮಾರ್ಗಗಳು',ticket:'ಟಿಕೆಟ್',news:'ಸುದ್ದಿ',buddy:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',games:'ಆಟಗಳು',events:'ಕಾರ್ಯಕ್ರಮ, ಉದ್ಯೋಗ',
   linesH:'ಮೆಟ್ರೋ ಮಾರ್ಗಗಳು',timings:'ಸಮಯ',st:'ನಿಲ್ದಾಣಗಳು',open:'ಚಾಲನೆಯಲ್ಲಿದೆ',updates:'ಇತ್ತೀಚಿನ ಸುದ್ದಿ',all:'ಎಲ್ಲಾ ನೋಡಿ',evH:'ಬೆಂಗಳೂರಿನಲ್ಲಿ ಮುಂದೆ',more:'ಇನ್ನಷ್ಟು',
   help:'ಸಹಾಯವಾಣಿ',hl:'ನಮ್ಮ ಮೆಟ್ರೋ ಸಹಾಯವಾಣಿ',pol:'ಪೊಲೀಸ್',amb:'ಆಂಬುಲೆನ್ಸ್',upd:'ನವೀಕರಣ',
-  ride:'ನಿಲ್ದಾಣ ಎಚ್ಚರಿಕೆ',mytk:'ನನ್ನ ಟಿಕೆಟ್‌ಗಳು',zone:'ಗೇಮ್ ಜೋನ್',navTrip:'ಪ್ರಯಾಣ',navLines:'ಮಾರ್ಗಗಳು',navNS:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',navSvc:'ಸೇವೆಗಳು',navZone:'ಗೇಮ್ ಜೋನ್',
+  ride:'ನಿಲ್ದಾಣ ಎಚ್ಚರಿಕೆ',mytk:'ನನ್ನ ಟಿಕೆಟ್‌ಗಳು',zone:'ಗೇಮ್ ಜೋನ್',navTrip:'ಪ್ರಯಾಣ',navLines:'ಮಾರ್ಗಗಳು',navNS:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',navSvc:'ವೈಶಿಷ್ಟ್ಯಗಳು',navZone:'ಗೇಮ್ ಜೋನ್',
   vt:{trip:'ಪ್ರಯಾಣ ಯೋಜನೆ',lines:'ಮೆಟ್ರೋ ಮಾರ್ಗಗಳು',guide:'ದಾರಿ',ticket:'ನನ್ನ QR ಟಿಕೆಟ್‌ಗಳು',news:'ಸುದ್ದಿ',buddy:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',hub:'ಗೇಮ್ ಜೋನ್',play:'ಪ್ರಯಾಣ ಮೋಡ್',zone:'ಗೇಮ್ ಜೋನ್',city:'ಕಾರ್ಯಕ್ರಮ, ಉದ್ಯೋಗ'}}};
 const LKN={GREEN:'ಹಸಿರು ಮಾರ್ಗ',YELLOW:'ಹಳದಿ ಮಾರ್ಗ',PURPLE:'ನೇರಳೆ ಮಾರ್ಗ',PINK:'ಗುಲಾಬಿ ಮಾರ್ಗ'};
 const TILES=[['#trip','i-route','plan','#8e2c90'],['#ticket','i-ticket','mytk','#d0452f'],['#lines','i-train','lines','#0f8a43'],['#play','i-bell','ride','#1f5fbf'],
