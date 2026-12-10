@@ -1,11 +1,8 @@
 [{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "live.ridevibe.twa",
-    "sha256_cert_fingerprints": [
-      "D9:F3:C7:BE:FA:A1:13:FF:AC:6D:AF:9C:23:3D:7A:61:90:71:A1:57:53:95:05:1C:85:78:22:13:22:00:F3:BF",
-      "C5:CC:78:04:60:E1:00:BC:B6:9F:A8:07:B7:49:53:BC:91:DE:09:06:B5:81:6C:F3:28:D2:E6:B2:22:18:01:89"
-    ]
-  }
-}]
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.blrmetro.app",
+        "sha256_cert_fingerprints": ["4F:AF:75:32:C5:4B:48:CB:91:20:0D:A3:3B:C9:6D:84:F7:75:C5:E9:E8:82:8F:48:D9:6C:CA:1C:BB:04:7D:A0"]
+      }
+    }]
