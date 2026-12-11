@@ -1,5 +1,5 @@
 {
- "updated": "10 Dec 2026",
+ "updated": "11 Dec 2026",
  "items": [
   {
    "d": "9 Dec 2026",
@@ -17,6 +17,14 @@
    "kn": "ಸಂಚಾರ ಸುಗಮಗೊಳಿಸಲು ಮತ್ತು ಪಾದಚಾರಿ ಮಾರ್ಗ ತೆರವುಗೊಳಿಸಲು ಬೆಂಗಳೂರಿನ ಸುಮಾರು 1,400 ಕಿ.ಮೀ. ರಸ್ತೆಗಳಲ್ಲಿ ಒತ್ತುವರಿ ತೆರವು ಮಾಡಲಾಗಿದೆ ಎಂದು ಸಚಿವ ಕೃಷ್ಣ ಬೈರೇಗೌಡ ವಿಧಾನಸಭೆಗೆ ತಿಳಿಸಿದರು.",
    "src": "PTI via Oneindia",
    "url": "https://www.oneindia.com/bengaluru/bengaluru-civic-drive-1-400-km-of-roads-cleared-of-encroachments-2-5-lakh-tonnes-of-debris-removed-8283959.html",
+   "areas": []
+  },
+  {
+   "d": "8 Dec 2026",
+   "en": "Over 50 Bengaluru auto drivers were lured by fake ride bookings to one spot outside a bike-taxi association's office early on Tuesday.",
+   "kn": "ಮಂಗಳವಾರ ಮುಂಜಾನೆ ನಕಲಿ ರೈಡ್ ಬುಕ್ಕಿಂಗ್‌ಗಳ ಮೂಲಕ 50ಕ್ಕೂ ಹೆಚ್ಚು ಆಟೋ ಚಾಲಕರನ್ನು ಬೈಕ್ ಟ್ಯಾಕ್ಸಿ ಸಂಘದ ಕಚೇರಿ ಎದುರು ಒಂದೇ ಸ್ಥಳಕ್ಕೆ ಕರೆಸಲಾಯಿತು.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/one-location-50-bookings-no-passengers-bengaluru-autos-fall-for-alleged-hoax-outside-bike-taxi-associations-office-4249620",
    "areas": []
   },
   {
@@ -101,22 +109,17 @@
     "Majestic",
     "Mysuru Road"
    ]
-  },
-  {
-   "d": "22 Nov 2026",
-   "en": "Blue Line trial runs on about 6 km through KR Puram continue; Silk Board–KR Puram is targeted to open by mid-2027.",
-   "kn": "ಕೆ.ಆರ್. ಪುರಂ ಮೂಲಕ ಸುಮಾರು 6 ಕಿ.ಮೀ. ನೀಲಿ ಮಾರ್ಗದ ಪ್ರಾಯೋಗಿಕ ಸಂಚಾರ ಮುಂದುವರಿದಿದೆ; ಸಿಲ್ಕ್ ಬೋರ್ಡ್–ಕೆ.ಆರ್. ಪುರಂ ವಿಭಾಗ 2027ರ ಮಧ್ಯದೊಳಗೆ ತೆರೆಯುವ ಗುರಿ.",
-   "src": "Asianet Newsable",
-   "url": "https://newsable.asianetnews.com/karnataka-news/watch-bengaluru-metro-update-blue-line-trial-runs-begin-airport-line-targeted-march-2028-articleshow-8ma4oyw",
-   "areas": [
-    "KR Puram",
-    "Mahadevapura",
-    "Silk Board",
-    "Marathahalli"
-   ]
   }
  ],
  "top": [
+  {
+   "cat": "india",
+   "d": "10 Dec 2026",
+   "en": "The Union Cabinet approved ₹30,000 crore for Northeast development schemes for 2026–31, merging three programmes into PM-DevINE 2.0.",
+   "kn": "ಈಶಾನ್ಯ ಅಭಿವೃದ್ಧಿ ಯೋಜನೆಗಳಿಗೆ 2026–31ರ ಅವಧಿಗೆ ₹30,000 ಕೋಟಿಗೆ ಕೇಂದ್ರ ಸಂಪುಟ ಅನುಮೋದನೆ ನೀಡಿದ್ದು, ಮೂರು ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಪಿಎಂ-ಡಿವೈನ್ 2.0 ಆಗಿ ವಿಲೀನಗೊಳಿಸಿದೆ.",
+   "src": "ANI",
+   "url": "https://www.aninews.in/news/national/general-news/8220growth-journey-of-our-ashtalakshmi-gets-big-impetus8221-pm-modi-after-cabinet-approves-837730000-cr-continuation-of-mdoner-schemes-for-northeast-india20261210004336/"
+  },
   {
    "cat": "india",
    "d": "10 Dec 2026",
@@ -126,20 +129,12 @@
    "url": "https://www.cnbc.com/2026/12/10/nipah-virus-india-death-quarantine.html"
   },
   {
-   "cat": "india",
-   "d": "9 Dec 2026",
-   "en": "Chhattisgarh and Rajasthan assemblies took up ratification of the 132nd Amendment on women's quota and delimitation; 14 states must ratify.",
-   "kn": "ಮಹಿಳಾ ಮೀಸಲಾತಿ ಮತ್ತು ಕ್ಷೇತ್ರ ಪುನರ್ವಿಂಗಡಣೆ ಕುರಿತ 132ನೇ ತಿದ್ದುಪಡಿ ಅನುಮೋದನೆಯನ್ನು ಛತ್ತೀಸಗಢ ಮತ್ತು ರಾಜಸ್ಥಾನ ವಿಧಾನಸಭೆಗಳು ಕೈಗೆತ್ತಿಕೊಂಡವು; 14 ರಾಜ್ಯಗಳ ಅನುಮೋದನೆ ಅಗತ್ಯ.",
-   "src": "Nation Press",
-   "url": "https://www.nationpress.com/national/chhattisgarh-rajasthan-take-up-132nd-amendment"
-  },
-  {
    "cat": "world",
    "d": "10 Dec 2026",
-   "en": "Israel's Knesset scheduled a confidence vote on Thursday on a new government led by Gadi Eisenkot, which would end Netanyahu's term.",
-   "kn": "ಗಾದಿ ಐಸೆನ್‌ಕೋಟ್ ನೇತೃತ್ವದ ಹೊಸ ಸರ್ಕಾರದ ಮೇಲೆ ಇಸ್ರೇಲ್ ಕ್ನೆಸೆಟ್ ಗುರುವಾರ ವಿಶ್ವಾಸಮತ ನಿಗದಿಪಡಿಸಿದೆ; ಗೆದ್ದರೆ ನೆತನ್ಯಾಹು ಅವಧಿ ಕೊನೆಗೊಳ್ಳಲಿದೆ.",
-   "src": "Times of Israel",
-   "url": "https://www.timesofisrael.com/pivotal-knesset-vote-on-eisenkot-government-set-for-2-p-m-thursday-with-much-up-in-the-air/"
+   "en": "Gadi Eisenkot became Israel's prime minister after the Knesset approved his government 58–50, ending Benjamin Netanyahu's tenure.",
+   "kn": "ಕ್ನೆಸೆಟ್ ಅವರ ಸರ್ಕಾರವನ್ನು 58–50 ಮತಗಳಿಂದ ಅನುಮೋದಿಸಿದ ನಂತರ ಗಾದಿ ಐಸೆನ್‌ಕೋಟ್ ಇಸ್ರೇಲ್ ಪ್ರಧಾನಿಯಾದರು; ಬೆಂಜಮಿನ್ ನೆತನ್ಯಾಹು ಅವಧಿ ಅಂತ್ಯಗೊಂಡಿತು.",
+   "src": "PBS NewsHour (AP)",
+   "url": "https://www.pbs.org/newshour/world/eisenkot-sworn-in-as-israels-next-prime-minister-after-winning-vote-in-parliament"
   },
   {
    "cat": "world",
@@ -167,11 +162,11 @@
   },
   {
    "cat": "bengaluru",
-   "d": "10 Dec 2026",
-   "en": "A 70-year-old pedestrian died after a Foxconn company bus allegedly hit him near Devanahalli on Wednesday night; a crowd set the bus on fire.",
-   "kn": "ದೇವನಹಳ್ಳಿ ಬಳಿ ಬುಧವಾರ ರಾತ್ರಿ ಫಾಕ್ಸ್‌ಕಾನ್ ಕಂಪನಿ ಬಸ್ ಡಿಕ್ಕಿ ಹೊಡೆದು 70 ವರ್ಷದ ಪಾದಚಾರಿ ಮೃತಪಟ್ಟಿದ್ದು, ಜನರ ಗುಂಪು ಬಸ್‌ಗೆ ಬೆಂಕಿ ಹಚ್ಚಿತು.",
+   "d": "Dec 2026",
+   "en": "The Supreme Court indicated it may extend the deadline for Bengaluru's five city corporation polls to January 31 and asked the EC to share revised rolls.",
+   "kn": "ಬೆಂಗಳೂರಿನ ಐದು ನಗರ ಪಾಲಿಕೆ ಚುನಾವಣೆಯ ಗಡುವನ್ನು ಜನವರಿ 31ರವರೆಗೆ ವಿಸ್ತರಿಸಬಹುದು ಎಂದು ಸುಪ್ರೀಂ ಕೋರ್ಟ್ ಸೂಚಿಸಿದ್ದು, ಪರಿಷ್ಕೃತ ಮತದಾರರ ಪಟ್ಟಿ ನೀಡಲು ಚುನಾವಣಾ ಆಯೋಗಕ್ಕೆ ಹೇಳಿದೆ.",
    "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/pedestrian-killed-in-foxconn-bus-accident-in-devanahalli-mob-sets-vehicle-ablaze-4248941"
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/we-can-grant-time-up-to-january-31-supreme-court-may-extend-deadline-for-bengaluru-civic-polls-4249083"
   },
   {
    "cat": "bollywood",
@@ -478,6 +473,13 @@
   "blr": [
    {
     "d": "10 Dec 2026",
+    "en": "IIM Bangalore launched a Centre for Health Economics and Policy to support research and evidence-based decisions in India's healthcare sector.",
+    "kn": "ಭಾರತದ ಆರೋಗ್ಯ ಕ್ಷೇತ್ರದಲ್ಲಿ ಸಂಶೋಧನೆ ಮತ್ತು ಸಾಕ್ಷ್ಯಾಧಾರಿತ ನಿರ್ಧಾರಗಳಿಗೆ ನೆರವಾಗಲು ಐಐಎಂ ಬೆಂಗಳೂರು ಆರೋಗ್ಯ ಅರ್ಥಶಾಸ್ತ್ರ ಮತ್ತು ನೀತಿ ಕೇಂದ್ರ ಆರಂಭಿಸಿದೆ.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/iim-b-launches-health-economics-centre-to-drive-evidence-based-policy-4249776"
+   },
+   {
+    "d": "10 Dec 2026",
     "en": "Karnataka stepped up Nipah surveillance in all districts; Health Minister UT Khader urged people not to panic but stay alert.",
     "kn": "ಕರ್ನಾಟಕ ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳಲ್ಲಿ ನಿಪಾ ಕಣ್ಗಾವಲು ಹೆಚ್ಚಿಸಿದೆ; ಆತಂಕಪಡದೆ ಎಚ್ಚರದಿಂದಿರಿ ಎಂದು ಆರೋಗ್ಯ ಸಚಿವ ಯು.ಟಿ. ಖಾದರ್ ಮನವಿ ಮಾಡಿದರು.",
     "src": "Oneindia",
@@ -498,14 +500,21 @@
     "url": "https://newsable.asianetnews.com/india/congress-and-bjp-clash-in-belagavi-over-anti-conversion-law-repeal-articleshow-bnfzf7a"
    },
    {
-    "d": "9 Dec 2026",
-    "en": "Encroachments were cleared along about 1,400 km of Bengaluru roads and 2.5 lakh tonnes of debris removed, the minister told the Assembly.",
-    "kn": "ಬೆಂಗಳೂರಿನ ಸುಮಾರು 1,400 ಕಿ.ಮೀ. ರಸ್ತೆಗಳಲ್ಲಿ ಒತ್ತುವರಿ ತೆರವು ಹಾಗೂ 2.5 ಲಕ್ಷ ಟನ್ ಕಟ್ಟಡ ತ್ಯಾಜ್ಯ ತೆರವು ಮಾಡಲಾಗಿದೆ ಎಂದು ಸಚಿವರು ವಿಧಾನಸಭೆಗೆ ತಿಳಿಸಿದರು.",
-    "src": "PTI via Oneindia",
-    "url": "https://www.oneindia.com/bengaluru/bengaluru-civic-drive-1-400-km-of-roads-cleared-of-encroachments-2-5-lakh-tonnes-of-debris-removed-8283959.html"
+    "d": "Dec 2026",
+    "en": "The Supreme Court indicated it may extend the deadline for Bengaluru's five city corporation polls to January 31 and asked the EC to share revised rolls.",
+    "kn": "ಬೆಂಗಳೂರಿನ ಐದು ನಗರ ಪಾಲಿಕೆ ಚುನಾವಣೆಯ ಗಡುವನ್ನು ಜನವರಿ 31ರವರೆಗೆ ವಿಸ್ತರಿಸಬಹುದು ಎಂದು ಸುಪ್ರೀಂ ಕೋರ್ಟ್ ಸೂಚಿಸಿದ್ದು, ಪರಿಷ್ಕೃತ ಮತದಾರರ ಪಟ್ಟಿ ನೀಡಲು ಚುನಾವಣಾ ಆಯೋಗಕ್ಕೆ ಹೇಳಿದೆ.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/we-can-grant-time-up-to-january-31-supreme-court-may-extend-deadline-for-bengaluru-civic-polls-4249083"
    }
   ],
   "india": [
+   {
+    "d": "10 Dec 2026",
+    "en": "The Union Cabinet approved ₹30,000 crore for Northeast development schemes for 2026–31, merging three programmes into PM-DevINE 2.0.",
+    "kn": "ಈಶಾನ್ಯ ಅಭಿವೃದ್ಧಿ ಯೋಜನೆಗಳಿಗೆ 2026–31ರ ಅವಧಿಗೆ ₹30,000 ಕೋಟಿಗೆ ಕೇಂದ್ರ ಸಂಪುಟ ಅನುಮೋದನೆ ನೀಡಿದ್ದು, ಮೂರು ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಪಿಎಂ-ಡಿವೈನ್ 2.0 ಆಗಿ ವಿಲೀನಗೊಳಿಸಿದೆ.",
+    "src": "ANI",
+    "url": "https://www.aninews.in/news/national/general-news/8220growth-journey-of-our-ashtalakshmi-gets-big-impetus8221-pm-modi-after-cabinet-approves-837730000-cr-continuation-of-mdoner-schemes-for-northeast-india20261210004336/"
+   },
    {
     "d": "10 Dec 2026",
     "en": "A Nipah outbreak in Telangana's Jagtial and Karimnagar districts has killed five people; nearly 700 contacts are in quarantine or isolation.",
@@ -538,10 +547,17 @@
   "world": [
    {
     "d": "10 Dec 2026",
-    "en": "Israel's Knesset scheduled a confidence vote on Thursday on a new government led by Gadi Eisenkot, which would end Netanyahu's term.",
-    "kn": "ಗಾದಿ ಐಸೆನ್‌ಕೋಟ್ ನೇತೃತ್ವದ ಹೊಸ ಸರ್ಕಾರದ ಮೇಲೆ ಇಸ್ರೇಲ್ ಕ್ನೆಸೆಟ್ ಗುರುವಾರ ವಿಶ್ವಾಸಮತ ನಿಗದಿಪಡಿಸಿದೆ; ಗೆದ್ದರೆ ನೆತನ್ಯಾಹು ಅವಧಿ ಕೊನೆಗೊಳ್ಳಲಿದೆ.",
-    "src": "Times of Israel",
-    "url": "https://www.timesofisrael.com/pivotal-knesset-vote-on-eisenkot-government-set-for-2-p-m-thursday-with-much-up-in-the-air/"
+    "en": "Gadi Eisenkot became Israel's prime minister after the Knesset approved his government 58–50, ending Benjamin Netanyahu's tenure.",
+    "kn": "ಕ್ನೆಸೆಟ್ ಅವರ ಸರ್ಕಾರವನ್ನು 58–50 ಮತಗಳಿಂದ ಅನುಮೋದಿಸಿದ ನಂತರ ಗಾದಿ ಐಸೆನ್‌ಕೋಟ್ ಇಸ್ರೇಲ್ ಪ್ರಧಾನಿಯಾದರು; ಬೆಂಜಮಿನ್ ನೆತನ್ಯಾಹು ಅವಧಿ ಅಂತ್ಯಗೊಂಡಿತು.",
+    "src": "PBS NewsHour (AP)",
+    "url": "https://www.pbs.org/newshour/world/eisenkot-sworn-in-as-israels-next-prime-minister-after-winning-vote-in-parliament"
+   },
+   {
+    "d": "10 Dec 2026",
+    "en": "After the House passed a stopgap bill 344–74 funding most agencies to March 19, the Senate moved to take it up before the shutdown deadline.",
+    "kn": "ಹೆಚ್ಚಿನ ಇಲಾಖೆಗಳಿಗೆ ಮಾರ್ಚ್ 19ರವರೆಗೆ ಅನುದಾನ ನೀಡುವ ತಾತ್ಕಾಲಿಕ ಮಸೂದೆಯನ್ನು ಹೌಸ್ 344–74 ಮತಗಳಿಂದ ಅಂಗೀಕರಿಸಿದ ನಂತರ, ಸ್ಥಗಿತ ಗಡುವಿಗೂ ಮುನ್ನ ಸೆನೆಟ್ ಅದನ್ನು ಕೈಗೆತ್ತಿಕೊಳ್ಳಲು ಮುಂದಾಗಿದೆ.",
+    "src": "Washington Post",
+    "url": "https://www.washingtonpost.com/business/2026/12/10/senate-moves-avoid-government-shutdown/"
    },
    {
     "d": "9 Dec 2026",
@@ -549,13 +565,6 @@
     "kn": "ಅಮೆರಿಕದ ಫೆಡರಲ್ ರಿಸರ್ವ್ ಸರ್ವಾನುಮತದಿಂದ ಬಡ್ಡಿ ದರವನ್ನು ಕಾಲು ಶೇಕಡಾ ಏರಿಸಿ 4.00–4.25%ಕ್ಕೆ ನಿಗದಿಪಡಿಸಿತು; ಈ ಹಂತದಲ್ಲಿ ಇದು ಎರಡನೇ ಏರಿಕೆ.",
     "src": "CNBC",
     "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
-   },
-   {
-    "d": "9 Dec 2026",
-    "en": "A US Senate funding package failed a procedural vote as a shutdown deadline neared; the House passed a stopgap bill 344–74.",
-    "kn": "ಸರ್ಕಾರದ ಸ್ಥಗಿತದ ಗಡುವು ಸಮೀಪಿಸುತ್ತಿರುವಾಗ ಅಮೆರಿಕ ಸೆನೆಟ್‌ನ ಅನುದಾನ ಮಸೂದೆ ಕಾರ್ಯವಿಧಾನದ ಮತದಲ್ಲಿ ವಿಫಲವಾಯಿತು; ಹೌಸ್ 344–74 ಮತಗಳಿಂದ ತಾತ್ಕಾಲಿಕ ಮಸೂದೆ ಅಂಗೀಕರಿಸಿತು.",
-    "src": "US News (Reuters)",
-    "url": "https://www.usnews.com/news/politics/articles/2026-12-09/us-senate-fails-to-advance-its-own-government-funding-bill-to-avert-a-shutdown"
    },
    {
     "d": "9 Dec 2026",
@@ -590,6 +599,14 @@
     "sub": "bollywood"
    },
    {
+    "d": "9 Dec 2026",
+    "en": "Naga Chaitanya's 'Vrushakarma' grossed about ₹52 crore worldwide in five days, becoming his seventh highest-grossing film.",
+    "kn": "ನಾಗಚೈತನ್ಯ ಅವರ 'ವೃಷಕರ್ಮ' ಐದು ದಿನಗಳಲ್ಲಿ ವಿಶ್ವದಾದ್ಯಂತ ಸುಮಾರು ₹52 ಕೋಟಿ ಗಳಿಸಿ, ಅವರ ಏಳನೇ ಅತಿ ಹೆಚ್ಚು ಗಳಿಕೆಯ ಚಿತ್ರವಾಯಿತು.",
+    "src": "Koimoi",
+    "url": "https://www.koimoi.com/box-office/vrushakarma-worldwide-box-office-day-5-becomes-naga-chaitanyas-7th-highest-grossing-film/",
+    "sub": "tollywood"
+   },
+   {
     "d": "8 Dec 2026",
     "en": "Comic creator Frank Miller, whose work inspired the films 'Sin City' and '300', has died in New York at 69.",
     "kn": "'ಸಿನ್ ಸಿಟಿ' ಮತ್ತು '300' ಚಿತ್ರಗಳಿಗೆ ಪ್ರೇರಣೆಯಾದ ಕಾಮಿಕ್ ಸೃಷ್ಟಿಕರ್ತ ಫ್ರಾಂಕ್ ಮಿಲ್ಲರ್ 69ನೇ ವಯಸ್ಸಿನಲ್ಲಿ ನ್ಯೂಯಾರ್ಕ್‌ನಲ್ಲಿ ನಿಧನರಾದರು.",
@@ -598,12 +615,12 @@
     "sub": "hollywood"
    },
    {
-    "d": "9 Dec 2026",
-    "en": "Naga Chaitanya's 'Vrushakarma' grossed about ₹52 crore worldwide in five days, becoming his seventh highest-grossing film.",
-    "kn": "ನಾಗಚೈತನ್ಯ ಅವರ 'ವೃಷಕರ್ಮ' ಐದು ದಿನಗಳಲ್ಲಿ ವಿಶ್ವದಾದ್ಯಂತ ಸುಮಾರು ₹52 ಕೋಟಿ ಗಳಿಸಿ, ಅವರ ಏಳನೇ ಅತಿ ಹೆಚ್ಚು ಗಳಿಕೆಯ ಚಿತ್ರವಾಯಿತು.",
-    "src": "Koimoi",
-    "url": "https://www.koimoi.com/box-office/vrushakarma-worldwide-box-office-day-5-becomes-naga-chaitanyas-7th-highest-grossing-film/",
-    "sub": "tollywood"
+    "sub": "sandalwood",
+    "d": "8 Dec 2026",
+    "en": "Kantara star Rishab Shetty will inaugurate Cine Talkies 2026, a three-day event on Indian cinema in Mumbai from December 11 to 13.",
+    "kn": "ಡಿಸೆಂಬರ್ 11ರಿಂದ 13ರವರೆಗೆ ಮುಂಬೈನಲ್ಲಿ ನಡೆಯುವ ಭಾರತೀಯ ಸಿನಿಮಾ ಕುರಿತ ಮೂರು ದಿನಗಳ 'ಸಿನಿ ಟಾಕೀಸ್ 2026' ಅನ್ನು ಕಾಂತಾರ ನಟ ರಿಷಬ್ ಶೆಟ್ಟಿ ಉದ್ಘಾಟಿಸಲಿದ್ದಾರೆ.",
+    "src": "IANS",
+    "url": "https://ianslive.in/rishab-shetty-to-inaugurate-cine-talkies-2026--20261208173142"
    },
    {
     "d": "7 Dec 2026",
@@ -618,10 +635,10 @@
    {
     "sub": "india",
     "d": "10 Dec 2026",
-    "en": "In the women's Test in Gqeberha, Smriti Mandhana made 95 and Harmanpreet Kaur's unbeaten 51 took India to 219/5 at tea on day two.",
-    "kn": "ಗೆಬೆರಾದಲ್ಲಿ ನಡೆಯುತ್ತಿರುವ ಮಹಿಳಾ ಟೆಸ್ಟ್‌ನ ಎರಡನೇ ದಿನ ಸ್ಮೃತಿ ಮಂಧಾನ 95 ರನ್ ಗಳಿಸಿದರು; ಹರ್ಮನ್‌ಪ್ರೀತ್ ಕೌರ್ ಅಜೇಯ 51 ರನ್‌ಗಳೊಂದಿಗೆ ಚಹಾ ವಿರಾಮಕ್ಕೆ ಭಾರತವನ್ನು 219/5ಕ್ಕೆ ತಲುಪಿಸಿದರು.",
-    "src": "IANS",
-    "url": "https://ianslive.in/one-off-test-wyngaards-triple-strike-keeps-sa-in-hunt-harmanpreet-steers-india-to-2195-at-tea--20261210184512"
+    "en": "Harmanpreet Kaur's unbeaten 122 took India to 388/6 at stumps on day two in Gqeberha, a 112-run lead over South Africa.",
+    "kn": "ಗೆಬೆರಾದಲ್ಲಿ ಎರಡನೇ ದಿನದಾಟದ ಅಂತ್ಯಕ್ಕೆ ಹರ್ಮನ್‌ಪ್ರೀತ್ ಕೌರ್ ಅಜೇಯ 122 ರನ್‌ಗಳ ನೆರವಿನಿಂದ ಭಾರತ 388/6 ತಲುಪಿ ದಕ್ಷಿಣ ಆಫ್ರಿಕಾ ವಿರುದ್ಧ 112 ರನ್ ಮುನ್ನಡೆ ಪಡೆಯಿತು.",
+    "src": "ESPNcricinfo",
+    "url": "https://www.cricinfo.com/series/india-women-in-south-africa-2026-27-1543874/south-africa-women-vs-india-women-only-test-1543896/match-report-2"
    },
    {
     "d": "9 Dec 2026",
