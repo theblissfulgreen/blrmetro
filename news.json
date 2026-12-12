@@ -1,5 +1,5 @@
 {
- "updated": "11 Dec 2026",
+ "updated": "12 Dec 2026",
  "items": [
   {
    "d": "Dec 2026",
@@ -23,6 +23,14 @@
   },
   {
    "d": "9 Dec 2026",
+   "en": "The Supreme Court held a BMTC bus driver fully to blame for a 2021 crash that killed a scooter rider, restoring full compensation.",
+   "kn": "2021ರಲ್ಲಿ ಸ್ಕೂಟರ್ ಸವಾರೆಯ ಸಾವಿಗೆ ಕಾರಣವಾದ ಅಪಘಾತಕ್ಕೆ ಬಿಎಂಟಿಸಿ ಬಸ್ ಚಾಲಕನೇ ಸಂಪೂರ್ಣ ಹೊಣೆ ಎಂದು ಸುಪ್ರೀಂ ಕೋರ್ಟ್ ಹೇಳಿ, ಪೂರ್ಣ ಪರಿಹಾರವನ್ನು ಮರುಸ್ಥಾಪಿಸಿದೆ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bmtc-driver-solely-responsible-for-womans-death-in-bengaluru-accident-rules-sc-4249077",
+   "areas": []
+  },
+  {
+   "d": "9 Dec 2026",
    "en": "Minister Krishna Byre Gowda told the Assembly encroachments were cleared along about 1,400 km of Bengaluru roads to ease traffic and free footpaths.",
    "kn": "ಸಂಚಾರ ಸುಗಮಗೊಳಿಸಲು ಮತ್ತು ಪಾದಚಾರಿ ಮಾರ್ಗ ತೆರವುಗೊಳಿಸಲು ಬೆಂಗಳೂರಿನ ಸುಮಾರು 1,400 ಕಿ.ಮೀ. ರಸ್ತೆಗಳಲ್ಲಿ ಒತ್ತುವರಿ ತೆರವು ಮಾಡಲಾಗಿದೆ ಎಂದು ಸಚಿವ ಕೃಷ್ಣ ಬೈರೇಗೌಡ ವಿಧಾನಸಭೆಗೆ ತಿಳಿಸಿದರು.",
    "src": "PTI via Oneindia",
@@ -36,18 +44,6 @@
    "src": "Deccan Herald",
    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/one-location-50-bookings-no-passengers-bengaluru-autos-fall-for-alleged-hoax-outside-bike-taxi-associations-office-4249620",
    "areas": []
-  },
-  {
-   "d": "6 Dec 2026",
-   "en": "Bengaluru Jatre crowds jammed CBD roads on Saturday evening, worst near Richmond Circle; police urged visitors to use Namma Metro.",
-   "kn": "ಶನಿವಾರ ಸಂಜೆ ಬೆಂಗಳೂರು ಜಾತ್ರೆಯ ಜನದಟ್ಟಣೆಯಿಂದ ಕೇಂದ್ರ ವಾಣಿಜ್ಯ ಪ್ರದೇಶದ ರಸ್ತೆಗಳಲ್ಲಿ, ವಿಶೇಷವಾಗಿ ರಿಚ್ಮಂಡ್ ವೃತ್ತದ ಬಳಿ, ಸಂಚಾರ ದಟ್ಟಣೆ; ನಮ್ಮ ಮೆಟ್ರೋ ಬಳಸಲು ಪೊಲೀಸರ ಮನವಿ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-jatre-rush-brings-cbd-traffic-to-a-crawl-4243773",
-   "areas": [
-    "MG Road",
-    "Shivajinagar",
-    "Hennur"
-   ]
   },
   {
    "d": "5 Dec 2026",
@@ -110,38 +106,252 @@
    ]
   }
  ],
+ "sec": {
+  "blr": [
+   {
+    "d": "11 Dec 2026",
+    "en": "IMD expects Bengaluru's chilly mornings to continue, with minimum temperatures of 14–15°C and early-morning fog or mist in some areas.",
+    "kn": "ಬೆಂಗಳೂರಿನಲ್ಲಿ ಚಳಿಯ ಮುಂಜಾನೆ ಮುಂದುವರಿಯಲಿದ್ದು, ಕನಿಷ್ಠ ತಾಪಮಾನ 14–15°C ಇರಲಿದೆ; ಕೆಲವೆಡೆ ಮುಂಜಾನೆ ಮಂಜು ಕವಿಯುವ ಸಾಧ್ಯತೆ ಇದೆ ಎಂದು ಐಎಂಡಿ ಹೇಳಿದೆ.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-will-continue-to-experience-chilly-mornings-imd-4251031"
+   },
+   {
+    "d": "11 Dec 2026",
+    "en": "Dense fog disrupted flights at Bengaluru airport for a second straight day, delaying at least 50 departures; IndiGo and Akasa issued advisories.",
+    "kn": "ದಟ್ಟ ಮಂಜಿನಿಂದ ಸತತ ಎರಡನೇ ದಿನ ಬೆಂಗಳೂರು ವಿಮಾನ ನಿಲ್ದಾಣದಲ್ಲಿ ವಿಮಾನ ಸಂಚಾರಕ್ಕೆ ಅಡಚಣೆ; ಕನಿಷ್ಠ 50 ನಿರ್ಗಮನಗಳು ತಡವಾದವು, ಇಂಡಿಗೊ ಮತ್ತು ಆಕಾಸ ಸಲಹೆ ನೀಡಿವೆ.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/fog-disrupts-flights-at-bengaluru-airport-for-second-consecutive-daydelay-recorded-in-atleast-50-departures-4250274"
+   },
+   {
+    "d": "11 Dec 2026",
+    "en": "A Bengaluru court refused anticipatory bail to Aurad BJP MLA Prabhu Chavan, named an accused in RTI activist Deepak Patil's murder case.",
+    "kn": "ಆರ್‌ಟಿಐ ಕಾರ್ಯಕರ್ತ ದೀಪಕ್ ಪಾಟೀಲ್ ಕೊಲೆ ಪ್ರಕರಣದಲ್ಲಿ ಆರೋಪಿಯಾಗಿರುವ ಔರಾದ್ ಬಿಜೆಪಿ ಶಾಸಕ ಪ್ರಭು ಚವ್ಹಾಣ್ ಅವರಿಗೆ ಬೆಂಗಳೂರು ನ್ಯಾಯಾಲಯ ನಿರೀಕ್ಷಣಾ ಜಾಮೀನು ನಿರಾಕರಿಸಿದೆ.",
+    "src": "Asianet Newsable (ANI)",
+    "url": "https://newsable.asianetnews.com/india/bengaluru-court-denies-anticipatory-bail-to-bjp-mla-prabhu-chavan-articleshow-qvamhtr"
+   },
+   {
+    "d": "10 Dec 2026",
+    "en": "The Karnataka Assembly passed a bill repealing the 2022 anti-conversion law; BJP and JD(S) members opposed it and held an overnight protest.",
+    "kn": "2022ರ ಮತಾಂತರ ನಿಷೇಧ ಕಾಯ್ದೆ ರದ್ದತಿ ಮಸೂದೆಯನ್ನು ಕರ್ನಾಟಕ ವಿಧಾನಸಭೆ ಅಂಗೀಕರಿಸಿದೆ; ಬಿಜೆಪಿ ಮತ್ತು ಜೆಡಿಎಸ್ ಸದಸ್ಯರು ವಿರೋಧಿಸಿ ರಾತ್ರಿಯಿಡೀ ಧರಣಿ ನಡೆಸಿದರು.",
+    "src": "The South First",
+    "url": "https://thesouthfirst.com/karnataka/karnataka-assembly-passes-bills-to-repeal-anti-conversion-law-regulate-public-gatherings-bjp-mlas-protest/"
+   },
+   {
+    "d": "10 Dec 2026",
+    "en": "Karnataka stepped up Nipah surveillance in all districts; Health Minister UT Khader urged people not to panic but stay alert.",
+    "kn": "ಕರ್ನಾಟಕ ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳಲ್ಲಿ ನಿಪಾ ಕಣ್ಗಾವಲು ಹೆಚ್ಚಿಸಿದೆ; ಆತಂಕಪಡದೆ ಎಚ್ಚರದಿಂದಿರಿ ಎಂದು ಆರೋಗ್ಯ ಸಚಿವ ಯು.ಟಿ. ಖಾದರ್ ಮನವಿ ಮಾಡಿದರು.",
+    "src": "Oneindia",
+    "url": "https://www.oneindia.com/bengaluru/karnataka-issues-public-health-advisory-on-nipah-urges-people-not-to-panic-8284607.html"
+   }
+  ],
+  "india": [
+   {
+    "d": "11 Dec 2026",
+    "en": "Sensex rose 765.42 points to 84,605.19 and Nifty gained 202.35 points to 25,921.80 on Friday, led by auto and bank stocks.",
+    "kn": "ಶುಕ್ರವಾರ ಸೆನ್ಸೆಕ್ಸ್ 765.42 ಅಂಕ ಏರಿ 84,605.19ಕ್ಕೆ, ನಿಫ್ಟಿ 202.35 ಅಂಕ ಏರಿ 25,921.80ಕ್ಕೆ ಮುಕ್ತಾಯ; ಆಟೋ ಮತ್ತು ಬ್ಯಾಂಕ್ ಷೇರುಗಳು ಮುನ್ನಡೆ.",
+    "src": "Business Standard",
+    "url": "https://www.business-standard.com/amp/markets/news/stock-market-live-december-11-nse-bse-sensex-today-nifty50-gift-nifty-rupee-today-126121100095_1.html"
+   },
+   {
+    "d": "11 Dec 2026",
+    "en": "India and the Czech Republic raised ties to a strategic partnership during PM Modi's Prague visit, aiming to triple bilateral trade in five years.",
+    "kn": "ಪ್ರಧಾನಿ ಮೋದಿ ಅವರ ಪ್ರಾಗ್ ಭೇಟಿ ವೇಳೆ ಭಾರತ–ಚೆಕ್ ಗಣರಾಜ್ಯ ಸಂಬಂಧ ಕಾರ್ಯತಂತ್ರ ಪಾಲುದಾರಿಕೆಗೆ ಏರಿದ್ದು, ಐದು ವರ್ಷಗಳಲ್ಲಿ ವ್ಯಾಪಾರವನ್ನು ಮೂರು ಪಟ್ಟು ಹೆಚ್ಚಿಸುವ ಗುರಿ.",
+    "src": "IANS",
+    "url": "https://ianslive.in/prague-visit-timeline-pm-modi-meets-czech-republic-counterpart-babis-releases-joint-statement-and-inks-mous--20261211051404"
+   },
+   {
+    "d": "10 Dec 2026",
+    "en": "The West Bengal Assembly passed a resolution to rename the state 'Paschim Banga' in all languages; the change needs the Centre's approval.",
+    "kn": "ರಾಜ್ಯದ ಹೆಸರನ್ನು ಎಲ್ಲಾ ಭಾಷೆಗಳಲ್ಲಿ 'ಪಶ್ಚಿಮ ಬಂಗ' ಎಂದು ಬದಲಿಸುವ ನಿರ್ಣಯವನ್ನು ಪಶ್ಚಿಮ ಬಂಗಾಳ ವಿಧಾನಸಭೆ ಅಂಗೀಕರಿಸಿದೆ; ಇದಕ್ಕೆ ಕೇಂದ್ರದ ಅನುಮೋದನೆ ಬೇಕು.",
+    "src": "India TV",
+    "url": "https://www.indiatvnews.com/west-bengal/news-bengal-assembly-passes-resolution-to-rename-state-as-paschim-banga-cm-suvendu-thanks-supporting-parties-2026-12-10-1061520"
+   },
+   {
+    "d": "10 Dec 2026",
+    "en": "The Odisha Assembly ratified the 132nd Constitution Amendment Bill on delimitation and women's reservation by voice vote; BJD and Congress MLAs were absent.",
+    "kn": "ಕ್ಷೇತ್ರ ಪುನರ್ವಿಂಗಡಣೆ ಮತ್ತು ಮಹಿಳಾ ಮೀಸಲಾತಿ ಕುರಿತ 132ನೇ ಸಂವಿಧಾನ ತಿದ್ದುಪಡಿ ಮಸೂದೆಯನ್ನು ಒಡಿಶಾ ವಿಧಾನಸಭೆ ಧ್ವನಿಮತದಿಂದ ಅನುಮೋದಿಸಿತು; ಬಿಜೆಡಿ, ಕಾಂಗ್ರೆಸ್ ಶಾಸಕರು ಗೈರಾಗಿದ್ದರು.",
+    "src": "ThePrint (PTI)",
+    "url": "https://theprint.in/india/odisha-assembly-passes-resolution-to-ratify-bill-linked-to-delimitation-womens-quota/3123243"
+   },
+   {
+    "d": "10 Dec 2026",
+    "en": "The Union Cabinet approved ₹30,000 crore for Northeast development schemes for 2026–31, merging three programmes into PM-DevINE 2.0.",
+    "kn": "ಈಶಾನ್ಯ ಅಭಿವೃದ್ಧಿ ಯೋಜನೆಗಳಿಗೆ 2026–31ರ ಅವಧಿಗೆ ₹30,000 ಕೋಟಿಗೆ ಕೇಂದ್ರ ಸಂಪುಟ ಅನುಮೋದನೆ ನೀಡಿದ್ದು, ಮೂರು ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಪಿಎಂ-ಡಿವೈನ್ 2.0 ಆಗಿ ವಿಲೀನಗೊಳಿಸಿದೆ.",
+    "src": "ANI",
+    "url": "https://www.aninews.in/news/national/general-news/8220growth-journey-of-our-ashtalakshmi-gets-big-impetus8221-pm-modi-after-cabinet-approves-837730000-cr-continuation-of-mdoner-schemes-for-northeast-india20261210004336/"
+   }
+  ],
+  "world": [
+   {
+    "d": "11 Dec 2026",
+    "en": "The US Senate voted 85–14 to advance a House-passed stopgap bill funding the government to March 19 as a shutdown deadline neared.",
+    "kn": "ಸ್ಥಗಿತದ ಗಡುವು ಸಮೀಪಿಸುತ್ತಿದ್ದಂತೆ, ಮಾರ್ಚ್ 19ರವರೆಗೆ ಸರ್ಕಾರಕ್ಕೆ ಹಣ ಒದಗಿಸುವ ತಾತ್ಕಾಲಿಕ ಮಸೂದೆಯನ್ನು ಮುಂದುವರಿಸಲು ಅಮೆರಿಕ ಸೆನೆಟ್ 85–14 ಮತಗಳಿಂದ ಒಪ್ಪಿತು.",
+    "src": "NPR",
+    "url": "https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote"
+   },
+   {
+    "d": "11 Dec 2026",
+    "en": "A car bomb in central Kyiv killed Brigadier General Serhii Sirchenko and three others; Ukraine's SBU called it a Russian destabilisation effort.",
+    "kn": "ಕೀವ್ ಕೇಂದ್ರ ಭಾಗದಲ್ಲಿ ಕಾರ್ ಬಾಂಬ್ ಸ್ಫೋಟದಲ್ಲಿ ಬ್ರಿಗೇಡಿಯರ್ ಜನರಲ್ ಸೆರ್ಹಿ ಸಿರ್ಚೆಂಕೊ ಸೇರಿ ನಾಲ್ವರು ಮೃತಪಟ್ಟರು; ಇದು ರಷ್ಯಾದ ಅಸ್ಥಿರಗೊಳಿಸುವ ಯತ್ನ ಎಂದು ಉಕ್ರೇನ್‌ನ ಎಸ್‌ಬಿಯು ಹೇಳಿದೆ.",
+    "src": "Kyiv Independent",
+    "url": "https://kyivindependent.com/deadly-car-explosion-rocks-central-kyiv-kills-4/"
+   },
+   {
+    "d": "11 Dec 2026",
+    "en": "Japan announced a five-year defence plan worth 66.3 trillion yen from fiscal 2027, aiming for defence-related spending of 3% of GDP by 2031.",
+    "kn": "2027ರ ಆರ್ಥಿಕ ವರ್ಷದಿಂದ 66.3 ಟ್ರಿಲಿಯನ್ ಯೆನ್ ಮೊತ್ತದ ಐದು ವರ್ಷಗಳ ರಕ್ಷಣಾ ಯೋಜನೆಯನ್ನು ಜಪಾನ್ ಘೋಷಿಸಿದೆ; 2031ರ ವೇಳೆಗೆ ರಕ್ಷಣಾ ವೆಚ್ಚವನ್ನು ಜಿಡಿಪಿಯ ಶೇ 3ಕ್ಕೆ ಏರಿಸುವ ಗುರಿ.",
+    "src": "Reuters via Yahoo News",
+    "url": "https://www.yahoo.com/news/articles/japan-sets-410-billion-defence-125424632.html"
+   },
+   {
+    "d": "10 Dec 2026",
+    "en": "Gadi Eisenkot became Israel's prime minister after the Knesset approved his government 58–50, ending Benjamin Netanyahu's tenure.",
+    "kn": "ಕ್ನೆಸೆಟ್ ಅವರ ಸರ್ಕಾರವನ್ನು 58–50 ಮತಗಳಿಂದ ಅನುಮೋದಿಸಿದ ನಂತರ ಗಾದಿ ಐಸೆನ್‌ಕೋಟ್ ಇಸ್ರೇಲ್ ಪ್ರಧಾನಿಯಾದರು; ಬೆಂಜಮಿನ್ ನೆತನ್ಯಾಹು ಅವಧಿ ಅಂತ್ಯಗೊಂಡಿತು.",
+    "src": "PBS NewsHour (AP)",
+    "url": "https://www.pbs.org/newshour/world/eisenkot-sworn-in-as-israels-next-prime-minister-after-winning-vote-in-parliament"
+   }
+  ],
+  "page3": [
+   {
+    "sub": "bollywood",
+    "d": "11 Dec 2026",
+    "en": "Yami Gautam Dhar's fantasy family film 'Nayyi Navelli' began streaming on Prime Video worldwide from 11 December.",
+    "kn": "ಯಾಮಿ ಗೌತಮ್ ಧರ್ ಅಭಿನಯದ ಫ್ಯಾಂಟಸಿ ಕುಟುಂಬ ಚಿತ್ರ 'ನಯ್ಯಿ ನವೇಲಿ' ಡಿಸೆಂಬರ್ 11ರಿಂದ ಪ್ರೈಮ್ ವಿಡಿಯೋದಲ್ಲಿ ವಿಶ್ವದಾದ್ಯಂತ ಸ್ಟ್ರೀಮ್ ಆಗುತ್ತಿದೆ.",
+    "src": "Bollywood Hungama",
+    "url": "https://www.bollywoodhungama.com/news/features/yami-gautam-dhars-nayyi-navelli-starts-streaming-on-prime-video/"
+   },
+   {
+    "sub": "tollywood",
+    "d": "11 Dec 2026",
+    "en": "Priyadarshi's Telugu film 'Idupu Khayitham' was set for theatrical release on 11 December after completing censor formalities.",
+    "kn": "ಸೆನ್ಸಾರ್ ಪ್ರಕ್ರಿಯೆ ಮುಗಿಸಿದ ಪ್ರಿಯದರ್ಶಿ ಅಭಿನಯದ ತೆಲುಗು ಚಿತ್ರ 'ಇಡುಪು ಖಾಯಿತಂ' ಡಿಸೆಂಬರ್ 11ರಂದು ಚಿತ್ರಮಂದಿರಗಳಿಗೆ ಬರಲು ಸಜ್ಜಾಗಿತ್ತು.",
+    "src": "The Hans India",
+    "url": "https://www.thehansindia.com/cinema/tollywood/priyadarshis-idupu-khayitham-release-trailer-will-be-out-tomorrow-1148397"
+   },
+   {
+    "d": "10 Dec 2026",
+    "en": "Rani Mukerji moved the Bombay High Court to protect her personality rights over alleged misuse of her identity and morphed content online.",
+    "kn": "ತಮ್ಮ ಗುರುತಿನ ದುರುಪಯೋಗ ಮತ್ತು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ತಿರುಚಿದ ವಿಷಯದ ವಿರುದ್ಧ ವ್ಯಕ್ತಿತ್ವ ಹಕ್ಕು ರಕ್ಷಣೆಗೆ ರಾಣಿ ಮುಖರ್ಜಿ ಬಾಂಬೆ ಹೈಕೋರ್ಟ್ ಮೊರೆ ಹೋಗಿದ್ದಾರೆ.",
+    "src": "Bollywood Hungama",
+    "url": "https://bollywoodhungama.com/news/bollywood/rani-mukerji-moves-bombay-high-court-over-alleged-circulation-of-morphed-and-obscene-content",
+    "sub": "bollywood"
+   },
+   {
+    "sub": "hollywood",
+    "d": "10 Dec 2026",
+    "en": "The cast of 'The Office' reunited on stage for the first time in 13 years during NBC's 100th-anniversary live TV special in Los Angeles.",
+    "kn": "ಎನ್‌ಬಿಸಿಯ 100ನೇ ವಾರ್ಷಿಕೋತ್ಸವದ ನೇರ ಟಿವಿ ಕಾರ್ಯಕ್ರಮದಲ್ಲಿ 'ದಿ ಆಫೀಸ್' ತಾರಾಗಣ 13 ವರ್ಷಗಳ ಬಳಿಕ ಮೊದಲ ಬಾರಿಗೆ ವೇದಿಕೆಯಲ್ಲಿ ಒಂದಾಯಿತು.",
+    "src": "Variety",
+    "url": "https://variety.com/2026/tv/news/the-office-cast-reunites-1236970781"
+   },
+   {
+    "d": "9 Dec 2026",
+    "en": "Naga Chaitanya's 'Vrushakarma' grossed about ₹52 crore worldwide in five days, becoming his seventh highest-grossing film.",
+    "kn": "ನಾಗಚೈತನ್ಯ ಅವರ 'ವೃಷಕರ್ಮ' ಐದು ದಿನಗಳಲ್ಲಿ ವಿಶ್ವದಾದ್ಯಂತ ಸುಮಾರು ₹52 ಕೋಟಿ ಗಳಿಸಿ, ಅವರ ಏಳನೇ ಅತಿ ಹೆಚ್ಚು ಗಳಿಕೆಯ ಚಿತ್ರವಾಯಿತು.",
+    "src": "Koimoi",
+    "url": "https://www.koimoi.com/box-office/vrushakarma-worldwide-box-office-day-5-becomes-naga-chaitanyas-7th-highest-grossing-film/",
+    "sub": "tollywood"
+   },
+   {
+    "d": "8 Dec 2026",
+    "en": "Comic creator Frank Miller, whose work inspired the films 'Sin City' and '300', has died in New York at 69.",
+    "kn": "'ಸಿನ್ ಸಿಟಿ' ಮತ್ತು '300' ಚಿತ್ರಗಳಿಗೆ ಪ್ರೇರಣೆಯಾದ ಕಾಮಿಕ್ ಸೃಷ್ಟಿಕರ್ತ ಫ್ರಾಂಕ್ ಮಿಲ್ಲರ್ 69ನೇ ವಯಸ್ಸಿನಲ್ಲಿ ನ್ಯೂಯಾರ್ಕ್‌ನಲ್ಲಿ ನಿಧನರಾದರು.",
+    "src": "AP via PBS NewsHour",
+    "url": "https://www.pbs.org/newshour/arts/comic-book-icon-frank-miller-creator-of-sin-city-and-300-dies-at-69",
+    "sub": "hollywood"
+   },
+   {
+    "sub": "sandalwood",
+    "d": "8 Dec 2026",
+    "en": "Kantara star Rishab Shetty will inaugurate Cine Talkies 2026, a three-day event on Indian cinema in Mumbai from December 11 to 13.",
+    "kn": "ಡಿಸೆಂಬರ್ 11ರಿಂದ 13ರವರೆಗೆ ಮುಂಬೈನಲ್ಲಿ ನಡೆಯುವ ಭಾರತೀಯ ಸಿನಿಮಾ ಕುರಿತ ಮೂರು ದಿನಗಳ 'ಸಿನಿ ಟಾಕೀಸ್ 2026' ಅನ್ನು ಕಾಂತಾರ ನಟ ರಿಷಬ್ ಶೆಟ್ಟಿ ಉದ್ಘಾಟಿಸಲಿದ್ದಾರೆ.",
+    "src": "IANS",
+    "url": "https://ianslive.in/rishab-shetty-to-inaugurate-cine-talkies-2026--20261208173142"
+   }
+  ],
+  "sports": [
+   {
+    "sub": "blr",
+    "d": "11 Dec 2026",
+    "en": "Champions FC Bengaluru United signed off their KSFA Super Division League campaign with a 2–1 win over Bengaluru FC.",
+    "kn": "ಚಾಂಪಿಯನ್ ಎಫ್‌ಸಿ ಬೆಂಗಳೂರು ಯುನೈಟೆಡ್ ಕೆಎಸ್‌ಎಫ್‌ಎ ಸೂಪರ್ ಡಿವಿಷನ್ ಲೀಗ್ ಅಭಿಯಾನವನ್ನು ಬೆಂಗಳೂರು ಎಫ್‌ಸಿ ವಿರುದ್ಧ 2–1 ಗೆಲುವಿನೊಂದಿಗೆ ಮುಗಿಸಿತು.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/sports/football/fc-bengaluru-united-beat-bengaluru-fc-21-4251016"
+   },
+   {
+    "sub": "india",
+    "d": "11 Dec 2026",
+    "en": "Harmanpreet Kaur's maiden Test hundred (131) took India to 457 and a 181-run lead; Wolvaardt and Candler then added 119 for South Africa.",
+    "kn": "ಹರ್ಮನ್‌ಪ್ರೀತ್ ಕೌರ್ ಅವರ ಚೊಚ್ಚಲ ಟೆಸ್ಟ್ ಶತಕದಿಂದ (131) ಭಾರತ 457 ರನ್ ಗಳಿಸಿ 181 ರನ್ ಮುನ್ನಡೆ ಪಡೆಯಿತು; ಬಳಿಕ ವೋಲ್ವಾರ್ಟ್–ಕ್ಯಾಂಡ್ಲರ್ ದಕ್ಷಿಣ ಆಫ್ರಿಕಾಗೆ 119 ರನ್ ಸೇರಿಸಿದರು.",
+    "src": "Free Press Journal",
+    "url": "https://www.freepressjournal.in/sports/ind-w-vs-sa-w-test-day-3-laura-wolvaardt-alexandra-candler-script-record-opening-stand-after-harmanpreet-kaurs-131"
+   },
+   {
+    "sub": "india",
+    "d": "10 Dec 2026",
+    "en": "Javokhir Sindarov drew Game 13 with D Gukesh in Geneva to win the world chess title 7½–5½, ending Gukesh's reign.",
+    "kn": "ಜಿನೀವಾದಲ್ಲಿ ಡಿ. ಗುಕೇಶ್ ವಿರುದ್ಧ 13ನೇ ಪಂದ್ಯ ಡ್ರಾ ಮಾಡಿಕೊಂಡ ಜಾವೋಖಿರ್ ಸಿಂಡರೋವ್ 7½–5½ರಿಂದ ವಿಶ್ವ ಚೆಸ್ ಪ್ರಶಸ್ತಿ ಗೆದ್ದರು; ಗುಕೇಶ್ ಆಳ್ವಿಕೆ ಅಂತ್ಯ.",
+    "src": "ESPN",
+    "url": "https://www.espn.com/chess/story/_/id/50740555/gukesh-sindarov-live-fide-world-chess-championship-2026-game-13-latest-updates"
+   },
+   {
+    "d": "9 Dec 2026",
+    "sub": "blr",
+    "en": "Bengaluru FC beat Mohun Bagan 1–0 in Kolkata, helped by a 41st-minute own goal, to go top of the ISL table.",
+    "kn": "41ನೇ ನಿಮಿಷದ ಸ್ವಗೋಲಿನ ನೆರವಿನಿಂದ ಬೆಂಗಳೂರು ಎಫ್‌ಸಿ ಕೋಲ್ಕತ್ತಾದಲ್ಲಿ ಮೋಹನ್ ಬಗಾನ್ ವಿರುದ್ಧ 1–0 ಜಯ ಗಳಿಸಿ ಐಎಸ್‌ಎಲ್ ಅಗ್ರಸ್ಥಾನಕ್ಕೇರಿತು.",
+    "src": "myKhel",
+    "url": "https://www.mykhel.com/football/isl-2026-27-bengaluru-fc-beat-mohun-bagan-1-0-to-end-mariners-unbeaten-home-run-claim-top-spot-461303.html"
+   },
+   {
+    "d": "9 Dec 2026",
+    "en": "Kylian Mbappé scored twice as Real Madrid won 4–2 at Arsenal, becoming the first team into the Champions League Round of 16.",
+    "kn": "ಕಿಲಿಯನ್ ಎಂಬಾಪೆ ಎರಡು ಗೋಲು ಗಳಿಸಿದ ಪಂದ್ಯದಲ್ಲಿ ರಿಯಲ್ ಮ್ಯಾಡ್ರಿಡ್ ಆರ್ಸೆನಲ್ ವಿರುದ್ಧ 4–2 ಜಯ ಸಾಧಿಸಿ ಚಾಂಪಿಯನ್ಸ್ ಲೀಗ್ 16ರ ಘಟ್ಟ ತಲುಪಿದ ಮೊದಲ ತಂಡವಾಯಿತು.",
+    "src": "Al Jazeera",
+    "url": "https://aljazeera.com/sports/liveblog/2026/12/9/arsenal-vs-real-madrid-live-uefa-champions-league",
+    "sub": "world"
+   },
+   {
+    "sub": "world",
+    "d": "8 Dec 2026",
+    "en": "Raphinha's 78th-minute goal gave Barcelona a 2–1 Champions League win over Manchester City at Camp Nou.",
+    "kn": "78ನೇ ನಿಮಿಷದಲ್ಲಿ ರಾಫಿನ್ಹಾ ಗಳಿಸಿದ ಗೋಲಿನಿಂದ ಕ್ಯಾಂಪ್ ನೌನಲ್ಲಿ ಬಾರ್ಸಿಲೋನಾ ಚಾಂಪಿಯನ್ಸ್ ಲೀಗ್‌ನಲ್ಲಿ ಮ್ಯಾಂಚೆಸ್ಟರ್ ಸಿಟಿಯನ್ನು 2–1ರಿಂದ ಸೋಲಿಸಿತು.",
+    "src": "Al Jazeera",
+    "url": "https://aljazeera.com/sports/2026/12/8/raphinha-hands-barcelona-champions-league-win-over-man-city"
+   }
+  ]
+ },
  "top": [
   {
    "cat": "india",
-   "d": "10 Dec 2026",
-   "en": "The Union Cabinet approved ₹30,000 crore for Northeast development schemes for 2026–31, merging three programmes into PM-DevINE 2.0.",
-   "kn": "ಈಶಾನ್ಯ ಅಭಿವೃದ್ಧಿ ಯೋಜನೆಗಳಿಗೆ 2026–31ರ ಅವಧಿಗೆ ₹30,000 ಕೋಟಿಗೆ ಕೇಂದ್ರ ಸಂಪುಟ ಅನುಮೋದನೆ ನೀಡಿದ್ದು, ಮೂರು ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಪಿಎಂ-ಡಿವೈನ್ 2.0 ಆಗಿ ವಿಲೀನಗೊಳಿಸಿದೆ.",
-   "src": "ANI",
-   "url": "https://www.aninews.in/news/national/general-news/8220growth-journey-of-our-ashtalakshmi-gets-big-impetus8221-pm-modi-after-cabinet-approves-837730000-cr-continuation-of-mdoner-schemes-for-northeast-india20261210004336/"
+   "d": "11 Dec 2026",
+   "en": "India and the Czech Republic raised ties to a strategic partnership during PM Modi's Prague visit, aiming to triple bilateral trade in five years.",
+   "kn": "ಪ್ರಧಾನಿ ಮೋದಿ ಅವರ ಪ್ರಾಗ್ ಭೇಟಿ ವೇಳೆ ಭಾರತ–ಚೆಕ್ ಗಣರಾಜ್ಯ ಸಂಬಂಧ ಕಾರ್ಯತಂತ್ರ ಪಾಲುದಾರಿಕೆಗೆ ಏರಿದ್ದು, ಐದು ವರ್ಷಗಳಲ್ಲಿ ವ್ಯಾಪಾರವನ್ನು ಮೂರು ಪಟ್ಟು ಹೆಚ್ಚಿಸುವ ಗುರಿ.",
+   "src": "IANS",
+   "url": "https://ianslive.in/prague-visit-timeline-pm-modi-meets-czech-republic-counterpart-babis-releases-joint-statement-and-inks-mous--20261211051404"
   },
   {
    "cat": "india",
    "d": "10 Dec 2026",
-   "en": "A Nipah outbreak in Telangana's Jagtial and Karimnagar districts has killed five people; nearly 700 contacts are in quarantine or isolation.",
-   "kn": "ತೆಲಂಗಾಣದ ಜಗತ್ಯಾಲ ಮತ್ತು ಕರೀಂನಗರ ಜಿಲ್ಲೆಗಳಲ್ಲಿ ನಿಪಾ ಸೋಂಕಿನಿಂದ ಐವರು ಮೃತಪಟ್ಟಿದ್ದು, ಸುಮಾರು 700 ಸಂಪರ್ಕಿತರು ಕ್ವಾರಂಟೈನ್ ಅಥವಾ ಐಸೋಲೇಷನ್‌ನಲ್ಲಿದ್ದಾರೆ.",
-   "src": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/10/nipah-virus-india-death-quarantine.html"
+   "en": "The West Bengal Assembly passed a resolution to rename the state 'Paschim Banga' in all languages; the change needs the Centre's approval.",
+   "kn": "ರಾಜ್ಯದ ಹೆಸರನ್ನು ಎಲ್ಲಾ ಭಾಷೆಗಳಲ್ಲಿ 'ಪಶ್ಚಿಮ ಬಂಗ' ಎಂದು ಬದಲಿಸುವ ನಿರ್ಣಯವನ್ನು ಪಶ್ಚಿಮ ಬಂಗಾಳ ವಿಧಾನಸಭೆ ಅಂಗೀಕರಿಸಿದೆ; ಇದಕ್ಕೆ ಕೇಂದ್ರದ ಅನುಮೋದನೆ ಬೇಕು.",
+   "src": "India TV",
+   "url": "https://www.indiatvnews.com/west-bengal/news-bengal-assembly-passes-resolution-to-rename-state-as-paschim-banga-cm-suvendu-thanks-supporting-parties-2026-12-10-1061520"
   },
   {
    "cat": "world",
-   "d": "10 Dec 2026",
-   "en": "Gadi Eisenkot became Israel's prime minister after the Knesset approved his government 58–50, ending Benjamin Netanyahu's tenure.",
-   "kn": "ಕ್ನೆಸೆಟ್ ಅವರ ಸರ್ಕಾರವನ್ನು 58–50 ಮತಗಳಿಂದ ಅನುಮೋದಿಸಿದ ನಂತರ ಗಾದಿ ಐಸೆನ್‌ಕೋಟ್ ಇಸ್ರೇಲ್ ಪ್ರಧಾನಿಯಾದರು; ಬೆಂಜಮಿನ್ ನೆತನ್ಯಾಹು ಅವಧಿ ಅಂತ್ಯಗೊಂಡಿತು.",
-   "src": "PBS NewsHour (AP)",
-   "url": "https://www.pbs.org/newshour/world/eisenkot-sworn-in-as-israels-next-prime-minister-after-winning-vote-in-parliament"
+   "d": "11 Dec 2026",
+   "en": "The US Senate voted 85–14 to advance a House-passed stopgap bill funding the government to March 19 as a shutdown deadline neared.",
+   "kn": "ಸ್ಥಗಿತದ ಗಡುವು ಸಮೀಪಿಸುತ್ತಿದ್ದಂತೆ, ಮಾರ್ಚ್ 19ರವರೆಗೆ ಸರ್ಕಾರಕ್ಕೆ ಹಣ ಒದಗಿಸುವ ತಾತ್ಕಾಲಿಕ ಮಸೂದೆಯನ್ನು ಮುಂದುವರಿಸಲು ಅಮೆರಿಕ ಸೆನೆಟ್ 85–14 ಮತಗಳಿಂದ ಒಪ್ಪಿತು.",
+   "src": "NPR",
+   "url": "https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote"
   },
   {
    "cat": "world",
-   "d": "9 Dec 2026",
-   "en": "The US Federal Reserve raised its key rate by a quarter point to 4.00–4.25%, its second hike this cycle, in a unanimous vote.",
-   "kn": "ಅಮೆರಿಕದ ಫೆಡರಲ್ ರಿಸರ್ವ್ ಸರ್ವಾನುಮತದಿಂದ ಬಡ್ಡಿ ದರವನ್ನು ಕಾಲು ಶೇಕಡಾ ಏರಿಸಿ 4.00–4.25%ಕ್ಕೆ ನಿಗದಿಪಡಿಸಿತು; ಈ ಹಂತದಲ್ಲಿ ಇದು ಎರಡನೇ ಏರಿಕೆ.",
-   "src": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
+   "d": "11 Dec 2026",
+   "en": "A car bomb in central Kyiv killed Brigadier General Serhii Sirchenko and three others; Ukraine's SBU called it a Russian destabilisation effort.",
+   "kn": "ಕೀವ್ ಕೇಂದ್ರ ಭಾಗದಲ್ಲಿ ಕಾರ್ ಬಾಂಬ್ ಸ್ಫೋಟದಲ್ಲಿ ಬ್ರಿಗೇಡಿಯರ್ ಜನರಲ್ ಸೆರ್ಹಿ ಸಿರ್ಚೆಂಕೊ ಸೇರಿ ನಾಲ್ವರು ಮೃತಪಟ್ಟರು; ಇದು ರಷ್ಯಾದ ಅಸ್ಥಿರಗೊಳಿಸುವ ಯತ್ನ ಎಂದು ಉಕ್ರೇನ್‌ನ ಎಸ್‌ಬಿಯು ಹೇಳಿದೆ.",
+   "src": "Kyiv Independent",
+   "url": "https://kyivindependent.com/deadly-car-explosion-rocks-central-kyiv-kills-4/"
   },
   {
    "cat": "metro",
@@ -154,57 +364,51 @@
   {
    "cat": "bengaluru",
    "d": "10 Dec 2026",
-   "en": "Karnataka stepped up Nipah surveillance in all districts; Health Minister UT Khader urged people not to panic but stay alert.",
-   "kn": "ಕರ್ನಾಟಕ ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳಲ್ಲಿ ನಿಪಾ ಕಣ್ಗಾವಲು ಹೆಚ್ಚಿಸಿದೆ; ಆತಂಕಪಡದೆ ಎಚ್ಚರದಿಂದಿರಿ ಎಂದು ಆರೋಗ್ಯ ಸಚಿವ ಯು.ಟಿ. ಖಾದರ್ ಮನವಿ ಮಾಡಿದರು.",
-   "src": "Oneindia",
-   "url": "https://www.oneindia.com/bengaluru/karnataka-issues-public-health-advisory-on-nipah-urges-people-not-to-panic-8284607.html"
+   "en": "The Karnataka Assembly passed a bill repealing the 2022 anti-conversion law; BJP and JD(S) members opposed it and held an overnight protest.",
+   "kn": "2022ರ ಮತಾಂತರ ನಿಷೇಧ ಕಾಯ್ದೆ ರದ್ದತಿ ಮಸೂದೆಯನ್ನು ಕರ್ನಾಟಕ ವಿಧಾನಸಭೆ ಅಂಗೀಕರಿಸಿದೆ; ಬಿಜೆಪಿ ಮತ್ತು ಜೆಡಿಎಸ್ ಸದಸ್ಯರು ವಿರೋಧಿಸಿ ರಾತ್ರಿಯಿಡೀ ಧರಣಿ ನಡೆಸಿದರು.",
+   "src": "The South First",
+   "url": "https://thesouthfirst.com/karnataka/karnataka-assembly-passes-bills-to-repeal-anti-conversion-law-regulate-public-gatherings-bjp-mlas-protest/"
   },
   {
    "cat": "bengaluru",
    "d": "11 Dec 2026",
-   "en": "Dense fog disrupted flights at Bengaluru airport for a second straight day, delaying at least 50 departures; IndiGo and Akasa issued advisories.",
-   "kn": "ದಟ್ಟ ಮಂಜಿನಿಂದ ಸತತ ಎರಡನೇ ದಿನ ಬೆಂಗಳೂರು ವಿಮಾನ ನಿಲ್ದಾಣದಲ್ಲಿ ವಿಮಾನ ಸಂಚಾರಕ್ಕೆ ಅಡಚಣೆ; ಕನಿಷ್ಠ 50 ನಿರ್ಗಮನಗಳು ತಡವಾದವು, ಇಂಡಿಗೊ ಮತ್ತು ಆಕಾಸ ಸಲಹೆ ನೀಡಿವೆ.",
+   "en": "IMD expects Bengaluru's chilly mornings to continue, with minimum temperatures of 14–15°C and early-morning fog or mist in some areas.",
+   "kn": "ಬೆಂಗಳೂರಿನಲ್ಲಿ ಚಳಿಯ ಮುಂಜಾನೆ ಮುಂದುವರಿಯಲಿದ್ದು, ಕನಿಷ್ಠ ತಾಪಮಾನ 14–15°C ಇರಲಿದೆ; ಕೆಲವೆಡೆ ಮುಂಜಾನೆ ಮಂಜು ಕವಿಯುವ ಸಾಧ್ಯತೆ ಇದೆ ಎಂದು ಐಎಂಡಿ ಹೇಳಿದೆ.",
    "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/fog-disrupts-flights-at-bengaluru-airport-for-second-consecutive-daydelay-recorded-in-atleast-50-departures-4250274"
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-will-continue-to-experience-chilly-mornings-imd-4251031"
   },
   {
    "cat": "bollywood",
-   "d": "10 Dec 2026",
-   "en": "Rani Mukerji moved the Bombay High Court to protect her personality rights over alleged misuse of her identity and morphed content online.",
-   "kn": "ತಮ್ಮ ಗುರುತಿನ ದುರುಪಯೋಗ ಮತ್ತು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ತಿರುಚಿದ ವಿಷಯದ ವಿರುದ್ಧ ವ್ಯಕ್ತಿತ್ವ ಹಕ್ಕು ರಕ್ಷಣೆಗೆ ರಾಣಿ ಮುಖರ್ಜಿ ಬಾಂಬೆ ಹೈಕೋರ್ಟ್ ಮೊರೆ ಹೋಗಿದ್ದಾರೆ.",
+   "d": "11 Dec 2026",
+   "en": "Yami Gautam Dhar's fantasy family film 'Nayyi Navelli' began streaming on Prime Video worldwide from 11 December.",
+   "kn": "ಯಾಮಿ ಗೌತಮ್ ಧರ್ ಅಭಿನಯದ ಫ್ಯಾಂಟಸಿ ಕುಟುಂಬ ಚಿತ್ರ 'ನಯ್ಯಿ ನವೇಲಿ' ಡಿಸೆಂಬರ್ 11ರಿಂದ ಪ್ರೈಮ್ ವಿಡಿಯೋದಲ್ಲಿ ವಿಶ್ವದಾದ್ಯಂತ ಸ್ಟ್ರೀಮ್ ಆಗುತ್ತಿದೆ.",
    "src": "Bollywood Hungama",
-   "url": "https://bollywoodhungama.com/news/bollywood/rani-mukerji-moves-bombay-high-court-over-alleged-circulation-of-morphed-and-obscene-content"
+   "url": "https://www.bollywoodhungama.com/news/features/yami-gautam-dhars-nayyi-navelli-starts-streaming-on-prime-video/"
   },
   {
    "cat": "hollywood",
-   "d": "7 Dec 2026",
-   "en": "Christopher Nolan's 'The Odyssey' leads the 2027 Golden Globe nominations with nine, followed by 'The Invite' with seven.",
-   "kn": "2027ರ ಗೋಲ್ಡನ್ ಗ್ಲೋಬ್ ನಾಮನಿರ್ದೇಶನಗಳಲ್ಲಿ ಕ್ರಿಸ್ಟೋಫರ್ ನೋಲನ್ ಅವರ 'ದಿ ಒಡಿಸ್ಸಿ' ಒಂಬತ್ತು ನಾಮನಿರ್ದೇಶನಗಳೊಂದಿಗೆ ಮುಂಚೂಣಿಯಲ್ಲಿದೆ; 'ದಿ ಇನ್ವೈಟ್'ಗೆ ಏಳು.",
-   "src": "AP via PBS NewsHour",
-   "url": "https://www.pbs.org/newshour/arts/heres-the-full-list-of-nominees-for-the-2027-golden-globes"
+   "d": "10 Dec 2026",
+   "en": "The cast of 'The Office' reunited on stage for the first time in 13 years during NBC's 100th-anniversary live TV special in Los Angeles.",
+   "kn": "ಎನ್‌ಬಿಸಿಯ 100ನೇ ವಾರ್ಷಿಕೋತ್ಸವದ ನೇರ ಟಿವಿ ಕಾರ್ಯಕ್ರಮದಲ್ಲಿ 'ದಿ ಆಫೀಸ್' ತಾರಾಗಣ 13 ವರ್ಷಗಳ ಬಳಿಕ ಮೊದಲ ಬಾರಿಗೆ ವೇದಿಕೆಯಲ್ಲಿ ಒಂದಾಯಿತು.",
+   "src": "Variety",
+   "url": "https://variety.com/2026/tv/news/the-office-cast-reunites-1236970781"
   },
   {
    "cat": "business",
-   "d": "10 Dec 2026",
-   "en": "Sensex fell 672.68 points to 83,839.77 and Nifty lost 243.90 points to 25,719.45, dragged by IT stocks, Reliance and a hawkish US Fed.",
-   "kn": "ಐಟಿ ಷೇರುಗಳು, ರಿಲಯನ್ಸ್ ಮತ್ತು ಅಮೆರಿಕ ಫೆಡ್ ನಿರ್ಧಾರದ ಒತ್ತಡದಿಂದ ಸೆನ್ಸೆಕ್ಸ್ 672.68 ಅಂಕ ಕುಸಿದು 83,839.77ಕ್ಕೆ, ನಿಫ್ಟಿ 243.90 ಅಂಕ ಇಳಿದು 25,719.45ಕ್ಕೆ ಮುಕ್ತಾಯ.",
+   "d": "11 Dec 2026",
+   "en": "Sensex rose 765.42 points to 84,605.19 and Nifty gained 202.35 points to 25,921.80 on Friday, led by auto and bank stocks.",
+   "kn": "ಶುಕ್ರವಾರ ಸೆನ್ಸೆಕ್ಸ್ 765.42 ಅಂಕ ಏರಿ 84,605.19ಕ್ಕೆ, ನಿಫ್ಟಿ 202.35 ಅಂಕ ಏರಿ 25,921.80ಕ್ಕೆ ಮುಕ್ತಾಯ; ಆಟೋ ಮತ್ತು ಬ್ಯಾಂಕ್ ಷೇರುಗಳು ಮುನ್ನಡೆ.",
    "src": "Business Standard",
-   "url": "https://www.business-standard.com/markets/news/stock-market-live-december-10-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-us-fed-rate-hike-ipo-today-126121000027_1.html"
+   "url": "https://www.business-standard.com/amp/markets/news/stock-market-live-december-11-nse-bse-sensex-today-nifty50-gift-nifty-rupee-today-126121100095_1.html"
   }
  ],
+ "fuel": {
+  "petrol": 111.68,
+  "d": "10 Dec 2026",
+  "src": "Goodreturns",
+  "url": "https://www.goodreturns.in/petrol-price-in-bangalore.html"
+ },
  "events": [
-  {
-   "title": "Bengaluru Jatre 2026",
-   "kn": "ಬೆಂಗಳೂರು ಜಾತ್ರೆ 2026",
-   "cat": "festival",
-   "date": "4–13 Dec 2026",
-   "time": "",
-   "venue": "Freedom Park, Ravindra Kalakshetra and 200+ venues",
-   "area": "",
-   "price": "Free (govt programmes)",
-   "src": "Oneindia",
-   "url": "https://www.oneindia.com/bengaluru/bengaluru-jatre-2026-10-day-citywide-festival-to-begin-on-december-4-with-200-events-8268323.html"
-  },
   {
    "title": "Bangalore Literature Festival (15th edition)",
    "kn": "ಬೆಂಗಳೂರು ಸಾಹಿತ್ಯ ಉತ್ಸವ (15ನೇ ಆವೃತ್ತಿ)",
@@ -228,18 +432,6 @@
    "price": "From ₹699",
    "src": "District",
    "url": "https://www.district.in/events/abijit-ganguly-live-dec12-2026-buy-tickets"
-  },
-  {
-   "title": "BrandLand Property Expo",
-   "kn": "ಬ್ರ್ಯಾಂಡ್‌ಲ್ಯಾಂಡ್ ಪ್ರಾಪರ್ಟಿ ಎಕ್ಸ್‌ಪೋ",
-   "cat": "expo",
-   "date": "12–13 Dec 2026",
-   "time": "",
-   "venue": "Whitefield Convention Centre & Hotel",
-   "area": "Whitefield",
-   "price": "",
-   "src": "TradeFairDates",
-   "url": "https://www.tradefairdates.com/BrandLand+Property+Expo-M10472/Bangalore.html"
   },
   {
    "title": "Zar the Star: Call Centre Revenge",
@@ -266,6 +458,18 @@
    "url": "https://www.oneindia.com/bengaluru/bengaluru-jatre-2026-10-day-citywide-festival-to-begin-on-december-4-with-200-events-8268323.html"
   },
   {
+   "title": "Four Seasons Bengaluru Christmas Market",
+   "kn": "ಫೋರ್ ಸೀಸನ್ಸ್ ಬೆಂಗಳೂರು ಕ್ರಿಸ್‌ಮಸ್ ಮಾರುಕಟ್ಟೆ",
+   "cat": "food",
+   "date": "15–31 Dec 2026",
+   "time": "",
+   "venue": "The Lounge, Four Seasons Hotel Bengaluru",
+   "area": "",
+   "price": "",
+   "src": "Four Seasons",
+   "url": "https://press.fourseasons.com/bengaluru/hotel-news/2026/festive-season"
+  },
+  {
    "title": "World Tennis League, Season 5",
    "kn": "ವರ್ಲ್ಡ್ ಟೆನಿಸ್ ಲೀಗ್, ಸೀಸನ್ 5",
    "cat": "sports",
@@ -274,6 +478,18 @@
    "venue": "S.M. Krishna Tennis Stadium",
    "area": "",
    "price": "From ₹999",
+   "src": "Local Samosa",
+   "url": "https://www.localsamosa.com/explore/bengaluru-events-in-december-2026-12833599"
+  },
+  {
+   "title": "Bengaluru Theatre Festival",
+   "kn": "ಬೆಂಗಳೂರು ರಂಗ ಉತ್ಸವ",
+   "cat": "theatre",
+   "date": "18–20 Dec 2026",
+   "time": "",
+   "venue": "PCPA and Jnana Jyothi Auditorium",
+   "area": "",
+   "price": "",
    "src": "Local Samosa",
    "url": "https://www.localsamosa.com/explore/bengaluru-events-in-december-2026-12833599"
   },
@@ -290,18 +506,6 @@
    "url": "https://www.tradefairdates.com/Print+%26+Packtech+World+Expo-M14354/Bangalore.html"
   },
   {
-   "title": "Standing Up by Kunal Kamra",
-   "kn": "ಸ್ಟ್ಯಾಂಡಿಂಗ್ ಅಪ್ – ಕುನಾಲ್ ಕಾಮ್ರಾ",
-   "cat": "comedy",
-   "date": "25 Dec 2026",
-   "time": "Gates 6:15 pm",
-   "venue": "Dr. B.R. Ambedkar Bhavan",
-   "area": "",
-   "price": "From ₹1,299",
-   "src": "District",
-   "url": "https://www.district.in/events/standing-up-by-kunal-kamra-dec25-2026-buy-tickets"
-  },
-  {
    "title": "Arjun Kanungo Live",
    "kn": "ಅರ್ಜುನ್ ಕಾನುಂಗೊ ಲೈವ್",
    "cat": "music",
@@ -312,6 +516,18 @@
    "price": "From ₹699",
    "src": "Local Samosa",
    "url": "https://www.localsamosa.com/explore/bengaluru-events-in-december-2026-12833599"
+  },
+  {
+   "title": "Standing Up by Kunal Kamra",
+   "kn": "ಸ್ಟ್ಯಾಂಡಿಂಗ್ ಅಪ್ – ಕುನಾಲ್ ಕಾಮ್ರಾ",
+   "cat": "comedy",
+   "date": "25 Dec 2026",
+   "time": "Gates 6:15 pm",
+   "venue": "Dr. B.R. Ambedkar Bhavan",
+   "area": "",
+   "price": "From ₹1,299",
+   "src": "District",
+   "url": "https://www.district.in/events/standing-up-by-kunal-kamra-dec25-2026-buy-tickets"
   }
  ],
  "jobs": [
@@ -452,12 +668,20 @@
    "url": "https://aikosh.indiaai.gov.in/home/competitions/details/d4e8d5dc-e19a-4ebc-a3d7-23082e5ca532"
   },
   {
-   "title": "Print & Packtech World Expo, BIEC",
-   "en": "Three-day trade expo on printing and packaging machinery at BIEC, Tumkur Road, for trade visitors.",
-   "kn": "ಬಿಐಇಸಿಯಲ್ಲಿ ಮುದ್ರಣ ಮತ್ತು ಪ್ಯಾಕೇಜಿಂಗ್ ಯಂತ್ರೋಪಕರಣಗಳ ಮೂರು ದಿನಗಳ ವಾಣಿಜ್ಯ ಪ್ರದರ್ಶನ.",
-   "deadline": "19–21 Dec 2026",
-   "src": "TradeFairDates",
-   "url": "https://www.tradefairdates.com/Print+%26+Packtech+World+Expo-M14354/Bangalore.html"
+   "title": "Karnataka urban sustainability startup challenge",
+   "en": "Karnataka invites startups with urban sustainability solutions for government pilots, with funding of up to ₹25 lakh.",
+   "kn": "ನಗರ ಸುಸ್ಥಿರತೆ ಪರಿಹಾರ ಹೊಂದಿರುವ ಸ್ಟಾರ್ಟಪ್‌ಗಳಿಗೆ ಸರ್ಕಾರಿ ಪೈಲಟ್‌ಗಾಗಿ ಕರ್ನಾಟಕ ಆಹ್ವಾನ; ₹25 ಲಕ್ಷವರೆಗೆ ಅನುದಾನ.",
+   "deadline": "24 Dec 2026",
+   "src": "Angel One",
+   "url": "https://www.angelone.in/news/economy/karnataka-government-to-offer-up-to-25-lakh-funding-to-startups-working-on-urban-sustainability"
+  },
+  {
+   "title": "VentuRISE Global Startup Challenge 2027",
+   "en": "Invest Karnataka and TiE Bangalore's global startup challenge is accepting applications until 31 December.",
+   "kn": "ಇನ್ವೆಸ್ಟ್ ಕರ್ನಾಟಕ ಮತ್ತು ಟೈ ಬೆಂಗಳೂರು ಆಯೋಜಿಸಿರುವ ಜಾಗತಿಕ ಸ್ಟಾರ್ಟಪ್ ಸ್ಪರ್ಧೆಗೆ ಡಿಸೆಂಬರ್ 31ರವರೆಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು.",
+   "deadline": "31 Dec 2026",
+   "src": "Startup Grants India",
+   "url": "https://www.startupgrantsindia.com/hindi/venturise-global-startup-challenge-2027"
   },
   {
    "title": "ELEVATE Unnati 2026",
@@ -467,208 +691,5 @@
    "src": "Startup Karnataka",
    "url": "https://elevate.startupkarnataka.in/"
   }
- ],
- "sec": {
-  "blr": [
-   {
-    "d": "11 Dec 2026",
-    "en": "Dense fog disrupted flights at Bengaluru airport for a second straight day, delaying at least 50 departures; IndiGo and Akasa issued advisories.",
-    "kn": "ದಟ್ಟ ಮಂಜಿನಿಂದ ಸತತ ಎರಡನೇ ದಿನ ಬೆಂಗಳೂರು ವಿಮಾನ ನಿಲ್ದಾಣದಲ್ಲಿ ವಿಮಾನ ಸಂಚಾರಕ್ಕೆ ಅಡಚಣೆ; ಕನಿಷ್ಠ 50 ನಿರ್ಗಮನಗಳು ತಡವಾದವು, ಇಂಡಿಗೊ ಮತ್ತು ಆಕಾಸ ಸಲಹೆ ನೀಡಿವೆ.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/fog-disrupts-flights-at-bengaluru-airport-for-second-consecutive-daydelay-recorded-in-atleast-50-departures-4250274"
-   },
-   {
-    "d": "10 Dec 2026",
-    "en": "IIM Bangalore launched a Centre for Health Economics and Policy to support research and evidence-based decisions in India's healthcare sector.",
-    "kn": "ಭಾರತದ ಆರೋಗ್ಯ ಕ್ಷೇತ್ರದಲ್ಲಿ ಸಂಶೋಧನೆ ಮತ್ತು ಸಾಕ್ಷ್ಯಾಧಾರಿತ ನಿರ್ಧಾರಗಳಿಗೆ ನೆರವಾಗಲು ಐಐಎಂ ಬೆಂಗಳೂರು ಆರೋಗ್ಯ ಅರ್ಥಶಾಸ್ತ್ರ ಮತ್ತು ನೀತಿ ಕೇಂದ್ರ ಆರಂಭಿಸಿದೆ.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/iim-b-launches-health-economics-centre-to-drive-evidence-based-policy-4249776"
-   },
-   {
-    "d": "10 Dec 2026",
-    "en": "Karnataka stepped up Nipah surveillance in all districts; Health Minister UT Khader urged people not to panic but stay alert.",
-    "kn": "ಕರ್ನಾಟಕ ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳಲ್ಲಿ ನಿಪಾ ಕಣ್ಗಾವಲು ಹೆಚ್ಚಿಸಿದೆ; ಆತಂಕಪಡದೆ ಎಚ್ಚರದಿಂದಿರಿ ಎಂದು ಆರೋಗ್ಯ ಸಚಿವ ಯು.ಟಿ. ಖಾದರ್ ಮನವಿ ಮಾಡಿದರು.",
-    "src": "Oneindia",
-    "url": "https://www.oneindia.com/bengaluru/karnataka-issues-public-health-advisory-on-nipah-urges-people-not-to-panic-8284607.html"
-   },
-   {
-    "d": "10 Dec 2026",
-    "en": "A 70-year-old pedestrian died after a Foxconn company bus allegedly hit him near Devanahalli on Wednesday night; a crowd set the bus on fire.",
-    "kn": "ದೇವನಹಳ್ಳಿ ಬಳಿ ಬುಧವಾರ ರಾತ್ರಿ ಫಾಕ್ಸ್‌ಕಾನ್ ಕಂಪನಿ ಬಸ್ ಡಿಕ್ಕಿ ಹೊಡೆದು 70 ವರ್ಷದ ಪಾದಚಾರಿ ಮೃತಪಟ್ಟಿದ್ದು, ಜನರ ಗುಂಪು ಬಸ್‌ಗೆ ಬೆಂಕಿ ಹಚ್ಚಿತು.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/pedestrian-killed-in-foxconn-bus-accident-in-devanahalli-mob-sets-vehicle-ablaze-4248941"
-   },
-   {
-    "d": "10 Dec 2026",
-    "en": "The state government's proposal to repeal Karnataka's anti-conversion law led to a clash between Congress and BJP members in the Assembly at Belagavi.",
-    "kn": "ಕರ್ನಾಟಕದ ಮತಾಂತರ ನಿಷೇಧ ಕಾಯ್ದೆ ರದ್ದತಿ ಪ್ರಸ್ತಾವದಿಂದ ಬೆಳಗಾವಿಯ ವಿಧಾನಸಭೆಯಲ್ಲಿ ಕಾಂಗ್ರೆಸ್ ಮತ್ತು ಬಿಜೆಪಿ ಸದಸ್ಯರ ನಡುವೆ ವಾಗ್ವಾದ ನಡೆಯಿತು.",
-    "src": "Asianet Newsable",
-    "url": "https://newsable.asianetnews.com/india/congress-and-bjp-clash-in-belagavi-over-anti-conversion-law-repeal-articleshow-bnfzf7a"
-   }
-  ],
-  "india": [
-   {
-    "d": "10 Dec 2026",
-    "en": "The Union Cabinet approved ₹30,000 crore for Northeast development schemes for 2026–31, merging three programmes into PM-DevINE 2.0.",
-    "kn": "ಈಶಾನ್ಯ ಅಭಿವೃದ್ಧಿ ಯೋಜನೆಗಳಿಗೆ 2026–31ರ ಅವಧಿಗೆ ₹30,000 ಕೋಟಿಗೆ ಕೇಂದ್ರ ಸಂಪುಟ ಅನುಮೋದನೆ ನೀಡಿದ್ದು, ಮೂರು ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಪಿಎಂ-ಡಿವೈನ್ 2.0 ಆಗಿ ವಿಲೀನಗೊಳಿಸಿದೆ.",
-    "src": "ANI",
-    "url": "https://www.aninews.in/news/national/general-news/8220growth-journey-of-our-ashtalakshmi-gets-big-impetus8221-pm-modi-after-cabinet-approves-837730000-cr-continuation-of-mdoner-schemes-for-northeast-india20261210004336/"
-   },
-   {
-    "d": "10 Dec 2026",
-    "en": "A Nipah outbreak in Telangana's Jagtial and Karimnagar districts has killed five people; nearly 700 contacts are in quarantine or isolation.",
-    "kn": "ತೆಲಂಗಾಣದ ಜಗತ್ಯಾಲ ಮತ್ತು ಕರೀಂನಗರ ಜಿಲ್ಲೆಗಳಲ್ಲಿ ನಿಪಾ ಸೋಂಕಿನಿಂದ ಐವರು ಮೃತಪಟ್ಟಿದ್ದು, ಸುಮಾರು 700 ಸಂಪರ್ಕಿತರು ಕ್ವಾರಂಟೈನ್ ಅಥವಾ ಐಸೋಲೇಷನ್‌ನಲ್ಲಿದ್ದಾರೆ.",
-    "src": "CNBC",
-    "url": "https://www.cnbc.com/2026/12/10/nipah-virus-india-death-quarantine.html"
-   },
-   {
-    "d": "10 Dec 2026",
-    "en": "Sensex fell 672.68 points to 83,839.77 and Nifty lost 243.90 points to 25,719.45, dragged by IT stocks, Reliance and a hawkish US Fed.",
-    "kn": "ಐಟಿ ಷೇರುಗಳು, ರಿಲಯನ್ಸ್ ಮತ್ತು ಅಮೆರಿಕ ಫೆಡ್ ನಿರ್ಧಾರದ ಒತ್ತಡದಿಂದ ಸೆನ್ಸೆಕ್ಸ್ 672.68 ಅಂಕ ಕುಸಿದು 83,839.77ಕ್ಕೆ, ನಿಫ್ಟಿ 243.90 ಅಂಕ ಇಳಿದು 25,719.45ಕ್ಕೆ ಮುಕ್ತಾಯ.",
-    "src": "Business Standard",
-    "url": "https://www.business-standard.com/markets/news/stock-market-live-december-10-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-us-fed-rate-hike-ipo-today-126121000027_1.html"
-   },
-   {
-    "d": "9 Dec 2026",
-    "en": "Chhattisgarh and Rajasthan assemblies took up ratification of the 132nd Amendment on women's quota and delimitation; 14 states must ratify.",
-    "kn": "ಮಹಿಳಾ ಮೀಸಲಾತಿ ಮತ್ತು ಕ್ಷೇತ್ರ ಪುನರ್ವಿಂಗಡಣೆ ಕುರಿತ 132ನೇ ತಿದ್ದುಪಡಿ ಅನುಮೋದನೆಯನ್ನು ಛತ್ತೀಸಗಢ ಮತ್ತು ರಾಜಸ್ಥಾನ ವಿಧಾನಸಭೆಗಳು ಕೈಗೆತ್ತಿಕೊಂಡವು; 14 ರಾಜ್ಯಗಳ ಅನುಮೋದನೆ ಅಗತ್ಯ.",
-    "src": "Nation Press",
-    "url": "https://www.nationpress.com/national/chhattisgarh-rajasthan-take-up-132nd-amendment"
-   },
-   {
-    "d": "9 Dec 2026",
-    "en": "India's MEA rejected Pakistan's allegations over an attack in Balochistan and denied Bangladesh's claims of Indian drones in its airspace.",
-    "kn": "ಬಲೂಚಿಸ್ತಾನ ದಾಳಿ ಕುರಿತ ಪಾಕಿಸ್ತಾನದ ಆರೋಪಗಳನ್ನು ಭಾರತದ ವಿದೇಶಾಂಗ ಸಚಿವಾಲಯ ತಿರಸ್ಕರಿಸಿತು; ಬಾಂಗ್ಲಾದೇಶದ ಡ್ರೋನ್ ಆರೋಪವನ್ನೂ ನಿರಾಕರಿಸಿತು.",
-    "src": "News On AIR",
-    "url": "https://newsonair.gov.in/india-rejects-pakistans-baseless-allegations-regarding-attack-in-balochistan-mea/"
-   }
-  ],
-  "world": [
-   {
-    "d": "10 Dec 2026",
-    "en": "Gadi Eisenkot became Israel's prime minister after the Knesset approved his government 58–50, ending Benjamin Netanyahu's tenure.",
-    "kn": "ಕ್ನೆಸೆಟ್ ಅವರ ಸರ್ಕಾರವನ್ನು 58–50 ಮತಗಳಿಂದ ಅನುಮೋದಿಸಿದ ನಂತರ ಗಾದಿ ಐಸೆನ್‌ಕೋಟ್ ಇಸ್ರೇಲ್ ಪ್ರಧಾನಿಯಾದರು; ಬೆಂಜಮಿನ್ ನೆತನ್ಯಾಹು ಅವಧಿ ಅಂತ್ಯಗೊಂಡಿತು.",
-    "src": "PBS NewsHour (AP)",
-    "url": "https://www.pbs.org/newshour/world/eisenkot-sworn-in-as-israels-next-prime-minister-after-winning-vote-in-parliament"
-   },
-   {
-    "d": "10 Dec 2026",
-    "en": "After the House passed a stopgap bill 344–74 funding most agencies to March 19, the Senate moved to take it up before the shutdown deadline.",
-    "kn": "ಹೆಚ್ಚಿನ ಇಲಾಖೆಗಳಿಗೆ ಮಾರ್ಚ್ 19ರವರೆಗೆ ಅನುದಾನ ನೀಡುವ ತಾತ್ಕಾಲಿಕ ಮಸೂದೆಯನ್ನು ಹೌಸ್ 344–74 ಮತಗಳಿಂದ ಅಂಗೀಕರಿಸಿದ ನಂತರ, ಸ್ಥಗಿತ ಗಡುವಿಗೂ ಮುನ್ನ ಸೆನೆಟ್ ಅದನ್ನು ಕೈಗೆತ್ತಿಕೊಳ್ಳಲು ಮುಂದಾಗಿದೆ.",
-    "src": "Washington Post",
-    "url": "https://www.washingtonpost.com/business/2026/12/10/senate-moves-avoid-government-shutdown/"
-   },
-   {
-    "d": "9 Dec 2026",
-    "en": "The US Federal Reserve raised its key rate by a quarter point to 4.00–4.25%, its second hike this cycle, in a unanimous vote.",
-    "kn": "ಅಮೆರಿಕದ ಫೆಡರಲ್ ರಿಸರ್ವ್ ಸರ್ವಾನುಮತದಿಂದ ಬಡ್ಡಿ ದರವನ್ನು ಕಾಲು ಶೇಕಡಾ ಏರಿಸಿ 4.00–4.25%ಕ್ಕೆ ನಿಗದಿಪಡಿಸಿತು; ಈ ಹಂತದಲ್ಲಿ ಇದು ಎರಡನೇ ಏರಿಕೆ.",
-    "src": "CNBC",
-    "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
-   },
-   {
-    "d": "9 Dec 2026",
-    "en": "Putin said Russia will take all of Zaporizhzhia and Donetsk regions, as US, European and Ukrainian officials prepared to meet.",
-    "kn": "ಝಪೊರಿಝಿಯಾ ಮತ್ತು ಡೊನೆಟ್ಸ್ಕ್ ಪ್ರದೇಶಗಳನ್ನು ರಷ್ಯಾ ಸಂಪೂರ್ಣ ವಶಪಡಿಸಿಕೊಳ್ಳಲಿದೆ ಎಂದು ಪುಟಿನ್ ಹೇಳಿದರು; ಅಮೆರಿಕ, ಯುರೋಪ್ ಮತ್ತು ಉಕ್ರೇನ್ ಅಧಿಕಾರಿಗಳ ಸಭೆ ನಿಗದಿಯಾಗಿತ್ತು.",
-    "src": "Al Jazeera",
-    "url": "https://www.aljazeera.com/news/2026/12/9/putin-says-russia-will-take-all-of-zaporizhzhia-donetsk-regions"
-   },
-   {
-    "d": "9 Dec 2026",
-    "en": "Israel's Knesset voted 65–44 to repeal the 2025 law that changed how judges are selected, a day before a confidence vote.",
-    "kn": "ನ್ಯಾಯಾಧೀಶರ ಆಯ್ಕೆ ವಿಧಾನ ಬದಲಿಸಿದ್ದ 2025ರ ಕಾನೂನನ್ನು ಇಸ್ರೇಲ್ ಕ್ನೆಸೆಟ್ 65–44 ಮತಗಳಿಂದ ರದ್ದುಪಡಿಸಿತು; ಮರುದಿನ ವಿಶ್ವಾಸಮತ ನಡೆಯಲಿದೆ.",
-    "src": "Al Jazeera",
-    "url": "https://www.aljazeera.com/news/2026/12/9/israels-knesset-overturns-netanyahus-judicial-reforms"
-   }
-  ],
-  "page3": [
-   {
-    "d": "10 Dec 2026",
-    "en": "Rani Mukerji moved the Bombay High Court to protect her personality rights over alleged misuse of her identity and morphed content online.",
-    "kn": "ತಮ್ಮ ಗುರುತಿನ ದುರುಪಯೋಗ ಮತ್ತು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ತಿರುಚಿದ ವಿಷಯದ ವಿರುದ್ಧ ವ್ಯಕ್ತಿತ್ವ ಹಕ್ಕು ರಕ್ಷಣೆಗೆ ರಾಣಿ ಮುಖರ್ಜಿ ಬಾಂಬೆ ಹೈಕೋರ್ಟ್ ಮೊರೆ ಹೋಗಿದ್ದಾರೆ.",
-    "src": "Bollywood Hungama",
-    "url": "https://bollywoodhungama.com/news/bollywood/rani-mukerji-moves-bombay-high-court-over-alleged-circulation-of-morphed-and-obscene-content",
-    "sub": "bollywood"
-   },
-   {
-    "d": "9 Dec 2026",
-    "en": "The MP High Court barred Zee's YouTube channel from posting the teaser of Sunny Deol's 'Suryaa' until the film is certified.",
-    "kn": "ಸನ್ನಿ ಡಿಯೋಲ್ ಅವರ 'ಸೂರ್ಯ' ಚಿತ್ರಕ್ಕೆ ಪ್ರಮಾಣಪತ್ರ ಸಿಗುವವರೆಗೆ ಟೀಸರ್ ಅನ್ನು ಝೀ ಯೂಟ್ಯೂಬ್ ಚಾನೆಲ್‌ನಲ್ಲಿ ಹಾಕದಂತೆ ಮಧ್ಯಪ್ರದೇಶ ಹೈಕೋರ್ಟ್ ತಡೆ ನೀಡಿದೆ.",
-    "src": "Bollywood Hungama",
-    "url": "https://www.bollywoodhungama.com/news/bollywood/sunny-deols-suryaa-faces-legal-hurdle-as-mp-high-court-blocks-teaser-release-on-youtube-report/",
-    "sub": "bollywood"
-   },
-   {
-    "d": "9 Dec 2026",
-    "en": "Naga Chaitanya's 'Vrushakarma' grossed about ₹52 crore worldwide in five days, becoming his seventh highest-grossing film.",
-    "kn": "ನಾಗಚೈತನ್ಯ ಅವರ 'ವೃಷಕರ್ಮ' ಐದು ದಿನಗಳಲ್ಲಿ ವಿಶ್ವದಾದ್ಯಂತ ಸುಮಾರು ₹52 ಕೋಟಿ ಗಳಿಸಿ, ಅವರ ಏಳನೇ ಅತಿ ಹೆಚ್ಚು ಗಳಿಕೆಯ ಚಿತ್ರವಾಯಿತು.",
-    "src": "Koimoi",
-    "url": "https://www.koimoi.com/box-office/vrushakarma-worldwide-box-office-day-5-becomes-naga-chaitanyas-7th-highest-grossing-film/",
-    "sub": "tollywood"
-   },
-   {
-    "d": "8 Dec 2026",
-    "en": "Comic creator Frank Miller, whose work inspired the films 'Sin City' and '300', has died in New York at 69.",
-    "kn": "'ಸಿನ್ ಸಿಟಿ' ಮತ್ತು '300' ಚಿತ್ರಗಳಿಗೆ ಪ್ರೇರಣೆಯಾದ ಕಾಮಿಕ್ ಸೃಷ್ಟಿಕರ್ತ ಫ್ರಾಂಕ್ ಮಿಲ್ಲರ್ 69ನೇ ವಯಸ್ಸಿನಲ್ಲಿ ನ್ಯೂಯಾರ್ಕ್‌ನಲ್ಲಿ ನಿಧನರಾದರು.",
-    "src": "AP via PBS NewsHour",
-    "url": "https://www.pbs.org/newshour/arts/comic-book-icon-frank-miller-creator-of-sin-city-and-300-dies-at-69",
-    "sub": "hollywood"
-   },
-   {
-    "sub": "sandalwood",
-    "d": "8 Dec 2026",
-    "en": "Kantara star Rishab Shetty will inaugurate Cine Talkies 2026, a three-day event on Indian cinema in Mumbai from December 11 to 13.",
-    "kn": "ಡಿಸೆಂಬರ್ 11ರಿಂದ 13ರವರೆಗೆ ಮುಂಬೈನಲ್ಲಿ ನಡೆಯುವ ಭಾರತೀಯ ಸಿನಿಮಾ ಕುರಿತ ಮೂರು ದಿನಗಳ 'ಸಿನಿ ಟಾಕೀಸ್ 2026' ಅನ್ನು ಕಾಂತಾರ ನಟ ರಿಷಬ್ ಶೆಟ್ಟಿ ಉದ್ಘಾಟಿಸಲಿದ್ದಾರೆ.",
-    "src": "IANS",
-    "url": "https://ianslive.in/rishab-shetty-to-inaugurate-cine-talkies-2026--20261208173142"
-   },
-   {
-    "d": "7 Dec 2026",
-    "en": "Christopher Nolan's 'The Odyssey' leads the 2027 Golden Globe nominations with nine, followed by 'The Invite' with seven.",
-    "kn": "2027ರ ಗೋಲ್ಡನ್ ಗ್ಲೋಬ್ ನಾಮನಿರ್ದೇಶನಗಳಲ್ಲಿ ಕ್ರಿಸ್ಟೋಫರ್ ನೋಲನ್ ಅವರ 'ದಿ ಒಡಿಸ್ಸಿ' ಒಂಬತ್ತು ನಾಮನಿರ್ದೇಶನಗಳೊಂದಿಗೆ ಮುಂಚೂಣಿಯಲ್ಲಿದೆ; 'ದಿ ಇನ್ವೈಟ್'ಗೆ ಏಳು.",
-    "src": "AP via PBS NewsHour",
-    "url": "https://www.pbs.org/newshour/arts/heres-the-full-list-of-nominees-for-the-2027-golden-globes",
-    "sub": "hollywood"
-   }
-  ],
-  "sports": [
-   {
-    "sub": "india",
-    "d": "10 Dec 2026",
-    "en": "Harmanpreet Kaur's unbeaten 122 took India to 388/6 at stumps on day two in Gqeberha, a 112-run lead over South Africa.",
-    "kn": "ಗೆಬೆರಾದಲ್ಲಿ ಎರಡನೇ ದಿನದಾಟದ ಅಂತ್ಯಕ್ಕೆ ಹರ್ಮನ್‌ಪ್ರೀತ್ ಕೌರ್ ಅಜೇಯ 122 ರನ್‌ಗಳ ನೆರವಿನಿಂದ ಭಾರತ 388/6 ತಲುಪಿ ದಕ್ಷಿಣ ಆಫ್ರಿಕಾ ವಿರುದ್ಧ 112 ರನ್ ಮುನ್ನಡೆ ಪಡೆಯಿತು.",
-    "src": "ESPNcricinfo",
-    "url": "https://www.cricinfo.com/series/india-women-in-south-africa-2026-27-1543874/south-africa-women-vs-india-women-only-test-1543896/match-report-2"
-   },
-   {
-    "d": "9 Dec 2026",
-    "sub": "blr",
-    "en": "Bengaluru FC beat Mohun Bagan 1–0 in Kolkata, helped by a 41st-minute own goal, to go top of the ISL table.",
-    "kn": "41ನೇ ನಿಮಿಷದ ಸ್ವಗೋಲಿನ ನೆರವಿನಿಂದ ಬೆಂಗಳೂರು ಎಫ್‌ಸಿ ಕೋಲ್ಕತ್ತಾದಲ್ಲಿ ಮೋಹನ್ ಬಗಾನ್ ವಿರುದ್ಧ 1–0 ಜಯ ಗಳಿಸಿ ಐಎಸ್‌ಎಲ್ ಅಗ್ರಸ್ಥಾನಕ್ಕೇರಿತು.",
-    "src": "myKhel",
-    "url": "https://www.mykhel.com/football/isl-2026-27-bengaluru-fc-beat-mohun-bagan-1-0-to-end-mariners-unbeaten-home-run-claim-top-spot-461303.html"
-   },
-   {
-    "d": "9 Dec 2026",
-    "en": "In the one-off women's Test in Gqeberha, India bowled South Africa out for 276 on day one, with Satghare taking 4/52.",
-    "kn": "ಗ್ಕೆಬರ್ಹಾದಲ್ಲಿ ನಡೆಯುತ್ತಿರುವ ಏಕೈಕ ಮಹಿಳಾ ಟೆಸ್ಟ್‌ನ ಮೊದಲ ದಿನ ಭಾರತ ದಕ್ಷಿಣ ಆಫ್ರಿಕಾವನ್ನು 276ಕ್ಕೆ ಆಲೌಟ್ ಮಾಡಿತು; ಸತ್ಘರೆ 52ಕ್ಕೆ 4 ವಿಕೆಟ್ ಪಡೆದರು.",
-    "src": "Outlook India",
-    "url": "https://www.outlookindia.com/sports/cricket/south-africa-women-vs-india-women-only-test-day-1-live-score-sa-w-vs-ind-w-scorecard-commentary-latest",
-    "sub": "india"
-   },
-   {
-    "d": "9 Dec 2026",
-    "en": "Kylian Mbappé scored twice as Real Madrid won 4–2 at Arsenal, becoming the first team into the Champions League Round of 16.",
-    "kn": "ಕಿಲಿಯನ್ ಎಂಬಾಪೆ ಎರಡು ಗೋಲು ಗಳಿಸಿದ ಪಂದ್ಯದಲ್ಲಿ ರಿಯಲ್ ಮ್ಯಾಡ್ರಿಡ್ ಆರ್ಸೆನಲ್ ವಿರುದ್ಧ 4–2 ಜಯ ಸಾಧಿಸಿ ಚಾಂಪಿಯನ್ಸ್ ಲೀಗ್ 16ರ ಘಟ್ಟ ತಲುಪಿದ ಮೊದಲ ತಂಡವಾಯಿತು.",
-    "src": "Al Jazeera",
-    "url": "https://aljazeera.com/sports/liveblog/2026/12/9/arsenal-vs-real-madrid-live-uefa-champions-league",
-    "sub": "world"
-   }
-  ]
- },
- "fuel": {
-  "petrol": 111.68,
-  "d": "10 Dec 2026",
-  "src": "Goodreturns",
-  "url": "https://www.goodreturns.in/petrol-price-in-bangalore.html"
- }
+ ]
 }
