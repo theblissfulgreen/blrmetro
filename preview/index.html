@@ -3150,7 +3150,8 @@ async function setupPush(){if(PUSH_DONE||!capHas('FirebaseMessaging'))return;con
    Android 14 and older: screenshots and recordings are blocked inside Life on a Metro. */
 if(capHas('Shield'))CAPX.Plugins.Shield.info().then(r=>{SHIELD.detects=!!(r&&r.recordingGuard);SHIELD.sdk=r&&r.sdk;SHIELD.guard=!!(r&&r.recordingGuard);shieldSync()}).catch(()=>{});
 window.addEventListener('blrRecordingOn',()=>{SHIELD.rec=1;toast(t('recOn'))});window.addEventListener('blrRecordingOff',()=>{SHIELD.rec=0});
-function shieldSync(){if(!capHas('Shield')||SHIELD.detects)return;const want=isOpen()&&!!(S.prof&&S.prof.done);if(want===SHIELD.on)return;SHIELD.on=want;CAPX.Plugins.Shield.setSecure({on:want}).catch(()=>{})}
+/* Like banking apps: on every Android version, screenshots and screen recordings of Life on a Metro always come out black. */
+function shieldSync(){if(!capHas('Shield'))return;const want=isOpen();if(want===SHIELD.on)return;SHIELD.on=want;CAPX.Plugins.Shield.setSecure({on:want}).catch(()=>{})}
 addEventListener('hashchange',()=>setTimeout(shieldSync,0));
 window.addEventListener('blrScreenshot',()=>{const A=netA();if(!A||!isOpen())return;
  const pv=L$('#lmProf');const pvId=pv&&!pv.hidden?pv.dataset.id:'';
