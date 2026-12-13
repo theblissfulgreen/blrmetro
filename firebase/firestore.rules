@@ -40,6 +40,54 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
+    // Likes: you can like someone as yourself; you can see likes you sent and likes you received.
+    match /likes/{id} {
+      allow create: if verified()
+        && request.resource.data.from == request.auth.uid
+        && request.resource.data.to is string
+        && request.resource.data.to != request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.to;
+      allow read: if signedIn()
+        && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid);
+      allow delete: if signedIn() && resource.data.from == request.auth.uid;
+    }
+
+    // Blocks: once someone blocks you, you stop seeing each other.
+    match /blocks/{id} {
+      allow create: if verified()
+        && request.resource.data.from == request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.to;
+      allow read: if signedIn()
+        && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid);
+    }
+
+    // Matches: only created when both people have liked each other; only the two people can see them.
+    match /matches/{mid} {
+      function members() { return get(/databases/$(database)/documents/matches/$(mid)).data.u; }
+      allow read: if signedIn() && request.auth.uid in resource.data.u;
+      allow create: if verified()
+        && request.resource.data.u is list && request.resource.data.u.size() == 2
+        && request.auth.uid in request.resource.data.u
+        && mid == request.resource.data.u[0] + '_' + request.resource.data.u[1]
+        && exists(/databases/$(database)/documents/likes/$(request.resource.data.u[0] + '_' + request.resource.data.u[1]))
+        && exists(/databases/$(database)/documents/likes/$(request.resource.data.u[1] + '_' + request.resource.data.u[0]))
+        && !exists(/databases/$(database)/documents/blocks/$(request.resource.data.u[0] + '_' + request.resource.data.u[1]))
+        && !exists(/databases/$(database)/documents/blocks/$(request.resource.data.u[1] + '_' + request.resource.data.u[0]));
+      // members can update the summary; a closed match (unmatched or blocked) can never reopen
+      allow update: if signedIn() && request.auth.uid in resource.data.u
+        && request.resource.data.u == resource.data.u
+        && !(resource.data.get('closed', false) == true && request.resource.data.get('closed', false) == false);
+
+      match /msgs/{msg} {
+        allow read: if signedIn() && request.auth.uid in members();
+        allow create: if verified() && request.auth.uid in members()
+          && get(/databases/$(database)/documents/matches/$(mid)).data.get('closed', false) == false
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.tx is string
+          && request.resource.data.tx.size() > 0 && request.resource.data.tx.size() <= 500;
+      }
+    }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;

@@ -4,7 +4,7 @@ const CORE = ['/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.p
 // Big data files that rarely change: show the saved copy instantly, update it quietly.
 const DATA = ['/metro.json', '/places.json', '/bus.json', '/news.json'];
 // The app itself: open instantly from the saved copy; the newest version is saved for the next open.
-const APP = ['/', '/index.html', '/js/fb.js', '/privacy.html', '/manifest.webmanifest'];
+const APP = ['/', '/index.html', '/js/fb.js', '/js/fb-rt.js', '/privacy.html', '/manifest.webmanifest'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
