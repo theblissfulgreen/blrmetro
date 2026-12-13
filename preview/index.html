@@ -3319,7 +3319,7 @@ window.__nmLM={render,onAuth,beforeSignOut,afterSignOut};
 </script>
 <script type="module">
 /* BLR Metro sign-in (Firebase): Google or email link, then phone OTP. Used by Life on a Metro only. */
-import {initializeApp,getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,
+import {initializeApp,getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithRedirect,signInWithCredential,getRedirectResult,
  sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink,signOut,deleteUser,RecaptchaVerifier,linkWithPhoneNumber,
  getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs} from '/js/fb.js';
 const st={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
@@ -3352,15 +3352,21 @@ const resetV=()=>{try{verifier&&verifier.clear()}catch(e){}verifier=null;documen
 const recapEl=()=>{const d=document.createElement('div');d.className='blr-recap';document.body.appendChild(d);return d};
 const fmt=n=>'+91 '+n.slice(0,5)+' '+n.slice(5);
 const goBuddy=()=>{history.replaceState(null,'',location.pathname);if(location.hash!=='#buddy')location.hash='#buddy';else redraw()};
-A.google=async()=>{set({busy:true,msg:null});const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+const CAP=window.Capacitor;const NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
+const capOk=n=>{try{return NATIVE&&CAP.isPluginAvailable(n)}catch(e){return false}};
+A.google=async()=>{set({busy:true,msg:null});
+ if(capOk('FirebaseAuthentication')){try{const r=await CAP.Plugins.FirebaseAuthentication.signInWithGoogle({skipNativeAuth:true});
+  const t=r&&r.credential&&r.credential.idToken;if(!t){set({busy:false});return}
+  await signInWithCredential(auth,GoogleAuthProvider.credential(t));set({busy:false})}catch(e){const m=String(e&&e.message||'');if(/cancel/i.test(m))set({busy:false});else fail(e)}return}
+ const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
  try{await signInWithPopup(auth,p);set({busy:false})}
  catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported'].includes(e.code)){try{await signInWithRedirect(auth,p)}catch(e2){fail(e2)}}else fail(e)}};
 A.sendLink=async email=>{if(!email)return;set({busy:true,msg:null});
  try{await sendSignInLinkToEmail(auth,email,LINK);st.set('blr_email_for_link',email);set({busy:false,sent:email,msg:{ok:1,k:'sentOk'}})}catch(e){fail(e)}};
 A.changeEmail=()=>{st.del('blr_email_for_link');set({sent:null,msg:null,needConfirm:false})};
-A.confirmLink=async email=>{set({busy:true,msg:null});
- try{await signInWithEmailLink(auth,email,location.href);st.del('blr_email_for_link');A.needConfirm=false;A.sent=null;A.busy=false;
-  const inApp=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||document.referrer.startsWith('android-app://');
+A.confirmLink=async(email,url)=>{url=url||A.pendingLink||location.href;set({busy:true,msg:null});
+ try{await signInWithEmailLink(auth,email,url);A.pendingLink=null;st.del('blr_email_for_link');A.needConfirm=false;A.sent=null;A.busy=false;
+  const inApp=NATIVE||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||document.referrer.startsWith('android-app://');
   A.viaBrowser=!inApp;goBuddy()}catch(e){fail(e)}};
 function cooldown(){A.cool=30;clearInterval(cdT);cdT=setInterval(()=>{A.cool--;const b=document.getElementById('lmaResend');
  if(b){b.disabled=A.cool>0||A.busy;b.textContent=b.textContent.replace(/\s*\(\d+s\)$/,'')+(A.cool>0?` (${A.cool}s)`:'')}
@@ -3378,10 +3384,13 @@ A.del=async()=>{const u=auth&&auth.currentUser;if(!u)return;try{await A.db.wipe(
 if(auth){
  onAuthStateChanged(auth,u=>{set({ready:true,user:u});try{window.__nmLM?.onAuth(u)}catch(e){}});
  getRedirectResult(auth).catch(fail);
- if(isSignInWithEmailLink(auth,location.href)){
-  const email=st.get('blr_email_for_link');
-  if(email)A.confirmLink(email);else{A.needConfirm=true;goBuddy()}
- }
+ const takeLink=u=>{if(!u||!isSignInWithEmailLink(auth,u)||st.get('blr_used_link')===u)return;st.set('blr_used_link',u);
+  const email=st.get('blr_email_for_link');A.pendingLink=u;
+  if(email)A.confirmLink(email,u);else{A.needConfirm=true;goBuddy()}};
+ takeLink(location.href);
+ /* in the Android app, a tapped email link arrives as an app event, not as the page address */
+ if(capOk('App')){try{CAP.Plugins.App.getLaunchUrl().then(r=>takeLink(r&&r.url)).catch(()=>{});
+  CAP.Plugins.App.addListener('appUrlOpen',e=>takeLink(e&&e.url))}catch(e){}}
  setTimeout(()=>{if(!A.ready)set({failed:true})},10000);
 }
 </script>
