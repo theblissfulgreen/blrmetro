@@ -74,6 +74,7 @@ exports.notifyMessage = onDocumentCreated({ document: 'matches/{mid}/msgs/{id}',
   if (!other || m.get('closed')) return;
   const n = await nameOf(q.by);
   if (q.sys === 'shot') return pushTo(other, '📸 Screenshot taken', `${n} took a screenshot of your chat.`);
+  if (q.sys === 'pshot') return pushTo(other, '📸 Screenshot taken', `${n} took a screenshot of your profile photo.`);
   const text = String(q.tx || '');
   await pushTo(other, `💬 ${n}`, q.once ? 'Sent you a message that disappears after you read it.' : (text.length > 120 ? text.slice(0, 117) + '…' : text));
 });
