@@ -51,7 +51,12 @@ jobs:
           BLR_VERSION_CODE: ${{ github.run_number }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease bundleRelease --no-daemon --stacktrace
+          # download hiccups from the package servers happen now and then: try up to 3 times
+          for i in 1 2 3; do
+            ./gradlew assembleRelease bundleRelease --no-daemon --stacktrace && exit 0
+            echo "Build attempt $i failed, retrying in 30 seconds..."; sleep 30
+          done
+          exit 1
 
       - name: Name the files
         run: |
