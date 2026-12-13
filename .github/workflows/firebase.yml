@@ -1,0 +1,41 @@
+name: Deploy Firebase (rules and server code)
+
+on:
+  push:
+    branches: [main]
+    paths: ['firebase/**', '.github/workflows/firebase.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: firebase-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: firebase
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Load deploy key
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
+
+      - name: Install server code packages
+        run: |
+          if [ -f functions/package.json ]; then (cd functions && npm install --no-audit --no-fund); fi
+
+      - name: Deploy
+        run: |
+          ONLY="firestore,storage"
+          if [ -f functions/index.js ]; then ONLY="$ONLY,functions"; fi
+          npx --yes firebase-tools@15.39.0 deploy --project blr-metro --only "$ONLY" --non-interactive --force

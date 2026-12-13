@@ -1,0 +1,19 @@
+rules_version = '2';
+// Profile photos: verified people can see them; each person can only upload their own,
+// images only, under 400 KB each.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /photos/{uid}/{file} {
+      allow read: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.phone_number != null;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.size < 400 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

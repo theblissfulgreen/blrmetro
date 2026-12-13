@@ -1,0 +1,48 @@
+rules_version = '2';
+// BLR Metro: who can read and write what.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    // Verified = email confirmed AND mobile number confirmed (Life on a Metro rule)
+    function verified() {
+      return signedIn() && request.auth.token.email_verified == true
+        && request.auth.token.phone_number != null;
+    }
+    function isAdmin() {
+      return signedIn() && request.auth.token.email == 'theblissfulgreen@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Private copy of each person's own app data (profile drafts, settings). Only the owner.
+    match /users/{uid}/{document=**} {
+      allow read, write: if isMe(uid);
+    }
+
+    // Public profile cards. Verified people can read them; only the owner can write their own;
+    // the "hidden" flag (set after reports) can only be changed by the admin or the server.
+    match /profiles/{uid} {
+      allow read: if verified();
+      allow create: if verified() && isMe(uid)
+        && request.resource.data.get('hidden', false) == false;
+      allow update: if (verified() && isMe(uid)
+          && request.resource.data.get('hidden', false) == resource.data.get('hidden', false))
+        || isAdmin();
+      allow delete: if isMe(uid) || isAdmin();
+    }
+
+    // Reports: any verified person can file one about someone else; only the admin can read them.
+    match /reports/{id} {
+      allow create: if verified()
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.about is string
+        && request.resource.data.about != request.auth.uid;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
