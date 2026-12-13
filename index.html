@@ -1553,6 +1553,14 @@ nav.tabs a.ns .nsb::before{bottom:-11px}
 nav.tabs a.ns:not([aria-current=page]) .nsb{width:24px;height:24px;margin-top:0;background:none;border:0;box-shadow:none;color:var(--mut)}
 nav.tabs a.ns:not([aria-current=page]) .nsb svg{width:24px!important;height:24px!important}
 nav.tabs a.ns:not([aria-current=page]) span[data-nav]{color:var(--mut)!important;font-weight:700!important}
+
+.lm-who2{display:flex;align-items:center;gap:10px;flex:1;min-width:0;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.lm-who2 .lm-mt{flex:1;min-width:0}
+.lm-seen{display:block;text-align:right;font-size:10px;opacity:.7;margin-top:2px}
+.lm-prof{display:grid;place-items:center;padding:16px}
+.lm-prof .lm-pv{width:min(420px,100%)}
+.lm-prof .lm-deck{height:min(68vh,540px)}
+.lm-prof .lm-card.back{transform:none;opacity:1;filter:none}
 </style>
 </head>
 <body>
@@ -2901,7 +2909,7 @@ const BAN_DAYS=15,MAX_PH=3,UNLOCK_KM=10, NAME_LOCK_DAYS=30, AGE_EDITS=1;
 const AGES=['18–20','21–25','26–30','31–35','36–40','41–45','46–50','51–55'];
 const DAY=864e5;
 const T={
- en:{tag:'Swalpa ride, swalpa vibe.',tag2:'Two riders. One coach. Maybe more.',preview:'Preview',how1:'Like people who ride near you',how2:'Match when you both like each other',how3:`Chat unlocks when you are both within ${UNLOCK_KM} km`,
+ en:{tag:'Swalpa ride, swalpa vibe.',tag2:'Two riders. One coach. Maybe more.',preview:'Preview',sampleTag:'SAMPLE',sendFail:'Message not sent. Check your internet and try again.',viewProf:'View profile',shotMine:'You took a screenshot of this chat.',shotTheirs:n=>`${n} took a screenshot of this chat.`,ttlT:'Disappearing messages',ttlB:'Choose what happens to new messages in this chat. It applies to both of you.',ttlOpt:{off:'Off – keep messages','24h':'Delete 24 hours after sending',read:'Delete after the other person reads it'},ttlShort:{'24h':'24 h',read:'after read'},ttlOn:{'24h':'Disappearing messages are on: new messages are deleted 24 hours after they are sent.',read:'Disappearing messages are on: new messages are deleted once they have been read.'},ttlNote:'Changing this affects new messages only. The other person can still take a screenshot.',ttlClear:'Delete all messages',ttlClearB:'This deletes every message in this chat for both of you. It can’t be undone.',ttlClearGo:'Delete for both',ttlCleared:'All messages deleted',how1:'Like people who ride near you',how2:'Match when you both like each other',how3:`Chat unlocks when you are both within ${UNLOCK_KM} km`,
   priv:'We never show your exact location or your metro line. Others see only a distance range, like “10–20 km away”.',
   ageC:d=>`I confirm I am 18 years of age or older as of ${d}.`,privC:'I have read and accept the <a class="lm-plink" href="/privacy.html?from=app">Privacy Policy</a>.',termsC:'I agree to the community rules: be respectful; no harassment, hate, explicit photos or money requests. Breaking them gets you removed.',
   next:'Continue',back:'Back',stops:['Board','Verify','You','Vibe','Photo'],
@@ -2949,7 +2957,7 @@ const T={
   safety:'Safety tips',tips:['Meet first in busy public places, like a station concourse.','Never share money, OTPs or bank details.','Tell a friend where you’re going.','Report anyone who makes you uncomfortable.'],
   nameNew:'New name',ageNew:'New age group',saved:'Saved',km:'km',
   bands:['Under 10 km','10–20 km','20–30 km','30+ km'],away:b=>`${b} away`,fav:'Favourite station',pastLbl:'Pastime',scene:'Scenery',film:'Films',musicL:'Music',rideL:'Seat',whenL:'Rides'},
- kn:{tag:'ಸ್ವಲ್ಪ ರೈಡ್, ಸ್ವಲ್ಪ ವೈಬ್.',tag2:'ಇಬ್ಬರು ಪ್ರಯಾಣಿಕರು. ಒಂದೇ ಕೋಚ್. ಮುಂದೆ ನೋಡೋಣ.',preview:'ಮುನ್ನೋಟ',how1:'ನಿಮ್ಮ ಹತ್ತಿರ ಪ್ರಯಾಣಿಸುವವರನ್ನು ಇಷ್ಟಪಡಿ',how2:'ಇಬ್ಬರೂ ಇಷ್ಟಪಟ್ಟಾಗ ಮ್ಯಾಚ್',how3:`ಇಬ್ಬರೂ ${UNLOCK_KM} ಕಿ.ಮೀ ಒಳಗಿದ್ದಾಗ ಚಾಟ್ ತೆರೆಯುತ್ತದೆ`,
+ kn:{tag:'ಸ್ವಲ್ಪ ರೈಡ್, ಸ್ವಲ್ಪ ವೈಬ್.',tag2:'ಇಬ್ಬರು ಪ್ರಯಾಣಿಕರು. ಒಂದೇ ಕೋಚ್. ಮುಂದೆ ನೋಡೋಣ.',preview:'ಮುನ್ನೋಟ',sampleTag:'ಮಾದರಿ',sendFail:'ಸಂದೇಶ ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',viewProf:'ಪ್ರೊಫೈಲ್ ನೋಡಿ',shotMine:'ನೀವು ಈ ಚಾಟ್‌ನ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆದಿದ್ದೀರಿ.',shotTheirs:n=>`${n} ಈ ಚಾಟ್‌ನ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆದಿದ್ದಾರೆ.`,ttlT:'ಮಾಯವಾಗುವ ಸಂದೇಶಗಳು',ttlB:'ಈ ಚಾಟ್‌ನ ಹೊಸ ಸಂದೇಶಗಳಿಗೆ ಏನಾಗಬೇಕು ಎಂದು ಆಯ್ಕೆಮಾಡಿ. ಇದು ನಿಮ್ಮಿಬ್ಬರಿಗೂ ಅನ್ವಯಿಸುತ್ತದೆ.',ttlOpt:{off:'ಆಫ್ – ಸಂದೇಶಗಳನ್ನು ಇರಿಸಿ','24h':'ಕಳುಹಿಸಿದ 24 ಗಂಟೆಗಳ ನಂತರ ಅಳಿಸಿ',read:'ಅವರು ಓದಿದ ನಂತರ ಅಳಿಸಿ'},ttlShort:{'24h':'24 ಗಂ',read:'ಓದಿದ ನಂತರ'},ttlOn:{'24h':'ಮಾಯವಾಗುವ ಸಂದೇಶ ಆನ್: ಹೊಸ ಸಂದೇಶಗಳು 24 ಗಂಟೆಯಲ್ಲಿ ಅಳಿಸಲಾಗುತ್ತವೆ.',read:'ಮಾಯವಾಗುವ ಸಂದೇಶ ಆನ್: ಹೊಸ ಸಂದೇಶಗಳು ಓದಿದ ನಂತರ ಅಳಿಸಲಾಗುತ್ತವೆ.'},ttlNote:'ಬದಲಾವಣೆ ಹೊಸ ಸಂದೇಶಗಳಿಗೆ ಮಾತ್ರ. ಇತರರು ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆಯಬಹುದು.',ttlClear:'ಎಲ್ಲಾ ಸಂದೇಶ ಅಳಿಸಿ',ttlClearB:'ಈ ಚಾಟ್‌ನ ಎಲ್ಲಾ ಸಂದೇಶಗಳು ಇಬ್ಬರಿಗೂ ಅಳಿಸಲಾಗುತ್ತವೆ. ಹಿಂಪಡೆಯಲು ಆಗದು.',ttlClearGo:'ಇಬ್ಬರಿಗೂ ಅಳಿಸಿ',ttlCleared:'ಎಲ್ಲಾ ಸಂದೇಶಗಳು ಅಳಿಸಲಾಗಿದೆ',how1:'ನಿಮ್ಮ ಹತ್ತಿರ ಪ್ರಯಾಣಿಸುವವರನ್ನು ಇಷ್ಟಪಡಿ',how2:'ಇಬ್ಬರೂ ಇಷ್ಟಪಟ್ಟಾಗ ಮ್ಯಾಚ್',how3:`ಇಬ್ಬರೂ ${UNLOCK_KM} ಕಿ.ಮೀ ಒಳಗಿದ್ದಾಗ ಚಾಟ್ ತೆರೆಯುತ್ತದೆ`,
   priv:'ನಿಮ್ಮ ನಿಖರ ಸ್ಥಳ ಅಥವಾ ಮೆಟ್ರೋ ಮಾರ್ಗ ಯಾರಿಗೂ ತೋರಿಸುವುದಿಲ್ಲ. “10–20 ಕಿ.ಮೀ ದೂರ” ಎಂಬಂತೆ ಅಂದಾಜು ದೂರ ಮಾತ್ರ ಕಾಣುತ್ತದೆ.',
   ageC:d=>`${d} ರಂದು ನನಗೆ 18 ಅಥವಾ ಹೆಚ್ಚು ವರ್ಷ ವಯಸ್ಸಾಗಿದೆ ಎಂದು ದೃಢೀಕರಿಸುತ್ತೇನೆ.`,privC:'ನಾನು <a class="lm-plink" href="/privacy.html?from=app">ಗೌಪ್ಯತಾ ನೀತಿ</a>ಯನ್ನು ಓದಿ ಒಪ್ಪುತ್ತೇನೆ.',termsC:'ಸಮುದಾಯ ನಿಯಮಗಳಿಗೆ ಒಪ್ಪುತ್ತೇನೆ: ಗೌರವದಿಂದ ಇರಿ; ಕಿರುಕುಳ, ದ್ವೇಷ, ಅಶ್ಲೀಲ ಚಿತ್ರ ಅಥವಾ ಹಣದ ಬೇಡಿಕೆ ಬೇಡ. ನಿಯಮ ಮುರಿದರೆ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.',
   next:'ಮುಂದುವರಿಸಿ',back:'ಹಿಂದೆ',stops:['ಹತ್ತಿ','ದೃಢೀಕರಣ','ನೀವು','ಅಭಿರುಚಿ','ಫೋಟೋ'],
@@ -3041,11 +3049,90 @@ async function onAuth(user){const A=(window.BLRAUTH||null);if(!user||!A||!A.db){
  }catch(e){console.warn('LM load',e&&e.code||e)}}
 async function beforeSignOut(){clearTimeout(SYNC_T);try{await pushNow()}catch(e){}}
 function afterSignOut(){LAST_UID=null;PH_SENT={};S=fresh();saveLocal();if(isOpen())render()}
-let STATIONS=[];fetch('metro.json').then(r=>r.json()).then(m=>{STATIONS=(m.stations||[]).map(s=>[s[1],s[2]]).sort((a,b)=>a[0].localeCompare(b[0]));if(isOpen()&&(!S.prof||!S.prof.done)&&S.draft.step===3)render()}).catch(()=>{});
+let STATIONS=[],STPOS={};fetch('metro.json').then(r=>r.json()).then(m=>{(m.stations||[]).forEach(s=>{STPOS[s[1]]={lat:+s[3],lng:+s[4]}});STATIONS=(m.stations||[]).map(s=>[s[1],s[2]]).sort((a,b)=>a[0].localeCompare(b[0]));if(isOpen()&&(!S.prof||!S.prof.done)&&S.draft.step===3)render()}).catch(()=>{});
 const isOpen=()=>document.body.dataset.view==='buddy';
 const today=()=>{try{return new Date().toLocaleDateString(LK()==='kn'?'kn-IN':'en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'})}catch(e){return new Date().toDateString()}};
 const fmtD=ms=>{try{return new Date(ms).toLocaleDateString(LK()==='kn'?'kn-IN':'en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'})}catch(e){return''}};
-const smp=id=>SAMPLES.find(x=>x.id===id);
+
+/* ---------- real riders (Firebase): public profile cards, nearby list, reports ---------- */
+const SHOW_SAMPLES=true; /* switch to false once enough real riders have joined */
+const NETK='nm_lm_net';
+let NET=(()=>{try{const x=JSON.parse(localStorage.getItem(NETK));return x&&x.p?x:{since:0,p:{}}}catch(e){return{since:0,p:{}}}})();
+const netSave=()=>{try{localStorage.setItem(NETK,JSON.stringify(NET))}catch(e){}};
+let MYPOS=null,PUB_SIG='',NET_BUSY=false,NET_AT=0,PHURL={};const NETST={pub:'…',pull:'…',ph:'',like:'–',mw:'–',lw:'–'};
+const netA=()=>{const A=AU();return A&&A.net&&A.user&&authOk()?A:null};
+const hav=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dg=r(b.lng-a.lng),q=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(q))};
+const myPos=()=>MYPOS||(S.prof&&S.prof.v&&STPOS[S.prof.v.st])||null;
+function locate(){if(!navigator.geolocation||locate.asked)return;locate.asked=1;
+ navigator.geolocation.getCurrentPosition(p=>{MYPOS={lat:+p.coords.latitude.toFixed(2),lng:+p.coords.longitude.toFixed(2)};publish();if(isOpen())render()},()=>{},{maximumAge:600000,timeout:15000,enableHighAccuracy:false})}
+const phSig=u=>u.length+':'+u.slice(-48);
+async function publish(){const A=netA();if(!A||!S.prof||!S.prof.done)return;const uid=A.user.uid,p=S.prof;
+ try{const urls=[];const ph=(p.photos||[]).slice(0,4);
+  for(let i=0;i<ph.length;i++){const u=ph[i];if(!u)continue;if(!u.startsWith('data:')){urls.push(u);continue}const sg=phSig(u);
+   try{if(!PHURL[i]||PHURL[i].sig!==sg){PHURL[i]={sig:sg,url:await A.net.putPhoto(uid,i,u)}}urls.push(PHURL[i].url);NETST.ph=''}catch(e){NETST.ph='photo '+(e&&e.code||e)}}
+  const pos=myPos();
+  const d={n:String(p.name||'').slice(0,20),g:p.gender||'',a:p.age||'',see:p.see||'all',v:p.v||{},blur:!!p.blur,photos:urls,paused:!!S.paused,
+   lat:pos?pos.lat:null,lng:pos?pos.lng:null,del:false};
+  const sig=JSON.stringify(d);if(sig===PUB_SIG){NETST.pub='ok';return}d.at=Date.now();await A.net.putProfile(uid,d);PUB_SIG=sig;NETST.pub='ok'}
+ catch(e){NETST.pub=String(e&&e.code||e);console.warn('LM publish',e&&e.code||e)}}
+async function pullNet(){const A=netA();if(!A||NET_BUSY)return;NET_BUSY=true;
+ try{const rows=await A.net.listProfiles(NET.since||0);let mx=NET.since||0;
+  rows.forEach(r=>{mx=Math.max(mx,r.at||0);if(r.del||r.hidden)delete NET.p[r.uid];else NET.p[r.uid]=r});
+  NET.since=mx;netSave();NETST.pull='ok';if(isOpen())render()}
+ catch(e){NETST.pull=String(e&&e.code||e);if(isOpen())render();console.warn('LM pull',e&&e.code||e)}finally{NET_BUSY=false}}
+setInterval(()=>{if(isOpen())netTick()},20000);
+function netTick(){if(!netA()||!S.prof||!S.prof.done)return;startWatch();locate();const now=Date.now();if(now-NET_AT<15000)return;NET_AT=now;publish().then(pullNet)}
+function realPeople(){const A=netA();if(!A||!S.prof)return[];const me=A.user.uid,p=S.prof,pos=myPos();
+ return Object.values(NET.p).filter(r=>r.uid!==me&&!r.hidden&&!r.paused&&r.n&&(r.g==='f'||r.g==='m')
+   &&(p.see==='all'||p.see===(r.g==='f'?'w':'m'))&&(!r.see||r.see==='all'||r.see===(p.gender==='f'?'w':'m')))
+  .filter(r=>!BLOCKEDME['u_'+r.uid]).map(personOf)}
+function personOf(r){const pos=myPos(),q=r.lat!=null?{lat:r.lat,lng:r.lng}:(r.v&&STPOS[r.v.st])||null,k=pos&&q?hav(pos,q):40;
+ return {id:'u_'+r.uid,real:1,n:r.n||'Rider',g:r.g,a:r.a||'',v:r.v||{},photos:r.photos||[],blur:!!r.blur,km:Math.round(k*10)/10,m7:3,likes:0}}
+/* ---------- real likes, matches and chat ---------- */
+let RM={},LIKEDME={},BLOCKEDME={},WATCH_UID=null,MSG_MID=null,MSG_UNSUB=null,SESSION_SEEN={};
+const MT=()=>{const o={...S.matches};for(const k in RM)if(!RM[k].closed&&!S.blocked[k])o[k]=RM[k];return o};
+function startWatch(){const A=netA();if(!A)return;const me=A.user.uid;if(WATCH_UID===me)return;WATCH_UID=me;
+ /* likes made before matching existed are sent once, so earlier likes still turn into matches */
+ Object.keys(S.liked||{}).filter(k=>k.startsWith('u_')).forEach(k=>{A.net.like(k.slice(2)).then(r=>{NETST.like=r?'match':'sent';(S.likeSent=S.likeSent||{})[k]=1;save();if(isOpen())render()}).catch(e=>{NETST.like=String(e&&e.code||e);if(isOpen())render()})});
+ A.net.watchMatches(list=>{if(!list){NETST.mw='error';if(isOpen())render();return}NETST.mw=String(list.length);const nw={};
+  list.forEach(m=>{const o=(m.u||[]).find(x=>x!==me);if(!o)return;const id='u_'+o,old=RM[id];
+   nw[id]={real:1,mid:m.mid,ttl:m.ttl||'off',at:m.at||Date.now(),last:m.last||m.at||0,closed:!!m.closed,open:!!m.opened,lastTx:m.lastTx||'',lastBy:m.lastBy||'',msgs:old?old.msgs:[]};
+   S.seenM=S.seenM||{};if(!S.seenM[m.mid]){S.seenM[m.mid]=1;save();if(!m.closed&&isOpen())setTimeout(()=>matchPop(id),300)}});
+  RM=nw;if(isOpen())render()});
+ A.net.watchLikesMe(l=>{NETST.lw=String(l.length);LIKEDME={};l.forEach(x=>{LIKEDME['u_'+x.from]=1});if(isOpen()&&S.tab==='disc')render()});
+ A.net.watchBlocksMe(l=>{BLOCKEDME={};l.forEach(x=>{BLOCKEDME['u_'+x.from]=1});if(isOpen())render()})}
+function watchChat(id){const m=RM[id],A=netA();if(!m||!A){return}if(MSG_MID===m.mid)return;try{MSG_UNSUB&&MSG_UNSUB()}catch(e){}MSG_MID=m.mid;const me=A.user.uid;
+ MSG_UNSUB=A.net.watchMsgs(m.mid,list=>{if(!list)return;const r=RM[id];if(!r)return;const now=Date.now();
+  r.msgs=list.map(q=>{const mine=q.by===me;
+   /* after-read messages: the reader keeps them on screen until they leave the chat; the sender sees them go once read */
+   const gone=q.once&&q.readAt&&(mine||!SESSION_SEEN[q.id]);
+   if(q.sys==='shot')return {id:q.id,sys:1,t:mine?t('shotMine'):t('shotTheirs')((smp(id)||{}).n||''),ts:q.at||0};
+   return {id:q.id,me:mine?1:0,t:String(q.tx||''),ts:q.at||0,exp:q.expireAt||0,read:!!q.readAt,gone}});
+  list.forEach(q=>{if(q.by!==me&&!q.readAt&&!q.sys&&S.chat===id&&isOpen()){SESSION_SEEN[q.id]=1;A.net.markRead(m.mid,q.id,!!q.once).catch(()=>{})}});
+  if(r.msgs.some(q=>q.me)&&r.msgs.some(q=>!q.me))r.open=true;if(S.chat===id&&isOpen())render()})}
+function stopChat(){try{MSG_UNSUB&&MSG_UNSUB()}catch(e){}MSG_UNSUB=null;MSG_MID=null;SESSION_SEEN={}}
+const isSample=id=>/^s\d+$/.test(String(id));
+/* ---------- Android app only: notifications, screenshot alerts, screenshot blocking ---------- */
+const CAPX=window.Capacitor,NATIVE=!!(CAPX&&CAPX.isNativePlatform&&CAPX.isNativePlatform());
+const capHas=n=>{try{return NATIVE&&CAPX.isPluginAvailable(n)}catch(e){return false}};
+let PUSH_DONE=false,SHIELD={detects:true,on:null};
+async function setupPush(){if(PUSH_DONE||!capHas('FirebaseMessaging'))return;const A=netA();if(!A)return;PUSH_DONE=true;const FM=CAPX.Plugins.FirebaseMessaging;
+ try{await FM.createChannel({id:'blr_default',name:'Life on a Metro',description:'Likes, matches and messages',importance:4,visibility:0}).catch(()=>{});
+  const p=await FM.requestPermissions();if(p&&p.receive!=='granted')return;
+  const r=await FM.getToken();if(r&&r.token)await A.net.saveToken(r.token);
+  FM.addListener('tokenReceived',e=>{const B=netA();if(B&&e&&e.token)B.net.saveToken(e.token).catch(()=>{})});
+  FM.addListener('notificationActionPerformed',()=>{S.tab='match';save();location.hash='#buddy';render()});
+ }catch(e){console.warn('LM push',e&&e.message||e);PUSH_DONE=false}}
+if(capHas('Shield'))CAPX.Plugins.Shield.info().then(r=>{SHIELD.detects=!!(r&&r.detects);shieldSync()}).catch(()=>{});
+function shieldSync(){if(!capHas('Shield')||SHIELD.detects)return;const want=isOpen()&&!!(S.prof&&S.prof.done);if(want===SHIELD.on)return;SHIELD.on=want;CAPX.Plugins.Shield.setSecure({on:want}).catch(()=>{})}
+addEventListener('hashchange',()=>setTimeout(shieldSync,0));
+window.addEventListener('blrScreenshot',()=>{const A=netA();if(!A||!isOpen())return;
+ const pv=L$('#lmProf');const pvId=pv&&!pv.hidden?pv.dataset.id:'';
+ if(pvId&&pvId.startsWith('u_')){A.net.shot(pvId.slice(2)).catch(()=>{});return}
+ const m=S.chat&&MT()[S.chat];if(m&&m.real&&!pvId){A.net.shotChat(m.mid).catch(()=>{});return}
+ if(S.tab==='disc'){const c=L$('#lmCard');const cid=c&&c.dataset.id;if(cid&&cid.startsWith('u_'))A.net.shot(cid.slice(2)).catch(()=>{})}});
+
+const smp=id=>SAMPLES.find(x=>x.id===id)||(String(id).startsWith('u_')?personOf(NET.p[String(id).slice(2)]||{uid:String(id).slice(2)}):null);
 const km=id=>{const d=S.dist[id];return typeof d==='number'?d:(smp(id)?.km??99)};
 const bandI=k=>k<UNLOCK_KM?0:k<20?1:k<30?2:3;
 const bandTxt=k=>t('bands')[bandI(k)];
@@ -3189,26 +3276,29 @@ function renderSetup(v){const D=S.draft,i=D.step||0;let body='';
    3) no-match streak: after 2+ hop-ons without a match, riders who already hopped on you come first.
    Matches are always mutual and real. */
 function fairScore(x){const drought=(S.hops||0)>=2;return km(x.id)-Math.max(0,3-(x.m7||0))*2-(drought&&x.likes?100:0)}
-function pool(){const p=S.prof;return SAMPLES.filter(x=>!S.liked[x.id]&&!S.passed[x.id]&&!S.blocked[x.id]&&!S.matches[x.id]&&(p.see==='all'||p.see===(x.g==='f'?'w':'m'))).sort((a,b)=>fairScore(a)-fairScore(b))}
+function pool(){const p=S.prof;const ok=x=>!S.liked[x.id]&&!S.passed[x.id]&&!S.blocked[x.id]&&!MT()[x.id];const real=realPeople().filter(ok).sort((a,b)=>(LIKEDME[b.id]?1:0)-(LIKEDME[a.id]?1:0)||a.km-b.km);return real.concat(SHOW_SAMPLES?samplePool():[])}
+function samplePool(){const p=S.prof;return SAMPLES.filter(x=>!S.liked[x.id]&&!S.passed[x.id]&&!S.blocked[x.id]&&!S.matches[x.id]&&(p.see==='all'||p.see===(x.g==='f'?'w':'m'))).sort((a,b)=>fairScore(a)-fairScore(b))}
 function vibeChips(vv,max=6){const out=[];if(vv.scene)out.push(vv.scene==='m'?'⛰ '+t('q').scene[1]:'🌊 '+t('q').scene[2]);if(vv.film)out.push(vv.film==='h'?t('q').film[1]:vv.film==='b'?t('q').film[2]:t('q').film[1]+' + '+t('q').film[2]);(vv.music||[]).forEach(m=>out.push('♪ '+musicLbl(m)));if(vv.ride)out.push(vv.ride==='w'?t('q').ride[1]:t('q').ride[2]);if(vv.when)out.push(vv.when==='m'?'☀ '+t('q').when[1]:'☾ '+t('q').when[2]);(vv.mood||[]).forEach(m=>out.push(moodLbl(m)));return out.slice(0,max).map(c=>`<span class="lm-tagc">${e_(c)}</span>`).join('')}
 const PIX={};const nPh=x=>x.photos&&x.photos.length?x.photos.length:(x.np||1);
 function card(x,top){const v=x.v||{};return `<div class="lm-card ${top?'top':'back'}" ${top?`id="lmCard" data-id="${x.id}"`:''}>
- <div class="lm-led"><i></i><span>${x.self?e_(t('preview').toUpperCase()):e_(t('away')(bandTxt(km(x.id))).toUpperCase())}</span></div>
+ <div class="lm-led"><i></i><span>${x.self?e_(t('preview').toUpperCase()):(isSample(x.id)?e_(t('sampleTag'))+' · ':'')+e_(t('away')(bandTxt(km(x.id))).toUpperCase())}</span></div>
  <div class="lm-ph ${(x.self?S.prof.blur:x.blur)?'blurred':''}" data-pid="${x.id||'me'}">${avatar(x,0,'fill',PIX[x.id||'me']||0)}${nPh(x)>1?`<div class="lm-pdots">${Array.from({length:nPh(x)},(_,k)=>`<i class="${k===(PIX[x.id||'me']||0)?'on':''}"></i>`).join('')}</div>`:''}${(x.self?S.prof.blur:x.blur)?`<span class="lm-blurtag">🔒 ${x.self?t('yourBlur'):e_(t('blurredBy')(x.n))}</span>`:''}<div class="lm-shade"></div><div class="lm-who"><b>${e_(x.n)}</b><span>${e_(x.a)}</span></div>${top?`<span class="lm-stamp yes">${t('like')}</span><span class="lm-stamp no">${t('pass')}</span>`:''}</div>
  <div class="lm-cb">${v.past?`<p class="lm-past"><small>${t('pastLbl')}</small>${e_(v.past)}</p>`:''}<div class="lm-tags">${vibeChips(v)}</div>${v.st?`<p class="lm-fav"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg>${t('fav')}: <b>${e_(stLbl(v.st))}</b></p>`:''}</div>
  ${top?'<i class="lm-door l"></i><i class="lm-door r"></i>':''}</div>`}
 const ICO_SKIP='<svg viewBox="0 0 40 28" width="34" height="24" aria-hidden="true"><path d="M3 20h34" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".45"/><circle cx="14" cy="20" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 8h18m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ICO_HOP='<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="6" y="3" width="20" height="22" rx="6" fill="currentColor"/><rect x="9.5" y="7" width="13" height="8" rx="2" fill="#b03a8e"/><path d="M16 13.6c-1.9-1.3-2.8-2.2-2.8-3.1a1.4 1.4 0 0 1 2.8-.6 1.4 1.4 0 0 1 2.8.6c0 .9-.9 1.8-2.8 3.1z" fill="#ffd84a"/><circle cx="11" cy="20" r="1.6" fill="#b03a8e"/><circle cx="21" cy="20" r="1.6" fill="#b03a8e"/><path d="M10 29l3-4m9 4-3-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+function netStatus(){if(!/^\/preview/.test(location.pathname))return'';const A=netA();const n=Object.keys(NET.p).length,me=A?A.user.uid:'';const mine=me&&NET.p[me];return `<p class="lm-hint" style="font-size:12px;text-align:center;opacity:.8">Test info · riders in database: ${n} · my card: ${mine?'saved':'not yet'} · save: ${e_(NETST.pub)} · read: ${e_(NETST.pull)}${NETST.ph?' · '+e_(NETST.ph):''} · location: ${MYPOS?'on':'station'} · my likes: ${Object.keys(S.liked||{}).filter(k=>k.startsWith('u_')).length} (${e_(NETST.like)}) · liked me: ${e_(NETST.lw)} · matches: ${e_(NETST.mw)}${window.__lmErr?' '+e_(window.__lmErr):''}</p>`}
 function discover(){const p=pool();const cb=S.case?`<button class="lm-casebar" data-lmcase="1">⚖ ${S.case.status==='appealed'?t('caseApp'):e_(t('caseRow')(t('reasons')[S.case.reason],fmtD(S.case.until)))}</button>`:'';if(S.paused)return `<div class="lm-empty"><h3>${t('paused')}</h3><button class="lm-btn" data-lmpause="0">${t('unpause')}</button></div>`;
- if(!p.length)return `<div class="lm-empty"><div class="lm-rails" aria-hidden="true"><i></i><i></i></div><h3>${t('emptyT')}</h3><p>${t('emptyS')}</p>${Object.keys(S.passed).length?`<button class="lm-btn ghost" data-lmredeck="1">↺ ${t('resetDeck')}</button>`:''}</div>`;
- return cb+`<div class="lm-deck">${p[1]?card(p[1],0):''}${card(p[0],1)}</div>
+ if(!p.length)return netStatus()+`<div class="lm-empty"><div class="lm-rails" aria-hidden="true"><i></i><i></i></div><h3>${t('emptyT')}</h3><p>${t('emptyS')}</p>${Object.keys(S.passed).length?`<button class="lm-btn ghost" data-lmredeck="1">↺ ${t('resetDeck')}</button>`:''}</div>`;
+ return netStatus()+cb+`<div class="lm-deck">${p[1]?card(p[1],0):''}${card(p[0],1)}</div>
  <div class="lm-acts"><div class="lm-actc"><button class="lm-rb no" data-lmpass="${p[0].id}" aria-label="${t('pass')}">${ICO_SKIP}</button><span>${t('pass')}</span></div><div class="lm-actc"><button class="lm-rb rep" data-lmrep="${p[0].id}" aria-label="${t('report')}"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 21V4h11l-2 4 2 4H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><span>${t('report')}</span></div><div class="lm-actc"><button class="lm-rb yes" data-lmlike="${p[0].id}" aria-label="${t('like')}">${ICO_HOP}</button><span>${t('like')}</span></div></div>`}
-function matchesHtml(){const ids=Object.keys(S.matches).filter(id=>!S.blocked[id]);
+function matchesHtml(){return netStatus()+matchesHtml0()}
+function matchesHtml0(){const MM=MT(),ids=Object.keys(MM).filter(id=>!S.blocked[id]);
  if(!ids.length)return `<div class="lm-empty"><div class="lm-rails" aria-hidden="true"><i></i><i></i></div><h3>${t('noMatches')}</h3><p>${t('noMatchesS')}</p></div>`;
- ids.sort((a,b)=>(S.matches[b].last||S.matches[b].at)-(S.matches[a].last||S.matches[a].at));
- const list=ids.map(id=>{const x=smp(id),m=S.matches[id],lastMsg=m.msgs.at(-1),st=m.open?'open':near(id)?'hi':'lock';
+ ids.sort((a,b)=>(MM[b].last||MM[b].at)-(MM[a].last||MM[a].at));
+ const list=ids.map(id=>{const x=smp(id),m=MM[id],lastMsg=m.msgs.at(-1)||(m.lastTx?{t:m.lastTx}:null),st=m.open?'open':near(id)?'hi':'lock';
   return `<button class="lm-mrow" data-lmopen="${id}">${avatar(x,52,x.blur?'bl':'')}<span class="lm-mt"><b>${e_(x.n)}</b><small>${lastMsg?e_(lastMsg.t).slice(0,44):e_(t('away')(bandTxt(km(id))))}</small></span><span class="lm-pill ${st}">${st==='lock'?'🔒 '+t('lockPill'):st==='hi'?t('openPill'):t('chatPill')}</span></button>`}).join('');
- const tools=`<details class="lm-tools"><summary>🧪 ${t('tools')}</summary><p>${t('toolsS')}</p>${ids.map(id=>`<div class="lm-trow"><span>${e_(smp(id).n)}</span><div class="lm-seg">${[5,15,25,35].map(k=>`<button data-lmdist="${id}" data-km="${k}" aria-pressed="${bandI(km(id))===bandI(k)}">${t('bands')[bandI(k)]}</button>`).join('')}</div><button class="lm-btn ghost sm" data-lmshot="${id}">${t('simShot')}</button></div>`).join('')}<button class="lm-btn ghost sm" data-lmresetall="1">${t('resetAll')}</button></details>`;
+ const tools=`<details class="lm-tools"><summary>🧪 ${t('tools')}</summary><p>${t('toolsS')}</p>${ids.filter(isSample).map(id=>`<div class="lm-trow"><span>${e_(smp(id).n)}</span><div class="lm-seg">${[5,15,25,35].map(k=>`<button data-lmdist="${id}" data-km="${k}" aria-pressed="${bandI(km(id))===bandI(k)}">${t('bands')[bandI(k)]}</button>`).join('')}</div><button class="lm-btn ghost sm" data-lmshot="${id}">${t('simShot')}</button></div>`).join('')}<button class="lm-btn ghost sm" data-lmresetall="1">${t('resetAll')}</button></details>`;
  return `<div class="lm-mlist">${list}</div>${tools}`}
 function standI(){const s=S.strikes||{};return s.perma?3:(s.banUntil&&Date.now()<s.banUntil)?2:s.n>=2?4:s.n>=1?1:0}
 function standTxt(){const i=standI();return i===0?'✓ '+t('good'):i===1?'⚠ '+t('st1'):i===2?'⛔ '+t('st2')(fmtD(S.strikes.banUntil)):i===4?'⚠ '+t('st4'):'⛔ '+t('st3')}
@@ -3230,28 +3320,30 @@ function meHtml(){const p=S.prof,now=Date.now(),nameNext=(p.nameAt||0)+NAME_LOCK
  <details class="lm-tools"><summary>🧪 ${t('tools')}</summary><p>${t('toolsS')}</p><div class="lm-pair"><button class="lm-btn ghost sm" data-lmsimrep="1">${t('simRep')}</button>${S.case?`<button class="lm-btn ghost sm" data-lmpanel="1">${t('panelYes')}</button><button class="lm-btn ghost sm" data-lmpanel="0">${t('panelNo')}</button>`:''}<button class="lm-btn ghost sm" data-lmresetst="1">${t('resetSt')}</button></div></details>
  <div class="lm-safe"><b>${t('safety')}</b><ul>${t('tips').map(x=>`<li>${x}</li>`).join('')}</ul></div>
  <div class="lm-pair"><button class="lm-btn ghost" data-lmpause="${S.paused?0:1}">${S.paused?t('unpause'):t('pause')}</button><button class="lm-btn danger" data-lmdel="1">${t('del')}</button></div><div class="lm-pair lm-so2"><button class="lm-btn ghost" data-lmauth="signOut">${at('signOut')}</button></div><p class="lm-hint lm-so">${at('soHint')}</p>`}
-function renderMain(v){if(S.chat&&S.matches[S.chat]&&!S.blocked[S.chat])return renderChat(v);S.chat=null;
- const nm=Object.keys(S.matches).filter(id=>!S.blocked[id]).length;
+function renderMain(v){if(S.chat&&MT()[S.chat]&&!S.blocked[S.chat])return renderChat(v);S.chat=null;stopChat();
+ const nm=Object.keys(MT()).filter(id=>!S.blocked[id]).length;
  const tabs=`<div class="lm-tabs" role="tablist">${[['disc',t('tDisc')],['match',t('tMatch')+(nm?` <i>${nm}</i>`:'')],['me',t('tMe')]].map(([k,l])=>`<button role="tab" data-lmtab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join('')}<span class="lm-tabbar" style="--i:${['disc','match','me'].indexOf(S.tab)}"></span></div>`;
  const body=S.tab==='disc'?discover():S.tab==='match'?matchesHtml():meHtml();
  v.innerHTML=`<div class="lm">${head()}${tabs}<div class="lm-body lm-rise">${body}</div></div>`;
  if(S.tab==='disc')bindSwipe()}
 /* ---------- CHAT ---------- */
-function renderChat(v){const id=S.chat,x=smp(id),m=S.matches[id],k=km(id),b=bandTxt(k),canStart=near(id);
- const msgs=m.msgs.map(q=>q.sys?`<div class="lm-sys">${e_(q.t)}</div>`:`<div class="lm-msg ${q.me?'me':''}">${e_(q.t)}</div>`).join('')+(m.typing?'<div class="lm-msg typing"><i></i><i></i><i></i></div>':'');
+function renderChat(v){const id=S.chat,x=smp(id),m=MT()[id];if(m&&m.real)watchChat(id);const k=km(id),b=bandTxt(k),canStart=near(id);
+ const now0=Date.now(),vis=m.msgs.filter(q=>!(q.exp&&q.exp<now0)&&!(q.gone));
+ const msgs=(m.real&&m.ttl&&m.ttl!=='off'?`<div class="lm-sys">⏱ ${e_(t('ttlOn')[m.ttl]||'')}</div>`:'')+vis.map(q=>q.sys?`<div class="lm-sys">${e_(q.t)}</div>`:`<div class="lm-msg ${q.me?'me':''}">${e_(q.t)}${q.me&&q.read&&m.real?'<small class="lm-seen">✓✓</small>':''}</div>`).join('')+(m.typing?'<div class="lm-msg typing"><i></i><i></i><i></i></div>':'');
  let foot='';
  if(m.open){foot=`<form class="lm-send" id="lmSend"><input class="lm-in" id="lmMsg" maxlength="500" placeholder="${t('typeMsg')}" autocomplete="off"><button class="lm-btn pri" type="submit">${t('sendB')}</button></form>`}
  else if(m.msgs.some(q=>q.me&&!q.sys)){foot=`<p class="lm-wait">${t('waitReply')}</p>`}
  else if(canStart){foot=`<p class="lm-wait">${t('firstMsg')}</p><form class="lm-send" id="lmSend"><input class="lm-in" id="lmMsg" maxlength="500" placeholder="${t('typeMsg')}" value="${LK()==='kn'?'ನಮಸ್ಕಾರ! 👋':'Hi! 👋'}"><button class="lm-btn pri" type="submit">${t('sendB')}</button></form>`}
  else{foot=`<button class="lm-lockbar" data-lmlockinfo="${id}"><span class="lm-pad">🔒</span><span><b>${t('lockT')}</b><small>${t('mLocked')}</small></span></button>`}
  const far=m.open&&k>=UNLOCK_KM;
- v.innerHTML=`<div class="lm lm-chatv"><div class="lm-chead"><button class="lm-ib" data-lmclose="1" aria-label="${t('back')}"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${avatar(x,40,x.blur?'bl':'')}<span class="lm-mt"><b>${e_(x.n)}</b><small>${e_(t('away')(b))}</small></span><button class="lm-ib" data-lmrep="${id}" aria-label="${t('report')}"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 21V4h11l-2 4 2 4H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
+ v.innerHTML=`<div class="lm lm-chatv"><div class="lm-chead"><button class="lm-ib" data-lmclose="1" aria-label="${t('back')}"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="lm-who2" data-lmprof="${id}" aria-label="${e_(t('viewProf'))}">${avatar(x,40,x.blur?'bl':'')}<span class="lm-mt"><b>${e_(x.n)}</b><small>${e_(t('away')(b))}${m.real&&m.ttl&&m.ttl!=='off'?' · ⏱ '+e_(t('ttlShort')[m.ttl]||''):''}</small></span></button>${m.real?`<button class="lm-ib" data-lmttl="${id}" aria-label="${e_(t('ttlT'))}"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:''}<button class="lm-ib" data-lmrep="${id}" aria-label="${t('report')}"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 21V4h11l-2 4 2 4H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
  <div class="lm-msgs" id="lmMsgs"><div class="lm-matched">${avatar(x,64,x.blur?'bl':'')}<p>${t('mS')(e_(x.n))}</p><small>${fmtD(m.at)}</small></div>${msgs}</div>
  ${far?`<div class="lm-far">↗ ${e_(t('moved')(x.n,b))}</div>`:''}${foot}</div>`;
  const box=L$('#lmMsgs');if(box)box.scrollTop=box.scrollHeight;
- if(far&&S.ack[id]!==bandI(k)){setTimeout(()=>dialog(e_(t('movedT')(x.n)),`<p>${t('movedB')}</p>`,[{label:t('unmatch'),cls:'ghost',fn:()=>{delete S.matches[id];S.chat=null;save();render()}},{label:t('cont'),cls:'pri',fn:()=>{S.ack[id]=bandI(k);save()}}]),250)}}
-function sendMsg(txt){const id=S.chat,m=S.matches[id],x=smp(id);if(!m||!txt.trim())return;
+ if(far&&S.ack[id]!==bandI(k)){setTimeout(()=>dialog(e_(t('movedT')(x.n)),`<p>${t('movedB')}</p>`,[{label:t('unmatch'),cls:'ghost',fn:()=>{if(m.real){const A=netA();if(A)A.net.close(m.mid).catch(()=>{});m.closed=true}else delete S.matches[id];S.chat=null;save();render()}},{label:t('cont'),cls:'pri',fn:()=>{S.ack[id]=bandI(k);save()}}]),250)}}
+function sendMsg(txt){const id=S.chat,m=MT()[id],x=smp(id);if(!m||!txt.trim())return;
  if(!m.open&&!near(id)&&!m.msgs.some(q=>q.me)){lockInfo(id);return}
+ if(m.real){const A=netA();if(!A)return;const tx=txt.trim().slice(0,500);m.msgs.push({me:1,t:tx,ts:Date.now()});render();A.net.send(m.mid,tx,m.ttl||'off').catch(e=>{toast(t('sendFail'));console.warn('LM send',e&&e.code||e)});return}
  m.msgs.push({me:1,t:txt.trim().slice(0,500),ts:Date.now()});m.last=Date.now();save();render();
  const theirs=m.msgs.filter(q=>!q.me&&!q.sys).length,reply=x.r[theirs]??x.r[x.r.length-1];
  setTimeout(()=>{m.typing=1;if(S.chat===id)render()},500);
@@ -3263,7 +3355,7 @@ function matchPop(id){const x=smp(id),me={n:S.prof.name,photos:S.prof.photos,pho
  o.innerHTML=`<div class="lm-mm"><div class="lm-track" aria-hidden="true"><i></i></div><div class="lm-pairav"><span class="a">${avatar(me,96,'ring')}</span><span class="b">${avatar(x,96,'ring'+(x.blur?' bl':''))}</span></div><h2>${t('mT')}</h2><p>${t('mS')(e_(x.n))}</p><p class="lm-mband">${e_(t('away')(bandTxt(km(id))))} · ${open?t('mOpen'):t('mLocked')}</p><div class="lm-pair center"><button class="lm-btn ghost" data-lmmm="later">${t('later')}</button><button class="lm-btn pri" data-lmmm="${id}">${open?t('sayHi'):t('tMatch')}</button></div></div>`;
  o.hidden=false;requestAnimationFrame(()=>o.classList.add('on'))}
 /* ---------- actions ---------- */
-function like(id){S.liked[id]=1;const x=smp(id);if(x.likes){S.hops=0;S.matches[id]={at:Date.now(),msgs:[],open:false};save();flyOut('r',()=>{render();matchPop(id)})}else{S.hops=(S.hops||0)+1;save();flyOut('r',()=>{render();toast(t('liked')(x.n))})}}
+function like(id){S.liked[id]=1;const x=smp(id);if(x&&x.real){S.hops=0;save();const A=netA();flyOut('r',()=>{render();toast(t('liked')(x.n))});if(A)A.net.like(id.slice(2)).then(r=>{NETST.like=r?'match':'sent';(S.likeSent=S.likeSent||{})[id]=1;save()}).catch(e=>{NETST.like=String(e&&e.code||e);console.warn('LM like',e&&e.code||e)});return}if(x.likes){S.hops=0;S.matches[id]={at:Date.now(),msgs:[],open:false};save();flyOut('r',()=>{render();matchPop(id)})}else{S.hops=(S.hops||0)+1;save();flyOut('r',()=>{render();toast(t('liked')(x.n))})}}
 function pass(id){S.passed[id]=1;save();flyOut('l',render)}
 function flyOut(dir,done){const c=L$('#lmCard');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}c.style.transition='transform .38s cubic-bezier(.3,.7,.2,1),opacity .38s';c.style.transform=`translateX(${dir==='r'?130:-130}%) rotate(${dir==='r'?10:-10}deg)`;c.style.opacity='0';setTimeout(done,330)}
 let LDRAG=false;
@@ -3273,9 +3365,9 @@ function bindSwipe(){const c=L$('#lmCard');if(!c)return;let x0=null,dx=0;
  c.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/28}deg)`;c.classList.toggle('lean-r',dx>40);c.classList.toggle('lean-l',dx<-40)});
  const end=ev=>{if(x0===null)return;x0=null;LDRAG=true;if(Math.abs(dx)<6){const ph=dt&&dt.closest&&dt.closest('.lm-ph[data-pid]');c.style.transform='';if(ph&&ev&&ev.type==='pointerup')cyclePic(ph,ev);return}const id=c.dataset.id;if(dx>95)like(id);else if(dx<-95)pass(id);else{c.style.transition='transform .3s cubic-bezier(.2,.8,.2,1)';c.style.transform='';c.classList.remove('lean-r','lean-l')}};
  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
-function reportSheet(id){const x=smp(id);let R=null;dialog(e_(t('repT')(x.n)),`<p>${t('repPanel')}</p>${S.matches[id]?`<p class="lm-hint">${t('repRule')}</p>`:''}<div class="lm-reasons">${t('reasons').map((r,i)=>`<label class="lm-radio"><input type="radio" name="lmR" value="${i}" ${i===0?'checked':''}><span>${r}</span></label>`).join('')}</div><label class="lm-q" style="display:block;margin-top:12px"><b>${t('repWhat')}</b><textarea class="lm-in lm-ta" id="lmRepTxt" maxlength="600" rows="4" placeholder="${e_(t('repWhatPh'))}"></textarea></label><p class="lm-err" id="lmRepE" hidden></p>`,
- [{label:t('blockOnly'),cls:'ghost',fn:()=>{block(id);toast(t('blockedFull'))}},{label:t('repGo'),cls:'danger',validate:()=>{const tx=(L$('#lmRepTxt')?.value||'').trim();if(tx.length<20){const er=L$('#lmRepE');er.textContent=t('needTxt');er.hidden=false;return false}R={reason:+(document.querySelector('input[name=lmR]:checked')?.value||0),text:tx}},fn:()=>{(S.reportsMade=S.reportsMade||[]).push({id,...R,at:Date.now()});block(id);toast(t('reportedFull'))}}])}
-function block(id){S.blocked[id]=1;delete S.matches[id];if(S.chat===id)S.chat=null;save();render()}
+function reportSheet(id){const x=smp(id);let R=null;dialog(e_(t('repT')(x.n)),`<p>${t('repPanel')}</p>${MT()[id]?`<p class="lm-hint">${t('repRule')}</p>`:''}<div class="lm-reasons">${t('reasons').map((r,i)=>`<label class="lm-radio"><input type="radio" name="lmR" value="${i}" ${i===0?'checked':''}><span>${r}</span></label>`).join('')}</div><label class="lm-q" style="display:block;margin-top:12px"><b>${t('repWhat')}</b><textarea class="lm-in lm-ta" id="lmRepTxt" maxlength="600" rows="4" placeholder="${e_(t('repWhatPh'))}"></textarea></label><p class="lm-err" id="lmRepE" hidden></p>`,
+ [{label:t('blockOnly'),cls:'ghost',fn:()=>{block(id);toast(t('blockedFull'))}},{label:t('repGo'),cls:'danger',validate:()=>{const tx=(L$('#lmRepTxt')?.value||'').trim();if(tx.length<20){const er=L$('#lmRepE');er.textContent=t('needTxt');er.hidden=false;return false}R={reason:+(document.querySelector('input[name=lmR]:checked')?.value||0),text:tx}},fn:()=>{(S.reportsMade=S.reportsMade||[]).push({id,...R,at:Date.now()});if(String(id).startsWith('u_')){const A=netA();if(A)A.net.report(String(id).slice(2),T.en.reasons[R.reason]||'',R.text).catch(()=>{})}block(id);toast(t('reportedFull'))}}])}
+function block(id){S.blocked[id]=1;delete S.matches[id];const r=RM[id],A=netA();if(A&&String(id).startsWith('u_')){A.net.block(id.slice(2)).catch(()=>{});if(r)A.net.close(r.mid).catch(()=>{})}if(r)r.closed=true;if(S.chat===id){S.chat=null;stopChat()}save();render()}
 function photoFile(f,cb){if(!f||!/^image\//.test(f.type))return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=640,sc=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.85))};im.src=r.result};r.readAsDataURL(f)}
 function readVibeInputs(v){const p=L$('#lmPast'),st=L$('#lmSt');if(p)v.past=p.value.replace(/\s+/g,' ').trim().slice(0,60);if(st)v.st=st.value}
 function editVibe(){const v=JSON.parse(JSON.stringify(S.prof.v||{}));EDITV=v;const body=L$('.lm-body');if(!body)return;body.innerHTML=`<h2 class="lm-h">${t('vibeT')}</h2>${vibeForm(v)}<div class="lm-nav"><button class="lm-btn ghost" data-lmvcancel="1">${t('cancel')}</button><button class="lm-btn pri" data-lmvsave="1">${t('save')}</button></div>`}
@@ -3293,7 +3385,7 @@ function addStrike(r){const s=S.strikes;s.n++;s.reasons.push(r);const R=t('reaso
  if(s.n===1){save();render();dialog(t('w1T'),`<p>${t('w1B')(e_(R))}</p>`,[{label:t('ok'),cls:'pri'}])}
  else if(s.n===2){s.banUntil=Date.now()+BAN_DAYS*DAY;save();render();dialog(t('w2T'),`<p>${t('w2B')(e_(reasonsTxt()),fmtD(s.banUntil))}</p>`,[{label:t('ok'),cls:'pri'}])}
  else{s.perma=true;save();render();dialog(t('w3T'),`<p>${t('w3B')}</p>`,[{label:t('ok'),cls:'pri'}])}}
-function render(){const v=L$('#buddyV');if(!v)return;if(!S.prof||!S.prof.done)renderSetup(v);else if(!authOk())renderGate(v);else if([2,3].includes(standI()))renderBan(v);else renderMain(v)}
+function render(){const v=L$('#buddyV');if(!v)return;setTimeout(netTick,0);setTimeout(shieldSync,0);if(netA())setTimeout(setupPush,1500);if(!S.prof||!S.prof.done)renderSetup(v);else if(!authOk())renderGate(v);else if([2,3].includes(standI()))renderBan(v);else renderMain(v)}
 /* ---------- events ---------- */
 document.addEventListener('change',e=>{const el=e.target;if(!el.closest||!el.closest('.lm'))return;const D=S.draft;
  if(el.id==='lmAge'||el.id==='lmTerms'||el.id==='lmPriv'){D[el.id==='lmAge'?'age18':el.id==='lmTerms'?'terms':'priv']=el.checked;save();const b=L$('[data-lmnext="0"]');if(b)b.disabled=!(D.age18&&D.terms&&D.priv)}
@@ -3350,10 +3442,19 @@ document.addEventListener('click',e=>{const d=L$('#lmDlg');if(d&&!d.hidden){cons
  else if(ds.lmeditvibe)editVibe();
  else if(ds.lmvsave){readVibeInputs(EDITV);S.prof.v=EDITV;EDITV=null;save();render();toast(t('saved'))}
  else if(ds.lmvcancel){EDITV=null;render()}
- else if(ds.lmpause!==undefined){S.paused=ds.lmpause==='1';save();render()}
+ else if(ds.lmpause!==undefined){S.paused=ds.lmpause==='1';save();render();NET_AT=0;publish()}
  else if(ds.lmdel){dialog(t('delT'),`<p>${t('delB')}</p>`,[{label:t('cancel'),cls:'ghost'},{label:t('delGo'),cls:'danger',fn:()=>{S=fresh();save();if(AU())AU().del();render()}}])}
 },true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDlg();const mo=L$('#lmMatch');if(mo){mo.classList.remove('on');mo.hidden=true}}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lmprof],[data-lmttl],[data-lmprofx]');if(!b||!b.closest('.lm,.lm-prof'))return;e.preventDefault();e.stopPropagation();
+ if(b.dataset.lmprofx!==undefined){const o=L$('#lmProf');if(o){o.classList.remove('on');o.hidden=true}return}
+ if(b.dataset.lmprof){const x=smp(b.dataset.lmprof);if(!x)return;let o=L$('#lmProf');if(!o){o=document.createElement('div');o.id='lmProf';o.className='lm-match lm-prof';document.body.appendChild(o)}
+  o.dataset.id=b.dataset.lmprof;o.innerHTML=`<div class="lm-pv"><div class="lm-deck">${card(x,0)}</div><button class="lm-btn pri wide" data-lmprofx="1">${t('back')}</button></div>`;o.hidden=false;requestAnimationFrame(()=>o.classList.add('on'));return}
+ if(b.dataset.lmttl){const id=b.dataset.lmttl,m=MT()[id];if(!m||!m.real)return;const cur=m.ttl||'off';
+  dialog(e_(t('ttlT')),`<p>${t('ttlB')}</p><div class="lm-reasons">${['off','24h','read'].map(k=>`<label class="lm-radio"><input type="radio" name="lmTtl" value="${k}" ${k===cur?'checked':''}><span>${e_(t('ttlOpt')[k])}</span></label>`).join('')}</div><p class="lm-hint">${t('ttlNote')}</p>`,
+   [{label:t('ttlClear'),cls:'danger',fn:()=>dialog(e_(t('ttlClear')),`<p>${t('ttlClearB')}</p>`,[{label:t('cancel'),cls:'ghost'},{label:t('ttlClearGo'),cls:'danger',fn:()=>{const A=netA();if(A)A.net.clearChat(m.mid).then(()=>toast(t('ttlCleared'))).catch(()=>toast(t('sendFail')))}}])},
+    {label:t('save'),cls:'pri',fn:()=>{const v=document.querySelector('input[name=lmTtl]:checked')?.value||'off';const A=netA();if(A&&v!==cur)A.net.setTtl(m.mid,v).then(()=>{m.ttl=v;render();toast(t('saved'))}).catch(()=>toast(t('sendFail')))}}])}
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDlg();const pv=L$('#lmProf');if(pv){pv.classList.remove('on');pv.hidden=true}const mo=L$('#lmMatch');if(mo){mo.classList.remove('on');mo.hidden=true}}});
 window.__nmLM={render,onAuth,beforeSignOut,afterSignOut};
 }
 </script>
@@ -3361,7 +3462,7 @@ window.__nmLM={render,onAuth,beforeSignOut,afterSignOut};
 /* BLR Metro sign-in (Firebase): Google or email link, then phone OTP. Used by Life on a Metro only. */
 import {initializeApp,getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithRedirect,signInWithCredential,getRedirectResult,
  sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink,signOut,deleteUser,RecaptchaVerifier,linkWithPhoneNumber,
- getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs} from '/js/fb.js';
+ getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs,query,where,limit,getStorage,sref,uploadString,getDownloadURL,deleteObject,listAll,orderBy,onSnapshot,updateDoc} from '/js/fb-rt.js';
 const st={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const A={ready:false,failed:false,user:null,busy:false,msg:null,sent:st.get('blr_email_for_link'),needConfirm:false,otpTo:'',cool:0,emailDraft:'',phoneDraft:''};
 A.emailOk=()=>!!(A.user&&A.user.emailVerified);
@@ -3383,6 +3484,34 @@ A.db={
  delPhoto:(uid,i)=>deleteDoc(doc(fs,'users',uid,'photos','p'+i)),
  getPhotos:async(uid,n)=>{const out=[];for(let i=0;i<n;i++){const d=await getDoc(doc(fs,'users',uid,'photos','p'+i));out.push(d.exists()?d.data().d:'')}return out},
  wipe:async uid=>{const ps=await getDocs(collection(fs,'users',uid,'photos'));for(const p of ps.docs)await deleteDoc(p.ref);await deleteDoc(doc(fs,'users',uid))}
+};
+/* public side of Life on a Metro: profile cards other verified riders can see, photos, reports */
+const stg=getStorage(app);
+A.net={
+ putProfile:(uid,d)=>setDoc(doc(fs,'profiles',uid),d,{merge:true}),
+ listProfiles:async since=>{const q=query(collection(fs,'profiles'),where('at','>',since||0),limit(500));const r=await getDocs(q);return r.docs.map(x=>({uid:x.id,...x.data()}))},
+ putPhoto:async(uid,i,dataUrl)=>{const r=sref(stg,`photos/${uid}/p${i}.jpg`);await uploadString(r,dataUrl,'data_url',{contentType:'image/jpeg'});return await getDownloadURL(r)},
+ report:(about,reason,text)=>setDoc(doc(collection(fs,'reports')),{by:auth.currentUser.uid,about,reason:String(reason).slice(0,60),text:String(text||'').slice(0,600),at:Date.now()}),
+ like:async to=>{const me=auth.currentUser.uid;await setDoc(doc(fs,'likes',me+'_'+to),{from:me,to,at:Date.now()});
+  const r=await getDocs(query(collection(fs,'likes'),where('from','==',to),where('to','==',me),limit(1)));if(r.empty)return null;
+  const u=[me,to].sort(),mid=u[0]+'_'+u[1],now=Date.now();await setDoc(doc(fs,'matches',mid),{u,at:now,last:now,closed:false});return mid},
+ block:to=>{const me=auth.currentUser.uid;return setDoc(doc(fs,'blocks',me+'_'+to),{from:me,to,at:Date.now()})},
+ watchMatches:cb=>onSnapshot(query(collection(fs,'matches'),where('u','array-contains',auth.currentUser.uid)),s=>cb(s.docs.map(d=>({mid:d.id,...d.data()}))),e=>{console.warn('LM matches',e&&e.code);window.__lmErr=e&&e.code;cb(null)}),
+ watchLikesMe:cb=>onSnapshot(query(collection(fs,'likes'),where('to','==',auth.currentUser.uid)),s=>cb(s.docs.map(d=>d.data())),e=>console.warn('LM likes',e&&e.code)),
+ watchBlocksMe:cb=>onSnapshot(query(collection(fs,'blocks'),where('to','==',auth.currentUser.uid)),s=>cb(s.docs.map(d=>d.data())),e=>console.warn('LM blocks',e&&e.code)),
+ watchMsgs:(mid,cb)=>onSnapshot(query(collection(fs,'matches',mid,'msgs'),orderBy('at'),limit(300)),s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>{console.warn('LM msgs',e&&e.code);cb(null)}),
+ send:async(mid,tx,ttl)=>{const me=auth.currentUser.uid,at=Date.now(),nd={by:me,tx,at};if(ttl==='24h')nd.expireAt=at+864e5;if(ttl==='read')nd.once=true;await setDoc(doc(collection(fs,'matches',mid,'msgs')),nd);
+  const m=await getDoc(doc(fs,'matches',mid));const d=m.exists()?m.data():{};const up={last:at,lastTx:tx.slice(0,80),lastBy:me};if(d.lastBy&&d.lastBy!==me)up.opened=true;await updateDoc(doc(fs,'matches',mid),up)},
+ saveToken:tk=>setDoc(doc(fs,'tokens',auth.currentUser.uid),{t:[tk],at:Date.now()}),
+ shot:about=>setDoc(doc(collection(fs,'shots')),{by:auth.currentUser.uid,about,at:Date.now()}),
+ shotChat:mid=>setDoc(doc(collection(fs,'matches',mid,'msgs')),{by:auth.currentUser.uid,tx:'📸',sys:'shot',at:Date.now()}),
+ markRead:(mid,id,once)=>{const now=Date.now(),u={readAt:now};if(once)u.expireAt=now+6e5;return updateDoc(doc(fs,'matches',mid,'msgs',id),u)},
+ setTtl:(mid,ttl)=>updateDoc(doc(fs,'matches',mid),{ttl,ttlBy:auth.currentUser.uid,ttlAt:Date.now()}),
+ clearChat:async mid=>{const r=await getDocs(collection(fs,'matches',mid,'msgs'));for(const d of r.docs)await deleteDoc(d.ref);await updateDoc(doc(fs,'matches',mid),{lastTx:'',last:Date.now()})},
+ close:mid=>updateDoc(doc(fs,'matches',mid),{closed:true,closedBy:auth.currentUser.uid,last:Date.now()}),
+ wipe:async uid=>{try{await setDoc(doc(fs,'profiles',uid),{del:true,n:'',photos:[],at:Date.now()},{merge:true})}catch(e){}
+  try{const l=await listAll(sref(stg,`photos/${uid}`));for(const it of l.items)await deleteObject(it)}catch(e){}
+}
 };
 }catch(e){A.failed=true;redraw()}
 const LINK={url:location.origin+'/?lmlink=1',handleCodeInApp:true};
@@ -3417,10 +3546,10 @@ A.sendOtp=async num=>{if(!num||!auth.currentUser)return;set({busy:true,msg:null}
   setTimeout(()=>document.getElementById('lmaOtp')?.focus(),80)}
  catch(e){resetV();fail(e)}};
 A.confirmOtp=async code=>{if(!conf){A.otpTo='';redraw();return}set({busy:true,msg:null});
- try{await conf.confirm(code);await auth.currentUser.reload();conf=null;resetV();set({busy:false,otpTo:'',user:auth.currentUser})}catch(e){fail(e)}};
+ try{await conf.confirm(code);await auth.currentUser.reload();try{await auth.currentUser.getIdToken(true)}catch(_){}conf=null;resetV();set({busy:false,otpTo:'',user:auth.currentUser})}catch(e){fail(e)}};
 A.changeNum=()=>{conf=null;clearInterval(cdT);A.cool=0;resetV();set({otpTo:'',msg:null,busy:false});setTimeout(()=>{const i=document.getElementById('lmaPhone');if(i){i.focus();i.select()}},80)};
 A.signOut=async()=>{conf=null;resetV();try{await window.__nmLM?.beforeSignOut()}catch(e){}try{await signOut(auth)}catch(e){}try{window.__nmLM?.afterSignOut()}catch(e){}set({otpTo:'',msg:null})};
-A.del=async()=>{const u=auth&&auth.currentUser;if(!u)return;try{await A.db.wipe(u.uid)}catch(e){}try{await deleteUser(u)}catch(e){try{await signOut(auth)}catch(_){}}};
+A.del=async()=>{const u=auth&&auth.currentUser;if(!u)return;try{await A.net.wipe(u.uid)}catch(e){}try{await A.db.wipe(u.uid)}catch(e){}try{await deleteUser(u)}catch(e){try{await signOut(auth)}catch(_){}}};
 if(auth){
  onAuthStateChanged(auth,u=>{set({ready:true,user:u});try{window.__nmLM?.onAuth(u)}catch(e){}});
  getRedirectResult(auth).catch(fail);
