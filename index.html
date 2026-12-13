@@ -9,8 +9,8 @@
 <link rel="icon" href="/icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700;800&family=Pacifico&family=Caveat:wght@600;700&family=VT323&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700;800&family=Pacifico&family=Caveat:wght@600;700&family=VT323&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE everyday helper for every commuter: warm, calm, very few words
    IDEA a Namma Metro platform sign in your pocket: line colours, big times, big fares
@@ -2687,7 +2687,9 @@ document.addEventListener('change',e=>{const el=e.target;if(!el)return;if(el.id=
 addEventListener('hashchange',()=>{if(location.hash!=='#buddy'&&BV==='chat'){bdLeaveChat()}});
 
 function applyNews(n){if(n&&Array.isArray(n.items)&&n.items.length){NEWS=n.items.map(x=>({d:String(x.d||''),en:String(x.en||''),kn:String(x.kn||x.en||''),src:String(x.src||''),url:String(x.url||''),areas:Array.isArray(x.areas)?x.areas.map(String):[]}));if(n.updated)NEWS_UPD=String(n.updated)}if(n){RAWNEWS=n;const f=n.fuel;if(f&&+f.petrol>50&&+f.petrol<300){PETROL=+f.petrol;const pr='₹'+(+f.petrol).toFixed(2).replace(/\.00$/,''),dt=String(f.d||'');for(const L of ['en','kn']){if(W[L].assume)W[L].assume=W[L].assume.replace(/₹\d+(\.\d+)?/,pr).replace(/\((Bengaluru|ಬೆಂಗಳೂರು), [^)]*\)/,m=>dt?`(${L==='kn'?'ಬೆಂಗಳೂರು':'Bengaluru'}, ${dt})`:m)}}}}
-Promise.all([fetch('metro.json').then(r=>r.json()),fetch('places.json').then(r=>r.json()),fetch('bus.json').then(r=>r.json()).catch(()=>({})),fetch('news.json').then(r=>r.json()).catch(()=>null)]).then(([m,p,b,n])=>{M=m;P=p;BUS=b;applyNews(n);init();setTimeout(()=>{fetch('news.json?live=1').then(r=>r.json()).then(f=>{if(!f||(RAWNEWS&&f.updated===RAWNEWS.updated))return;applyNews(f);window.dispatchEvent(new CustomEvent('blr-news',{detail:f}));const v=document.body.dataset.view;if(v&&v!=='buddy'&&v!=='zone')window.dispatchEvent(new HashChangeEvent('hashchange'))}).catch(()=>{})},400)}).catch(e=>{console.error('INIT',e&&e.stack||e);const l=$('#loading');if(l)l.textContent='Could not load data. Please reload.'})
+/* the big bus file loads in the background so the app opens sooner */
+const BUSP=fetch('bus.json').then(r=>r.json()).then(b=>{BUS=b||{}}).catch(()=>{});
+Promise.all([fetch('metro.json').then(r=>r.json()),fetch('places.json').then(r=>r.json()),fetch('news.json').then(r=>r.json()).catch(()=>null)]).then(([m,p,n])=>{M=m;P=p;applyNews(n);init();setTimeout(()=>{fetch('news.json?live=1').then(r=>r.json()).then(f=>{if(!f||(RAWNEWS&&f.updated===RAWNEWS.updated))return;applyNews(f);window.dispatchEvent(new CustomEvent('blr-news',{detail:f}));const v=document.body.dataset.view;if(v&&v!=='buddy'&&v!=='zone')window.dispatchEvent(new HashChangeEvent('hashchange'))}).catch(()=>{})},400)}).catch(e=>{console.error('INIT',e&&e.stack||e);const l=$('#loading');if(l)l.textContent='Could not load data. Please reload.'})
 }
 </script>
 <script>
@@ -3256,7 +3258,7 @@ const LMA={
   emailV:'Email verified',phoneV:'Phone verified',phoneL:'Mobile number',backApp:'If this opened in your browser, you can close it and go back to the BLR Metro app. You’re signed in there too.',
   phH:'We’ll send a 6-digit OTP by SMS (Indian numbers only). The SMS mentions ridevibe.live, BLR Metro’s website.',
   sendOtp:'Send OTP',otpH:n=>`Enter the 6-digit OTP sent to ${n}.`,otpL:'OTP',verOtp:'Verify OTP',resendOtp:'Resend OTP',
-  changeN:'Change number',signOut:'Sign out',soHint:'Your profile, matches and chats are saved to your account. Sign in again anytime to get them back.',loading:'Connecting…',offline:'Can’t connect right now. Check your internet and open this tab again.',
+  changeN:'Change number',signOut:'Sign out',soHint:'Your profile, matches and chats are saved to your account. Sign in again anytime to get them back.',loading:'Connecting…',offline:'Taking longer than usual to connect. Check your internet and tap Try again.',retry:'Try again',
   gateT:'Verify to continue',gateS:'Life on a Metro is for verified riders. Sign in with your email and phone to continue.',
   badEmail:'Please enter a valid email address.',badPhone:'Please enter a valid 10-digit Indian mobile number.',badOtp:'Please enter the 6-digit OTP.',
   sentOk:'Sent. Check your inbox.',otpOk:'OTP sent. It can take up to a minute.',
@@ -3274,7 +3276,7 @@ const LMA={
   emailV:'ಇಮೇಲ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ',phoneV:'ಫೋನ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ',phoneL:'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ',backApp:'ಇದು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆದರೆ, ಅದನ್ನು ಮುಚ್ಚಿ BLR Metro ಆ್ಯಪ್‌ಗೆ ಹಿಂತಿರುಗಿ. ಅಲ್ಲೂ ನೀವು ಸೈನ್ ಇನ್ ಆಗಿದ್ದೀರಿ.',
   phH:'SMS ಮೂಲಕ 6 ಅಂಕೆಯ OTP ಕಳುಹಿಸುತ್ತೇವೆ (ಭಾರತೀಯ ಸಂಖ್ಯೆಗಳು ಮಾತ್ರ). SMS ನಲ್ಲಿ BLR Metro ವೆಬ್‌ಸೈಟ್ ridevibe.live ಎಂದು ಇರುತ್ತದೆ.',
   sendOtp:'OTP ಕಳುಹಿಸಿ',otpH:n=>`${n} ಗೆ ಕಳುಹಿಸಿದ 6 ಅಂಕೆಯ OTP ನಮೂದಿಸಿ.`,otpL:'OTP',verOtp:'OTP ದೃಢೀಕರಿಸಿ',resendOtp:'OTP ಮತ್ತೆ ಕಳುಹಿಸಿ',
-  changeN:'ಸಂಖ್ಯೆ ಬದಲಿಸಿ',signOut:'ಸೈನ್ ಔಟ್',soHint:'ನಿಮ್ಮ ಪ್ರೊಫೈಲ್, ಜೋಡಿಗಳು ಮತ್ತು ಚಾಟ್‌ಗಳು ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ಉಳಿಯುತ್ತವೆ. ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿದಾಗ ಎಲ್ಲವೂ ಮರಳಿ ಬರುತ್ತದೆ.',loading:'ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…',offline:'ಈಗ ಸಂಪರ್ಕ ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ತೆರೆಯಿರಿ.',
+  changeN:'ಸಂಖ್ಯೆ ಬದಲಿಸಿ',signOut:'ಸೈನ್ ಔಟ್',soHint:'ನಿಮ್ಮ ಪ್ರೊಫೈಲ್, ಜೋಡಿಗಳು ಮತ್ತು ಚಾಟ್‌ಗಳು ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ಉಳಿಯುತ್ತವೆ. ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿದಾಗ ಎಲ್ಲವೂ ಮರಳಿ ಬರುತ್ತದೆ.',loading:'ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…',offline:'ಸಂಪರ್ಕಕ್ಕೆ ಸಾಮಾನ್ಯಕ್ಕಿಂತ ಹೆಚ್ಚು ಸಮಯ ಹಿಡಿಯುತ್ತಿದೆ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಒತ್ತಿ.',retry:'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
   gateT:'ಮುಂದುವರಿಯಲು ದೃಢೀಕರಿಸಿ',gateS:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ ದೃಢೀಕೃತ ಪ್ರಯಾಣಿಕರಿಗೆ ಮಾತ್ರ. ಮುಂದುವರಿಯಲು ಇಮೇಲ್ ಮತ್ತು ಫೋನ್ ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ.',
   badEmail:'ಸರಿಯಾದ ಇಮೇಲ್ ನಮೂದಿಸಿ.',badPhone:'ಸರಿಯಾದ 10 ಅಂಕೆಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.',badOtp:'6 ಅಂಕೆಯ OTP ನಮೂದಿಸಿ.',
   sentOk:'ಕಳುಹಿಸಲಾಗಿದೆ. ಇನ್‌ಬಾಕ್ಸ್ ನೋಡಿ.',otpOk:'OTP ಕಳುಹಿಸಲಾಗಿದೆ. ಒಂದು ನಿಮಿಷ ತೆಗೆದುಕೊಳ್ಳಬಹುದು.',
@@ -3285,12 +3287,12 @@ const LMA={
    x:'ಏನೋ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'}}};
 const at=k=>(LMA[LK()]||LMA.en)[k]??LMA.en[k];
 const aerr=c=>{const m=(LMA[LK()]||LMA.en).err;return m[c]||LMA.en.err[c]||m.x};
-const AU=()=>window.BLRAUTH||null;
+const AU=()=>window.BLRAUTH||null;const AUTH_T0=Date.now();
 const authOk=()=>{const A=AU();return !!(A&&A.ready&&A.emailOk()&&A.phoneOk())};
 function authStep(gate){const A=AU();let h='';
  const head2=gate?`<h2 class="lm-h">${at('gateT')}</h2><p class="lm-sub">${at('gateS')}</p>`:`<h2 class="lm-h">${t('vT')}</h2><p class="lm-sub">${t('vS')}</p>`;
  const msg=A&&A.msg?`<p class="${A.msg.ok?'lm-hint lm-aok':'lm-err'}">${e_(A.msg.ok?at(A.msg.k):aerr(A.msg.c))}</p>`:'';
- if(!A||!A.ready){h=`<div class="lm-ver"><p class="lm-hint">${A&&A.failed?at('offline'):at('loading')}</p></div>`}
+ if(!A||!A.ready){const slow=(A&&A.failed)||Date.now()-AUTH_T0>12000;if(!slow)setTimeout(()=>{if(isOpen())render()},12500);h=`<div class="lm-ver"><p class="lm-hint">${slow?at('offline'):at('loading')}</p>${slow?`<button class="lm-btn sm" data-lmretry="1">${at('retry')}</button>`:''}</div>`}
  else if(!A.emailOk()){
   if(A.needConfirm){h=`<div class="lm-ver"><label><b>${at('confT')}</b></label><p class="lm-hint">${at('confB')}</p>
    <form class="lm-vrow" data-lmaform="confirm" novalidate><input class="lm-in" id="lmaConf" type="email" inputmode="email" autocomplete="email" maxlength="80"><button class="lm-btn sm" type="submit" ${A.busy?'disabled':''}>${at('confBtn')}</button></form>${msg}</div>`}
@@ -3546,6 +3548,7 @@ function profView(x){const v=x.v||{},ph=(x.photos||[]).filter(Boolean),n=Math.ma
  ${v.past?`<div class="lm-pvsec"><small>${t('pastLbl')}</small><p>${e_(v.past)}</p></div>`:''}
  <div class="lm-pvsec"><small>${t('vibeRow')}</small><div class="lm-tags">${vibeChips(v,12)}</div></div>${MT()[x.id]?`<div class="lm-pvsec"><button class="lm-btn ghost wide" data-lmunmatch="${x.id}">💔 ${t('unmatch')}</button></div>`:''}</div></div>`}
 document.addEventListener('click',e=>{const iv=e.target.closest&&e.target.closest('[data-lminvite]');if(iv){e.preventDefault();e.stopPropagation();inviteSheet();return}
+ if(e.target.closest&&e.target.closest('[data-lmretry]')){e.preventDefault();e.stopPropagation();location.reload();return}
  const rw=e.target.closest&&e.target.closest('[data-lmrewind]');if(rw){e.preventDefault();e.stopPropagation();rewind();return}
  const um=e.target.closest&&e.target.closest('[data-lmunmatch]');if(um){e.preventDefault();e.stopPropagation();const id=um.dataset.lmunmatch,x=smp(id);if(!x)return;
   dialog(`💔 ${e_(t('umT')(x.n))}`,`<p>${t('umB')}</p>`,[{label:t('cancel'),cls:'ghost'},{label:t('unmatch'),cls:'danger',fn:()=>{const m=MT()[id];
@@ -3567,9 +3570,12 @@ window.__nmLM={render,onAuth,beforeSignOut,afterSignOut};
 </script>
 <script type="module">
 /* BLR Metro sign-in (Firebase): Google or email link, then phone OTP. Used by Life on a Metro only. */
-import {initializeApp,getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithRedirect,signInWithCredential,getRedirectResult,
+let FB=null;
+for(let i=0;i<4&&!FB;i++){try{FB=await import('/js/fb-rt.js'+(i?'?try='+i+'-'+Date.now():''))}catch(e){console.warn('sign-in library',e);await new Promise(r=>setTimeout(r,1200*(i+1)))}}
+if(!FB){window.BLRAUTH={ready:false,failed:true,user:null,emailOk:()=>false,phoneOk:()=>false};try{window.__nmLM&&window.__nmLM.render()}catch(e){}throw new Error('sign-in library did not load')}
+const {initializeApp,getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithRedirect,signInWithCredential,getRedirectResult,
  sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink,signOut,deleteUser,RecaptchaVerifier,linkWithPhoneNumber,
- getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs,query,where,limit,getStorage,sref,uploadString,getDownloadURL,deleteObject,listAll,orderBy,onSnapshot,updateDoc} from '/js/fb-rt.js';
+ getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs,query,where,limit,getStorage,sref,uploadString,getDownloadURL,deleteObject,listAll,orderBy,onSnapshot,updateDoc}=FB;
 const st={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const A={ready:false,failed:false,user:null,busy:false,msg:null,sent:st.get('blr_email_for_link'),needConfirm:false,otpTo:'',cool:0,emailDraft:'',phoneDraft:''};
 A.emailOk=()=>!!(A.user&&A.user.emailVerified);
