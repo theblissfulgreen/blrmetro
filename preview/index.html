@@ -3084,6 +3084,8 @@ function personOf(r){const pos=myPos(),q=r.lat!=null?{lat:r.lat,lng:r.lng}:(r.v&
 let RM={},LIKEDME={},BLOCKEDME={},WATCH_UID=null,MSG_MID=null,MSG_UNSUB=null;
 const MT=()=>{const o={...S.matches};for(const k in RM)if(!RM[k].closed&&!S.blocked[k])o[k]=RM[k];return o};
 function startWatch(){const A=netA();if(!A)return;const me=A.user.uid;if(WATCH_UID===me)return;WATCH_UID=me;
+ /* likes made before matching existed are sent once, so earlier likes still turn into matches */
+ Object.keys(S.liked||{}).filter(k=>k.startsWith('u_')&&!(S.likeSent||{})[k]).forEach(k=>{A.net.like(k.slice(2)).then(()=>{(S.likeSent=S.likeSent||{})[k]=1;save()}).catch(()=>{})});
  A.net.watchMatches(list=>{if(!list)return;const nw={};
   list.forEach(m=>{const o=(m.u||[]).find(x=>x!==me);if(!o)return;const id='u_'+o,old=RM[id];
    nw[id]={real:1,mid:m.mid,at:m.at||Date.now(),last:m.last||m.at||0,closed:!!m.closed,open:!!m.opened,lastTx:m.lastTx||'',lastBy:m.lastBy||'',msgs:old?old.msgs:[]};
@@ -3317,7 +3319,7 @@ function matchPop(id){const x=smp(id),me={n:S.prof.name,photos:S.prof.photos,pho
  o.innerHTML=`<div class="lm-mm"><div class="lm-track" aria-hidden="true"><i></i></div><div class="lm-pairav"><span class="a">${avatar(me,96,'ring')}</span><span class="b">${avatar(x,96,'ring'+(x.blur?' bl':''))}</span></div><h2>${t('mT')}</h2><p>${t('mS')(e_(x.n))}</p><p class="lm-mband">${e_(t('away')(bandTxt(km(id))))} · ${open?t('mOpen'):t('mLocked')}</p><div class="lm-pair center"><button class="lm-btn ghost" data-lmmm="later">${t('later')}</button><button class="lm-btn pri" data-lmmm="${id}">${open?t('sayHi'):t('tMatch')}</button></div></div>`;
  o.hidden=false;requestAnimationFrame(()=>o.classList.add('on'))}
 /* ---------- actions ---------- */
-function like(id){S.liked[id]=1;const x=smp(id);if(x&&x.real){S.hops=0;save();const A=netA();flyOut('r',()=>{render();toast(t('liked')(x.n))});if(A)A.net.like(id.slice(2)).catch(e=>console.warn('LM like',e&&e.code||e));return}if(x.likes){S.hops=0;S.matches[id]={at:Date.now(),msgs:[],open:false};save();flyOut('r',()=>{render();matchPop(id)})}else{S.hops=(S.hops||0)+1;save();flyOut('r',()=>{render();toast(t('liked')(x.n))})}}
+function like(id){S.liked[id]=1;const x=smp(id);if(x&&x.real){S.hops=0;save();const A=netA();flyOut('r',()=>{render();toast(t('liked')(x.n))});if(A)A.net.like(id.slice(2)).then(()=>{(S.likeSent=S.likeSent||{})[id]=1;save()}).catch(e=>console.warn('LM like',e&&e.code||e));return}if(x.likes){S.hops=0;S.matches[id]={at:Date.now(),msgs:[],open:false};save();flyOut('r',()=>{render();matchPop(id)})}else{S.hops=(S.hops||0)+1;save();flyOut('r',()=>{render();toast(t('liked')(x.n))})}}
 function pass(id){S.passed[id]=1;save();flyOut('l',render)}
 function flyOut(dir,done){const c=L$('#lmCard');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}c.style.transition='transform .38s cubic-bezier(.3,.7,.2,1),opacity .38s';c.style.transform=`translateX(${dir==='r'?130:-130}%) rotate(${dir==='r'?10:-10}deg)`;c.style.opacity='0';setTimeout(done,330)}
 let LDRAG=false;
