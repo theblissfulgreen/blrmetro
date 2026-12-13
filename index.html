@@ -2595,7 +2595,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.i
 document.addEventListener('change',e=>{const el=e.target;if(!el)return;if(el.id==='bd20'){BD.prof.ok20=el.checked;bdSave()}if(el.id==='bdBio'){BD.prof.bio=el.value.slice(0,80);bdSave()}if(el.dataset&&el.dataset.nspr){BD.prof.prompts[el.dataset.nspr]=el.value.slice(0,60);bdSave()}if(el.dataset&&el.dataset.nsup){nsAddPhoto(el.files&&el.files[0]);el.value=''}});
 addEventListener('hashchange',()=>{if(location.hash!=='#buddy'&&BV==='chat'){bdLeaveChat()}});
 
-Promise.all([fetch('metro.json').then(r=>r.json()),fetch('places.json').then(r=>r.json()),fetch('bus.json').then(r=>r.json()).catch(()=>({})),fetch('news.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>null)]).then(([m,p,b,n])=>{M=m;P=p;BUS=b;if(n&&Array.isArray(n.items)&&n.items.length){NEWS=n.items.map(x=>({d:String(x.d||''),en:String(x.en||''),kn:String(x.kn||x.en||''),src:String(x.src||''),url:String(x.url||''),areas:Array.isArray(x.areas)?x.areas.map(String):[]}));if(n.updated)NEWS_UPD=String(n.updated)}if(n){RAWNEWS=n;const f=n.fuel;if(f&&+f.petrol>50&&+f.petrol<300){PETROL=+f.petrol;const pr='₹'+(+f.petrol).toFixed(2).replace(/\.00$/,''),dt=String(f.d||'');for(const L of ['en','kn']){if(W[L].assume)W[L].assume=W[L].assume.replace(/₹\d+(\.\d+)?/,pr).replace(/\((Bengaluru|ಬೆಂಗಳೂರು), [^)]*\)/,m=>dt?`(${L==='kn'?'ಬೆಂಗಳೂರು':'Bengaluru'}, ${dt})`:m)}}}init()}).catch(e=>{console.error('INIT',e&&e.stack||e);const l=$('#loading');if(l)l.textContent='Could not load data. Please reload.'})
+function applyNews(n){if(n&&Array.isArray(n.items)&&n.items.length){NEWS=n.items.map(x=>({d:String(x.d||''),en:String(x.en||''),kn:String(x.kn||x.en||''),src:String(x.src||''),url:String(x.url||''),areas:Array.isArray(x.areas)?x.areas.map(String):[]}));if(n.updated)NEWS_UPD=String(n.updated)}if(n){RAWNEWS=n;const f=n.fuel;if(f&&+f.petrol>50&&+f.petrol<300){PETROL=+f.petrol;const pr='₹'+(+f.petrol).toFixed(2).replace(/\.00$/,''),dt=String(f.d||'');for(const L of ['en','kn']){if(W[L].assume)W[L].assume=W[L].assume.replace(/₹\d+(\.\d+)?/,pr).replace(/\((Bengaluru|ಬೆಂಗಳೂರು), [^)]*\)/,m=>dt?`(${L==='kn'?'ಬೆಂಗಳೂರು':'Bengaluru'}, ${dt})`:m)}}}}
+Promise.all([fetch('metro.json').then(r=>r.json()),fetch('places.json').then(r=>r.json()),fetch('bus.json').then(r=>r.json()).catch(()=>({})),fetch('news.json').then(r=>r.json()).catch(()=>null)]).then(([m,p,b,n])=>{M=m;P=p;BUS=b;applyNews(n);init();setTimeout(()=>{fetch('news.json?live=1').then(r=>r.json()).then(f=>{if(!f||(RAWNEWS&&f.updated===RAWNEWS.updated))return;applyNews(f);window.dispatchEvent(new CustomEvent('blr-news',{detail:f}));const v=document.body.dataset.view;if(v&&v!=='buddy'&&v!=='zone')window.dispatchEvent(new HashChangeEvent('hashchange'))}).catch(()=>{})},400)}).catch(e=>{console.error('INIT',e&&e.stack||e);const l=$('#loading');if(l)l.textContent='Could not load data. Please reload.'})
 }
 </script>
 <script>
@@ -2651,6 +2652,7 @@ window.__nmView=function(v){if(v==='hub'){location.replace('#zone');return}docum
  document.querySelectorAll('[data-nav]').forEach(e=>{e.textContent=hT(e.dataset.nav)});if(v==='home')renderHome();const Z=window.__nmZone;if(Z&&v==='zone')Z.renderZone();if(Z&&v==='city')Z.renderCity()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hmpick]');if(!b)return;const id=b.dataset.hmpick;location.hash='#trip';setTimeout(()=>{const p=document.getElementById(id);if(p)p.click()},80)});
 Promise.all([fetch('news.json').then(r=>r.json()).catch(()=>null),fetch('metro.json').then(r=>r.json()).catch(()=>null)]).then(([n,m])=>{HN=n;HM=m;if(document.body.dataset.view==='home')renderHome()});
+window.addEventListener('blr-news',e=>{HN=e.detail;if(document.body.dataset.view==='home')renderHome()});
 }
 </script>
 <script>
@@ -2749,6 +2751,7 @@ document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='gzName'&&e.k
 Z$('#gzSheet')?.addEventListener('click',e=>{if(e.target.id==='gzSheet'){PEND=null;e.currentTarget.hidden=true}});
 /* city board: top stories, events, jobs, business */
 let CN=null,CT='events';fetch('news.json').then(r=>r.json()).then(n=>{CN=n;if(document.body.dataset.view==='city')renderCity()}).catch(()=>{});
+window.addEventListener('blr-news',e=>{CN=e.detail;if(document.body.dataset.view==='city')renderCity()});
 const safeUrl=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:null;
 const CATL={india:['India','ಭಾರತ'],world:['World','ವಿಶ್ವ'],metro:['Metro','ಮೆಟ್ರೋ'],bengaluru:['Bengaluru','ಬೆಂಗಳೂರು'],bollywood:['Bollywood','ಬಾಲಿವುಡ್'],hollywood:['Hollywood','ಹಾಲಿವುಡ್'],business:['Business','ವ್ಯಾಪಾರ']};
 const SECL={tech:['Tech','ಟೆಕ್'],finance:['Finance','ಹಣಕಾಸು'],govt:['Government','ಸರ್ಕಾರಿ'],startup:['Startup','ಸ್ಟಾರ್ಟ್‌ಅಪ್']};
