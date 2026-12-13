@@ -1,5 +1,5 @@
 /* BLR Metro server code (runs on Google's side, region asia-south1). */
-const { onDocumentCreated, onDocumentUpdated } = require('firebase-functions/v2/firestore');
+const { onDocumentCreated, onDocumentUpdated, onDocumentWritten } = require('firebase-functions/v2/firestore');
 const { onSchedule } = require('firebase-functions/v2/scheduler');
 const { initializeApp } = require('firebase-admin/app');
 const { getFirestore } = require('firebase-admin/firestore');
@@ -15,7 +15,7 @@ async function nameOf(uid) {
 }
 
 // Send a phone notification to this person, if they haven't switched that kind off (removes dead tokens).
-// kinds: like, match, msg, shot, ref, unlock, photo, hops, nudge
+// kinds: like, match, msg, shot, ref, unlock, photo, hops, nudge, call
 async function pushTo(uid, title, body, kind) {
   const ref = db().doc(`tokens/${uid}`);
   const snap = await ref.get();
@@ -227,4 +227,36 @@ exports.hourly = onSchedule({ schedule: 'every 60 minutes', timeZone: 'Asia/Kolk
       if (ev.length) await sendTopic('events', `🎉 This weekend: ${ev.length} event${ev.length === 1 ? '' : 's'} in Bengaluru`, ev.slice(0, 2).map((e) => e.title).join(' · '));
     }
   }
+});
+
+// Incoming voice call: ring the other person's phone.
+exports.notifyCall = onDocumentCreated({ document: 'calls/{id}', region: REGION }, async (event) => {
+  const c = event.data && event.data.data();
+  if (!c || !c.to || !c.from || c.status !== 'ringing') return;
+  const n = await nameOf(c.from);
+  await pushTo(c.to, `📞 ${n} is calling you`, 'Tap to answer in BLR Metro.', 'call');
+});
+
+// Short-lived passwords for the call relay (Cloudflare). The relay key stays on the server.
+exports.turnCredentials = onDocumentWritten({ document: 'turnReq/{uid}', region: REGION }, async (event) => {
+  const after = event.data && event.data.after && event.data.after.data();
+  if (!after) return;
+  const uid = event.params.uid;
+  const stun = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
+  let ice = stun;
+  const keyId = process.env.CF_TURN_KEY_ID, token = process.env.CF_TURN_API_TOKEN;
+  if (keyId && token) {
+    for (const path of ['generate-ice-servers', 'generate']) {
+      try {
+        const r = await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${keyId}/credentials/${path}`, {
+          method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ ttl: 86400 }),
+        });
+        if (!r.ok) continue;
+        const j = await r.json();
+        if (j && Array.isArray(j.iceServers) && j.iceServers.length) { ice = stun.concat(j.iceServers); break; }
+        if (j && j.iceServers && j.iceServers.urls) { ice = stun.concat([j.iceServers]); break; }
+      } catch (e) { console.warn('turn', e && e.message); }
+    }
+  }
+  await db().doc(`turn/${uid}`).set({ ice, at: Date.now() });
 });
