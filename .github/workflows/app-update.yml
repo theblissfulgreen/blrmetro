@@ -1,0 +1,43 @@
+name: Publish app update (live update for the Android app)
+
+# Every change to the app's screens is packed into a small zip and published.
+# Installed apps download it in the background and switch to it on their next open.
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'js/**', 'icons/**', 'metro.json', 'places.json', 'bus.json', 'privacy.html', 'admin.html', 'auth/**', 'manifest.webmanifest', 'scripts/build-web.sh', '.github/workflows/app-update.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: app-update
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pack the app
+        run: |
+          V="$(git rev-parse --short=10 HEAD)"
+          echo "V=$V" >> "$GITHUB_ENV"
+          bash scripts/build-web.sh dist "$V"
+          (cd dist && zip -qr "../bundle-$V.zip" .)
+          ls -la "bundle-$V.zip"
+
+      - name: Publish to the "ota" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R="${{ github.repository }}"
+          gh release view ota -R "$R" >/dev/null 2>&1 || gh release create ota -R "$R" --title "App updates" --notes "Live updates for the BLR Metro Android app. Do not delete." --latest=false
+          gh release upload ota "bundle-$V.zip" -R "$R" --clobber
+          printf '{"version":"%s","url":"https://github.com/%s/releases/download/ota/bundle-%s.zip"}\n' "$V" "$R" "$V" > latest.json
+          gh release upload ota latest.json -R "$R" --clobber
+          # keep only the newest 5 bundles
+          gh release view ota -R "$R" --json assets -q '.assets[] | select(.name|startswith("bundle-")) | [.createdAt,.name] | @tsv' | sort -r | tail -n +6 | cut -f2 | while read -r n; do gh release delete-asset ota "$n" -R "$R" -y; done
+          cat latest.json

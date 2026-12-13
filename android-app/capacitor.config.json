@@ -3,11 +3,9 @@
   "appName": "BLR Metro",
   "webDir": "www",
   "server": {
-    "url": "https://ridevibe.live",
+    "hostname": "ridevibe.live",
     "androidScheme": "https",
     "allowNavigation": [
-      "ridevibe.live",
-      "*.ridevibe.live",
       "blr-metro.firebaseapp.com",
       "*.google.com",
       "*.gstatic.com",
@@ -34,6 +32,12 @@
         "sound",
         "alert"
       ]
+    },
+    "CapacitorUpdater": {
+      "autoUpdate": false,
+      "statsUrl": "",
+      "appReadyTimeout": 15000,
+      "resetWhenUpdate": true
     }
   }
 }

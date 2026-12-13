@@ -1610,6 +1610,30 @@ nav.tabs a.ns:not([aria-current=page]) span[data-nav]{color:var(--mut)!important
 </style>
 </head>
 <body>
+<div id="boot" role="status" aria-live="polite"><div class="bt-in"><img src="/icons/icon-192.png" alt="" width="76" height="76"><b>BLR Metro</b><div class="bt-bar"><i id="bootBar"></i></div><span id="bootPct">0%</span><button id="bootRetry" hidden onclick="location.reload()">Try again</button></div></div>
+<style>#boot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#4e1756;color:#fff;font:600 15px/1.4 system-ui,sans-serif;transition:opacity .35s}#boot.go{opacity:0;pointer-events:none}.bt-in{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(260px,70vw)}.bt-in img{border-radius:20px}.bt-in b{font-size:22px;letter-spacing:.02em}.bt-bar{width:100%;height:8px;border-radius:99px;background:rgb(255 255 255/.22);overflow:hidden}.bt-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffd84a,#ff5fa2);transition:width .2s}#bootPct{font-size:13px;opacity:.85;text-align:center}#bootRetry{margin-top:6px;padding:8px 18px;border-radius:99px;border:0;background:#fff;color:#4e1756;font:inherit;font-weight:800}</style>
+<script>
+/* loading screen with a percentage bar, shown until the app is ready */
+window.BOOT=(()=>{let p=0,done=false;const bar=()=>document.getElementById('bootBar'),pct=()=>document.getElementById('bootPct');
+ const set=v=>{if(done)return;p=Math.max(p,Math.min(99,Math.round(v)));const b=bar(),t=pct();if(b)b.style.width=p+'%';if(t)t.textContent=p+'%'};
+ const parts={};const upd=()=>{let tot=0;for(const k in parts)tot+=parts[k].w*parts[k].f;set(5+tot*90)};
+ setTimeout(()=>{if(!done){const t=pct();if(t)t.textContent=p+'% – still loading, please wait…'}},12000);
+ setTimeout(()=>{if(!done){const r=document.getElementById('bootRetry');if(r)r.hidden=false}},25000);
+ return {set,
+  fetchJSON(url,w){parts[url]={w,f:0};upd();return fetch(url).then(async r=>{if(!r.ok)throw new Error(url+' '+r.status);const len=+r.headers.get('content-length')||0;
+   if(!r.body||!len){const j=await r.json();parts[url].f=1;upd();return j}
+   const rd=r.body.getReader(),chunks=[];let got=0;for(;;){const {done:d,value}=await rd.read();if(d)break;chunks.push(value);got+=value.length;parts[url].f=Math.min(1,got/len);upd()}
+   parts[url].f=1;upd();const all=new Uint8Array(got);let o=0;for(const c of chunks){all.set(c,o);o+=c.length}return JSON.parse(new TextDecoder().decode(all))})},
+  done(){if(done)return;const b=bar(),t=pct();if(b)b.style.width='100%';if(t)t.textContent='100%';done=true;const el=document.getElementById('boot');if(el){el.classList.add('go');setTimeout(()=>el.remove(),400)}},
+  fail(){const r=document.getElementById('bootRetry'),t=pct();if(t)t.textContent='Couldn’t load. Check your internet.';if(r)r.hidden=false}}})();
+BOOT.set(3);
+/* in the Android app the app's files are inside the APK; live data (news) still comes from the internet */
+window.IS_APP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+/* the newer app keeps its files inside the APK (it has the updater); older test builds still load the website */
+window.IS_LOCAL=window.IS_APP&&(()=>{try{return window.Capacitor.isPluginAvailable('CapacitorUpdater')}catch(e){return false}})();
+window.NEWS_URL=q=>(window.IS_LOCAL?'https://raw.githubusercontent.com/theblissfulgreen/blrmetro/main/news.json':'news.json')+(q||'');
+</script>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-walk" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></symbol>
 <symbol id="i-bus" viewBox="0 0 24 24"><path fill="currentColor" d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"/></symbol>
@@ -2467,7 +2491,7 @@ function init(){for(const s of M.stations){const[id,n,kn,lat,lon,ent,ap]=s;ST[id
  const tr=store.get('nm_trip');if(tr&&tr[0]&&tr[1]){FROM=tr[0];TO=tr[1]}
  for(const x of[FROM,TO])if(x&&x.type==='pl'&&!x.gps){const i=P.A.findIndex(a=>a[0]===x.name);if(i>=0){x.ai=i;x.pi=P.A[i][4]}else{let ai=null,bd=0.7;P.A.forEach((a,j)=>{const y=hav(x.lat,x.lon,a[2],a[3]);if(y<bd){bd=y;ai=j}});x.ai=ai}}
  if(FROM&&FROM.type==='st'&&!ST[FROM.id])FROM=null;if(TO&&TO.type==='st'&&!ST[TO.id])TO=null;
- $('#loading').remove();rerender();rideUI();
+ $('#loading').remove();rerender();rideUI();BOOT.done();
  try{if(RIDE&&navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')gpsStart()}).catch(()=>{})}catch(e){}
  if(!PROFILE&&!store.get('nm_lang')){QI=0;onboard()}else if(!ss.get('nm_seen'))welcome(false)}
 /* ---------- NEXT STOP: travel buddy (preview with sample profiles) ---------- */
@@ -2689,7 +2713,7 @@ addEventListener('hashchange',()=>{if(location.hash!=='#buddy'&&BV==='chat'){bdL
 function applyNews(n){if(n&&Array.isArray(n.items)&&n.items.length){NEWS=n.items.map(x=>({d:String(x.d||''),en:String(x.en||''),kn:String(x.kn||x.en||''),src:String(x.src||''),url:String(x.url||''),areas:Array.isArray(x.areas)?x.areas.map(String):[]}));if(n.updated)NEWS_UPD=String(n.updated)}if(n){RAWNEWS=n;const f=n.fuel;if(f&&+f.petrol>50&&+f.petrol<300){PETROL=+f.petrol;const pr='₹'+(+f.petrol).toFixed(2).replace(/\.00$/,''),dt=String(f.d||'');for(const L of ['en','kn']){if(W[L].assume)W[L].assume=W[L].assume.replace(/₹\d+(\.\d+)?/,pr).replace(/\((Bengaluru|ಬೆಂಗಳೂರು), [^)]*\)/,m=>dt?`(${L==='kn'?'ಬೆಂಗಳೂರು':'Bengaluru'}, ${dt})`:m)}}}}
 /* the big bus file loads in the background so the app opens sooner */
 const BUSP=fetch('bus.json').then(r=>r.json()).then(b=>{BUS=b||{}}).catch(()=>{});
-Promise.all([fetch('metro.json').then(r=>r.json()),fetch('places.json').then(r=>r.json()),fetch('news.json').then(r=>r.json()).catch(()=>null)]).then(([m,p,n])=>{M=m;P=p;applyNews(n);init();setTimeout(()=>{fetch('news.json?live=1').then(r=>r.json()).then(f=>{if(!f||(RAWNEWS&&f.updated===RAWNEWS.updated))return;applyNews(f);window.dispatchEvent(new CustomEvent('blr-news',{detail:f}));const v=document.body.dataset.view;if(v&&v!=='buddy'&&v!=='zone')window.dispatchEvent(new HashChangeEvent('hashchange'))}).catch(()=>{})},400)}).catch(e=>{console.error('INIT',e&&e.stack||e);const l=$('#loading');if(l)l.textContent='Could not load data. Please reload.'})
+Promise.all([BOOT.fetchJSON('metro.json',.25),BOOT.fetchJSON('places.json',.6),BOOT.fetchJSON(NEWS_URL(IS_LOCAL?'?t='+Date.now():''),.15).catch(()=>fetch('news.json').then(r=>r.json()).catch(()=>null))]).then(([m,p,n])=>{M=m;P=p;applyNews(n);init();setTimeout(()=>{fetch(IS_LOCAL?NEWS_URL('?t='+Date.now()):'news.json?live=1').then(r=>r.json()).then(f=>{if(!f||(RAWNEWS&&f.updated===RAWNEWS.updated))return;applyNews(f);window.dispatchEvent(new CustomEvent('blr-news',{detail:f}));const v=document.body.dataset.view;if(v&&v!=='buddy'&&v!=='zone')window.dispatchEvent(new HashChangeEvent('hashchange'))}).catch(()=>{})},400)}).catch(e=>{console.error('INIT',e&&e.stack||e);BOOT.fail();const l=$('#loading');if(l)l.textContent='Could not load data. Please reload.'})
 }
 </script>
 <script>
@@ -2744,7 +2768,7 @@ document.addEventListener('click',e=>{const l=e.target.closest('.dtime');if(!l)r
 window.__nmView=function(v){if(v==='hub'){location.replace('#zone');return}document.body.dataset.view=v;const L=HL();const vt=H$('#vTitle');if(vt)vt.textContent=(HT[L].vt[v]||'');
  document.querySelectorAll('[data-nav]').forEach(e=>{e.textContent=hT(e.dataset.nav)});if(v==='home')renderHome();const Z=window.__nmZone;if(Z&&v==='zone')Z.renderZone();if(Z&&v==='city')Z.renderCity()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hmpick]');if(!b)return;const id=b.dataset.hmpick;location.hash='#trip';setTimeout(()=>{const p=document.getElementById(id);if(p)p.click()},80)});
-Promise.all([fetch('news.json').then(r=>r.json()).catch(()=>null),fetch('metro.json').then(r=>r.json()).catch(()=>null)]).then(([n,m])=>{HN=n;HM=m;if(document.body.dataset.view==='home')renderHome()});
+Promise.all([fetch(NEWS_URL()).then(r=>r.json()).catch(()=>null),fetch('metro.json').then(r=>r.json()).catch(()=>null)]).then(([n,m])=>{HN=n;HM=m;if(document.body.dataset.view==='home')renderHome()});
 window.addEventListener('blr-news',e=>{HN=e.detail;if(document.body.dataset.view==='home')renderHome()});
 }
 </script>
@@ -2843,7 +2867,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-gzname],[
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='gzName'&&e.key==='Enter'){e.preventDefault();saveName()}if(e.key==='Escape'&&Z$('#gzSheet')&&!Z$('#gzSheet').hidden){PEND=null;Z$('#gzSheet').hidden=true}});
 Z$('#gzSheet')?.addEventListener('click',e=>{if(e.target.id==='gzSheet'){PEND=null;e.currentTarget.hidden=true}});
 /* city board: top stories, events, jobs, business */
-let CN=null,CT='events';fetch('news.json').then(r=>r.json()).then(n=>{CN=n;if(document.body.dataset.view==='city')renderCity()}).catch(()=>{});
+let CN=null,CT='events';fetch(NEWS_URL()).then(r=>r.json()).then(n=>{CN=n;if(document.body.dataset.view==='city')renderCity()}).catch(()=>{});
 window.addEventListener('blr-news',e=>{CN=e.detail;if(document.body.dataset.view==='city')renderCity()});
 const safeUrl=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:null;
 const CATL={india:['India','ಭಾರತ'],world:['World','ವಿಶ್ವ'],metro:['Metro','ಮೆಟ್ರೋ'],bengaluru:['Bengaluru','ಬೆಂಗಳೂರು'],bollywood:['Bollywood','ಬಾಲಿವುಡ್'],hollywood:['Hollywood','ಹಾಲಿವುಡ್'],business:['Business','ವ್ಯಾಪಾರ']};
@@ -3687,7 +3711,21 @@ if(auth){
 
 <script>
 /* Installable app: offline support. Updates to the site reach users automatically. */
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{})})}
+if(!window.IS_LOCAL&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{})})}
 </script>
+<script>
+/* App updates: the app opens from the copy inside the phone. In the background it checks for a newer version,
+   downloads it, and switches to it the next time the app is opened. */
+window.APP_VERSION='__APP_VERSION__';
+(async()=>{if(!window.IS_LOCAL)return;const C=window.Capacitor,U=C.Plugins&&C.Plugins.CapacitorUpdater,H=C.Plugins&&C.Plugins.CapacitorHttp;if(!U)return;
+ try{await U.notifyAppReady()}catch(e){}
+ if(!H)return;
+ try{const r=await H.get({url:'https://github.com/theblissfulgreen/blrmetro/releases/download/ota/latest.json?t='+Date.now()});
+  const j=typeof r.data==='string'?JSON.parse(r.data):r.data;if(!j||!j.version||!j.url||j.version===window.APP_VERSION)return;
+  const l=await U.list().catch(()=>({bundles:[]}));let b=(l.bundles||[]).find(x=>x.version===j.version&&x.status!=='error');
+  if(!b)b=await U.download({url:j.url,version:j.version});if(b&&b.id)await U.next({id:b.id});
+ }catch(e){console.warn('app update',e&&e.message||e)}})();
+</script>
+
 </body>
 </html>

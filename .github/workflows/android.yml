@@ -3,7 +3,7 @@ name: Build BLR Metro Android app
 on:
   push:
     branches: [main]
-    paths: ['android-app/**', '.github/workflows/android.yml']
+    paths: ['android-app/**', '.github/workflows/android.yml', 'scripts/build-web.sh']
   workflow_dispatch:
 
 jobs:
@@ -23,6 +23,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+
+      - name: Pack the app's files into the APK
+        working-directory: .
+        run: bash scripts/build-web.sh android-app/www "$(git rev-parse --short=10 HEAD)"
 
       - name: Install Capacitor
         run: npm install --no-audit --no-fund
