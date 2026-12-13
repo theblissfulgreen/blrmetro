@@ -260,3 +260,62 @@ exports.turnCredentials = onDocumentWritten({ document: 'turnReq/{uid}', region:
   }
   await db().doc(`turn/${uid}`).set({ ice, at: Date.now() });
 });
+
+// ---------- Address search (Google Places API New), with a hard daily cap ----------
+const { onRequest } = require('firebase-functions/v2/https');
+const { logger } = require('firebase-functions');
+const { FieldValue } = require('firebase-admin/firestore');
+const PLACES_DAILY_CAP = 300; // per kind (suggestions / picked places) per day – keeps within Google's free allowance
+const BLR_BOX = { low: { latitude: 12.70, longitude: 77.30 }, high: { latitude: 13.25, longitude: 77.90 } };
+const ORIGINS = ['https://ridevibe.live', 'https://www.ridevibe.live', 'http://localhost', 'https://localhost'];
+async function underCap(kind) {
+  const day = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10); // India date
+  const ref = db().doc(`usage/places-${day}`);
+  return db().runTransaction(async (tx) => {
+    const s = await tx.get(ref); const n = (s.exists && s.get(kind)) || 0;
+    if (n >= PLACES_DAILY_CAP) return false;
+    tx.set(ref, { [kind]: FieldValue.increment(1), day }, { merge: true }); return true;
+  });
+}
+exports.places = onRequest({ region: REGION, invoker: 'public', maxInstances: 3, timeoutSeconds: 15 }, async (req, res) => {
+  const o = req.get('origin') || '';
+  if (ORIGINS.includes(o)) res.set('Access-Control-Allow-Origin', o);
+  res.set('Vary', 'Origin');
+  if (req.method === 'OPTIONS') { res.set('Access-Control-Allow-Methods', 'GET'); res.status(204).send(''); return; }
+  const key = process.env.PLACES_KEY;
+  if (!key) { res.json({ off: true }); return; }
+  const q = String(req.query.q || '').trim().slice(0, 120);
+  const id = String(req.query.id || '').trim();
+  const s = String(req.query.s || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 64);
+  const lang = req.query.l === 'kn' ? 'kn' : 'en';
+  try {
+    if (id) {
+      if (!/^[A-Za-z0-9_-]{10,300}$/.test(id)) { res.status(400).json({ err: 'bad id' }); return; }
+      if (!(await underCap('det'))) { res.json({ paused: true }); return; }
+      const r = await fetch(`https://places.googleapis.com/v1/places/${id}?languageCode=${lang}${s ? `&sessionToken=${s}` : ''}`, {
+        headers: { 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'id,displayName,formattedAddress,location' },
+      });
+      const d = await r.json();
+      if (!r.ok || !d.location) { res.json({ err: 'not found' }); return; }
+      const lat = d.location.latitude, lon = d.location.longitude;
+      if (lat < BLR_BOX.low.latitude || lat > BLR_BOX.high.latitude || lon < BLR_BOX.low.longitude || lon > BLR_BOX.high.longitude) { res.json({ outside: true }); return; }
+      res.set('Cache-Control', 'private, max-age=3600');
+      res.json({ name: (d.displayName && d.displayName.text) || '', addr: d.formattedAddress || '', lat, lon });
+      return;
+    }
+    if (q.length < 3) { res.json({ list: [] }); return; }
+    if (!(await underCap('ac'))) { res.json({ paused: true }); return; }
+    const r = await fetch('https://places.googleapis.com/v1/places:autocomplete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': key },
+      body: JSON.stringify({ input: q, sessionToken: s || undefined, languageCode: lang, includedRegionCodes: ['in'], locationRestriction: { rectangle: BLR_BOX } }),
+    });
+    const d = await r.json();
+    if (!r.ok) { logger.warn('places autocomplete', r.status, JSON.stringify(d).slice(0, 300)); res.json({ err: 'search failed' }); return; }
+    const list = (d.suggestions || []).filter((x) => x.placePrediction).slice(0, 5).map((x) => {
+      const p = x.placePrediction; const f = p.structuredFormat || {};
+      return { id: p.placeId, main: (f.mainText && f.mainText.text) || (p.text && p.text.text) || '', sec: (f.secondaryText && f.secondaryText.text) || '' };
+    });
+    res.json({ list });
+  } catch (e) { logger.error('places', e); res.status(500).json({ err: 'server' }); }
+});
