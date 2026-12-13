@@ -1212,7 +1212,7 @@ body:is([data-view=trip],[data-view=lines],[data-view=buddy],[data-view=zone]) h
 .lm-how b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--lp) 22%,transparent);color:#ffc2dc;font-size:13px;flex:none}
 .lm-note{font-size:13.5px;color:var(--lm);background:rgb(255 181 71/.07);border:1px solid rgb(255 181 71/.2);border-radius:12px;padding:10px 12px;margin:10px 0 12px;line-height:1.45}
 .lm-check{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--lc);border:1px solid var(--ll);margin-top:8px;font-size:14.5px;line-height:1.4;cursor:pointer}
-.lm-check input{width:22px;height:22px;flex:none;accent-color:var(--lp);margin-top:1px}
+.lm-check a{color:var(--lp);font-weight:600;text-decoration:underline}.lm-check input{width:22px;height:22px;flex:none;accent-color:var(--lp);margin-top:1px}
 .lm-line{list-style:none;display:flex;padding:0;margin:4px 0 16px;position:relative}
 .lm-line::before{content:"";position:absolute;left:10%;right:10%;top:7px;height:3px;border-radius:2px;background:var(--ll)}
 .lm-line li{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:var(--lm);position:relative;z-index:1}
@@ -2864,7 +2864,7 @@ const DAY=864e5;
 const T={
  en:{tag:'Swalpa ride, swalpa vibe.',tag2:'Two riders. One coach. Maybe more.',preview:'Preview',how1:'Like people who ride near you',how2:'Match when you both like each other',how3:`Chat unlocks when you are both within ${UNLOCK_KM} km`,
   priv:'We never show your exact location or your metro line. Others see only a distance range, like “10–20 km away”.',
-  ageC:d=>`I confirm I am 18 years of age or older as of ${d}.`,termsC:'I agree to the community rules: be respectful; no harassment, hate, explicit photos or money requests. Breaking them gets you removed.',
+  ageC:d=>`I confirm I am 18 years of age or older as of ${d}.`,privC:'I have read and accept the <a class="lm-plink" href="/privacy.html?from=app">Privacy Policy</a>.',termsC:'I agree to the community rules: be respectful; no harassment, hate, explicit photos or money requests. Breaking them gets you removed.',
   next:'Continue',back:'Back',stops:['Board','Verify','You','Vibe','Photo'],
   vT:'Verify your email and phone',vS:'Both are needed before your profile appears. They stay private and are never shown to anyone.',email:'Email',phone:'Mobile number',send:'Send code',code:'Enter code',verify:'Verify',verified:'Verified',resend:'Change',
   prevCode:c=>`Preview: no message is sent. Your code is ${c}.`,badEmail:'Enter a valid email address.',badPhone:'Enter a 10-digit Indian mobile number.',badCode:'That code doesn’t match.',
@@ -2912,7 +2912,7 @@ const T={
   bands:['Under 10 km','10–20 km','20–30 km','30+ km'],away:b=>`${b} away`,fav:'Favourite station',pastLbl:'Pastime',scene:'Scenery',film:'Films',musicL:'Music',rideL:'Seat',whenL:'Rides'},
  kn:{tag:'ಸ್ವಲ್ಪ ರೈಡ್, ಸ್ವಲ್ಪ ವೈಬ್.',tag2:'ಇಬ್ಬರು ಪ್ರಯಾಣಿಕರು. ಒಂದೇ ಕೋಚ್. ಮುಂದೆ ನೋಡೋಣ.',preview:'ಮುನ್ನೋಟ',how1:'ನಿಮ್ಮ ಹತ್ತಿರ ಪ್ರಯಾಣಿಸುವವರನ್ನು ಇಷ್ಟಪಡಿ',how2:'ಇಬ್ಬರೂ ಇಷ್ಟಪಟ್ಟಾಗ ಮ್ಯಾಚ್',how3:`ಇಬ್ಬರೂ ${UNLOCK_KM} ಕಿ.ಮೀ ಒಳಗಿದ್ದಾಗ ಚಾಟ್ ತೆರೆಯುತ್ತದೆ`,
   priv:'ನಿಮ್ಮ ನಿಖರ ಸ್ಥಳ ಅಥವಾ ಮೆಟ್ರೋ ಮಾರ್ಗ ಯಾರಿಗೂ ತೋರಿಸುವುದಿಲ್ಲ. “10–20 ಕಿ.ಮೀ ದೂರ” ಎಂಬಂತೆ ಅಂದಾಜು ದೂರ ಮಾತ್ರ ಕಾಣುತ್ತದೆ.',
-  ageC:d=>`${d} ರಂದು ನನಗೆ 18 ಅಥವಾ ಹೆಚ್ಚು ವರ್ಷ ವಯಸ್ಸಾಗಿದೆ ಎಂದು ದೃಢೀಕರಿಸುತ್ತೇನೆ.`,termsC:'ಸಮುದಾಯ ನಿಯಮಗಳಿಗೆ ಒಪ್ಪುತ್ತೇನೆ: ಗೌರವದಿಂದ ಇರಿ; ಕಿರುಕುಳ, ದ್ವೇಷ, ಅಶ್ಲೀಲ ಚಿತ್ರ ಅಥವಾ ಹಣದ ಬೇಡಿಕೆ ಬೇಡ. ನಿಯಮ ಮುರಿದರೆ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.',
+  ageC:d=>`${d} ರಂದು ನನಗೆ 18 ಅಥವಾ ಹೆಚ್ಚು ವರ್ಷ ವಯಸ್ಸಾಗಿದೆ ಎಂದು ದೃಢೀಕರಿಸುತ್ತೇನೆ.`,privC:'ನಾನು <a class="lm-plink" href="/privacy.html?from=app">ಗೌಪ್ಯತಾ ನೀತಿ</a>ಯನ್ನು ಓದಿ ಒಪ್ಪುತ್ತೇನೆ.',termsC:'ಸಮುದಾಯ ನಿಯಮಗಳಿಗೆ ಒಪ್ಪುತ್ತೇನೆ: ಗೌರವದಿಂದ ಇರಿ; ಕಿರುಕುಳ, ದ್ವೇಷ, ಅಶ್ಲೀಲ ಚಿತ್ರ ಅಥವಾ ಹಣದ ಬೇಡಿಕೆ ಬೇಡ. ನಿಯಮ ಮುರಿದರೆ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.',
   next:'ಮುಂದುವರಿಸಿ',back:'ಹಿಂದೆ',stops:['ಹತ್ತಿ','ದೃಢೀಕರಣ','ನೀವು','ಅಭಿರುಚಿ','ಫೋಟೋ'],
   vT:'ಇಮೇಲ್ ಮತ್ತು ಫೋನ್ ದೃಢೀಕರಿಸಿ',vS:'ಪ್ರೊಫೈಲ್ ಕಾಣಲು ಎರಡೂ ಬೇಕು. ಇವು ಖಾಸಗಿ, ಯಾರಿಗೂ ತೋರಿಸುವುದಿಲ್ಲ.',email:'ಇಮೇಲ್',phone:'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ',send:'ಕೋಡ್ ಕಳುಹಿಸಿ',code:'ಕೋಡ್ ನಮೂದಿಸಿ',verify:'ದೃಢೀಕರಿಸಿ',verified:'ದೃಢೀಕರಿಸಲಾಗಿದೆ',resend:'ಬದಲಿಸಿ',
   prevCode:c=>`ಮುನ್ನೋಟ: ಯಾವುದೇ ಸಂದೇಶ ಕಳುಹಿಸುವುದಿಲ್ಲ. ನಿಮ್ಮ ಕೋಡ್ ${c}.`,badEmail:'ಸರಿಯಾದ ಇಮೇಲ್ ನಮೂದಿಸಿ.',badPhone:'10 ಅಂಕೆಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.',badCode:'ಕೋಡ್ ಹೊಂದುತ್ತಿಲ್ಲ.',
@@ -3129,7 +3129,8 @@ function renderSetup(v){const D=S.draft,i=D.step||0;let body='';
   <p class="lm-note">🔒 ${t('priv')}</p>
   <label class="lm-check"><input type="checkbox" id="lmAge" ${D.age18?'checked':''}><span>${t('ageC')(today())}</span></label>
   <label class="lm-check"><input type="checkbox" id="lmTerms" ${D.terms?'checked':''}><span>${t('termsC')}</span></label>
-  <button class="lm-btn pri wide" data-lmnext="0" ${D.age18&&D.terms?'':'disabled'}>${t('next')}</button>`}
+  <label class="lm-check"><input type="checkbox" id="lmPriv" ${D.priv?'checked':''}><span>${t('privC')}</span></label>
+  <button class="lm-btn pri wide" data-lmnext="0" ${D.age18&&D.terms&&D.priv?'':'disabled'}>${t('next')}</button>`}
  else if(i===1){body=authStep(false)}
  else if(i===2){body=`<h2 class="lm-h">${t('yT')}</h2>
   <label class="lm-q"><b>${t('name')}</b><input class="lm-in" id="lmName" maxlength="20" autocomplete="given-name" value="${e_(D.name||'')}"><small class="lm-hint">${t('nameH')}</small></label>
@@ -3256,7 +3257,7 @@ function addStrike(r){const s=S.strikes;s.n++;s.reasons.push(r);const R=t('reaso
 function render(){const v=L$('#buddyV');if(!v)return;if(!S.prof||!S.prof.done)renderSetup(v);else if(!authOk())renderGate(v);else if([2,3].includes(standI()))renderBan(v);else renderMain(v)}
 /* ---------- events ---------- */
 document.addEventListener('change',e=>{const el=e.target;if(!el.closest||!el.closest('.lm'))return;const D=S.draft;
- if(el.id==='lmAge'||el.id==='lmTerms'){D[el.id==='lmAge'?'age18':'terms']=el.checked;save();const b=L$('[data-lmnext="0"]');if(b)b.disabled=!(D.age18&&D.terms)}
+ if(el.id==='lmAge'||el.id==='lmTerms'||el.id==='lmPriv'){D[el.id==='lmAge'?'age18':el.id==='lmTerms'?'terms':'priv']=el.checked;save();const b=L$('[data-lmnext="0"]');if(b)b.disabled=!(D.age18&&D.terms&&D.priv)}
  else if(el.classList.contains('lm-phin')){const who=el.dataset.who,arr=who==='d'?(D.photos=D.photos||[]):(S.prof.photos=S.prof.photos||[]);photoFile(el.files[0],u=>{if(arr.length<MAX_PH)arr.push(u);save();render();if(who==='p')toast(t('saved'))})}
  else if(el.dataset.lmblur){const on=el.checked;if(el.dataset.lmblur==='d')D.blur=on;else S.prof.blur=on;save();render()}});
 document.addEventListener('submit',e=>{if(e.target.id!=='lmSend')return;e.preventDefault();const i=L$('#lmMsg');if(i)sendMsg(i.value)});
