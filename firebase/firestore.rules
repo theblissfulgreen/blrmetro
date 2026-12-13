@@ -85,6 +85,12 @@ service cloud.firestore {
           && request.resource.data.by == request.auth.uid
           && request.resource.data.tx is string
           && request.resource.data.tx.size() > 0 && request.resource.data.tx.size() <= 500;
+        // the reader can mark a message as read (which also starts its timer for "delete after read")
+        allow update: if signedIn() && request.auth.uid in members()
+          && resource.data.by != request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readAt', 'expireAt']);
+        // either person can delete the chat's messages
+        allow delete: if signedIn() && request.auth.uid in members();
       }
     }
 
