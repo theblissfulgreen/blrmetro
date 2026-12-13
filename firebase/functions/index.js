@@ -1,4 +1,4 @@
-/* BLR Metro server code (runs on Google's side). */
+/* BLR Metro server code (runs on Google's side, region asia-south1). */
 const { onDocumentCreated } = require('firebase-functions/v2/firestore');
 const { initializeApp } = require('firebase-admin/app');
 const { getFirestore } = require('firebase-admin/firestore');
