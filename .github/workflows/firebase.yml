@@ -34,8 +34,11 @@ jobs:
         run: |
           if [ -f functions/package.json ]; then (cd functions && npm install --no-audit --no-fund); fi
 
-      - name: Deploy
+      - name: Deploy database and photo rules
+        run: npx --yes firebase-tools@15.39.0 deploy --project blr-metro --only firestore,storage --non-interactive --force
+
+      - name: Deploy server code
         run: |
-          ONLY="firestore,storage"
-          if [ -f functions/index.js ]; then ONLY="$ONLY,functions"; fi
-          npx --yes firebase-tools@15.39.0 deploy --project blr-metro --only "$ONLY" --non-interactive --force
+          if [ -f functions/index.js ]; then
+            npx --yes firebase-tools@15.39.0 deploy --project blr-metro --only functions --non-interactive --force
+          fi
