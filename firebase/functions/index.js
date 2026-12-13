@@ -261,7 +261,7 @@ exports.turnCredentials = onDocumentWritten({ document: 'turnReq/{uid}', region:
   await db().doc(`turn/${uid}`).set({ ice, at: Date.now() });
 });
 
-// ---------- Address search (Google Places API New), with a hard daily cap ----------
+// ---------- Address search (Google Places API New), with a hard daily cap (key: PLACES_KEY secret) ----------
 const { onRequest } = require('firebase-functions/v2/https');
 const { logger } = require('firebase-functions');
 const { FieldValue } = require('firebase-admin/firestore');
