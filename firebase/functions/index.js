@@ -5,7 +5,7 @@ const { getFirestore } = require('firebase-admin/firestore');
 
 initializeApp();
 const REGION = 'asia-south1';
-const HIDE_AFTER = 3; // different people reporting the same profile
+const HIDE_AFTER = 3; // different people reporting the same profile (retry deploy)
 
 // When a profile is reported by 3 different people, hide it until the admin reviews it.
 exports.autoHideOnReports = onDocumentCreated({ document: 'reports/{id}', region: REGION }, async (event) => {
