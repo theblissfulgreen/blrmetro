@@ -156,6 +156,11 @@ service cloud.firestore {
       allow read: if isMe(uid);
     }
 
+    // Address search daily counters (written by the server only)
+    match /usage/{d} {
+      allow read: if isAdmin();
+    }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;

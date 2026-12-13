@@ -29,10 +29,11 @@ button.ok{color:var(--ok)}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .pill{display:inline-block;font-size:.75rem;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--bad);color:var(--card)}
 .msg{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px}
+.usage{margin-top:10px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;max-width:520px}.usage small{opacity:.7}.ub{margin-top:8px}.ub span{display:block;font-size:14px}.ub i{display:block;height:8px;border-radius:99px;background:var(--ln);overflow:hidden;margin-top:4px}.ub em{display:block;height:100%}#uref{margin-top:8px;font:inherit;padding:4px 12px;border-radius:99px;border:1px solid var(--ln);background:none;color:inherit;cursor:pointer}
 </style>
 </head>
 <body>
-<header><h1>BLR Metro admin</h1><p>Life on a Metro reports · only theblissfulgreen@gmail.com can open this</p></header>
+<header><h1>BLR Metro admin</h1><p>Life on a Metro reports · only theblissfulgreen@gmail.com can open this</p><div id="usage"></div></header>
 <main id="app"><div class="msg">Loading…</div></main>
 <script type="module">
 import {initializeApp,getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut,
@@ -47,7 +48,10 @@ const when=ms=>ms?new Date(ms).toLocaleString('en-IN',{day:'numeric',month:'shor
 let TAB='open',DATA=null;
 const signInView=(why)=>{app_.innerHTML=`<div class="msg"><p>${esc(why||'Sign in with the admin Google account to review reports.')}</p><button class="pri" id="go">Sign in with Google</button></div>`;
  $('#go').onclick=()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});signInWithPopup(auth,p).catch(e=>signInView('Sign-in failed: '+(e.code||e.message)))}};
-async function load(){app_.innerHTML='<div class="msg">Loading reports…</div>';
+async function loadUsage(){const u=$('#usage');if(!u)return;try{const day=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10);const s=await getDoc(doc(fs,'usage','places-'+day));const d=s.exists()?s.data():{};const CAP=300;
+ const bar=(n,l)=>{const pc=Math.min(100,Math.round(100*n/CAP));const col=pc>=100?'var(--bad)':pc>=80?'#d68a00':'#17a85b';return `<div class="ub"><span>${l}: <b>${n} / ${CAP}</b>${pc>=100?' – paused till midnight':''}</span><i><em style="width:${pc}%;background:${col}"></em></i></div>`};
+ u.innerHTML=`<div class="usage"><b>Address searches today</b> <small>(resets at midnight India time)</small>${bar(d.ac||0,'Suggestions')}${bar(d.det||0,'Picked addresses')}<button id="uref">Refresh</button></div>`;$('#uref').onclick=loadUsage}catch(e){u.innerHTML=`<div class="usage">Address search count unavailable (${esc(e.code||e.message)})</div>`}}
+async function load(){loadUsage();app_.innerHTML='<div class="msg">Loading reports…</div>';
  try{const r=await getDocs(collection(fs,'reports'));const by={};
   r.docs.forEach(d=>{const x={id:d.id,...d.data()};(by[x.about]=by[x.about]||[]).push(x)});
   const people=[];for(const uid of Object.keys(by)){let p=null;try{const s=await getDoc(doc(fs,'profiles',uid));p=s.exists()?s.data():null}catch(e){}
