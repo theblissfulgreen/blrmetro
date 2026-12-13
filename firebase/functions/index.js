@@ -1,5 +1,6 @@
 /* BLR Metro server code (runs on Google's side, region asia-south1). */
-const { onDocumentCreated } = require('firebase-functions/v2/firestore');
+const { onDocumentCreated, onDocumentUpdated } = require('firebase-functions/v2/firestore');
+const { onSchedule } = require('firebase-functions/v2/scheduler');
 const { initializeApp } = require('firebase-admin/app');
 const { getFirestore } = require('firebase-admin/firestore');
 const { getMessaging } = require('firebase-admin/messaging');
@@ -13,12 +14,15 @@ async function nameOf(uid) {
   try { const p = await db().doc(`profiles/${uid}`).get(); return (p.exists && p.get('n')) || 'Someone'; } catch (e) { return 'Someone'; }
 }
 
-// Send a phone notification to everyone signed in as this person (removes dead tokens).
-async function pushTo(uid, title, body) {
+// Send a phone notification to this person, if they haven't switched that kind off (removes dead tokens).
+// kinds: like, match, msg, shot, ref, unlock, photo, hops, nudge
+async function pushTo(uid, title, body, kind) {
   const ref = db().doc(`tokens/${uid}`);
   const snap = await ref.get();
   const tokens = (snap.exists && snap.get('t')) || [];
   if (!tokens.length) return;
+  const prefs = (snap.exists && snap.get('prefs')) || {};
+  if (kind && prefs[kind] === false) return;
   const res = await getMessaging().sendEachForMulticast({
     tokens,
     notification: { title, body },
@@ -100,15 +104,15 @@ exports.notifyLike = onDocumentCreated({ document: 'likes/{id}', region: REGION 
       let extra = `you now get ${hopLimit(refs)} hops a day.`;
       if (refs === 7) extra = 'you’ve unlocked ⏮ Missed Stop – bring back profiles you skipped.';
       if (refs === 12) extra = 'you now get 20 hops a day!';
-      await pushTo(by, 'Your invite worked! 🎟', `${n} joined with your code – ${extra}`);
+      await pushTo(by, 'Your invite worked! 🎟', `${n} joined with your code – ${extra}`, 'ref');
       const badge = badgeOf(refs);
       if (badge && badge !== badgeOf(refs - 1)) {
         await fs.doc(`profiles/${by}`).set({ badge, at: Date.now() }, { merge: true });
-        await pushTo(by, `You’re now a ${BADGE_TXT[badge]} Rider!`, `Thanks for bringing ${refs} riders to Life on a Metro. Your badge now shows on your profile.`);
+        await pushTo(by, `You’re now a ${BADGE_TXT[badge]} Rider!`, `Thanks for bringing ${refs} riders to Life on a Metro. Your badge now shows on your profile.`, 'ref');
       }
     }
   }
-  if (!likedBack) await pushTo(l.to, 'Someone liked you 💜', 'Open Life on a Metro to see who’s riding near you.');
+  if (!likedBack) await pushTo(l.to, 'Someone liked you 💜', 'Open Life on a Metro to see who’s riding near you.', 'like');
 });
 
 // It's a match: tell both people.
@@ -118,8 +122,8 @@ exports.notifyMatch = onDocumentCreated({ document: 'matches/{mid}', region: REG
   const [a, b] = m.u;
   const [na, nb] = await Promise.all([nameOf(a), nameOf(b)]);
   await Promise.all([
-    pushTo(a, 'It’s a match! 🎉', `You and ${nb} both hopped on. Say hi!`),
-    pushTo(b, 'It’s a match! 🎉', `You and ${na} both hopped on. Say hi!`),
+    pushTo(a, 'It’s a match! 🎉', `You and ${nb} both hopped on. Say hi!`, 'match'),
+    pushTo(b, 'It’s a match! 🎉', `You and ${na} both hopped on. Say hi!`, 'match'),
   ]);
 });
 
@@ -132,10 +136,10 @@ exports.notifyMessage = onDocumentCreated({ document: 'matches/{mid}/msgs/{id}',
   const other = u.find((x) => x !== q.by);
   if (!other || m.get('closed')) return;
   const n = await nameOf(q.by);
-  if (q.sys === 'shot') return pushTo(other, '📸 Screenshot taken', `${n} took a screenshot of your chat.`);
-  if (q.sys === 'pshot') return pushTo(other, '📸 Screenshot taken', `${n} took a screenshot of your profile photo.`);
+  if (q.sys === 'shot') return pushTo(other, '📸 Screenshot taken', `${n} took a screenshot of your chat.`, 'shot');
+  if (q.sys === 'pshot') return pushTo(other, '📸 Screenshot taken', `${n} took a screenshot of your profile photo.`, 'shot');
   const text = String(q.tx || '');
-  await pushTo(other, `💬 ${n}`, q.once ? 'Sent you a message that disappears after you read it.' : (text.length > 120 ? text.slice(0, 117) + '…' : text));
+  await pushTo(other, `💬 ${n}`, q.once ? 'Sent you a message that disappears after you read it.' : (text.length > 120 ? text.slice(0, 117) + '…' : text), 'msg');
 });
 
 // Someone took a screenshot of your profile.
@@ -143,5 +147,84 @@ exports.notifyProfileShot = onDocumentCreated({ document: 'shots/{id}', region: 
   const s = event.data && event.data.data();
   if (!s || !s.about || !s.by) return;
   const n = await nameOf(s.by);
-  await pushTo(s.about, '📸 Screenshot taken', `${n} took a screenshot of your profile.`);
+  await pushTo(s.about, '📸 Screenshot taken', `${n} took a screenshot of your profile.`, 'shot');
+});
+
+// Chat unlocked (both within 10 km) and "photo shown to you".
+exports.notifyMatchChange = onDocumentUpdated({ document: 'matches/{mid}', region: REGION }, async (event) => {
+  const b = event.data.before.data() || {}, a = event.data.after.data() || {};
+  const u = a.u || [];
+  if (u.length !== 2 || a.closed) return;
+  const jobs = [];
+  if (a.unlocked && !b.unlocked) {
+    const [n0, n1] = await Promise.all([nameOf(u[0]), nameOf(u[1])]);
+    jobs.push(pushTo(u[0], 'Your chat is open! 🔓', `You and ${n1} are within 10 km – say hi!`, 'unlock'));
+    jobs.push(pushTo(u[1], 'Your chat is open! 🔓', `You and ${n0} are within 10 km – say hi!`, 'unlock'));
+  }
+  const ra = a.reveal || {}, rb = b.reveal || {};
+  for (const who of u) {
+    if (ra[who] === true && rb[who] !== true) {
+      const other = u.find((x) => x !== who);
+      const n = await nameOf(who);
+      jobs.push(pushTo(other, `${n} is showing you their photo 🔓`, 'Open your chat and tap their name to see it.', 'photo'));
+    }
+  }
+  await Promise.all(jobs);
+});
+
+// One hourly job (Bengaluru time): hops refilled, quiet-chat nudges (7 pm), morning news digest (8 am),
+// weekend events (Friday 6 pm).
+const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+function parseDay(str) { // "13 Dec 2026" or "13–14 Dec 2026" -> first day, IST midnight (ms)
+  const m = /(\d{1,2})(?:\s*[–-]\s*\d{1,2})?\s+([A-Za-z]{3})[a-z]*\s+(\d{4})/.exec(String(str || ''));
+  if (!m || MONTHS[m[2].toLowerCase()] == null) return null;
+  return Date.UTC(+m[3], MONTHS[m[2].toLowerCase()], +m[1]) - 5.5 * 3600e3;
+}
+async function sendTopic(topic, title, body) {
+  await getMessaging().send({ topic, notification: { title, body }, data: { open: topic },
+    android: { priority: 'high', notification: { channelId: 'blr_default', tag: topic } } });
+}
+exports.hourly = onSchedule({ schedule: 'every 60 minutes', timeZone: 'Asia/Kolkata', region: REGION }, async () => {
+  const fs = db(), now = Date.now();
+  const ist = new Date(now + 5.5 * 3600e3), hour = ist.getUTCHours(), dow = ist.getUTCDay();
+
+  // hops are back
+  const q = await fs.collection('quota').where('lockUntil', '<=', now).where('lockUntil', '>', now - 3 * 3600e3).get();
+  for (const d of q.docs) {
+    const lu = d.get('lockUntil');
+    if (!lu || d.get('hopsNotified') === lu) continue;
+    await d.ref.set({ hopsNotified: lu }, { merge: true });
+    await pushTo(d.id, 'Your hops are back 💜', `You have ${hopLimit(d.get('refs'))} hops today – see who’s riding near you.`, 'hops');
+  }
+
+  // quiet chat nudge, once per match, at 7 pm
+  if (hour === 19) {
+    const m = await fs.collection('matches').where('last', '<', now - 3 * DAY).where('last', '>', now - 30 * DAY).get();
+    for (const d of m.docs) {
+      const x = d.data();
+      if (x.closed || !(x.unlocked || x.opened) || x.nudgedAt || !Array.isArray(x.u)) continue;
+      await d.ref.set({ nudgedAt: now }, { merge: true });
+      const [n0, n1] = await Promise.all([nameOf(x.u[0]), nameOf(x.u[1])]);
+      await pushTo(x.u[0], 'Say hi again? 👋', `You and ${n1} haven’t talked in a few days.`, 'nudge');
+      await pushTo(x.u[1], 'Say hi again? 👋', `You and ${n0} haven’t talked in a few days.`, 'nudge');
+    }
+  }
+
+  // news-based alerts read the same news file the app shows
+  if (hour === 8 || (dow === 5 && hour === 18)) {
+    let news = null;
+    try { const r = await fetch('https://raw.githubusercontent.com/theblissfulgreen/blrmetro/main/news.json?t=' + now); news = await r.json(); } catch (e) { news = null; }
+    if (news && hour === 8) {
+      const sec = news.sec || {};
+      const n = (k) => (Array.isArray(sec[k]) ? sec[k].length : 0);
+      const metro = (news.items || []).length ? (news.items[0].en || '') : '';
+      const body = metro ? `${metro.length > 90 ? metro.slice(0, 87) + '…' : metro} · ${n('blr') + n('india') + n('world')} stories today` : `${n('blr') + n('india') + n('world')} stories today`;
+      await sendTopic('digest', '☀️ Good morning, Bengaluru', body);
+    }
+    if (news && dow === 5 && hour === 18) {
+      const sat = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate() + 1) - 5.5 * 3600e3;
+      const ev = (news.events || []).filter((e) => { const t = parseDay(e.date); return t != null && t >= sat && t < sat + 2 * DAY; });
+      if (ev.length) await sendTopic('events', `🎉 This weekend: ${ev.length} event${ev.length === 1 ? '' : 's'} in Bengaluru`, ev.slice(0, 2).map((e) => e.title).join(' · '));
+    }
+  }
 });
