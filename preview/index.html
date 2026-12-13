@@ -3740,7 +3740,7 @@ if(!window.IS_LOCAL&&'serviceWorker' in navigator&&(location.protocol==='https:'
   let o=document.getElementById('nfSheet');if(!o){o=document.createElement('div');o.id='nfSheet';document.body.appendChild(o)}
   o.innerHTML=`<div class="nf-in" role="dialog" aria-modal="true" aria-labelledby="nfT"><h2 id="nfT">🔔 ${tx('t')}</h2>${FM()?'':`<p class="nf-note">${tx('app')}</p>`}<p class="nf-note" id="nfOff" hidden>${tx('off')}</p>
    <h3>${tx('com')}</h3>${['digest','events'].map(row).join('')}<h3>${tx('lom')}</h3>${['match','msg','like','unlock','photo','hops','nudge','ref','shot'].map(row).join('')}
-   <button class="nf-done" data-nfclose="1">${tx('done')}</button></div>`;
+   <button class="nf-done" data-nfclose="1">${tx('done')}</button><p class="nf-note" style="margin-top:12px;text-align:center;opacity:.6">${(()=>{let u={};try{u=JSON.parse(localStorage.getItem('blr_upd')||'{}')}catch(e){}return 'App version '+(window.APP_VERSION||'?')+(u.step?' · update: '+u.step+(u.err?' ('+u.err+')':''):'')})()}</p></div>`;
   o.hidden=false;const f=FM();if(f)f.checkPermissions().then(r=>{if(r&&r.receive==='denied'){const e=document.getElementById('nfOff');if(e)e.hidden=false}}).catch(()=>{})}
  document.addEventListener('change',async e=>{const el=e.target;if(!el||!el.dataset||!el.dataset.nf)return;const p=get();p[el.dataset.nf]=el.checked;put(p);syncCloud(p);
   if(el.dataset.nf==='digest'||el.dataset.nf==='events')topic(el.dataset.nf,el.checked);else if(el.checked)ensurePerm()});
@@ -3768,14 +3768,18 @@ if(!window.IS_LOCAL&&'serviceWorker' in navigator&&(location.protocol==='https:'
 /* App updates: the app opens from the copy inside the phone. In the background it checks for a newer version,
    downloads it, and switches to it the next time the app is opened. */
 window.APP_VERSION='__APP_VERSION__';
-(async()=>{if(!window.IS_LOCAL)return;const C=window.Capacitor,U=C.Plugins&&C.Plugins.CapacitorUpdater,H=C.Plugins&&C.Plugins.CapacitorHttp;if(!U)return;
+(async()=>{if(!window.IS_LOCAL)return;const C=window.Capacitor,U=C.Plugins&&C.Plugins.CapacitorUpdater,H=C.Plugins&&C.Plugins.CapacitorHttp;
+ const log=(step,err)=>{try{localStorage.setItem('blr_upd',JSON.stringify({at:Date.now(),step,err:err?String(err&&err.message||err).slice(0,160):''}))}catch(e){}};
+ if(!U){log('no updater');return}
  try{await U.notifyAppReady()}catch(e){}
- if(!H)return;
- try{const r=await H.get({url:'https://github.com/theblissfulgreen/blrmetro/releases/download/ota/latest.json?t='+Date.now()});
-  const j=typeof r.data==='string'?JSON.parse(r.data):r.data;if(!j||!j.version||!j.url||j.version===window.APP_VERSION)return;
+ if(!H){log('no http');return}
+ try{log('checking');const r=await H.get({url:'https://github.com/theblissfulgreen/blrmetro/releases/download/ota/latest.json?t='+Date.now()});
+  const j=typeof r.data==='string'?JSON.parse(r.data):r.data;if(!j||!j.version||!j.url){log('no info (http '+(r&&r.status)+')');return}
+  if(j.version===window.APP_VERSION){log('up to date');return}
   const l=await U.list().catch(()=>({bundles:[]}));let b=(l.bundles||[]).find(x=>x.version===j.version&&x.status!=='error');
-  if(!b)b=await U.download({url:j.url,version:j.version});if(b&&b.id)await U.next({id:b.id});
- }catch(e){console.warn('app update',e&&e.message||e)}})();
+  log('downloading '+j.version);if(!b)b=await U.download({url:j.url,version:j.version});
+  if(b&&b.id){await U.next({id:b.id});log('ready '+j.version+' – reopen the app')}else log('download gave no bundle');
+ }catch(e){log('failed',e);console.warn('app update',e&&e.message||e)}})();
 </script>
 
 </body>

@@ -2,7 +2,7 @@
   "name": "blr-metro-android",
   "version": "1.0.0",
   "private": true,
-  "description": "BLR Metro Android app shell (Capacitor). Loads https://ridevibe.live.",
+  "description": "BLR Metro Android app. The app files are packed inside the APK and updated in the background.",
   "dependencies": {
     "@capacitor-firebase/authentication": "^8.7.0",
     "@capacitor-firebase/messaging": "^8.7.0",
