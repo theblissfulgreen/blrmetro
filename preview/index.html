@@ -3051,7 +3051,7 @@ const SHOW_SAMPLES=true; /* switch to false once enough real riders have joined 
 const NETK='nm_lm_net';
 let NET=(()=>{try{const x=JSON.parse(localStorage.getItem(NETK));return x&&x.p?x:{since:0,p:{}}}catch(e){return{since:0,p:{}}}})();
 const netSave=()=>{try{localStorage.setItem(NETK,JSON.stringify(NET))}catch(e){}};
-let MYPOS=null,PUB_SIG='',NET_BUSY=false,NET_AT=0,PHURL={};const NETST={pub:'…',pull:'…',ph:''};
+let MYPOS=null,PUB_SIG='',NET_BUSY=false,NET_AT=0,PHURL={};const NETST={pub:'…',pull:'…',ph:'',like:'–',mw:'–',lw:'–'};
 const netA=()=>{const A=AU();return A&&A.net&&A.user&&authOk()?A:null};
 const hav=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dg=r(b.lng-a.lng),q=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(q))};
 const myPos=()=>MYPOS||(S.prof&&S.prof.v&&STPOS[S.prof.v.st])||null;
@@ -3085,13 +3085,13 @@ let RM={},LIKEDME={},BLOCKEDME={},WATCH_UID=null,MSG_MID=null,MSG_UNSUB=null;
 const MT=()=>{const o={...S.matches};for(const k in RM)if(!RM[k].closed&&!S.blocked[k])o[k]=RM[k];return o};
 function startWatch(){const A=netA();if(!A)return;const me=A.user.uid;if(WATCH_UID===me)return;WATCH_UID=me;
  /* likes made before matching existed are sent once, so earlier likes still turn into matches */
- Object.keys(S.liked||{}).filter(k=>k.startsWith('u_')&&!(S.likeSent||{})[k]).forEach(k=>{A.net.like(k.slice(2)).then(()=>{(S.likeSent=S.likeSent||{})[k]=1;save()}).catch(()=>{})});
- A.net.watchMatches(list=>{if(!list)return;const nw={};
+ Object.keys(S.liked||{}).filter(k=>k.startsWith('u_')).forEach(k=>{A.net.like(k.slice(2)).then(r=>{NETST.like=r?'match':'sent';(S.likeSent=S.likeSent||{})[k]=1;save();if(isOpen())render()}).catch(e=>{NETST.like=String(e&&e.code||e);if(isOpen())render()})});
+ A.net.watchMatches(list=>{if(!list){NETST.mw='error';if(isOpen())render();return}NETST.mw=String(list.length);const nw={};
   list.forEach(m=>{const o=(m.u||[]).find(x=>x!==me);if(!o)return;const id='u_'+o,old=RM[id];
    nw[id]={real:1,mid:m.mid,at:m.at||Date.now(),last:m.last||m.at||0,closed:!!m.closed,open:!!m.opened,lastTx:m.lastTx||'',lastBy:m.lastBy||'',msgs:old?old.msgs:[]};
    S.seenM=S.seenM||{};if(!S.seenM[m.mid]){S.seenM[m.mid]=1;save();if(!m.closed&&isOpen())setTimeout(()=>matchPop(id),300)}});
   RM=nw;if(isOpen())render()});
- A.net.watchLikesMe(l=>{LIKEDME={};l.forEach(x=>{LIKEDME['u_'+x.from]=1});if(isOpen()&&S.tab==='disc')render()});
+ A.net.watchLikesMe(l=>{NETST.lw=String(l.length);LIKEDME={};l.forEach(x=>{LIKEDME['u_'+x.from]=1});if(isOpen()&&S.tab==='disc')render()});
  A.net.watchBlocksMe(l=>{BLOCKEDME={};l.forEach(x=>{BLOCKEDME['u_'+x.from]=1});if(isOpen())render()})}
 function watchChat(id){const m=RM[id],A=netA();if(!m||!A){return}if(MSG_MID===m.mid)return;try{MSG_UNSUB&&MSG_UNSUB()}catch(e){}MSG_MID=m.mid;const me=A.user.uid;
  MSG_UNSUB=A.net.watchMsgs(m.mid,list=>{if(!list)return;const r=RM[id];if(!r)return;r.msgs=list.map(q=>({me:q.by===me?1:0,t:String(q.tx||''),ts:q.at||0}));
@@ -3253,12 +3253,13 @@ function card(x,top){const v=x.v||{};return `<div class="lm-card ${top?'top':'ba
  ${top?'<i class="lm-door l"></i><i class="lm-door r"></i>':''}</div>`}
 const ICO_SKIP='<svg viewBox="0 0 40 28" width="34" height="24" aria-hidden="true"><path d="M3 20h34" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".45"/><circle cx="14" cy="20" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 8h18m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ICO_HOP='<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="6" y="3" width="20" height="22" rx="6" fill="currentColor"/><rect x="9.5" y="7" width="13" height="8" rx="2" fill="#b03a8e"/><path d="M16 13.6c-1.9-1.3-2.8-2.2-2.8-3.1a1.4 1.4 0 0 1 2.8-.6 1.4 1.4 0 0 1 2.8.6c0 .9-.9 1.8-2.8 3.1z" fill="#ffd84a"/><circle cx="11" cy="20" r="1.6" fill="#b03a8e"/><circle cx="21" cy="20" r="1.6" fill="#b03a8e"/><path d="M10 29l3-4m9 4-3-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
-function netStatus(){if(!/^\/preview/.test(location.pathname))return'';const A=netA();const n=Object.keys(NET.p).length,me=A?A.user.uid:'';const mine=me&&NET.p[me];return `<p class="lm-hint" style="font-size:12px;text-align:center;opacity:.8">Test info · riders in database: ${n} · my card: ${mine?'saved':'not yet'} · save: ${e_(NETST.pub)} · read: ${e_(NETST.pull)}${NETST.ph?' · '+e_(NETST.ph):''} · location: ${MYPOS?'on':'station'}</p>`}
+function netStatus(){if(!/^\/preview/.test(location.pathname))return'';const A=netA();const n=Object.keys(NET.p).length,me=A?A.user.uid:'';const mine=me&&NET.p[me];return `<p class="lm-hint" style="font-size:12px;text-align:center;opacity:.8">Test info · riders in database: ${n} · my card: ${mine?'saved':'not yet'} · save: ${e_(NETST.pub)} · read: ${e_(NETST.pull)}${NETST.ph?' · '+e_(NETST.ph):''} · location: ${MYPOS?'on':'station'} · my likes: ${Object.keys(S.liked||{}).filter(k=>k.startsWith('u_')).length} (${e_(NETST.like)}) · liked me: ${e_(NETST.lw)} · matches: ${e_(NETST.mw)}${window.__lmErr?' '+e_(window.__lmErr):''}</p>`}
 function discover(){const p=pool();const cb=S.case?`<button class="lm-casebar" data-lmcase="1">⚖ ${S.case.status==='appealed'?t('caseApp'):e_(t('caseRow')(t('reasons')[S.case.reason],fmtD(S.case.until)))}</button>`:'';if(S.paused)return `<div class="lm-empty"><h3>${t('paused')}</h3><button class="lm-btn" data-lmpause="0">${t('unpause')}</button></div>`;
  if(!p.length)return netStatus()+`<div class="lm-empty"><div class="lm-rails" aria-hidden="true"><i></i><i></i></div><h3>${t('emptyT')}</h3><p>${t('emptyS')}</p>${Object.keys(S.passed).length?`<button class="lm-btn ghost" data-lmredeck="1">↺ ${t('resetDeck')}</button>`:''}</div>`;
  return netStatus()+cb+`<div class="lm-deck">${p[1]?card(p[1],0):''}${card(p[0],1)}</div>
  <div class="lm-acts"><div class="lm-actc"><button class="lm-rb no" data-lmpass="${p[0].id}" aria-label="${t('pass')}">${ICO_SKIP}</button><span>${t('pass')}</span></div><div class="lm-actc"><button class="lm-rb rep" data-lmrep="${p[0].id}" aria-label="${t('report')}"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 21V4h11l-2 4 2 4H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><span>${t('report')}</span></div><div class="lm-actc"><button class="lm-rb yes" data-lmlike="${p[0].id}" aria-label="${t('like')}">${ICO_HOP}</button><span>${t('like')}</span></div></div>`}
-function matchesHtml(){const MM=MT(),ids=Object.keys(MM).filter(id=>!S.blocked[id]);
+function matchesHtml(){return netStatus()+matchesHtml0()}
+function matchesHtml0(){const MM=MT(),ids=Object.keys(MM).filter(id=>!S.blocked[id]);
  if(!ids.length)return `<div class="lm-empty"><div class="lm-rails" aria-hidden="true"><i></i><i></i></div><h3>${t('noMatches')}</h3><p>${t('noMatchesS')}</p></div>`;
  ids.sort((a,b)=>(MM[b].last||MM[b].at)-(MM[a].last||MM[a].at));
  const list=ids.map(id=>{const x=smp(id),m=MM[id],lastMsg=m.msgs.at(-1)||(m.lastTx?{t:m.lastTx}:null),st=m.open?'open':near(id)?'hi':'lock';
@@ -3319,7 +3320,7 @@ function matchPop(id){const x=smp(id),me={n:S.prof.name,photos:S.prof.photos,pho
  o.innerHTML=`<div class="lm-mm"><div class="lm-track" aria-hidden="true"><i></i></div><div class="lm-pairav"><span class="a">${avatar(me,96,'ring')}</span><span class="b">${avatar(x,96,'ring'+(x.blur?' bl':''))}</span></div><h2>${t('mT')}</h2><p>${t('mS')(e_(x.n))}</p><p class="lm-mband">${e_(t('away')(bandTxt(km(id))))} · ${open?t('mOpen'):t('mLocked')}</p><div class="lm-pair center"><button class="lm-btn ghost" data-lmmm="later">${t('later')}</button><button class="lm-btn pri" data-lmmm="${id}">${open?t('sayHi'):t('tMatch')}</button></div></div>`;
  o.hidden=false;requestAnimationFrame(()=>o.classList.add('on'))}
 /* ---------- actions ---------- */
-function like(id){S.liked[id]=1;const x=smp(id);if(x&&x.real){S.hops=0;save();const A=netA();flyOut('r',()=>{render();toast(t('liked')(x.n))});if(A)A.net.like(id.slice(2)).then(()=>{(S.likeSent=S.likeSent||{})[id]=1;save()}).catch(e=>console.warn('LM like',e&&e.code||e));return}if(x.likes){S.hops=0;S.matches[id]={at:Date.now(),msgs:[],open:false};save();flyOut('r',()=>{render();matchPop(id)})}else{S.hops=(S.hops||0)+1;save();flyOut('r',()=>{render();toast(t('liked')(x.n))})}}
+function like(id){S.liked[id]=1;const x=smp(id);if(x&&x.real){S.hops=0;save();const A=netA();flyOut('r',()=>{render();toast(t('liked')(x.n))});if(A)A.net.like(id.slice(2)).then(r=>{NETST.like=r?'match':'sent';(S.likeSent=S.likeSent||{})[id]=1;save()}).catch(e=>{NETST.like=String(e&&e.code||e);console.warn('LM like',e&&e.code||e)});return}if(x.likes){S.hops=0;S.matches[id]={at:Date.now(),msgs:[],open:false};save();flyOut('r',()=>{render();matchPop(id)})}else{S.hops=(S.hops||0)+1;save();flyOut('r',()=>{render();toast(t('liked')(x.n))})}}
 function pass(id){S.passed[id]=1;save();flyOut('l',render)}
 function flyOut(dir,done){const c=L$('#lmCard');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}c.style.transition='transform .38s cubic-bezier(.3,.7,.2,1),opacity .38s';c.style.transform=`translateX(${dir==='r'?130:-130}%) rotate(${dir==='r'?10:-10}deg)`;c.style.opacity='0';setTimeout(done,330)}
 let LDRAG=false;
@@ -3451,7 +3452,7 @@ A.net={
   const r=await getDocs(query(collection(fs,'likes'),where('from','==',to),where('to','==',me),limit(1)));if(r.empty)return null;
   const u=[me,to].sort(),mid=u[0]+'_'+u[1],now=Date.now();await setDoc(doc(fs,'matches',mid),{u,at:now,last:now,closed:false});return mid},
  block:to=>{const me=auth.currentUser.uid;return setDoc(doc(fs,'blocks',me+'_'+to),{from:me,to,at:Date.now()})},
- watchMatches:cb=>onSnapshot(query(collection(fs,'matches'),where('u','array-contains',auth.currentUser.uid)),s=>cb(s.docs.map(d=>({mid:d.id,...d.data()}))),e=>{console.warn('LM matches',e&&e.code);cb(null)}),
+ watchMatches:cb=>onSnapshot(query(collection(fs,'matches'),where('u','array-contains',auth.currentUser.uid)),s=>cb(s.docs.map(d=>({mid:d.id,...d.data()}))),e=>{console.warn('LM matches',e&&e.code);window.__lmErr=e&&e.code;cb(null)}),
  watchLikesMe:cb=>onSnapshot(query(collection(fs,'likes'),where('to','==',auth.currentUser.uid)),s=>cb(s.docs.map(d=>d.data())),e=>console.warn('LM likes',e&&e.code)),
  watchBlocksMe:cb=>onSnapshot(query(collection(fs,'blocks'),where('to','==',auth.currentUser.uid)),s=>cb(s.docs.map(d=>d.data())),e=>console.warn('LM blocks',e&&e.code)),
  watchMsgs:(mid,cb)=>onSnapshot(query(collection(fs,'matches',mid,'msgs'),orderBy('at'),limit(300)),s=>cb(s.docs.map(d=>d.data())),e=>{console.warn('LM msgs',e&&e.code);cb(null)}),
