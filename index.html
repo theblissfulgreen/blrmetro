@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BLR Metro</title>
 <meta name="description" content="BLR Metro: Bengaluru metro guide with routes, fares, timings, nearest station, buses and city news in English and Kannada.">
@@ -1241,7 +1240,7 @@ select.lm-in{appearance:auto}
 .lm-ver{background:var(--lc);border:1px solid var(--ll);border-radius:16px;padding:12px;margin-bottom:12px;transition:border-color .3s}
 .lm-ver.ok{border-color:rgb(87 214 146/.45)}
 .lm-ver label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.lm-gbtn{background:#fff!important;color:#1f1f1f!important;border:1px solid #c9c7d1!important;width:100%;box-shadow:none}.lm-or{display:flex;align-items:center;gap:10px;color:var(--lm);font-size:13px;margin:14px 0}.lm-or::before,.lm-or::after{content:"";flex:1;height:1px;background:var(--ll)}.lm-link{background:none;border:0;color:var(--lm);text-decoration:underline;font:inherit;cursor:pointer;padding:8px}.lm-aok{color:#57d692!important}.lm-mail{word-break:break-all}.lm-so{text-align:center}.lm-ver form.lm-vrow{margin:0}.lm-vcol{display:grid;gap:8px;margin-top:6px}.lm-vcol .lm-btn{width:100%}
+.lm-gbtn{background:#fff!important;color:#1f1f1f!important;border:1px solid #c9c7d1!important;width:100%;box-shadow:none}.lm-or{display:flex;align-items:center;gap:10px;color:var(--lm);font-size:13px;margin:14px 0}.lm-or::before,.lm-or::after{content:"";flex:1;height:1px;background:var(--ll)}.lm-link{background:none;border:0;color:var(--lm);text-decoration:underline;font:inherit;cursor:pointer;padding:8px}.lm-aok{color:#57d692!important}.lm-mail{word-break:break-all}.lm-so{text-align:center}.lm-so2{margin-top:10px}.lm-so2 .lm-btn{width:100%}.lm-ver form.lm-vrow{margin:0}.lm-vcol{display:grid;gap:8px;margin-top:6px}.lm-vcol .lm-btn{width:100%}
 .lm-okb{color:#57d692;font-size:13px;font-weight:800;animation:lmRise .4s both}
 .lm-vrow{display:flex;gap:8px;align-items:center;margin-top:6px}
 .lm-vrow .lm-in{flex:1;min-width:0}
@@ -2976,7 +2975,32 @@ const KEY='nm_lm';
 const fresh=()=>({strikes:{n:0,reasons:[],banUntil:0,perma:false},prof:null,draft:{step:0},tab:'disc',liked:{},passed:{},matches:{},blocked:{},dist:{},ack:{},chat:null,paused:false});
 let S=(()=>{try{const x=JSON.parse(localStorage.getItem(KEY));return x&&typeof x==='object'?Object.assign(fresh(),x):fresh()}catch(e){return fresh()}})();
 Object.values(S.matches||{}).forEach(m=>{m.typing=0});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* ---------- cloud copy of Life on a Metro (Firebase, per account) ---------- */
+let SYNC_T=null,SYNC_BUSY=false,SYNC_AGAIN=false,PH_SENT={};
+const save=()=>{S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}schedulePush()};
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function splitPhotos(obj){const photos=[];const json=JSON.stringify(obj,(k,v)=>{if(typeof v==='string'&&v.startsWith('data:image')&&v.length>500){photos.push(v);return '@ph:'+(photos.length-1)}return v});return {json,photos}}
+function joinPhotos(json,photos){return JSON.parse(json,(k,v)=>{if(typeof v==='string'&&v.startsWith('@ph:')){const i=+v.slice(4);return photos[i]||''}return v})}
+function cloudUid(){const A=(window.BLRAUTH||null);return A&&A.ready&&A.user&&A.db?A.user.uid:null}
+function schedulePush(){if(!S.owner||S.owner!==cloudUid())return;clearTimeout(SYNC_T);SYNC_T=setTimeout(pushNow,1500)}
+async function pushNow(){const uid=cloudUid();if(!uid||S.owner!==uid)return;if(SYNC_BUSY){SYNC_AGAIN=true;return}SYNC_BUSY=true;
+ try{const A=(window.BLRAUTH||null);const {json,photos}=splitPhotos(S);
+  for(let i=0;i<photos.length;i++){const sig=photos[i].length+':'+photos[i].slice(-64);if(PH_SENT[i]!==sig){await A.db.putPhoto(uid,i,photos[i]);PH_SENT[i]=sig}}
+  const prevN=Object.keys(PH_SENT).length;for(let i=photos.length;i<prevN;i++){await A.db.delPhoto(uid,i);delete PH_SENT[i]}
+  await A.db.putState(uid,{s:json,n:photos.length,at:S.at||Date.now()});
+ }catch(e){console.warn('LM sync',e&&e.code||e)}finally{SYNC_BUSY=false;if(SYNC_AGAIN){SYNC_AGAIN=false;pushNow()}}}
+let LAST_UID=null;
+async function onAuth(user){const A=(window.BLRAUTH||null);if(!user||!A||!A.db){LAST_UID=null;return}const uid=user.uid;if(LAST_UID===uid)return;LAST_UID=uid;
+ try{const cloud=await A.db.getState(uid);
+  if(cloud&&cloud.s){
+   if(S.owner!==uid||!(S.at>cloud.at)){const photos=await A.db.getPhotos(uid,cloud.n||0);const x=joinPhotos(cloud.s,photos);
+    S=Object.assign(fresh(),x);S.owner=uid;Object.values(S.matches||{}).forEach(m=>{m.typing=0});
+    PH_SENT={};photos.forEach((p,i)=>{if(p)PH_SENT[i]=p.length+':'+p.slice(-64)});saveLocal();if(isOpen())render()}
+   else{S.owner=uid;saveLocal();pushNow()}}
+  else{ if(S.owner&&S.owner!==uid){S=fresh()} S.owner=uid;S.at=Date.now();saveLocal();PH_SENT={};pushNow();if(isOpen())render()}
+ }catch(e){console.warn('LM load',e&&e.code||e)}}
+async function beforeSignOut(){clearTimeout(SYNC_T);try{await pushNow()}catch(e){}}
+function afterSignOut(){LAST_UID=null;PH_SENT={};S=fresh();saveLocal();if(isOpen())render()}
 let STATIONS=[];fetch('metro.json').then(r=>r.json()).then(m=>{STATIONS=(m.stations||[]).map(s=>[s[1],s[2]]).sort((a,b)=>a[0].localeCompare(b[0]));if(isOpen()&&(!S.prof||!S.prof.done)&&S.draft.step===3)render()}).catch(()=>{});
 const isOpen=()=>document.body.dataset.view==='buddy';
 const today=()=>{try{return new Date().toLocaleDateString(LK()==='kn'?'kn-IN':'en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'})}catch(e){return new Date().toDateString()}};
@@ -3024,7 +3048,7 @@ const LMA={
   emailV:'Email verified',phoneV:'Phone verified',phoneL:'Mobile number',backApp:'If this opened in your browser, you can close it and go back to the BLR Metro app. You’re signed in there too.',
   phH:'We’ll send a 6-digit OTP by SMS (Indian numbers only). The SMS mentions ridevibe.live, BLR Metro’s website.',
   sendOtp:'Send OTP',otpH:n=>`Enter the 6-digit OTP sent to ${n}.`,otpL:'OTP',verOtp:'Verify OTP',resendOtp:'Resend OTP',
-  changeN:'Change number',signOut:'Sign out',loading:'Connecting…',offline:'Can’t connect right now. Check your internet and open this tab again.',
+  changeN:'Change number',signOut:'Sign out',soHint:'Your profile, matches and chats are saved to your account. Sign in again anytime to get them back.',loading:'Connecting…',offline:'Can’t connect right now. Check your internet and open this tab again.',
   gateT:'Verify to continue',gateS:'Life on a Metro is for verified riders. Sign in with your email and phone to continue.',
   badEmail:'Please enter a valid email address.',badPhone:'Please enter a valid 10-digit Indian mobile number.',badOtp:'Please enter the 6-digit OTP.',
   sentOk:'Sent. Check your inbox.',otpOk:'OTP sent. It can take up to a minute.',
@@ -3042,7 +3066,7 @@ const LMA={
   emailV:'ಇಮೇಲ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ',phoneV:'ಫೋನ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ',phoneL:'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ',backApp:'ಇದು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆದರೆ, ಅದನ್ನು ಮುಚ್ಚಿ BLR Metro ಆ್ಯಪ್‌ಗೆ ಹಿಂತಿರುಗಿ. ಅಲ್ಲೂ ನೀವು ಸೈನ್ ಇನ್ ಆಗಿದ್ದೀರಿ.',
   phH:'SMS ಮೂಲಕ 6 ಅಂಕೆಯ OTP ಕಳುಹಿಸುತ್ತೇವೆ (ಭಾರತೀಯ ಸಂಖ್ಯೆಗಳು ಮಾತ್ರ). SMS ನಲ್ಲಿ BLR Metro ವೆಬ್‌ಸೈಟ್ ridevibe.live ಎಂದು ಇರುತ್ತದೆ.',
   sendOtp:'OTP ಕಳುಹಿಸಿ',otpH:n=>`${n} ಗೆ ಕಳುಹಿಸಿದ 6 ಅಂಕೆಯ OTP ನಮೂದಿಸಿ.`,otpL:'OTP',verOtp:'OTP ದೃಢೀಕರಿಸಿ',resendOtp:'OTP ಮತ್ತೆ ಕಳುಹಿಸಿ',
-  changeN:'ಸಂಖ್ಯೆ ಬದಲಿಸಿ',signOut:'ಸೈನ್ ಔಟ್',loading:'ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…',offline:'ಈಗ ಸಂಪರ್ಕ ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ತೆರೆಯಿರಿ.',
+  changeN:'ಸಂಖ್ಯೆ ಬದಲಿಸಿ',signOut:'ಸೈನ್ ಔಟ್',soHint:'ನಿಮ್ಮ ಪ್ರೊಫೈಲ್, ಜೋಡಿಗಳು ಮತ್ತು ಚಾಟ್‌ಗಳು ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ಉಳಿಯುತ್ತವೆ. ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿದಾಗ ಎಲ್ಲವೂ ಮರಳಿ ಬರುತ್ತದೆ.',loading:'ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…',offline:'ಈಗ ಸಂಪರ್ಕ ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ತೆರೆಯಿರಿ.',
   gateT:'ಮುಂದುವರಿಯಲು ದೃಢೀಕರಿಸಿ',gateS:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ ದೃಢೀಕೃತ ಪ್ರಯಾಣಿಕರಿಗೆ ಮಾತ್ರ. ಮುಂದುವರಿಯಲು ಇಮೇಲ್ ಮತ್ತು ಫೋನ್ ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ.',
   badEmail:'ಸರಿಯಾದ ಇಮೇಲ್ ನಮೂದಿಸಿ.',badPhone:'ಸರಿಯಾದ 10 ಅಂಕೆಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.',badOtp:'6 ಅಂಕೆಯ OTP ನಮೂದಿಸಿ.',
   sentOk:'ಕಳುಹಿಸಲಾಗಿದೆ. ಇನ್‌ಬಾಕ್ಸ್ ನೋಡಿ.',otpOk:'OTP ಕಳುಹಿಸಲಾಗಿದೆ. ಒಂದು ನಿಮಿಷ ತೆಗೆದುಕೊಳ್ಳಬಹುದು.',
@@ -3164,7 +3188,7 @@ function meHtml(){const p=S.prof,now=Date.now(),nameNext=(p.nameAt||0)+NAME_LOCK
  <div class="lm-fair"><b>${t('fairT')}</b><ul>${t('fair').map(x=>`<li>${x}</li>`).join('')}</ul></div>
  <details class="lm-tools"><summary>🧪 ${t('tools')}</summary><p>${t('toolsS')}</p><div class="lm-pair"><button class="lm-btn ghost sm" data-lmsimrep="1">${t('simRep')}</button>${S.case?`<button class="lm-btn ghost sm" data-lmpanel="1">${t('panelYes')}</button><button class="lm-btn ghost sm" data-lmpanel="0">${t('panelNo')}</button>`:''}<button class="lm-btn ghost sm" data-lmresetst="1">${t('resetSt')}</button></div></details>
  <div class="lm-safe"><b>${t('safety')}</b><ul>${t('tips').map(x=>`<li>${x}</li>`).join('')}</ul></div>
- <div class="lm-pair"><button class="lm-btn ghost" data-lmpause="${S.paused?0:1}">${S.paused?t('unpause'):t('pause')}</button><button class="lm-btn danger" data-lmdel="1">${t('del')}</button></div>`}
+ <div class="lm-pair"><button class="lm-btn ghost" data-lmpause="${S.paused?0:1}">${S.paused?t('unpause'):t('pause')}</button><button class="lm-btn danger" data-lmdel="1">${t('del')}</button></div><div class="lm-pair lm-so2"><button class="lm-btn ghost" data-lmauth="signOut">${at('signOut')}</button></div><p class="lm-hint lm-so">${at('soHint')}</p>`}
 function renderMain(v){if(S.chat&&S.matches[S.chat]&&!S.blocked[S.chat])return renderChat(v);S.chat=null;
  const nm=Object.keys(S.matches).filter(id=>!S.blocked[id]).length;
  const tabs=`<div class="lm-tabs" role="tablist">${[['disc',t('tDisc')],['match',t('tMatch')+(nm?` <i>${nm}</i>`:'')],['me',t('tMe')]].map(([k,l])=>`<button role="tab" data-lmtab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join('')}<span class="lm-tabbar" style="--i:${['disc','match','me'].indexOf(S.tab)}"></span></div>`;
@@ -3289,13 +3313,14 @@ document.addEventListener('click',e=>{const d=L$('#lmDlg');if(d&&!d.hidden){cons
  else if(ds.lmdel){dialog(t('delT'),`<p>${t('delB')}</p>`,[{label:t('cancel'),cls:'ghost'},{label:t('delGo'),cls:'danger',fn:()=>{S=fresh();save();if(AU())AU().del();render()}}])}
 },true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDlg();const mo=L$('#lmMatch');if(mo){mo.classList.remove('on');mo.hidden=true}}});
-window.__nmLM={render};
+window.__nmLM={render,onAuth,beforeSignOut,afterSignOut};
 }
 </script>
 <script type="module">
 /* BLR Metro sign-in (Firebase): Google or email link, then phone OTP. Used by Life on a Metro only. */
 import {initializeApp,getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithRedirect,signInWithCredential,getRedirectResult,
- sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink,signOut,deleteUser,RecaptchaVerifier,linkWithPhoneNumber} from '/js/fb.js';
+ sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink,signOut,deleteUser,RecaptchaVerifier,linkWithPhoneNumber,
+ getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs} from '/js/fb.js';
 const st={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const A={ready:false,failed:false,user:null,busy:false,msg:null,sent:st.get('blr_email_for_link'),needConfirm:false,otpTo:'',cool:0,emailDraft:'',phoneDraft:''};
 A.emailOk=()=>!!(A.user&&A.user.emailVerified);
@@ -3309,6 +3334,15 @@ try{
  const app=initializeApp({apiKey:"AIzaSyC-7u0v3Wmv5Kqgvdlipn5MiAr2JCdKc-M",authDomain:"blr-metro.firebaseapp.com",projectId:"blr-metro",
   storageBucket:"blr-metro.firebasestorage.app",messagingSenderId:"2388468951",appId:"1:2388468951:web:27d1ff0ac49f39cec27c92"});
  auth=getAuth(app);auth.useDeviceLanguage();
+const fs=getFirestore(app);
+A.db={
+ getState:async uid=>{const d=await getDoc(doc(fs,'users',uid));return d.exists()?d.data():null},
+ putState:(uid,o)=>setDoc(doc(fs,'users',uid),o),
+ putPhoto:(uid,i,d)=>setDoc(doc(fs,'users',uid,'photos','p'+i),{d}),
+ delPhoto:(uid,i)=>deleteDoc(doc(fs,'users',uid,'photos','p'+i)),
+ getPhotos:async(uid,n)=>{const out=[];for(let i=0;i<n;i++){const d=await getDoc(doc(fs,'users',uid,'photos','p'+i));out.push(d.exists()?d.data().d:'')}return out},
+ wipe:async uid=>{const ps=await getDocs(collection(fs,'users',uid,'photos'));for(const p of ps.docs)await deleteDoc(p.ref);await deleteDoc(doc(fs,'users',uid))}
+};
 }catch(e){A.failed=true;redraw()}
 const LINK={url:location.origin+'/?lmlink=1',handleCodeInApp:true};
 let verifier=null,conf=null,cdT=null;
@@ -3344,10 +3378,10 @@ A.sendOtp=async num=>{if(!num||!auth.currentUser)return;set({busy:true,msg:null}
 A.confirmOtp=async code=>{if(!conf){A.otpTo='';redraw();return}set({busy:true,msg:null});
  try{await conf.confirm(code);await auth.currentUser.reload();conf=null;resetV();set({busy:false,otpTo:'',user:auth.currentUser})}catch(e){fail(e)}};
 A.changeNum=()=>{conf=null;clearInterval(cdT);A.cool=0;resetV();set({otpTo:'',msg:null,busy:false});setTimeout(()=>{const i=document.getElementById('lmaPhone');if(i){i.focus();i.select()}},80)};
-A.signOut=async()=>{conf=null;resetV();try{await signOut(auth)}catch(e){}set({otpTo:'',msg:null})};
-A.del=async()=>{const u=auth&&auth.currentUser;if(!u)return;try{await deleteUser(u)}catch(e){try{await signOut(auth)}catch(_){}}};
+A.signOut=async()=>{conf=null;resetV();try{await window.__nmLM?.beforeSignOut()}catch(e){}try{await signOut(auth)}catch(e){}try{window.__nmLM?.afterSignOut()}catch(e){}set({otpTo:'',msg:null})};
+A.del=async()=>{const u=auth&&auth.currentUser;if(!u)return;try{await A.db.wipe(u.uid)}catch(e){}try{await deleteUser(u)}catch(e){try{await signOut(auth)}catch(_){}}};
 if(auth){
- onAuthStateChanged(auth,u=>{set({ready:true,user:u})});
+ onAuthStateChanged(auth,u=>{set({ready:true,user:u});try{window.__nmLM?.onAuth(u)}catch(e){}});
  getRedirectResult(auth).catch(fail);
  const takeLink=u=>{if(!u||!isSignInWithEmailLink(auth,u)||st.get('blr_used_link')===u)return;st.set('blr_used_link',u);
   const email=st.get('blr_email_for_link');A.pendingLink=u;
