@@ -94,6 +94,17 @@ service cloud.firestore {
       }
     }
 
+    // Phone notification addresses: only the owner writes them; only the server reads them.
+    match /tokens/{uid} {
+      allow write: if isMe(uid);
+    }
+
+    // Screenshot alerts for profiles.
+    match /shots/{id} {
+      allow create: if verified() && request.resource.data.by == request.auth.uid
+        && request.resource.data.about is string && request.resource.data.about != request.auth.uid;
+    }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;
