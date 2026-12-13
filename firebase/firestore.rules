@@ -22,7 +22,7 @@ service cloud.firestore {
     // Public profile cards. Verified people can read them; only the owner can write their own;
     // the "hidden" flag (set after reports) can only be changed by the admin or the server.
     match /profiles/{uid} {
-      allow read: if verified();
+      allow read: if verified() || isAdmin();
       allow create: if verified() && isMe(uid)
         && request.resource.data.get('hidden', false) == false;
       allow update: if (verified() && isMe(uid)

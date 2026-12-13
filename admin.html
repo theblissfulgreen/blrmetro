@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BLR Metro admin</title>
+<link rel="icon" href="/icons/icon-192.png" type="image/png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f8,#0f1016);--card:light-dark(#fff,#1a1b24);--ink:light-dark(#16151b,#efeef4);--mut:light-dark(#5e5b69,#a6a4b3);--ln:light-dark(#e3e0ea,#2d2e39);--acc:light-dark(#8e2c90,#d790da);--bad:light-dark(#b3261e,#f2b8b5);--ok:light-dark(#146c2e,#8fd5a0)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#4e1756;color:#fff;padding:18px 16px}
+header h1{margin:0;font-size:1.3rem}
+header p{margin:2px 0 0;opacity:.85;font-size:.9rem}
+main{max-width:860px;margin:0 auto;padding:16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+button{font:inherit;font-weight:700;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer}
+button.pri{background:var(--acc);color:var(--card);border-color:transparent}
+button.bad{color:var(--bad)}
+button.ok{color:var(--ok)}
+.tabs button[aria-pressed=true]{background:var(--acc);color:var(--card)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px;display:grid;grid-template-columns:72px 1fr;gap:12px}
+.card img,.ph{width:72px;height:72px;border-radius:12px;object-fit:cover;background:var(--ln)}
+.card h3{margin:0;font-size:1rem}
+.meta{color:var(--mut);font-size:.85rem}
+.rep{border-top:1px solid var(--ln);margin-top:8px;padding-top:8px;font-size:.9rem}
+.rep b{color:var(--bad)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pill{display:inline-block;font-size:.75rem;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--bad);color:var(--card)}
+.msg{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px}
+</style>
+</head>
+<body>
+<header><h1>BLR Metro admin</h1><p>Life on a Metro reports · only theblissfulgreen@gmail.com can open this</p></header>
+<main id="app"><div class="msg">Loading…</div></main>
+<script type="module">
+import {initializeApp,getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut,
+ getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs,query,where} from '/js/fb.js';
+const ADMIN='theblissfulgreen@gmail.com';
+const app=initializeApp({apiKey:"AIzaSyC-7u0v3Wmv5Kqgvdlipn5MiAr2JCdKc-M",authDomain:"blr-metro.firebaseapp.com",projectId:"blr-metro",
+ storageBucket:"blr-metro.firebasestorage.app",messagingSenderId:"2388468951",appId:"1:2388468951:web:27d1ff0ac49f39cec27c92"});
+const auth=getAuth(app),fs=getFirestore(app);
+const $=s=>document.querySelector(s),app_=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const when=ms=>ms?new Date(ms).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+let TAB='open',DATA=null;
+const signInView=(why)=>{app_.innerHTML=`<div class="msg"><p>${esc(why||'Sign in with the admin Google account to review reports.')}</p><button class="pri" id="go">Sign in with Google</button></div>`;
+ $('#go').onclick=()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});signInWithPopup(auth,p).catch(e=>signInView('Sign-in failed: '+(e.code||e.message)))}};
+async function load(){app_.innerHTML='<div class="msg">Loading reports…</div>';
+ try{const r=await getDocs(collection(fs,'reports'));const by={};
+  r.docs.forEach(d=>{const x={id:d.id,...d.data()};(by[x.about]=by[x.about]||[]).push(x)});
+  const people=[];for(const uid of Object.keys(by)){let p=null;try{const s=await getDoc(doc(fs,'profiles',uid));p=s.exists()?s.data():null}catch(e){}
+   by[uid].sort((a,b)=>(b.at||0)-(a.at||0));people.push({uid,p,reps:by[uid],last:by[uid][0].at||0})}
+  people.sort((a,b)=>b.last-a.last);DATA=people;draw()}
+ catch(e){app_.innerHTML=`<div class="msg">Could not load reports (${esc(e.code||e.message)}). Make sure you signed in as ${ADMIN}.</div>`}}
+function draw(){const list=DATA.filter(x=>TAB==='hidden'?x.p&&x.p.hidden:TAB==='open'?!(x.p&&x.p.hidden):true);
+ app_.innerHTML=`<div class="bar tabs"><button data-tab="open" aria-pressed="${TAB==='open'}">Reported, still visible</button><button data-tab="hidden" aria-pressed="${TAB==='hidden'}">Hidden</button><button data-tab="all" aria-pressed="${TAB==='all'}">All</button><span style="flex:1"></span><button id="re">Refresh</button><button id="so">Sign out</button></div>`+
+ (list.length?list.map(x=>{const p=x.p||{},ph=(p.photos||[])[0],people=new Set(x.reps.map(r=>r.by)).size;
+  return `<div class="card">${ph?`<img src="${esc(ph)}" alt="">`:'<div class="ph"></div>'}<div><h3>${esc(p.n||'(profile deleted)')} ${p.hidden?'<span class="pill">HIDDEN</span>':''}</h3>
+  <div class="meta">${esc(p.g==='f'?'Woman':p.g==='m'?'Man':'')} ${esc(p.a||'')} · reported by ${people} ${people===1?'person':'people'} · last ${esc(when(x.last))}</div>
+  ${x.reps.map(r=>`<div class="rep"><b>${esc(r.reason||'Report')}</b> · <span class="meta">${esc(when(r.at))}</span><br>${esc(r.text||'')}</div>`).join('')}
+  <div class="acts">${p.hidden?`<button class="ok" data-restore="${x.uid}">Restore profile</button>`:`<button class="bad" data-hide="${x.uid}">Hide profile</button>`}<button data-dismiss="${x.uid}">Dismiss reports</button></div></div></div>`}).join(''):'<div class="msg">Nothing here. 🎉</div>');}
+app_.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tab){TAB=b.dataset.tab;draw()}
+ else if(b.id==='re')load();
+ else if(b.id==='so')signOut(auth);
+ else if(b.dataset.hide||b.dataset.restore){const uid=b.dataset.hide||b.dataset.restore,h=!!b.dataset.hide;b.disabled=true;
+  try{await setDoc(doc(fs,'profiles',uid),{hidden:h,at:Date.now()},{merge:true});load()}catch(err){alertBox('Could not update: '+(err.code||err.message))}}
+ else if(b.dataset.dismiss){const uid=b.dataset.dismiss;if(!confirmBox(b))return;b.disabled=true;
+  try{const r=await getDocs(query(collection(fs,'reports'),where('about','==',uid)));for(const d of r.docs)await deleteDoc(d.ref);load()}catch(err){alertBox('Could not dismiss: '+(err.code||err.message))}}});
+function alertBox(m){const d=document.createElement('div');d.className='msg';d.style.marginBottom='12px';d.textContent=m;app_.prepend(d)}
+function confirmBox(b){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent='Tap again to dismiss';return false}
+onAuthStateChanged(auth,u=>{if(!u)return signInView();if(u.email!==ADMIN)return signInView(`Signed in as ${u.email}. This page is only for ${ADMIN}.`);load()});
+</script>
+</body>
+</html>
