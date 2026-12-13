@@ -45,9 +45,12 @@ exports.autoHideOnReports = onDocumentCreated({ document: 'reports/{id}', region
   }
 });
 
-// Daily hop limit: 5 a day, +2 for each of the first 3 friends who join, +3 for each of the next 3 (max 20).
+// Rewards for inviting friends: 5 hops a day, +2 for each of the first 5 friends (15), Missed Stop at 7,
+// 20 a day at 12; badges at 10 (silver), 20 (gold), 30 (diamond), 50 (platinum).
 const DAY = 24 * 60 * 60 * 1000;
-const hopLimit = (refs) => { const r = Math.max(0, refs | 0); return 5 + 2 * Math.min(r, 3) + 3 * Math.min(Math.max(r - 3, 0), 3); };
+const hopLimit = (refs) => { const r = Math.max(0, refs | 0); return r >= 12 ? 20 : 5 + 2 * Math.min(r, 5); };
+const badgeOf = (refs) => (refs >= 50 ? 'platinum' : refs >= 30 ? 'diamond' : refs >= 20 ? 'gold' : refs >= 10 ? 'silver' : '');
+const BADGE_TXT = { silver: 'Silver 🥈', gold: 'Gold 🥇', diamond: 'Diamond 💎', platinum: 'Platinum 🏆' };
 
 // Every hop: check the limit (liking back is free), credit the friend who invited this rider on their first hop,
 // and tell the other person someone liked them.
@@ -94,7 +97,15 @@ exports.notifyLike = onDocumentCreated({ document: 'likes/{id}', region: REGION 
         tx.set(byRef, upd, { merge: true });
       });
       const n = await nameOf(l.from);
-      await pushTo(by, 'Your invite worked! 🎟', `${n} joined with your code – you now get ${hopLimit(refs)} hops a day.`);
+      let extra = `you now get ${hopLimit(refs)} hops a day.`;
+      if (refs === 7) extra = 'you’ve unlocked ⏮ Missed Stop – bring back profiles you skipped.';
+      if (refs === 12) extra = 'you now get 20 hops a day!';
+      await pushTo(by, 'Your invite worked! 🎟', `${n} joined with your code – ${extra}`);
+      const badge = badgeOf(refs);
+      if (badge && badge !== badgeOf(refs - 1)) {
+        await fs.doc(`profiles/${by}`).set({ badge, at: Date.now() }, { merge: true });
+        await pushTo(by, `You’re now a ${BADGE_TXT[badge]} Rider!`, `Thanks for bringing ${refs} riders to Life on a Metro. Your badge now shows on your profile.`);
+      }
     }
   }
   if (!likedBack) await pushTo(l.to, 'Someone liked you 💜', 'Open Life on a Metro to see who’s riding near you.');
