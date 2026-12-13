@@ -49,6 +49,9 @@ service cloud.firestore {
         && id == request.auth.uid + '_' + request.resource.data.to;
       allow read: if signedIn()
         && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid);
+      // liking the same person again just refreshes the time
+      allow update: if verified() && resource.data.from == request.auth.uid
+        && request.resource.data.from == resource.data.from && request.resource.data.to == resource.data.to;
       allow delete: if signedIn() && resource.data.from == request.auth.uid;
     }
 
