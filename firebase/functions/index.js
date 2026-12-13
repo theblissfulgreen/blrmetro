@@ -115,15 +115,15 @@ exports.notifyLike = onDocumentCreated({ document: 'likes/{id}', region: REGION 
   if (!likedBack) await pushTo(l.to, 'Someone liked you 💜', 'Open Life on a Metro to see who’s riding near you.', 'like');
 });
 
-// It's a match: tell both people.
+// Same coach (both hopped on): tell both people.
 exports.notifyMatch = onDocumentCreated({ document: 'matches/{mid}', region: REGION }, async (event) => {
   const m = event.data && event.data.data();
   if (!m || !Array.isArray(m.u) || m.u.length !== 2) return;
   const [a, b] = m.u;
   const [na, nb] = await Promise.all([nameOf(a), nameOf(b)]);
   await Promise.all([
-    pushTo(a, 'It’s a match! 🎉', `You and ${nb} both hopped on. Say hi!`, 'match'),
-    pushTo(b, 'It’s a match! 🎉', `You and ${na} both hopped on. Say hi!`, 'match'),
+    pushTo(a, 'Same coach! 🎉', `You and ${nb} both hopped on. Say hi!`, 'match'),
+    pushTo(b, 'Same coach! 🎉', `You and ${na} both hopped on. Say hi!`, 'match'),
   ]);
 });
 
