@@ -110,12 +110,13 @@ service cloud.firestore {
 
     // Daily hop allowance and invite count: written only by the server; each person reads their own.
     match /quota/{uid} {
-      allow read: if isMe(uid);
+      allow read: if isMe(uid) || isAdmin();
+      allow write: if isAdmin(); // admin test tools only
     }
 
     // Invite codes: each rider owns one code.
     match /codes/{code} {
-      allow read: if verified();
+      allow read: if verified() || isAdmin();
       allow create: if verified() && request.resource.data.uid == request.auth.uid;
     }
 
