@@ -21,6 +21,12 @@
     "SystemBars": {
       "insetsHandling": "native",
       "style": "DARK"
+    },
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": [
+        "google.com"
+      ]
     }
   }
 }

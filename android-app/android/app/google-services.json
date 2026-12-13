@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "2388468951",
+    "project_id": "blr-metro",
+    "storage_bucket": "blr-metro.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:2388468951:android:8a0ba1a4f298b19ec27c92",
+        "android_client_info": {
+          "package_name": "com.blrmetro.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "2388468951-f7uclujtohf2ovbgjtt84r80prqnh036.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.blrmetro.app",
+            "certificate_hash": "f22f6eaa01f21a9fa28d8e562debeefcc9bfbffa"
+          }
+        },
+        {
+          "client_id": "2388468951-84n1vbnfh64oefqn11hvhudro6fgrfi3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAnhvw35zug56VcbQw8Av1MVrU6kE5Rnyo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "2388468951-84n1vbnfh64oefqn11hvhudro6fgrfi3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
