@@ -45,11 +45,59 @@ exports.autoHideOnReports = onDocumentCreated({ document: 'reports/{id}', region
   }
 });
 
-// Someone liked you (their name stays hidden until it is a match).
+// Daily hop limit: 5 a day, +2 for each of the first 3 friends who join, +3 for each of the next 3 (max 20).
+const DAY = 24 * 60 * 60 * 1000;
+const hopLimit = (refs) => { const r = Math.max(0, refs | 0); return 5 + 2 * Math.min(r, 3) + 3 * Math.min(Math.max(r - 3, 0), 3); };
+
+// Every hop: check the limit (liking back is free), credit the friend who invited this rider on their first hop,
+// and tell the other person someone liked them.
 exports.notifyLike = onDocumentCreated({ document: 'likes/{id}', region: REGION }, async (event) => {
   const l = event.data && event.data.data();
-  if (!l || !l.to) return;
-  await pushTo(l.to, 'Someone liked you 💜', 'Open Life on a Metro to see who’s riding near you.');
+  if (!l || !l.to || !l.from) return;
+  const fs = db();
+  const likedBack = (await fs.doc(`likes/${l.to}_${l.from}`).get()).exists;
+  const qRef = fs.doc(`quota/${l.from}`);
+  let allowed = true, firstHop = false;
+  await fs.runTransaction(async (tx) => {
+    const q = (await tx.get(qRef)).data() || {};
+    const now = Date.now();
+    let used = q.used || 0, lockUntil = q.lockUntil || 0;
+    if (lockUntil && now >= lockUntil) { used = 0; lockUntil = 0; }
+    else if (!lockUntil && q.lastHop && now - q.lastHop >= DAY) used = 0;
+    firstHop = !q.firstHop;
+    const upd = { firstHop: q.firstHop || now };
+    if (!likedBack) {
+      if (lockUntil && now < lockUntil) allowed = false;
+      else {
+        used += 1; upd.used = used; upd.lastHop = now;
+        if (used >= hopLimit(q.refs)) upd.lockUntil = now + DAY; else upd.lockUntil = 0;
+      }
+    }
+    tx.set(qRef, upd, { merge: true });
+  });
+  if (!allowed) { await event.data.ref.delete(); return; }
+
+  // first hop of someone who joined with an invite code: thank the friend who invited them
+  if (firstHop) {
+    const refDoc = await fs.doc(`refs/${l.from}`).get();
+    if (refDoc.exists && !refDoc.get('credited')) {
+      const by = refDoc.get('by');
+      await refDoc.ref.set({ credited: Date.now() }, { merge: true });
+      const byRef = fs.doc(`quota/${by}`);
+      let refs = 0;
+      await fs.runTransaction(async (tx) => {
+        const q = (await tx.get(byRef)).data() || {};
+        refs = (q.refs || 0) + 1;
+        // a bigger limit takes effect straight away
+        const upd = { refs };
+        if (q.lockUntil && (q.used || 0) < hopLimit(refs)) upd.lockUntil = 0;
+        tx.set(byRef, upd, { merge: true });
+      });
+      const n = await nameOf(l.from);
+      await pushTo(by, 'Your invite worked! 🎟', `${n} joined with your code – you now get ${hopLimit(refs)} hops a day.`);
+    }
+  }
+  if (!likedBack) await pushTo(l.to, 'Someone liked you 💜', 'Open Life on a Metro to see who’s riding near you.');
 });
 
 // It's a match: tell both people.

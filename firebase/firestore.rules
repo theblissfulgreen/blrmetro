@@ -108,6 +108,25 @@ service cloud.firestore {
         && request.resource.data.about is string && request.resource.data.about != request.auth.uid;
     }
 
+    // Daily hop allowance and invite count: written only by the server; each person reads their own.
+    match /quota/{uid} {
+      allow read: if isMe(uid);
+    }
+
+    // Invite codes: each rider owns one code.
+    match /codes/{code} {
+      allow read: if verified();
+      allow create: if verified() && request.resource.data.uid == request.auth.uid;
+    }
+
+    // Who invited whom: set once by the new rider, pointing at the code's owner.
+    match /refs/{uid} {
+      allow read: if isMe(uid);
+      allow create: if verified() && isMe(uid)
+        && request.resource.data.by is string && request.resource.data.by != request.auth.uid
+        && get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.uid == request.resource.data.by;
+    }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;
