@@ -3146,7 +3146,9 @@ async function setupPush(){if(PUSH_DONE||!capHas('FirebaseMessaging'))return;con
   FM.addListener('tokenReceived',e=>{const B=netA();if(B&&e&&e.token)B.net.saveToken(e.token).catch(()=>{})});
   FM.addListener('notificationActionPerformed',()=>{S.tab='match';save();location.hash='#buddy';render()});
  }catch(e){console.warn('LM push',e&&e.message||e);PUSH_DONE=false}}
-if(capHas('Shield'))CAPX.Plugins.Shield.info().then(r=>{SHIELD.detects=!!(r&&r.detects);shieldSync()}).catch(()=>{});
+/* Android 15+: recordings are blacked out automatically and screenshots raise alerts.
+   Android 14 and older: screenshots and recordings are blocked inside Life on a Metro. */
+if(capHas('Shield'))CAPX.Plugins.Shield.info().then(r=>{SHIELD.detects=!!(r&&r.recordingGuard);shieldSync()}).catch(()=>{});
 function shieldSync(){if(!capHas('Shield')||SHIELD.detects)return;const want=isOpen()&&!!(S.prof&&S.prof.done);if(want===SHIELD.on)return;SHIELD.on=want;CAPX.Plugins.Shield.setSecure({on:want}).catch(()=>{})}
 addEventListener('hashchange',()=>setTimeout(shieldSync,0));
 window.addEventListener('blrScreenshot',()=>{const A=netA();if(!A||!isOpen())return;
