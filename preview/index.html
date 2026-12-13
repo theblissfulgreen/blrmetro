@@ -3876,7 +3876,7 @@ window.APP_VERSION='__APP_VERSION__';
   const j=typeof r.data==='string'?JSON.parse(r.data):r.data;if(!j||!j.version||!j.url){log('no info (http '+(r&&r.status)+')');return}
   if(j.version===window.APP_VERSION){log('up to date');return}
   const l=await U.list().catch(()=>({bundles:[]}));let b=(l.bundles||[]).find(x=>x.version===j.version&&x.status!=='error');
-  log('downloading '+j.version);if(!b)b=await U.download({url:j.url,version:j.version});
+  log('downloading '+j.version);if(!b)b=await U.download({url:j.url,version:j.version,checksum:j.checksum||''});
   if(b&&b.id){await U.next({id:b.id});log('ready '+j.version+' – reopen the app')}else log('download gave no bundle');
  }catch(e){log('failed',e);console.warn('app update',e&&e.message||e)}})();
 </script>
