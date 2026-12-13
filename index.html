@@ -1516,6 +1516,16 @@ body[data-view=buddy] footer{display:none}
 .lm-dlg-in{max-height:88vh;overflow-y:auto}
 .lm-toast{z-index:94!important}
 .hm-note{font-size:13px;color:var(--mut);margin:6px 2px 0}
+
+/* Bottom tabs: the open tab is obvious; Life on a Metro is calm until it is the open tab */
+nav.tabs a[aria-current=page]::before{display:none!important}
+nav.tabs a:not(.ns) svg{box-sizing:content-box;padding:4px 16px;border-radius:999px;transition:background .2s,color .2s}
+nav.tabs a:not(.ns)[aria-current=page] svg{background:var(--acc);color:var(--card)}
+nav.tabs a:not(.ns)[aria-current=page] span{color:var(--acc)!important;font-weight:800!important}
+nav.tabs a.ns:not([aria-current=page]) .nsb{width:50px;height:50px;margin-top:-22px;background:var(--card);color:#c2367a;border:2px solid #e5468f;box-shadow:0 0 0 4px var(--card),0 3px 8px rgb(0 0 0/.12)}
+nav.tabs a.ns:not([aria-current=page]) .nsb svg{width:24px!important;height:24px!important}
+nav.tabs a.ns:not([aria-current=page]) span[data-nav]{color:var(--mut)!important;font-weight:700!important}
+nav.tabs a.ns[aria-current=page] span[data-nav]{color:#c2367a!important;font-weight:800!important}
 </style>
 </head>
 <body>
