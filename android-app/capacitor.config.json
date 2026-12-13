@@ -1,0 +1,26 @@
+{
+  "appId": "com.blrmetro.app",
+  "appName": "BLR Metro",
+  "webDir": "www",
+  "server": {
+    "url": "https://ridevibe.live",
+    "androidScheme": "https",
+    "allowNavigation": [
+      "ridevibe.live",
+      "*.ridevibe.live",
+      "blr-metro.firebaseapp.com",
+      "*.google.com",
+      "*.gstatic.com",
+      "*.googleapis.com"
+    ]
+  },
+  "android": {
+    "backgroundColor": "#4e1756"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "style": "DARK"
+    }
+  }
+}

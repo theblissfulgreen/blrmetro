@@ -1,0 +1,66 @@
+name: Build BLR Metro Android app
+
+on:
+  push:
+    branches: [main]
+    paths: ['android-app/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android-app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Capacitor
+        run: npm install --no-audit --no-fund
+
+      - name: Sync native project
+        run: npx cap sync android
+
+      - name: Load signing key
+        env:
+          KS: ${{ secrets.BLR_KEYSTORE_B64 }}
+        run: |
+          KS="$(printf '%s' "$KS" | tr -d ' \r\n')"
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/blr.keystore"
+            echo "BLR_KEYSTORE_PATH=$RUNNER_TEMP/blr.keystore" >> "$GITHUB_ENV"
+          else
+            echo "No signing key secret set; building with the default debug key."
+          fi
+
+      - name: Build APK and Play Store bundle
+        working-directory: android-app/android
+        env:
+          BLR_KEYSTORE_PASSWORD: ${{ secrets.BLR_KEYSTORE_PASSWORD }}
+          BLR_KEY_ALIAS: blrmetro
+          BLR_KEY_PASSWORD: ${{ secrets.BLR_KEYSTORE_PASSWORD }}
+          BLR_VERSION_CODE: ${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease bundleRelease --no-daemon --stacktrace
+
+      - name: Name the files
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/release/*.apk "out/BLR-Metro-${{ github.run_number }}.apk"
+          cp android/app/build/outputs/bundle/release/*.aab "out/BLR-Metro-${{ github.run_number }}.aab"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BLR-Metro-build-${{ github.run_number }}
+          path: android-app/out/
+          retention-days: 30

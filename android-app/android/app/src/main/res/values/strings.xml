@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BLR Metro</string>
+    <string name="title_activity_main">BLR Metro</string>
+    <string name="package_name">com.blrmetro.app</string>
+    <string name="custom_url_scheme">com.blrmetro.app</string>
+</resources>

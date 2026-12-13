@@ -1,8 +1,8 @@
 [{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.blrmetro.app",
-        "sha256_cert_fingerprints": ["4F:AF:75:32:C5:4B:48:CB:91:20:0D:A3:3B:C9:6D:84:F7:75:C5:E9:E8:82:8F:48:D9:6C:CA:1C:BB:04:7D:A0"]
-      }
-    }]
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.blrmetro.app",
+    "sha256_cert_fingerprints": ["52:30:8D:28:78:91:90:11:E9:37:B1:25:C4:74:F1:3A:F3:B2:2D:75:8D:08:CD:75:F4:1E:6F:83:17:9C:1A:8B"]
+  }
+}]
