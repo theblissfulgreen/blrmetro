@@ -237,7 +237,7 @@ exports.notifyCall = onDocumentCreated({ document: 'calls/{id}', region: REGION 
   await pushTo(c.to, `📞 ${n} is calling you`, 'Tap to answer in BLR Metro.', 'call');
 });
 
-// Short-lived passwords for the call relay (Cloudflare). The relay key stays on the server.
+// Short-lived passwords for the call relay (Cloudflare). The relay key stays on the server (GitHub secrets).
 exports.turnCredentials = onDocumentWritten({ document: 'turnReq/{uid}', region: REGION }, async (event) => {
   const after = event.data && event.data.after && event.data.after.data();
   if (!after) return;
