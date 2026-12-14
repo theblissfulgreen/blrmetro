@@ -5,7 +5,7 @@ name: Publish app update (live update for the Android app)
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'js/**', 'icons/**', 'metro.json', 'places.json', 'bus.json', 'privacy.html', 'admin.html', 'auth/**', 'manifest.webmanifest', 'scripts/build-web.sh', '.github/workflows/app-update.yml']
+    paths: ['index.html', 'js/**', 'icons/**', 'fonts/**', 'metro.json', 'places.json', 'bus.json', 'privacy.html', 'admin.html', 'auth/**', 'manifest.webmanifest', 'scripts/build-web.sh', '.github/workflows/app-update.yml']
   workflow_dispatch:
 
 permissions:
