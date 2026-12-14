@@ -3185,6 +3185,8 @@ async function pullNet(){const A=netA();if(!A||NET_BUSY)return;NET_BUSY=true;
   NET.since=mx;netSave();NETST.pull='ok';if(isOpen())render()}
  catch(e){NETST.pull=String(e&&e.code||e);if(isOpen())render();console.warn('LM pull',e&&e.code||e)}finally{NET_BUSY=false}}
 setInterval(()=>{if(isOpen())netTick()},20000);
+/* calls must ring wherever the rider is in the app, not only after opening Life on a Metro */
+setInterval(()=>{try{if(netA()&&S.prof&&S.prof.done){startWatch();if(!PUSH_DONE)setupPush()}}catch(e){}},3000);
 function netTick(){if(!netA()||!S.prof||!S.prof.done)return;startWatch();unlockNear();startQuota();locate();const now=Date.now();if(now-NET_AT<15000)return;NET_AT=now;publish().then(pullNet)}
 function realPeople(){const A=netA();if(!A||!S.prof)return[];const me=A.user.uid,p=S.prof,pos=myPos();
  return Object.values(NET.p).filter(r=>r.uid!==me&&!r.hidden&&!r.paused&&r.n&&(r.g==='f'||r.g==='m')
@@ -3581,7 +3583,7 @@ async function startCall(id){const m=MT()[id],A=netA();if(!m||!m.real||!A||CALL)
    if(d.answer&&!pc.currentRemoteDescription){pc.setRemoteDescription(d.answer).catch(()=>{});c.state='connecting';callUI()}
    if(['declined','ended','missed'].includes(d.status))endCall(d.status,true)}));
   c.unsubs.push(A.net.watchCands(cid,'to',cand=>pc.addIceCandidate(cand).catch(()=>{})));
-  c.timeout=setTimeout(()=>{if(CALL===c&&c.state==='ringing')endCall('missed')},45000);
+  c.timeout=setTimeout(()=>{if(CALL===c&&c.state==='ringing')endCall('missed')},60000);
  }catch(e){console.warn('call',e);toast(t('callFail'));endCall('failed')}}
 async function acceptCall(){const inc=INCOMING,A=netA();if(!inc||!A)return;ringTone(false);
  const stream=await getMic();if(!stream){declineCall();return}
@@ -3602,12 +3604,12 @@ function endCall(status,remote){const c=CALL,A=netA();if(!c)return;CALL=null;cle
  if(A&&c.mid&&c.role==='from'&&!c.noted){c.noted=1;A.net.shotChat(c.mid,dur?'call':'callmissed',dur).catch(()=>{})}
  if(status==='declined')toast(t('callBusy'));callUI()}
 function onIncoming(list){const A=netA();if(!A)return;const now=Date.now();
- const c=(list||[]).filter(x=>x.status==='ringing'&&now-(x.at||0)<45000).sort((a,b)=>b.at-a.at)[0];
+ const c=(list||[]).filter(x=>x.status==='ringing'&&Math.abs(now-(x.at||now))<180000).sort((a,b)=>b.at-a.at)[0];
  if(!c){if(INCOMING){INCOMING=null;ringTone(false);callUI()}return}
  if(CALL||(INCOMING&&INCOMING.id===c.id))return;
  if(S.blocked['u_'+c.from]){A.net.updCall(c.id,{status:'declined'}).catch(()=>{});return}
  INCOMING={id:c.id,mid:c.mid,other:c.from};ringTone(true);callUI();
- setTimeout(()=>{if(INCOMING&&INCOMING.id===c.id){INCOMING=null;ringTone(false);callUI()}},Math.max(1000,45000-(now-(c.at||now))))}
+ setTimeout(()=>{if(INCOMING&&INCOMING.id===c.id){INCOMING=null;ringTone(false);callUI()}},60000)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lmcall],[data-lmcallstart],[data-lmcallok]');if(!b)return;e.preventDefault();e.stopPropagation();
  if(b.dataset.lmcallstart){startCall(b.dataset.lmcallstart);return}
  if(b.dataset.lmcallok){const m=MT()[b.dataset.lmcallok],A=netA();if(m&&A){(m.callOk=m.callOk||{})[A.user.uid]=true;A.net.callOk(m.mid,true).then(()=>toast(t('callAllowed'))).catch(()=>{});render()}return}
