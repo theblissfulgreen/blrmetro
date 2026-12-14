@@ -156,6 +156,12 @@ service cloud.firestore {
       allow read: if isMe(uid);
     }
 
+    // Prize Junction: contests and winners, public to read, edited only from the admin page
+    match /site/{d} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     // Address search daily counters (written by the server only)
     match /usage/{d} {
       allow read: if isAdmin();

@@ -58,21 +58,40 @@ async function load(){loadUsage();app_.innerHTML='<div class="msg">Loading repor
    by[uid].sort((a,b)=>(b.at||0)-(a.at||0));people.push({uid,p,reps:by[uid],last:by[uid][0].at||0})}
   people.sort((a,b)=>b.last-a.last);DATA=people;draw()}
  catch(e){app_.innerHTML=`<div class="msg">Could not load reports (${esc(e.code||e.message)}). Make sure you signed in as ${ADMIN}.</div>`}}
-function drawTools(){app_.innerHTML=`<div class="bar tabs"><button data-tab="open">Reported, still visible</button><button data-tab="hidden">Hidden</button><button data-tab="all">All</button><button data-tab="tools" aria-pressed="true">Test tools</button><span style="flex:1"></span><button id="so">Sign out</button></div>
+function drawTools(){app_.innerHTML=`<div class="bar tabs"><button data-tab="open">Reported, still visible</button><button data-tab="hidden">Hidden</button><button data-tab="all">All</button><button data-tab="tools" aria-pressed="true">Test tools</button><button data-tab="prize">Prize Junction</button><span style="flex:1"></span><button id="so">Sign out</button></div>
  <div class="msg"><h3 style="margin-top:0">Give a rider test invites</h3><p class="meta">For testing rewards only. Enter the rider's invite code (shown in the app under Me → Invite friends) and how many friends to count. 7 unlocks Missed Stop, 12 gives 20 hops a day.</p>
  <p><input id="tcode" placeholder="Invite code, e.g. AB12CD3" style="font:inherit;padding:8px;border-radius:10px;border:1px solid var(--ln);width:220px"> <input id="tn" type="number" min="0" max="60" value="7" style="font:inherit;padding:8px;border-radius:10px;border:1px solid var(--ln);width:80px"> <button class="pri" id="tgo">Set</button></p><p id="tmsg" class="meta"></p></div>`;
  $('#tgo').onclick=async()=>{const code=($('#tcode').value||'').trim().toUpperCase(),n=Math.max(0,Math.min(60,+$('#tn').value||0)),m=$('#tmsg');m.textContent='Saving…';
   try{const c=await getDoc(doc(fs,'codes',code));if(!c.exists()){m.textContent='No rider with that code.';return}const uid=c.data().uid;
    await setDoc(doc(fs,'quota',uid),{refs:n,lockUntil:0,used:0},{merge:true});m.textContent=`Done – that rider now counts ${n} friends. Reopen the app to see it.`}catch(e){m.textContent='Could not save: '+(e.code||e.message)}}}
-function draw(){if(TAB==='tools')return drawTools();const list=DATA.filter(x=>TAB==='hidden'?x.p&&x.p.hidden:TAB==='open'?!(x.p&&x.p.hidden):true);
- app_.innerHTML=`<div class="bar tabs"><button data-tab="open" aria-pressed="${TAB==='open'}">Reported, still visible</button><button data-tab="hidden" aria-pressed="${TAB==='hidden'}">Hidden</button><button data-tab="all" aria-pressed="${TAB==='all'}">All</button><button data-tab="tools" aria-pressed="${TAB==='tools'}">Test tools</button><span style="flex:1"></span><button id="re">Refresh</button><button id="so">Sign out</button></div>`+
+async function drawPrize(){const bar=`<div class="bar tabs"><button data-tab="open">Reported, still visible</button><button data-tab="hidden">Hidden</button><button data-tab="all">All</button><button data-tab="tools">Test tools</button><button data-tab="prize" aria-pressed="true">Prize Junction</button><span style="flex:1"></span><button id="so">Sign out</button></div>`;
+ app_.innerHTML=bar+'<div class="msg">Loading…</div>';let d={};try{const x=await getDoc(doc(fs,'site','prize'));d=x.exists()?x.data():{}}catch(e){app_.innerHTML=bar+`<div class="msg">Could not load: ${esc(e.code||e.message)}</div>`;return}
+ const W=(d.winners||[]).map(w=>`${w.name}${w.prize?' | '+w.prize:''}`).join('\n');const C=(d.contests||[])[0]||{};
+ app_.innerHTML=bar+`<div class="msg pz-ed"><h3 style="margin-top:0">Winners’ Platform (shown at the top of Features)</h3>
+ <p class="meta">One winner per line: <b>Name | what they won</b>. Example: <i>Farheen | a ₹500 Namma Metro card</i>. Leave empty to show “Winners will be announced here”.</p>
+ <textarea id="pzW" rows="5" style="width:100%">${esc(W)}</textarea>
+ <h3>Current contest (Prize Junction)</h3><p class="meta">Leave the title empty when no contest is running – riders then see the “coming soon” message below.</p>
+ <label>Title<input id="pzT" value="${esc(C.title||'')}" style="width:100%"></label>
+ <label>Prize<input id="pzP" value="${esc(C.prize||'')}" style="width:100%"></label>
+ <label>About the contest<textarea id="pzD" rows="3" style="width:100%">${esc(C.desc||'')}</textarea></label>
+ <label>How to take part<textarea id="pzH" rows="3" style="width:100%">${esc(C.how||'')}</textarea></label>
+ <label>Last day <input id="pzE" type="date" value="${esc(C.ends||'')}"></label>
+ <h3>Coming-soon message</h3><label><input id="pzS" value="${esc(d.soon||'')}" placeholder="Exciting contests are on the way" style="width:100%"></label>
+ <p><button class="pri" id="pzSave">Save and publish</button> <span id="pzM" class="meta"></span></p><p class="meta">Riders see changes the next time they open Features (within about 10 minutes if the app is already open).</p></div>`;
+ $('#pzSave').onclick=async()=>{const m=$('#pzM');m.textContent='Saving…';
+  const winners=$('#pzW').value.split('\n').map(l=>l.trim()).filter(Boolean).slice(0,20).map(l=>{const[a,...b]=l.split('|');return{name:a.trim().slice(0,60),prize:b.join('|').trim().slice(0,120)}}).filter(w=>w.name);
+  const title=$('#pzT').value.trim().slice(0,100);
+  const contests=title?[{title,prize:$('#pzP').value.trim().slice(0,120),desc:$('#pzD').value.trim().slice(0,600),how:$('#pzH').value.trim().slice(0,600),ends:$('#pzE').value||'',on:true}]:[];
+  try{await setDoc(doc(fs,'site','prize'),{winners,contests,soon:$('#pzS').value.trim().slice(0,120),updatedAt:Date.now()});m.textContent='Published ✓'}catch(e){m.textContent='Could not save: '+(e.code||e.message)}}}
+function draw(){if(TAB==='tools')return drawTools();if(TAB==='prize')return drawPrize();const list=DATA.filter(x=>TAB==='hidden'?x.p&&x.p.hidden:TAB==='open'?!(x.p&&x.p.hidden):true);
+ app_.innerHTML=`<div class="bar tabs"><button data-tab="open" aria-pressed="${TAB==='open'}">Reported, still visible</button><button data-tab="hidden" aria-pressed="${TAB==='hidden'}">Hidden</button><button data-tab="all" aria-pressed="${TAB==='all'}">All</button><button data-tab="tools" aria-pressed="${TAB==='tools'}">Test tools</button><button data-tab="prize" aria-pressed="${TAB==='prize'}">Prize Junction</button><span style="flex:1"></span><button id="re">Refresh</button><button id="so">Sign out</button></div>`+
  (list.length?list.map(x=>{const p=x.p||{},ph=(p.photos||[])[0],people=new Set(x.reps.map(r=>r.by)).size;
   return `<div class="card">${ph?`<img src="${esc(ph)}" alt="">`:'<div class="ph"></div>'}<div><h3>${esc(p.n||'(profile deleted)')} ${p.hidden?'<span class="pill">HIDDEN</span>':''}</h3>
   <div class="meta">${esc(p.g==='f'?'Woman':p.g==='m'?'Man':'')} ${esc(p.a||'')} · reported by ${people} ${people===1?'person':'people'} · last ${esc(when(x.last))}</div>
   ${x.reps.map(r=>`<div class="rep"><b>${esc(r.reason||'Report')}</b> · <span class="meta">${esc(when(r.at))}</span><br>${esc(r.text||'')}</div>`).join('')}
   <div class="acts">${p.hidden?`<button class="ok" data-restore="${x.uid}">Restore profile</button>`:`<button class="bad" data-hide="${x.uid}">Hide profile</button>`}<button data-dismiss="${x.uid}">Dismiss reports</button></div></div></div>`}).join(''):'<div class="msg">Nothing here. 🎉</div>');}
 app_.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.tab){TAB=b.dataset.tab;if(TAB==='tools'||DATA)draw();else load()}
+ if(b.dataset.tab){TAB=b.dataset.tab;if(TAB==='tools'||TAB==='prize'||DATA)draw();else load()}
  else if(b.id==='re')load();
  else if(b.id==='so')signOut(auth);
  else if(b.dataset.hide||b.dataset.restore){const uid=b.dataset.hide||b.dataset.restore,h=!!b.dataset.hide;b.disabled=true;
