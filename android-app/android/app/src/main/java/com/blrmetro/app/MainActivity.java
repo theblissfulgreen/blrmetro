@@ -1,6 +1,7 @@
 package com.blrmetro.app;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.WindowManager;
@@ -10,11 +11,36 @@ import java.util.function.Consumer;
 public class MainActivity extends BridgeActivity {
     private Activity.ScreenCaptureCallback shotCallback;
     private Consumer<Integer> recCallback;
+    static volatile boolean inForeground = false;
+
+    private void callIntent(Intent i) {
+        if (i == null) return;
+        String cid = i.getStringExtra("blr_call_cid");
+        if (cid == null) return;
+        String act = i.getStringExtra("blr_call_act");
+        i.removeExtra("blr_call_cid");
+        CallNotifier.cancel(this, null);
+        if (Build.VERSION.SDK_INT >= 27) { setShowWhenLocked(true); setTurnScreenOn(true); }
+        ShieldPlugin.pending(act == null ? "open" : act, cid);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        callIntent(intent);
+    }
+
+    @Override
+    public void onResume() { super.onResume(); inForeground = true; }
+
+    @Override
+    public void onPause() { inForeground = false; super.onPause(); }
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(ShieldPlugin.class);
         super.onCreate(savedInstanceState);
+        callIntent(getIntent());
         if (Build.VERSION.SDK_INT >= 34) {
             // Android 14+: tell the web app when the user takes a screenshot
             shotCallback = () -> {

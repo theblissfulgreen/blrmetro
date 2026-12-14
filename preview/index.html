@@ -3544,6 +3544,9 @@ function addStrike(r){const s=S.strikes;s.n++;s.reasons.push(r);const R=t('reaso
  else{s.perma=true;save();render();dialog(t('w3T'),`<p>${t('w3B')}</p>`,[{label:t('ok'),cls:'pri'}])}}
 /* ---------- voice calls (audio only, phone numbers never shared) ---------- */
 let CALL=null,INCOMING=null,RING=null;
+const callLog=(w,e)=>{try{localStorage.setItem('blr_calldiag',JSON.stringify({at:Date.now(),w,e:e?String(e&&e.message||e).slice(0,120):''}))}catch(x){}};
+const SHD=()=>capHas('Shield')?CAPX.Plugins.Shield:null;
+const lockOn=on=>{try{const sh=SHD();if(sh&&sh.lockScreen)sh.lockScreen({on:!!on}).catch(()=>{})}catch(e){}};
 const fmtDur=s=>{s=Math.max(0,Math.round(s));const m=Math.floor(s/60),x=s%60;return m+':'+String(x).padStart(2,'0')};
 async function iceServers(){const A=netA();const fb=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}];
  try{const c=JSON.parse(localStorage.getItem('blr_turn')||'null');if(c&&c.exp>Date.now()+6e5&&c.ice)return c.ice}catch(e){}
@@ -3562,12 +3565,12 @@ function callUI(){const c=CALL||INCOMING;let o=L$('#lmCall');if(!c){if(o)o.remov
   <p class="lm-hint">${inc?e_(t('callInfo')):''}</p></div>`}
 function callTick(){if(CALL&&CALL.state==='live'){const e=L$('#lmCst');if(e)e.textContent='📞 '+fmtDur((Date.now()-CALL.t0)/1000)}}
 setInterval(callTick,1000);
-function mkPeer(c,ice){const pc=new RTCPeerConnection({iceServers:ice});c.pc=pc;
+function mkPeer(c,ice){let pc;try{pc=new RTCPeerConnection({iceServers:ice})}catch(e){callLog('relay settings rejected',e);pc=new RTCPeerConnection({iceServers:[{urls:['stun:stun.l.google.com:19302']}]})}c.pc=pc;
  c.stream.getTracks().forEach(tr=>pc.addTrack(tr,c.stream));
  pc.ontrack=e=>{let a=L$('#lmCallAudio');if(!a){a=document.createElement('audio');a.id='lmCallAudio';a.autoplay=true;a.setAttribute('playsinline','');document.body.appendChild(a)}a.srcObject=e.streams[0];a.play&&a.play().catch(()=>{})};
  pc.onicecandidate=e=>{if(e.candidate){const A=netA();if(A)A.net.addCand(c.id,c.role,e.candidate.toJSON()).catch(()=>{})}};
  pc.onconnectionstatechange=()=>{if(pc.connectionState==='connected'&&c.state!=='live'){c.state='live';c.t0=Date.now();callUI()}
-  if(['failed','closed'].includes(pc.connectionState))endCall(c.state==='live'?'ended':'failed')};
+  if(['failed','closed'].includes(pc.connectionState)){callLog('connection '+pc.connectionState);endCall(c.state==='live'?'ended':'failed')}};
  return pc}
 async function getMic(){try{return await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false})}catch(e){toast(t('callMic'));return null}}
 async function startCall(id){const m=MT()[id],A=netA();if(!m||!m.real||!A||CALL)return;if(!m.open){lockInfo(id);return}
@@ -3584,8 +3587,8 @@ async function startCall(id){const m=MT()[id],A=netA();if(!m||!m.real||!A||CALL)
    if(['declined','ended','missed'].includes(d.status))endCall(d.status,true)}));
   c.unsubs.push(A.net.watchCands(cid,'to',cand=>pc.addIceCandidate(cand).catch(()=>{})));
   c.timeout=setTimeout(()=>{if(CALL===c&&c.state==='ringing')endCall('missed')},60000);
- }catch(e){console.warn('call',e);toast(t('callFail'));endCall('failed')}}
-async function acceptCall(){const inc=INCOMING,A=netA();if(!inc||!A)return;ringTone(false);
+ }catch(e){console.warn('call',e);callLog('start failed',e);if(CALL&&CALL.id)netA()&&netA().net.updCall(CALL.id,{err:String(e&&e.message||e).slice(0,120)}).catch(()=>{});toast(t('callFail'));endCall('failed')}}
+async function acceptCall(){const inc=INCOMING,A=netA();if(!inc||!A)return;ringTone(false);try{const sh=SHD();sh&&sh.stopRing&&sh.stopRing()}catch(e){}
  const stream=await getMic();if(!stream){declineCall();return}
  INCOMING=null;CALL={role:'to',id:inc.id,mid:inc.mid,other:inc.other,stream,state:'connecting',muted:false,unsubs:[]};callUI();
  try{const ice=await iceServers();const pc=mkPeer(CALL,ice);const c=CALL;
@@ -3594,22 +3597,34 @@ async function acceptCall(){const inc=INCOMING,A=netA();if(!inc||!A)return;ringT
   await A.net.updCall(inc.id,{answer:{type:ans.type,sdp:ans.sdp},status:'accepted',acceptedAt:Date.now()});
   c.unsubs.push(A.net.watchCands(inc.id,'from',cand=>pc.addIceCandidate(cand).catch(()=>{})));
   c.unsubs.push(A.net.watchCall(inc.id,x=>{if(x&&['ended'].includes(x.status)&&CALL===c)endCall('ended',true)}));
- }catch(e){console.warn('call',e);toast(t('callFail'));endCall('failed')}}
-function declineCall(){const inc=INCOMING,A=netA();ringTone(false);INCOMING=null;callUI();if(inc&&A)A.net.updCall(inc.id,{status:'declined',endedAt:Date.now()}).catch(()=>{})}
+ }catch(e){console.warn('call',e);callLog('answer failed',e);try{A.net.updCall(inc.id,{err:String(e&&e.message||e).slice(0,120)}).catch(()=>{})}catch(x){}toast(t('callFail'));endCall('failed')}}
+function declineCall(){const inc=INCOMING,A=netA();ringTone(false);lockOn(false);INCOMING=null;callUI();if(inc&&A)A.net.updCall(inc.id,{status:'declined',endedAt:Date.now()}).catch(()=>{})}
 function endCall(status,remote){const c=CALL,A=netA();if(!c)return;CALL=null;clearTimeout(c.timeout);
  (c.unsubs||[]).forEach(u=>{try{u()}catch(e){}});try{c.pc&&c.pc.close()}catch(e){}try{c.stream.getTracks().forEach(tr=>tr.stop())}catch(e){}
  const a=L$('#lmCallAudio');if(a){a.srcObject=null;a.remove()}
  const dur=c.state==='live'&&c.t0?Math.round((Date.now()-c.t0)/1000):0;
  if(A&&c.id&&!remote)A.net.updCall(c.id,{status:status==='failed'?'ended':status,endedAt:Date.now(),dur}).catch(()=>{});
- if(A&&c.mid&&c.role==='from'&&!c.noted){c.noted=1;A.net.shotChat(c.mid,dur?'call':'callmissed',dur).catch(()=>{})}
+ if(A&&c.mid&&c.role==='from'&&!c.noted&&(dur||status==='missed')){c.noted=1;A.net.shotChat(c.mid,dur?'call':'callmissed',dur).catch(()=>{})}
+ callLog(status+(dur?' after '+dur+'s':''));lockOn(false);
  if(status==='declined')toast(t('callBusy'));callUI()}
 function onIncoming(list){const A=netA();if(!A)return;const now=Date.now();
  const c=(list||[]).filter(x=>x.status==='ringing'&&Math.abs(now-(x.at||now))<180000).sort((a,b)=>b.at-a.at)[0];
- if(!c){if(INCOMING){INCOMING=null;ringTone(false);callUI()}return}
+ if(!c){if(INCOMING&&!INCOMING.fromNote){INCOMING=null;ringTone(false);callUI()}return}
  if(CALL||(INCOMING&&INCOMING.id===c.id))return;
- if(S.blocked['u_'+c.from]){A.net.updCall(c.id,{status:'declined'}).catch(()=>{});return}
- INCOMING={id:c.id,mid:c.mid,other:c.from};ringTone(true);callUI();
+ if((S.blocked||{})['u_'+c.from]){A.net.updCall(c.id,{status:'declined'}).catch(()=>{});return}
+ INCOMING={id:c.id,mid:c.mid,other:c.from};if(!document.hidden)ringTone(true);callUI();callLog('incoming');
  setTimeout(()=>{if(INCOMING&&INCOMING.id===c.id){INCOMING=null;ringTone(false);callUI()}},60000)}
+async function nativeCall(){const sh=SHD();if(!sh||!sh.pendingCall)return;let r={};try{r=await sh.pendingCall()}catch(e){return}
+ if(r.declined){for(let i=0;i<20&&!netA();i++)await new Promise(z=>setTimeout(z,500));const A=netA();if(A)A.net.updCall(r.declined,{status:'declined',endedAt:Date.now()}).catch(()=>{})}
+ if(!r.cid||r.act==='decline'){if(r.cid){for(let i=0;i<20&&!netA();i++)await new Promise(z=>setTimeout(z,500));const A=netA();if(A)A.net.updCall(r.cid,{status:'declined',endedAt:Date.now()}).catch(()=>{})}return}
+ lockOn(true);callLog('from notification: '+r.act);
+ for(let i=0;i<30&&!netA();i++)await new Promise(z=>setTimeout(z,500));const A=netA();if(!A){lockOn(false);return}
+ let d=null;try{d=await A.net.getCall(r.cid)}catch(e){}
+ if(!d||d.status!=='ringing'){lockOn(false);toast(t('callGone'));return}
+ if(CALL)return;INCOMING={id:r.cid,mid:d.mid,other:d.from,fromNote:1};callUI();
+ setTimeout(()=>{if(INCOMING&&INCOMING.id===r.cid){INCOMING=null;callUI();lockOn(false)}},60000);
+ if(r.act==='answer')acceptCall()}
+window.addEventListener('blrCallAction',()=>{nativeCall()});setTimeout(nativeCall,800);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lmcall],[data-lmcallstart],[data-lmcallok]');if(!b)return;e.preventDefault();e.stopPropagation();
  if(b.dataset.lmcallstart){startCall(b.dataset.lmcallstart);return}
  if(b.dataset.lmcallok){const m=MT()[b.dataset.lmcallok],A=netA();if(m&&A){(m.callOk=m.callOk||{})[A.user.uid]=true;A.net.callOk(m.mid,true).then(()=>toast(t('callAllowed'))).catch(()=>{});render()}return}
@@ -3862,7 +3877,7 @@ if(!window.IS_LOCAL&&'serviceWorker' in navigator&&(location.protocol==='https:'
   let o=document.getElementById('nfSheet');if(!o){o=document.createElement('div');o.id='nfSheet';document.body.appendChild(o)}
   o.innerHTML=`<div class="nf-in" role="dialog" aria-modal="true" aria-labelledby="nfT"><h2 id="nfT">🔔 ${tx('t')}</h2>${FM()?'':`<p class="nf-note">${tx('app')}</p>`}<p class="nf-note" id="nfOff" hidden>${tx('off')}</p>
    <h3>${tx('com')}</h3>${['digest','events'].map(row).join('')}<h3>${tx('lom')}</h3>${['match','msg','like','unlock','photo','hops','nudge','ref','shot'].map(row).join('')}
-   <button class="nf-done" data-nfclose="1">${tx('done')}</button><p class="nf-note" style="margin-top:12px;text-align:center;opacity:.6">${(()=>{let u={};try{u=JSON.parse(localStorage.getItem('blr_upd')||'{}')}catch(e){}return 'App version '+(window.APP_VERSION||'?')+(u.step?' · update: '+u.step+(u.err?' ('+u.err+')':''):'')})()}</p></div>`;
+   <button class="nf-done" data-nfclose="1">${tx('done')}</button><p class="nf-note" style="margin-top:12px;text-align:center;opacity:.6">${(()=>{let u={};try{u=JSON.parse(localStorage.getItem('blr_upd')||'{}')}catch(e){}let cd=null;try{cd=JSON.parse(localStorage.getItem('blr_calldiag')||'null')}catch(e){}return 'App version '+(window.APP_VERSION||'?')+(u.step?' · update: '+u.step+(u.err?' ('+u.err+')':''):'')+(cd?' · last call: '+cd.w+(cd.e?' ('+cd.e+')':''):'')})()}</p></div>`;
   o.hidden=false;const f=FM();if(f)f.checkPermissions().then(r=>{if(r&&r.receive==='denied'){const e=document.getElementById('nfOff');if(e)e.hidden=false}}).catch(()=>{})}
  document.addEventListener('change',async e=>{const el=e.target;if(!el||!el.dataset||!el.dataset.nf)return;const p=get();p[el.dataset.nf]=el.checked;put(p);syncCloud(p);
   if(el.dataset.nf==='digest'||el.dataset.nf==='events')topic(el.dataset.nf,el.checked);else if(el.checked)ensurePerm()});
