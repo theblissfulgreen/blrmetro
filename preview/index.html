@@ -2059,6 +2059,7 @@ function renderTripInner(){const R=$('#result');
   <div class="srp-seq">${seq}</div>
   <div class="srp-map" aria-hidden="true"><div class="srp-track">${legs}</div><div class="srp-lbl">${lbls}</div></div>
   <ul class="srp-facts">${facts.map(f=>`<li>${f}</li>`).join('')}</ul></section>`}
+ try{const vt=$('#v-trip');if(vt&&P2.out.length)vt.style.setProperty('--rc',M.lines[P2.out[0].line].color)}catch(e){}
  R.innerHTML=warn+`${JH}${ALERT}${BOARD}
  <div class="row2"><button class="btn pri bookq" id="bookQ" data-fare="${metro}" data-from="${esc(sname(B.a))}" data-to="${esc(sname(B.b))}"><span class="bq1">${ico('ticket')} ${LANG==='kn'?'ಈಗ ಟಿಕೆಟ್ ಬುಕ್ ಮಾಡಿ':'Book ticket now'} · ₹${metro}</span><span class="bq2">${LANG==='kn'?'QR ಟಿಕೆಟ್‌ನೊಂದಿಗೆ ಪ್ರಯಾಣಿಸಿ':'Travel with a QR ticket'}</span></button></div><div id="myQr"></div>
  <div class="row3 two"><button class="btn sec" id="startJ">${ico('train')} ${t('safe')}</button><button class="btn sec" id="shareBtn">${ico('change')} ${t('share')}</button></div>
@@ -2262,7 +2263,7 @@ Object.assign(W.kn,{tabPlay:'ಆಟ',playT:'ಮೆಟ್ರೋದಲ್ಲಿ �
  wdHint:'ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರಗಳು. ಹಸಿರು: ಸರಿಯಾದ ಸ್ಥಾನ. ಹಳದಿ: ಪದದಲ್ಲಿದೆ, ಸ್ಥಾನ ಬೇರೆ.',wdWin:'ಸರಿಯಾಗಿ ಊಹಿಸಿದಿರಿ!',wdLose:'ಪದ ಇದು',wdNext:'ನಾಳೆ ಹೊಸ ಪದ ಬರುತ್ತದೆ.',wdPractice:'ಅಭ್ಯಾಸ ಪದ ಆಡಿ',wdShort:'5 ಅಕ್ಷರ ಟೈಪ್ ಮಾಡಿ',
  knQ:'ಇದನ್ನು ಕನ್ನಡದಲ್ಲಿ ಹೇಗೆ ಹೇಳುವುದು?',knQk:'ಇದರ ಇಂಗ್ಲಿಷ್ ಅರ್ಥ ಏನು?',enter:'ಸರಿ',del:'⌫'});
 
-Object.assign(W.en,{tabGuide:'Route',chooseBoth:'Pick start and end',estNote:'Road prices are approximate.',dataNote:'Unofficial app · Times may vary a few minutes.',safe:'Start',buyT:'Ticket',share:'Share',am9:'9 AM',pm6:'6 PM',allWays:'All ways, side by side',savings:'Money you save',retTrip:'Daily return trip',assume:'Petrol ₹111/litre (Bengaluru, Nov 2026). Parking at your destination not included.',playSub:'Games for your ride',g_nextD:'Guess the next stop',g_lineD:'Pick the line colour',g_stopD:'Stop at the board',g_wordD:'Guess the word',g_kanD:'Easy Kannada words',rideOff:'Plan a trip, then tap Start. We alert you before your stop.',keepOpen:'Keep the screen on for alerts.',rideOn:'Alert on. Enjoy the ride!',rideNone:'Plan a trip first.',lastAlert:'Last train:',firstLast:'This trip',noParkSt:'No parking here',busNone:'No direct bus. Take an auto or walk.',noTrain:'No trains now. Showing tomorrow’s first train.',inside:'Same ticket. Stay inside.',wdHint:'Green = right spot · Yellow = wrong spot'});Object.assign(W.kn,{tabGuide:'ದಾರಿ',chooseBoth:'ಎಲ್ಲಿಂದ, ಎಲ್ಲಿಗೆ ಆರಿಸಿ',estNote:'ರಸ್ತೆ ದರ ಅಂದಾಜು.',dataNote:'ಅನಧಿಕೃತ ಆ್ಯಪ್ · ಸಮಯ ಸ್ವಲ್ಪ ಬದಲಾಗಬಹುದು.',safe:'ಶುರು',buyT:'ಟಿಕೆಟ್',share:'ಹಂಚಿ',am9:'ಬೆಳಿಗ್ಗೆ 9',pm6:'ಸಂಜೆ 6',allWays:'ಎಲ್ಲಾ ದಾರಿಗಳ ಹೋಲಿಕೆ',savings:'ನಿಮ್ಮ ಉಳಿತಾಯ',retTrip:'ದಿನವೂ ಹೋಗಿ-ಬರುವುದು',assume:'ಪೆಟ್ರೋಲ್ ₹111/ಲೀ (ಬೆಂಗಳೂರು, ನವೆಂಬರ್ 2026). ತಲುಪುವ ಸ್ಥಳದ ನಿಲುಗಡೆ ಸೇರಿಲ್ಲ.',playSub:'ಪ್ರಯಾಣದಲ್ಲಿ ಆಟ',g_nextD:'ಮುಂದಿನ ನಿಲ್ದಾಣ ಊಹಿಸಿ',g_lineD:'ಮಾರ್ಗದ ಬಣ್ಣ ಆರಿಸಿ',g_stopD:'ಫಲಕದ ಬಳಿ ನಿಲ್ಲಿಸಿ',g_wordD:'ಪದ ಊಹಿಸಿ',g_kanD:'ಸುಲಭ ಕನ್ನಡ ಪದಗಳು',rideOff:'ಪ್ರಯಾಣ ಆರಿಸಿ, ಶುರು ಒತ್ತಿ. ನಿಲ್ದಾಣಕ್ಕೆ ಮೊದಲೇ ಎಚ್ಚರಿಸುತ್ತೇವೆ.',keepOpen:'ಎಚ್ಚರಿಕೆಗೆ ಸ್ಕ್ರೀನ್ ಆನ್ ಇಡಿ.',rideOn:'ಎಚ್ಚರಿಕೆ ಆನ್. ಶುಭ ಪ್ರಯಾಣ!',rideNone:'ಮೊದಲು ಪ್ರಯಾಣ ಆರಿಸಿ.',lastAlert:'ಕೊನೆಯ ರೈಲು:',firstLast:'ಈ ಪ್ರಯಾಣ',noParkSt:'ಇಲ್ಲಿ ನಿಲುಗಡೆ ಇಲ್ಲ',busNone:'ನೇರ ಬಸ್ ಇಲ್ಲ. ಆಟೋ ಅಥವಾ ನಡಿಗೆ.',noTrain:'ಈಗ ರೈಲು ಇಲ್ಲ. ನಾಳೆಯ ಮೊದಲ ರೈಲು ತೋರಿಸಲಾಗಿದೆ.',inside:'ಅದೇ ಟಿಕೆಟ್. ಒಳಗೇ ಇರಿ.',wdHint:'ಹಸಿರು = ಸರಿ ಸ್ಥಾನ · ಹಳದಿ = ಬೇರೆ ಸ್ಥಾನ'});
+Object.assign(W.en,{tabGuide:'Route',chooseBoth:'Pick start and end',estNote:'Road prices are approximate.',dataNote:'Unofficial app · Times may vary a few minutes.',safe:'Stop alert',buyT:'Ticket',share:'Share',am9:'9 AM',pm6:'6 PM',allWays:'All ways, side by side',savings:'Money you save',retTrip:'Daily return trip',assume:'Petrol ₹111/litre (Bengaluru, Nov 2026). Parking at your destination not included.',playSub:'Games for your ride',g_nextD:'Guess the next stop',g_lineD:'Pick the line colour',g_stopD:'Stop at the board',g_wordD:'Guess the word',g_kanD:'Easy Kannada words',rideOff:'Plan a trip, then tap Start. We alert you before your stop.',keepOpen:'Keep the screen on for alerts.',rideOn:'Alert on. Enjoy the ride!',rideNone:'Plan a trip first.',lastAlert:'Last train:',firstLast:'This trip',noParkSt:'No parking here',busNone:'No direct bus. Take an auto or walk.',noTrain:'No trains now. Showing tomorrow’s first train.',inside:'Same ticket. Stay inside.',wdHint:'Green = right spot · Yellow = wrong spot'});Object.assign(W.kn,{tabGuide:'ದಾರಿ',chooseBoth:'ಎಲ್ಲಿಂದ, ಎಲ್ಲಿಗೆ ಆರಿಸಿ',estNote:'ರಸ್ತೆ ದರ ಅಂದಾಜು.',dataNote:'ಅನಧಿಕೃತ ಆ್ಯಪ್ · ಸಮಯ ಸ್ವಲ್ಪ ಬದಲಾಗಬಹುದು.',safe:'ನಿಲ್ದಾಣ ಎಚ್ಚರಿಕೆ',buyT:'ಟಿಕೆಟ್',share:'ಹಂಚಿ',am9:'ಬೆಳಿಗ್ಗೆ 9',pm6:'ಸಂಜೆ 6',allWays:'ಎಲ್ಲಾ ದಾರಿಗಳ ಹೋಲಿಕೆ',savings:'ನಿಮ್ಮ ಉಳಿತಾಯ',retTrip:'ದಿನವೂ ಹೋಗಿ-ಬರುವುದು',assume:'ಪೆಟ್ರೋಲ್ ₹111/ಲೀ (ಬೆಂಗಳೂರು, ನವೆಂಬರ್ 2026). ತಲುಪುವ ಸ್ಥಳದ ನಿಲುಗಡೆ ಸೇರಿಲ್ಲ.',playSub:'ಪ್ರಯಾಣದಲ್ಲಿ ಆಟ',g_nextD:'ಮುಂದಿನ ನಿಲ್ದಾಣ ಊಹಿಸಿ',g_lineD:'ಮಾರ್ಗದ ಬಣ್ಣ ಆರಿಸಿ',g_stopD:'ಫಲಕದ ಬಳಿ ನಿಲ್ಲಿಸಿ',g_wordD:'ಪದ ಊಹಿಸಿ',g_kanD:'ಸುಲಭ ಕನ್ನಡ ಪದಗಳು',rideOff:'ಪ್ರಯಾಣ ಆರಿಸಿ, ಶುರು ಒತ್ತಿ. ನಿಲ್ದಾಣಕ್ಕೆ ಮೊದಲೇ ಎಚ್ಚರಿಸುತ್ತೇವೆ.',keepOpen:'ಎಚ್ಚರಿಕೆಗೆ ಸ್ಕ್ರೀನ್ ಆನ್ ಇಡಿ.',rideOn:'ಎಚ್ಚರಿಕೆ ಆನ್. ಶುಭ ಪ್ರಯಾಣ!',rideNone:'ಮೊದಲು ಪ್ರಯಾಣ ಆರಿಸಿ.',lastAlert:'ಕೊನೆಯ ರೈಲು:',firstLast:'ಈ ಪ್ರಯಾಣ',noParkSt:'ಇಲ್ಲಿ ನಿಲುಗಡೆ ಇಲ್ಲ',busNone:'ನೇರ ಬಸ್ ಇಲ್ಲ. ಆಟೋ ಅಥವಾ ನಡಿಗೆ.',noTrain:'ಈಗ ರೈಲು ಇಲ್ಲ. ನಾಳೆಯ ಮೊದಲ ರೈಲು ತೋರಿಸಲಾಗಿದೆ.',inside:'ಅದೇ ಟಿಕೆಟ್. ಒಳಗೇ ಇರಿ.',wdHint:'ಹಸಿರು = ಸರಿ ಸ್ಥಾನ · ಹಳದಿ = ಬೇರೆ ಸ್ಥಾನ'});
 const PGAMES=['next','line','stop','word','kan'];
 const pBest=()=>store.get('nm_best')||{},pPts=()=>+(store.get('nm_pts')||0);
 function pSave(g,sc){const b=pBest(),nb=sc>(b[g]||0);if(nb){b[g]=sc;store.set('nm_best',b)}store.set('nm_pts',pPts()+Math.max(0,sc));const w=wkPts();store.set('nm_wk',{k:wkKey(),pts:w+Math.max(0,sc)});return nb}
@@ -2935,10 +2936,10 @@ const kesc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const KL=()=>document.documentElement.lang==='kn'?'kn':'en';
 const KT={
  en:{sheetT:'Book your QR ticket',single:'Single journey QR ticket',step1:'1. Book on an official channel',step2:'2. Keep your QR here',
-  wa:'WhatsApp',waD:'Send “Hi” to 81055 56677 and follow the steps',waB:'Open WhatsApp',app:'Namma Metro app (BMRCL)',appD:'Official app for QR tickets and card top-up',appB:'App Store',appA:'Android: search “Namma Metro BMRCL” on Play Store',
+  wa:'Official WhatsApp ticketing',waD:'Send “Hi” to 81055 56677 and follow the steps',waB:'Open WhatsApp',app:'Namma Metro app (BMRCL)',appD:'Official app for QR tickets and card top-up',appB:'App Store',appA:'Android: search “Namma Metro BMRCL” on Play Store',
   more:'Also on',moreD:'Paytm, Namma Yatri, Rapido, redBus, Tummoc, EaseMyTrip and more',counter:'Or buy at any station counter or ticket machine',
   addD:'After you pay, take a screenshot of the QR ticket and add it here. It stays on this phone, ready to show at the gate.',add:'Add QR screenshot',
-  mine:'My QR tickets',none:'No QR tickets saved yet.',noneD:'Book on WhatsApp or the Namma Metro app, then add the QR screenshot here.',book:'Book a ticket',planFirst:'Plan a trip first to see the fare.',
+  mine:'My QR tickets',none:'No QR tickets saved yet.',noneD:'Book on the official WhatsApp channel, then add the QR screenshot here.',book:'Book a ticket',planFirst:'Plan a trip first to see the fare.',
   your:'Your QR ticket',show:'Show at gate',saved:'Saved',dl:'Download',del:'Delete',close:'Close',bright:'Turn up the screen brightness at the gate. You can also take a screenshot of this screen.',
   dlNo:'Downloads aren’t available here. Long-press the QR to save it, or take a screenshot.',dlOk:'Saved to your downloads',dlDecl:'Download cancelled',full:'Phone storage is full. Delete an old ticket and try again.',bad:'That file isn’t an image. Add a screenshot of your QR ticket.',added:'QR ticket saved on this phone',
   note:'This app doesn’t sell tickets. Fares and payment are handled by BMRCL’s official channels.'},
@@ -2946,7 +2947,7 @@ const KT={
   wa:'ವಾಟ್ಸ್‌ಆ್ಯಪ್',waD:'81055 56677 ಗೆ “Hi” ಕಳುಹಿಸಿ, ಹಂತಗಳನ್ನು ಅನುಸರಿಸಿ',waB:'ವಾಟ್ಸ್‌ಆ್ಯಪ್ ತೆರೆಯಿರಿ',app:'ನಮ್ಮ ಮೆಟ್ರೋ ಆ್ಯಪ್ (BMRCL)',appD:'QR ಟಿಕೆಟ್ ಮತ್ತು ಕಾರ್ಡ್ ರೀಚಾರ್ಜ್‌ಗೆ ಅಧಿಕೃತ ಆ್ಯಪ್',appB:'ಆ್ಯಪ್ ಸ್ಟೋರ್',appA:'ಆಂಡ್ರಾಯ್ಡ್: ಪ್ಲೇ ಸ್ಟೋರ್‌ನಲ್ಲಿ “Namma Metro BMRCL” ಹುಡುಕಿ',
   more:'ಇವುಗಳಲ್ಲೂ',moreD:'Paytm, Namma Yatri, Rapido, redBus, Tummoc, EaseMyTrip ಇತ್ಯಾದಿ',counter:'ಅಥವಾ ಯಾವುದೇ ನಿಲ್ದಾಣದ ಕೌಂಟರ್ ಅಥವಾ ಟಿಕೆಟ್ ಯಂತ್ರದಲ್ಲಿ ಖರೀದಿಸಿ',
   addD:'ಹಣ ಪಾವತಿಸಿದ ನಂತರ QR ಟಿಕೆಟ್‌ನ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆದು ಇಲ್ಲಿ ಸೇರಿಸಿ. ಅದು ಈ ಫೋನ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ, ಗೇಟ್‌ನಲ್ಲಿ ತೋರಿಸಲು ಸಿದ್ಧ.',add:'QR ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಸೇರಿಸಿ',
-  mine:'ನನ್ನ QR ಟಿಕೆಟ್‌ಗಳು',none:'ಇನ್ನೂ ಯಾವುದೇ QR ಟಿಕೆಟ್ ಉಳಿಸಿಲ್ಲ.',noneD:'ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಅಥವಾ ನಮ್ಮ ಮೆಟ್ರೋ ಆ್ಯಪ್‌ನಲ್ಲಿ ಬುಕ್ ಮಾಡಿ, ನಂತರ QR ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಇಲ್ಲಿ ಸೇರಿಸಿ.',book:'ಟಿಕೆಟ್ ಬುಕ್ ಮಾಡಿ',planFirst:'ದರ ನೋಡಲು ಮೊದಲು ಪ್ರಯಾಣ ಆರಿಸಿ.',
+  mine:'ನನ್ನ QR ಟಿಕೆಟ್‌ಗಳು',none:'ಇನ್ನೂ ಯಾವುದೇ QR ಟಿಕೆಟ್ ಉಳಿಸಿಲ್ಲ.',noneD:'ಅಧಿಕೃತ ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಚಾನೆಲ್‌ನಲ್ಲಿ ಬುಕ್ ಮಾಡಿ, ನಂತರ QR ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಇಲ್ಲಿ ಸೇರಿಸಿ.',book:'ಟಿಕೆಟ್ ಬುಕ್ ಮಾಡಿ',planFirst:'ದರ ನೋಡಲು ಮೊದಲು ಪ್ರಯಾಣ ಆರಿಸಿ.',
   your:'ನಿಮ್ಮ QR ಟಿಕೆಟ್',show:'ಗೇಟ್‌ನಲ್ಲಿ ತೋರಿಸಿ',saved:'ಉಳಿಸಿದ್ದು',dl:'ಡೌನ್‌ಲೋಡ್',del:'ಅಳಿಸಿ',close:'ಮುಚ್ಚಿ',bright:'ಗೇಟ್‌ನಲ್ಲಿ ಪರದೆಯ ಬೆಳಕು ಹೆಚ್ಚಿಸಿ. ಈ ಪರದೆಯ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಕೂಡ ತೆಗೆಯಬಹುದು.',
   dlNo:'ಇಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಲಭ್ಯವಿಲ್ಲ. QR ಮೇಲೆ ಒತ್ತಿ ಹಿಡಿದು ಉಳಿಸಿ ಅಥವಾ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆಯಿರಿ.',dlOk:'ಡೌನ್‌ಲೋಡ್‌ಗೆ ಉಳಿಸಲಾಗಿದೆ',dlDecl:'ಡೌನ್‌ಲೋಡ್ ರದ್ದಾಯಿತು',full:'ಫೋನ್ ಸಂಗ್ರಹ ತುಂಬಿದೆ. ಹಳೆಯ ಟಿಕೆಟ್ ಅಳಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',bad:'ಇದು ಚಿತ್ರವಲ್ಲ. ನಿಮ್ಮ QR ಟಿಕೆಟ್‌ನ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಸೇರಿಸಿ.',added:'QR ಟಿಕೆಟ್ ಈ ಫೋನ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ',
   note:'ಈ ಆ್ಯಪ್ ಟಿಕೆಟ್ ಮಾರುವುದಿಲ್ಲ. ದರ ಮತ್ತು ಪಾವತಿ BMRCL ಅಧಿಕೃತ ಮಾರ್ಗಗಳಲ್ಲಿ ನಡೆಯುತ್ತದೆ.'}};
@@ -2967,8 +2968,6 @@ function sheet(){const s=K$('#qrSheet');const T=TRIP;
  <h3>${kt('step1')}</h3>
  <div class="qr-opts">
   <div class="qr-opt"><span class="qr-oi wa">${ico('i-chat',20)}</span><span><b>${kt('wa')}</b><small>${kt('waD')}</small></span><a class="qr-go" href="https://wa.me/918105556677?text=Hi" target="_blank" rel="noopener">${kt('waB')}</a></div>
-  <div class="qr-opt"><span class="qr-oi mapp">${ico('i-train',20)}</span><span><b>${kt('app')}</b><small>${kt('appD')}</small><small>${kt('appA')}</small></span><a class="qr-go" href="https://apps.apple.com/in/app/namma-metro-bmrcl-official-app/id6740857835" target="_blank" rel="noopener">${kt('appB')}</a></div>
-  <div class="qr-opt"><span class="qr-oi more">${ico('i-grid',20)}</span><span><b>${kt('more')}</b><small>${kt('moreD')}</small></span></div>
  </div>
  <p class="qr-note">${kt('counter')}</p>
  <h3>${kt('step2')}</h3>
@@ -4125,6 +4124,27 @@ body.kn .lm,body.kn .lm-dlg,body.kn .lm-match{font-family:"Anek","Outfit",system
 .lm-msg{border-radius:20px!important;font-size:15.5px!important}
 .lm-empty h3{font-weight:700!important;font-size:22px!important;letter-spacing:-.02em}
 .lm-match h2,.lm-match b{font-family:"Outfit",sans-serif!important}
+/* ===== Planner boxes with depth: route-coloured edge, lifted face, solid shadow ===== */
+#v-trip{--rc:#8e2c90}
+#v-trip .card,#v-trip .srp,#v-trip .ntc,#v-trip .rail,#v-trip .warn,#v-trip .fl div,#v-trip .nbar,#v-trip .rcpt,#v-trip details.more,#v-trip .alert2,#v-trip .factc{
+ border:1px solid color-mix(in srgb,var(--rc) 60%,transparent)!important;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 9%,var(--card)) 0%,var(--card) 60%)!important;
+ box-shadow:inset 0 1px 0 rgb(255 255 255/.07),0 5px 0 -1px color-mix(in srgb,var(--rc) 38%,#07040a),0 16px 26px -14px rgb(0 0 0/.75)!important}
+#v-trip .pick,#v-trip .box,#v-trip .stoggle,#v-trip .dopt.off,#v-trip #whenChips #swap{
+ border:1px solid color-mix(in srgb,var(--rc) 45%,transparent)!important;
+ box-shadow:inset 0 1px 0 rgb(255 255 255/.06),0 3px 0 -1px color-mix(in srgb,var(--rc) 30%,#07040a)!important}
+#v-trip .ntb{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 45%,transparent),0 3px 0 -1px color-mix(in srgb,var(--rc) 30%,#07040a)!important}
+#v-trip .ntb[aria-pressed=true]{box-shadow:0 3px 0 -1px rgb(0 0 0/.5)!important}
+/* the day/time pill and selected chips: clearly visible on the dark page */
+.dopt.on{background:linear-gradient(180deg,#6e2a85,#4d1c5e)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.15),0 3px 0 -1px #2a0f33!important}
+.chip[aria-pressed=true],.chip[aria-pressed="true"],#buddyV .chip[aria-pressed=true],.nstabs2 .chip[aria-pressed="true"]{background:#dcb672!important;color:#1a0f20!important;border-color:#dcb672!important;font-weight:600!important}
+/* Book ticket: a raised brass key you can't miss */
+#v-trip .bookq{position:relative;background:linear-gradient(180deg,#f1d79c 0%,#dcb672 55%,#c99a4f 100%)!important;color:#1a0f20!important;border:0!important;border-radius:18px!important;
+ box-shadow:inset 0 1px 0 rgb(255 255 255/.55),0 6px 0 #8c6a2a,0 18px 28px -10px rgb(220 182 114/.55)!important;transform:translateY(-2px);transition:transform .08s,box-shadow .08s}
+#v-trip .bookq:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgb(255 255 255/.45),0 1px 0 #8c6a2a,0 6px 12px -6px rgb(220 182 114/.5)!important}
+#v-trip .bookq .bq1{font-weight:700!important;letter-spacing:-.01em}
+#v-trip .bookq .bq2{opacity:.75!important;font-weight:500!important}
+#v-trip .bookq svg{color:#1a0f20}
 </style>
 </body>
 </html>
