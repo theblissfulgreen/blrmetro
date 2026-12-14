@@ -150,7 +150,7 @@ exports.notifyProfileShot = onDocumentCreated({ document: 'shots/{id}', region: 
   await pushTo(s.about, '📸 Screenshot taken', `${n} took a screenshot of your profile.`, 'shot');
 });
 
-// Chat unlocked (both within 10 km) and "photo shown to you".
+// Chat unlocked (both within 25 km) and "photo shown to you".
 exports.notifyMatchChange = onDocumentUpdated({ document: 'matches/{mid}', region: REGION }, async (event) => {
   const b = event.data.before.data() || {}, a = event.data.after.data() || {};
   const u = a.u || [];
@@ -158,8 +158,8 @@ exports.notifyMatchChange = onDocumentUpdated({ document: 'matches/{mid}', regio
   const jobs = [];
   if (a.unlocked && !b.unlocked) {
     const [n0, n1] = await Promise.all([nameOf(u[0]), nameOf(u[1])]);
-    jobs.push(pushTo(u[0], 'Your chat is open! 🔓', `You and ${n1} are within 10 km – say hi!`, 'unlock'));
-    jobs.push(pushTo(u[1], 'Your chat is open! 🔓', `You and ${n0} are within 10 km – say hi!`, 'unlock'));
+    jobs.push(pushTo(u[0], 'Your chat is open! 🔓', `You and ${n1} are within 25 km – say hi!`, 'unlock'));
+    jobs.push(pushTo(u[1], 'Your chat is open! 🔓', `You and ${n0} are within 25 km – say hi!`, 'unlock'));
   }
   const ra = a.reveal || {}, rb = b.reveal || {};
   for (const who of u) {
