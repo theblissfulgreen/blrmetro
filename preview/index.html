@@ -2047,8 +2047,18 @@ function renderTripInner(){const R=$('#result');
   const kept=DEPKEEP&&DEPKEEP.day===WHEN.day&&WHEN.mode==='custom'&&WHEN.time===DEPKEEP.t&&DEPKEEP.orig!=null,capT=kept?hm(DEPKEEP.orig):(WHEN.mode==='now'&&WHEN.day===0?null:hm(B.tm)),pos=(f!=null&&l!=null&&l>f)?Math.min(100,Math.max(0,(g0.dep-f)/(l-f)*100)):null,reach=esc(sshort(B.b));
   BOARD=`<div class="ntc" style="--lc:${L0.color}"><div class="nth2"><span class="ntl ${g0.line}">${lname(g0.line)}</span><b>${kn3?`${esc(sshort(term))} ಕಡೆಗೆ`:`Towards ${esc(sshort(term))}`}</b>${pf?`<span class="ntp">${kn3?'ಪ್ಲಾಟ್‌ಫಾರ್ಮ್':'Platform'} ${esc(pf)}</span>`:''}</div><p class="ntcap">${capT?(kn3?`ನೀವು ಆರಿಸಿದ ಸಮಯ <b>${capT}</b> ನಂತರ ${esc(sshort(B.a))} ನಿಂದ ${ch.length===1?'ಮುಂದಿನ ರೈಲು':`ಮುಂದಿನ ${ch.length} ರೈಲುಗಳು`}`:`As per your time <b>${capT}</b>, ${ch.length===1?'the next train':`the next ${ch.length} trains`} from ${esc(sshort(B.a))}`):(kn3?`ಈಗಿನಿಂದ ${esc(sshort(B.a))} ನಿಂದ ${ch.length===1?'ಮುಂದಿನ ರೈಲು':`ಮುಂದಿನ ${ch.length} ರೈಲುಗಳು`}`:`${ch.length===1?'Next train':`Next ${ch.length} trains`} from ${esc(sshort(B.a))}, from now`)}</p><div class="ntch n5" role="group" aria-label="${kn3?'ರೈಲು ಆಯ್ಕೆಮಾಡಿ':'Pick a train'}">${ch.map(d=>{const on=Math.abs(d[0]-g0.dep)<0.5;return`<button class="ntb ${g0.line}" data-dep="${d[0]}" data-base="${ch[0][0]}" aria-pressed="${on}"><b>${hmB(d[0])}</b>${cd(d[0])?`<small>${cd(d[0])}</small>`:''}</button>`}).join('')}</div><p class="ntr">${kn3?`ಈ ರೈಲಿನಲ್ಲಿ ${reach} ತಲುಪುವುದು <b>${hm(endT)}</b> · ಬೇರೆ ಸಮಯ ಒತ್ತಿ`:`On this train you reach ${reach} at <b>${hm(endT)}</b> · tap another time to change`}</p><div class="ntfl"><span class="ftag"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="14" r="4" fill="currentColor"/><path d="M12 4v3M4.5 9l2 1.5M19.5 9l-2 1.5M3 19h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>${kn3?'ಮೊದಲ ರೈಲು':'First train'} <b>${f!=null?hm(f):'—'}</b></span><span class="ftrk" aria-hidden="true">${pos!=null?`<i style="left:${pos.toFixed(1)}%"></i>`:''}</span><span class="ftag">${kn3?'ಕೊನೆಯ ರೈಲು':'Last train'} <b>${l!=null?hm(l):'—'}</b><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="currentColor"/></svg></span></div></div>`}
 
- const segs=[];P2.out.forEach((g,gi)=>{if(gi)segs.push('<i class="jdot"></i>');segs.push(`<span class="js m" style="flex:${Math.max(12,g.arr-g.dep)};--c:${M.lines[g.line].color}"></span>`)});
- JH=`<div class="jhero"><div class="jt"><div><small>${kn3?'ರೈಲು ಹತ್ತಿ':'Board'}</small><b>${hm(Math.round(leaveT))}</b></div><div class="jmid"><span>${dur(endT-leaveT)}</span></div><div><small>${kn3?'ತಲುಪಿ':'Arrive'}</small><b>${hm(endT)}</b></div></div><div class="jstrip"><i class="jend s"></i>${segs.join('')}<i class="jend e"></i><i class="jtrain"></i></div><div class="jlbl"><span>${esc(sshort(B.a))}</span>${nChg?`<span>🔀 ${P2.out.slice(1).map(g=>esc(sshort(g.st[0]))).join(', ')}</span>`:''}<span>${esc(sshort(B.b))}</span></div><div class="jchips"><span>🚉 ${nHops} ${kn3?'ನಿಲ್ದಾಣ':(nHops===1?'stop':'stops')}</span><span>🔀 ${nChg} ${kn3?'ಬದಲಾವಣೆ':(nChg===1?'change':'changes')}</span><span>🚇 ${dur(inMetro)}</span><span>🎫 ₹${metro}</span></div></div>`;
+ /* Smart Route Planner: route card in the style of a metro map — total door-to-door time, the lines you ride, and a schematic of every stop */
+ {const accM=accSel?Math.round(accSel.min):0,egM=egSel?Math.round(egSel.min):0,doorT=Math.round(tot),startT=leaveT-accM,endD=endT+egM;
+  const badge=g=>`<span class="srb" style="--c:${M.lines[g.line].color}">${lname(g.line)}</span>`;
+  const legIc=(x,lb)=>x?`<span class="srx" title="${esc(lb)}">${ico(x.k==='2w'?'bike':x.k==='car'?'cab':x.k,15)}<small>${Math.round(x.min)}′</small></span>`:'';
+  const seq=[legIc(accSel,kn3?'ಮೆಟ್ರೋಗೆ':'To the metro'),...P2.out.map(badge),legIc(egSel,kn3?'ಮೆಟ್ರೋದಿಂದ':'From the metro')].filter(Boolean).join('<span class="srsep" aria-hidden="true"></span>');
+  const legs=P2.out.map((g,gi)=>{const n=g.st.length;return `<div class="srl" style="--c:${M.lines[g.line].color};flex:${Math.max(1,n-1)}">${g.st.map((x,k)=>{const first=k===0,last=k===n-1;const cls=first&&gi===0?'s':last&&gi===P2.out.length-1?'e':(first||last)?'x':'';return first&&gi>0?'':`<i class="${cls}"></i>`}).join('')}</div>`}).join('');
+  const lbls=[`<span>${esc(sshort(B.a))}</span>`,...P2.out.slice(1).map(g=>`<span class="m">${kn3?'ಬದಲಿಸಿ':'Change'} · ${esc(sshort(g.st[0]))}</span>`),`<span>${esc(sshort(B.b))}</span>`].join('');
+  const facts=[`${nHops} ${kn3?'ನಿಲ್ದಾಣ':(nHops===1?'stop':'stops')}`,nChg?`${nChg} ${kn3?'ಬದಲಾವಣೆ':(nChg===1?'change':'changes')}`:(kn3?'ನೇರ ರೈಲು':'No changes'),`${kn3?'ರೈಲಿನಲ್ಲಿ':'On the train'} ${dur(inMetro)}`,`${kn3?'ಮೆಟ್ರೋ ದರ':'Metro fare'} ₹${metro}`];
+  JH=`<section class="srp" aria-label="${kn3?'ನಿಮ್ಮ ಮಾರ್ಗ':'Your route'}"><div class="srp-top"><div class="srp-min"><b>${doorT}</b><span>${kn3?'ನಿಮಿಷ':'min'}</span></div><div class="srp-when"><span>${kn3?'ಹೊರಡಿ':'Leave'} <b>${hm(Math.round(startT))}</b></span><span>${kn3?'ತಲುಪಿ':'Arrive'} <b>${hm(Math.round(endD))}</b></span></div></div>
+  <div class="srp-seq">${seq}</div>
+  <div class="srp-map" aria-hidden="true"><div class="srp-track">${legs}</div><div class="srp-lbl">${lbls}</div></div>
+  <ul class="srp-facts">${facts.map(f=>`<li>${f}</li>`).join('')}</ul></section>`}
  R.innerHTML=warn+`${JH}${ALERT}${BOARD}
  <div class="row2"><button class="btn pri bookq" id="bookQ" data-fare="${metro}" data-from="${esc(sname(B.a))}" data-to="${esc(sname(B.b))}"><span class="bq1">${ico('ticket')} ${LANG==='kn'?'ಈಗ ಟಿಕೆಟ್ ಬುಕ್ ಮಾಡಿ':'Book ticket now'} · ₹${metro}</span><span class="bq2">${LANG==='kn'?'QR ಟಿಕೆಟ್‌ನೊಂದಿಗೆ ಪ್ರಯಾಣಿಸಿ':'Travel with a QR ticket'}</span></button></div><div id="myQr"></div>
  <div class="row3 two"><button class="btn sec" id="startJ">${ico('train')} ${t('safe')}</button><button class="btn sec" id="shareBtn">${ico('change')} ${t('share')}</button></div>
@@ -2755,17 +2765,17 @@ const hesc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const HL=()=>document.documentElement.lang==='kn'?'kn':'en';
 const HT={
  en:{home:'Home',from:'From',to:'To',fromPh:'Station, area or bus stop',toPh:'Where do you want to go?',services:'Features',
-  plan:'Plan trip',notif:'Notifications',dir:'Directions',lines:'Metro lines',ticket:'Ticket',news:'News',buddy:'Life on a Metro',games:'Games',events:'Events & jobs',
+  plan:'Route planner',notif:'Notifications',dir:'Directions',lines:'Metro lines',ticket:'Ticket',news:'News',buddy:'Life on a Metro',games:'Games',events:'Events & jobs',
   linesH:'Metro lines',timings:'Timings',st:'stations',open:'Open',updates:'Latest updates',all:'See all',evH:'Coming up in Bengaluru',more:'More',
   help:'Help numbers',hl:'Namma Metro helpline',pol:'Police',amb:'Ambulance',upd:'Updated',
   ride:'Stop alert',mytk:'My tickets',zone:'Game Zone',navTrip:'Trip',navLines:'Lines',navNS:'Life on a Metro',navSvc:'Features',navZone:'Game Zone',
-  vt:{trip:'Plan trip',lines:'Metro lines',guide:'Directions',ticket:'My QR tickets',news:'News',buddy:'Life on a Metro',hub:'Game Zone',play:'Ride mode',zone:'Game Zone',city:'Events, jobs & more'}},
+  vt:{trip:'Smart Route Planner',lines:'Metro lines',guide:'Directions',ticket:'My QR tickets',news:'News',buddy:'Life on a Metro',hub:'Game Zone',play:'Ride mode',zone:'Game Zone',city:'Events, jobs & more'}},
  kn:{home:'ಮುಖಪುಟ',from:'ಎಲ್ಲಿಂದ',to:'ಎಲ್ಲಿಗೆ',fromPh:'ನಿಲ್ದಾಣ, ಪ್ರದೇಶ ಅಥವಾ ಬಸ್ ನಿಲ್ದಾಣ',toPh:'ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕು?',services:'ವೈಶಿಷ್ಟ್ಯಗಳು',
-  plan:'ಪ್ರಯಾಣ',notif:'ಅಧಿಸೂಚನೆಗಳು',dir:'ದಾರಿ',lines:'ಮಾರ್ಗಗಳು',ticket:'ಟಿಕೆಟ್',news:'ಸುದ್ದಿ',buddy:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',games:'ಆಟಗಳು',events:'ಕಾರ್ಯಕ್ರಮ, ಉದ್ಯೋಗ',
+  plan:'ರೂಟ್ ಪ್ಲಾನರ್',notif:'ಅಧಿಸೂಚನೆಗಳು',dir:'ದಾರಿ',lines:'ಮಾರ್ಗಗಳು',ticket:'ಟಿಕೆಟ್',news:'ಸುದ್ದಿ',buddy:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',games:'ಆಟಗಳು',events:'ಕಾರ್ಯಕ್ರಮ, ಉದ್ಯೋಗ',
   linesH:'ಮೆಟ್ರೋ ಮಾರ್ಗಗಳು',timings:'ಸಮಯ',st:'ನಿಲ್ದಾಣಗಳು',open:'ಚಾಲನೆಯಲ್ಲಿದೆ',updates:'ಇತ್ತೀಚಿನ ಸುದ್ದಿ',all:'ಎಲ್ಲಾ ನೋಡಿ',evH:'ಬೆಂಗಳೂರಿನಲ್ಲಿ ಮುಂದೆ',more:'ಇನ್ನಷ್ಟು',
   help:'ಸಹಾಯವಾಣಿ',hl:'ನಮ್ಮ ಮೆಟ್ರೋ ಸಹಾಯವಾಣಿ',pol:'ಪೊಲೀಸ್',amb:'ಆಂಬುಲೆನ್ಸ್',upd:'ನವೀಕರಣ',
   ride:'ನಿಲ್ದಾಣ ಎಚ್ಚರಿಕೆ',mytk:'ನನ್ನ ಟಿಕೆಟ್‌ಗಳು',zone:'ಗೇಮ್ ಜೋನ್',navTrip:'ಪ್ರಯಾಣ',navLines:'ಮಾರ್ಗಗಳು',navNS:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',navSvc:'ವೈಶಿಷ್ಟ್ಯಗಳು',navZone:'ಗೇಮ್ ಜೋನ್',
-  vt:{trip:'ಪ್ರಯಾಣ ಯೋಜನೆ',lines:'ಮೆಟ್ರೋ ಮಾರ್ಗಗಳು',guide:'ದಾರಿ',ticket:'ನನ್ನ QR ಟಿಕೆಟ್‌ಗಳು',news:'ಸುದ್ದಿ',buddy:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',hub:'ಗೇಮ್ ಜೋನ್',play:'ಪ್ರಯಾಣ ಮೋಡ್',zone:'ಗೇಮ್ ಜೋನ್',city:'ಕಾರ್ಯಕ್ರಮ, ಉದ್ಯೋಗ'}}};
+  vt:{trip:'ಸ್ಮಾರ್ಟ್ ರೂಟ್ ಪ್ಲಾನರ್',lines:'ಮೆಟ್ರೋ ಮಾರ್ಗಗಳು',guide:'ದಾರಿ',ticket:'ನನ್ನ QR ಟಿಕೆಟ್‌ಗಳು',news:'ಸುದ್ದಿ',buddy:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',hub:'ಗೇಮ್ ಜೋನ್',play:'ಪ್ರಯಾಣ ಮೋಡ್',zone:'ಗೇಮ್ ಜೋನ್',city:'ಕಾರ್ಯಕ್ರಮ, ಉದ್ಯೋಗ'}}};
 const LKN={GREEN:'ಹಸಿರು ಮಾರ್ಗ',YELLOW:'ಹಳದಿ ಮಾರ್ಗ',PURPLE:'ನೇರಳೆ ಮಾರ್ಗ',PINK:'ಗುಲಾಬಿ ಮಾರ್ಗ'};
 const TILES=[['#trip','i-route','plan','#8e2c90'],['#ticket','i-ticket','mytk','#d0452f'],['#lines','i-train','lines','#0f8a43'],['#play','i-bell','ride','#1f5fbf'],
  ['#news','i-news','news','#b86e00'],['#city','i-cal','events','#c2367a'],['#buddy','i-buddy','buddy','#d6337f'],['#zone','i-game','zone','#0f7f8a'],['#notif','i-bell','notif','#5b4bb5']];
@@ -3033,7 +3043,7 @@ const T={
  w1T:'Warning: a report was confirmed',w1B:r=>`Our safety panel checked a report against your chat and confirmed it: <b>${r}</b>. One more confirmed report locks Life on a Metro for 15 days.`,
  w2T:'Life on a Metro is locked for 15 days',w2B:(r,d)=>`Two reports were confirmed after review: <b>${r}</b>. You can use it again on <b>${d}</b>. One more report after that closes it for good. Trips, tickets, games and the rest of the app still work.`,
  w3T:'Life on a Metro is closed for your account',w3B:'Another report was confirmed after your 15-day lock. Your verified email and phone number can’t be used on Life on a Metro again. The rest of the app still works.',
- banT:'Life on a Metro is locked for you',banB:(d,r)=>`Two reports were confirmed after review: ${r}. You can come back on ${d}.`,permaT:'Life on a Metro is closed for your account',permaB:'Your verified email and phone number are blocked from Life on a Metro. Everything else in the app still works for you.',stillWorks:'Trips, tickets, games and news still work as usual.',goTrip:'Plan a trip',
+ banT:'Life on a Metro is locked for you',banB:(d,r)=>`Two reports were confirmed after review: ${r}. You can come back on ${d}.`,permaT:'Life on a Metro is closed for your account',permaB:'Your verified email and phone number are blocked from Life on a Metro. Everything else in the app still works for you.',stillWorks:'Trips, tickets, games and news still work as usual.',goTrip:'Open the route planner',
  repRule:'Reports from your Metro Buddies count as strikes: 2 strikes lock Life on a Metro for 15 days, and one more after that closes it for good.',
  caseT:'A rider reported you',caseB:(r,a,d)=>`Reason: <b>${r}</b>. Our safety panel will check it against your chat. If it’s confirmed, ${a}. You have 7 days, until <b>${d}</b>, to appeal and tell us your side.`,
  acts:['you’ll get a warning','Life on a Metro will be locked for 15 days','Life on a Metro will be closed for good'],
@@ -4015,6 +4025,49 @@ nav.tabs a:not(.ns)[aria-current=page] span,.tabs a[aria-current=page]{color:var
 .dtime input{color:#ecd6a6!important;font-family:var(--f-num)!important;font-stretch:112%;font-weight:600!important;letter-spacing:.02em}
 .dopt.off{border:1px solid var(--ln)!important;opacity:1!important;color:var(--mut)!important;font-weight:500!important}
 #whenChips #swap{background:var(--raise)!important;box-shadow:inset 0 0 0 1px var(--ln)!important}
+/* ===== Smart Route Planner: metro-map route card + journey line ===== */
+.srp{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:16px 16px 14px;margin:0 0 12px}
+.srp-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.srp-min{display:flex;align-items:baseline;gap:5px;line-height:.9}
+.srp-min b{font-family:var(--f-num);font-stretch:112%;font-weight:600;font-size:54px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.srp-min span{font-size:16px;font-weight:500;color:var(--mut)}
+.srp-when{display:grid;gap:2px;text-align:right;font-size:13px;color:var(--mut);padding-bottom:4px}
+.srp-when b{font-family:var(--f-num);font-stretch:112%;font-weight:600;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums;margin-left:4px}
+.srp-seq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 4px}
+.srb{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:7px;background:var(--c);color:#fff;font-size:13px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.srx{display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 8px;border-radius:7px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--ln);color:var(--ink);font-size:12.5px;font-weight:600}
+.srx small{font-size:12px;font-variant-numeric:tabular-nums}
+.srsep{width:10px;height:10px;border-top:1.5px solid var(--mut);border-right:1.5px solid var(--mut);transform:rotate(45deg) scale(.6);opacity:.7}
+.srp-map{margin:14px 2px 0}
+.srp-track{display:flex;align-items:center;gap:0;height:22px}
+.srl{position:relative;display:flex;justify-content:space-between;align-items:center;height:22px}
+.srl::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:var(--c);border-radius:3px}
+.srl i{position:relative;width:5px;height:5px;border-radius:50%;background:#fff;flex:none;opacity:.9}
+.srl i.s,.srl i.e{width:16px;height:16px;background:var(--card);border:4px solid var(--c);opacity:1}
+.srl i.x{width:18px;height:18px;background:var(--card);border:3.5px solid var(--ink);opacity:1;z-index:1;margin-right:-9px}
+.srl+.srl{margin-left:-9px}
+.srl+.srl i:first-child{display:none}
+.srp-lbl{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12.5px;font-weight:600}
+.srp-lbl span.m{color:var(--mut);font-weight:500;text-align:center}
+.srp-lbl span:last-child{text-align:right}
+.srp-facts{list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--ln);font-size:13px;color:var(--mut)}
+.srp-facts li{position:relative}
+.srp-facts li+li::before{content:"";position:absolute;left:-8px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:var(--mut);opacity:.6}
+/* journey line: one bold line per metro line, white station rings, a black-ringed interchange */
+.rail{padding:10px 12px 6px 0!important}
+.rail .r::before{left:12px!important;width:6px!important;background:var(--c)!important;border-radius:3px}
+.rail li.dash .r::before{background:repeating-linear-gradient(var(--mut) 0 3px,transparent 3px 8px)!important;width:3px!important;left:13.5px!important;border-radius:0}
+.rail .r i{left:5px!important;top:12px!important;width:20px!important;height:20px!important;border:4px solid var(--c)!important;background:var(--card)!important}
+.rail .r b.num{left:9px!important;top:13px!important;width:12px!important;height:12px!important;border:2.5px solid var(--card)!important;background:var(--card)!important;color:transparent!important;font-size:0!important;box-shadow:0 0 0 2px var(--c)}
+.rail .r .ico{left:3px!important;top:6px!important;width:24px!important;height:24px!important;background:var(--card)!important;color:var(--ink)!important;box-shadow:0 0 0 3.5px var(--ink)}
+.rail .t{font-family:var(--f-num);font-stretch:112%;font-weight:600!important;font-size:15px!important}
+.rail .n h4{font-weight:600!important;font-size:17px!important;letter-spacing:-.01em}
+.rail li.mid .mn{font-weight:500!important;font-size:15px!important}
+.rail .pill{border-radius:7px!important;font-weight:600!important;padding:3px 10px!important}
+.rail .box{background:var(--raise)!important;border:1px solid var(--ln)!important;border-radius:12px!important;font-weight:500!important}
+.stoggle{border-color:var(--ln)!important;background:var(--raise)!important;color:var(--ink)!important;font-weight:600!important;font-size:14px!important}
+.ntc{border-left:0!important;box-shadow:var(--sh),inset 4px 0 0 var(--lc)!important}
+.rcpt .tot{background:var(--band)!important;color:#f6efe2!important}
 </style>
 </body>
 </html>
