@@ -9,7 +9,7 @@
 <link rel="icon" href="/icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700;800&family=Pacifico&family=Caveat:wght@600;700&family=VT323&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/anek-kannada-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE everyday helper for every commuter: warm, calm, very few words
@@ -3924,5 +3924,55 @@ window.APP_VERSION='__APP_VERSION__';
  }catch(e){log('failed',e);console.warn('app update',e&&e.message||e)}})();
 </script>
 
+<style id="v2">/* ===== SIGNATURE LAYER (v2) — "network ribbon" identity =====
+   Type: Anek Kannada (semi-condensed, signage-like headings; also the Kannada face) + Hanken Grotesk (text).
+   Colour: deep aubergine bar, cool paper, metro purple for action, line colours only where they mean a line.
+   Applied last, on purpose. */
+@font-face{font-family:"Anek";src:url(/fonts/anek-kannada-latin-standard-normal.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Anek";src:url(/fonts/anek-kannada-kannada-standard-normal.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C80-0CF3,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Hanken";src:url(/fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Hanken";src:url(/fonts/hanken-grotesk-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20AB,U+20AD-20C0}
+:root{
+ --f-text:"Hanken","Anek",system-ui,sans-serif;--f-head:"Anek","Hanken",system-ui,sans-serif;
+ --page:light-dark(#f5f4f7,#121016);--bg:light-dark(#fbfafc,#16131b);--card:light-dark(#ffffff,#1c1922);
+ --ink:light-dark(#1b1622,#f1eef5);--mut:light-dark(#686173,#a8a1b3);--ln:light-dark(#e7e3ec,#2c2834);
+ --band:light-dark(#2a1336,#1c0f25);--pu:#7b2c8e;--acc:light-dark(#7b2c8e,#d6a2e3);--tint:light-dark(#f3ebf6,#2a1932);
+ --gold:#e9b730;--sh:0 0 0 1px var(--ln),0 1px 2px rgb(30 10 40/.04);--r:16px}
+body,body.kn{font-family:var(--f-text)!important;font-size:16.5px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11"}
+body.kn{font-family:"Anek","Hanken",system-ui,sans-serif!important}
+button,input,select,textarea{font-family:inherit}
+h1,h2,h3,.greet,.lm-word,.nshead .nsword,.bhero h2,.hhero h2{font-family:var(--f-head)!important;font-stretch:87.5%;letter-spacing:0!important}
+h2{font-weight:650;font-size:21px;line-height:1.2}
+.greet{font-weight:650!important;font-size:clamp(30px,8vw,36px)!important;line-height:1.05!important}
+time,.tt,.dep,.when b,.jt b,.fare,.kpi b,[class*=time]{font-variant-numeric:tabular-nums}
+/* labels: sentence case, quiet */
+.pick .ml,.pick .lb,.altst .al,.jt small,.ntt small,.lm-pvsec small,.nf-in h3{text-transform:none!important;letter-spacing:0!important;font-weight:600!important;font-size:13px!important;opacity:1!important;color:var(--mut)!important}
+/* app bar: deep aubergine with the network ribbon underneath (Purple, Green, Yellow, Pink, Blue lines) */
+header{background:var(--band)!important;padding-bottom:12px!important}
+header::after{display:block!important;content:"";border:0!important;border-radius:0!important;width:auto!important;top:auto!important;right:0!important;position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#8e2c90 0 34%,#1c9a5b 34% 60%,#e9b730 60% 78%,#e5468f 78% 90%,#2f6fd6 90%)}
+header h1,header .ttl{font-family:var(--f-head)!important;font-stretch:87.5%;font-weight:650!important;font-size:21px!important;letter-spacing:0!important}
+.lang{background:transparent!important;border:1px solid rgb(255 255 255/.28)!important;font-weight:600!important}
+/* surfaces: one card language — white sheet, hairline ring, no glow */
+.card,.lcard,.tk2,.news,.factc,.fig,.pcard,.gmap,.hdoor,.hsteps div,.bcard,.bmrow,.bctl>div,.nbar,.rail,.fl div,.hero div{box-shadow:var(--sh)!important;border-radius:var(--r)!important}
+.pick{background:var(--page)!important;border:1px solid transparent!important;border-radius:14px!important}
+.pick:focus-visible,.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn.pri,.blike{background:var(--pu)!important;box-shadow:none!important;font-weight:650;letter-spacing:0}
+.btn.pri:active{background:#5e2170!important}
+.btn.sec{box-shadow:inset 0 0 0 1px var(--ln)!important;background:var(--card)!important}
+.icb[aria-pressed=true]{box-shadow:none!important}
+.bhero,.hhero{background:var(--band)!important}
+/* tab bar: quiet labels, the open tab keeps its raised circle */
+nav.tabs{background:var(--card)!important}
+.tabs a{font-weight:550!important;letter-spacing:0!important}
+/* Life on a Metro: same type system, no script or display novelty faces */
+.lm-word{font-family:var(--f-head)!important;font-weight:700!important;font-stretch:100%;letter-spacing:-.01em!important}
+.lm-word .w1,.lm-word .w3{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff;filter:none!important}
+.lm-word .w2 i{display:none!important}
+.lm-word .w2 em{font-family:var(--f-head)!important;font-weight:500!important;transform:none!important;font-size:.62em!important;color:#e5468f!important;-webkit-text-fill-color:#e5468f}
+.lm-tagline{font-family:var(--f-text)!important;font-weight:500!important;font-size:17px!important;color:#e7d3ef!important;letter-spacing:0}
+.lm-hero h2{font-family:var(--f-head)!important;font-stretch:87.5%;font-weight:650!important;background:none!important;-webkit-text-fill-color:currentColor;color:#fff!important}
+.nshead .nsword{font-family:var(--f-head)!important;background:none!important;-webkit-text-fill-color:currentColor;color:var(--ink)!important}
+.nshead .nstag{font-family:var(--f-text)!important;transform:none!important}
+</style>
 </body>
 </html>
