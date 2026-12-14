@@ -230,11 +230,30 @@ exports.hourly = onSchedule({ schedule: 'every 60 minutes', timeZone: 'Asia/Kolk
 });
 
 // Incoming voice call: ring the other person's phone.
+// Incoming call: a data message so the app can ring like a phone call, even on the lock screen.
+async function callPush(uid, data) {
+  const snap = await db().doc(`tokens/${uid}`).get();
+  const tokens = (snap.exists && snap.get('t')) || [];
+  if (!tokens.length) return;
+  const prefs = (snap.exists && snap.get('prefs')) || {};
+  if (data.type === 'call' && prefs.call === false) return;
+  const res = await getMessaging().sendEachForMulticast({ tokens, data, android: { priority: 'high', ttl: 60000 } });
+  const dead = [];
+  res.responses.forEach((r, i) => { const c = r.error && r.error.code; if (c === 'messaging/registration-token-not-registered' || c === 'messaging/invalid-registration-token') dead.push(tokens[i]); });
+  if (dead.length) await db().doc(`tokens/${uid}`).set({ t: tokens.filter((t) => !dead.includes(t)) }, { merge: true });
+}
 exports.notifyCall = onDocumentCreated({ document: 'calls/{id}', region: REGION }, async (event) => {
   const c = event.data && event.data.data();
   if (!c || !c.to || !c.from || c.status !== 'ringing') return;
   const n = await nameOf(c.from);
-  await pushTo(c.to, `📞 ${n} is calling you`, 'Tap to answer in BLR Metro.', 'call');
+  await callPush(c.to, { type: 'call', cid: event.params.id, mid: String(c.mid || ''), name: String(n || '') });
+});
+// Call answered, declined, cancelled or missed: stop the ringing on the other phone.
+exports.notifyCallEnd = onDocumentUpdated({ document: 'calls/{id}', region: REGION }, async (event) => {
+  const b = event.data && event.data.before && event.data.before.data();
+  const a = event.data && event.data.after && event.data.after.data();
+  if (!b || !a || b.status !== 'ringing' || a.status === 'ringing') return;
+  await callPush(a.to, { type: 'callend', cid: event.params.id });
 });
 
 // Short-lived passwords for the call relay (Cloudflare). The relay key stays on the server (GitHub secrets).
