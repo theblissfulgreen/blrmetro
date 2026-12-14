@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8">
+<head><meta charset="utf-8"><script>/* BLR Metro uses its dark Aubergine & Brass look on every phone */document.documentElement.dataset.theme='dark'</script><meta name="theme-color" content="#1a0f20">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BLR Metro</title>
 <meta name="description" content="BLR Metro: Bengaluru metro guide with routes, fares, timings, nearest station, buses and city news in English and Kannada.">
@@ -9,7 +9,7 @@
 <link rel="icon" href="/icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700;800&family=Pacifico&family=Caveat:wght@600;700&family=VT323&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/anek-kannada-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE everyday helper for every commuter: warm, calm, very few words
@@ -2047,8 +2047,18 @@ function renderTripInner(){const R=$('#result');
   const kept=DEPKEEP&&DEPKEEP.day===WHEN.day&&WHEN.mode==='custom'&&WHEN.time===DEPKEEP.t&&DEPKEEP.orig!=null,capT=kept?hm(DEPKEEP.orig):(WHEN.mode==='now'&&WHEN.day===0?null:hm(B.tm)),pos=(f!=null&&l!=null&&l>f)?Math.min(100,Math.max(0,(g0.dep-f)/(l-f)*100)):null,reach=esc(sshort(B.b));
   BOARD=`<div class="ntc" style="--lc:${L0.color}"><div class="nth2"><span class="ntl ${g0.line}">${lname(g0.line)}</span><b>${kn3?`${esc(sshort(term))} ಕಡೆಗೆ`:`Towards ${esc(sshort(term))}`}</b>${pf?`<span class="ntp">${kn3?'ಪ್ಲಾಟ್‌ಫಾರ್ಮ್':'Platform'} ${esc(pf)}</span>`:''}</div><p class="ntcap">${capT?(kn3?`ನೀವು ಆರಿಸಿದ ಸಮಯ <b>${capT}</b> ನಂತರ ${esc(sshort(B.a))} ನಿಂದ ${ch.length===1?'ಮುಂದಿನ ರೈಲು':`ಮುಂದಿನ ${ch.length} ರೈಲುಗಳು`}`:`As per your time <b>${capT}</b>, ${ch.length===1?'the next train':`the next ${ch.length} trains`} from ${esc(sshort(B.a))}`):(kn3?`ಈಗಿನಿಂದ ${esc(sshort(B.a))} ನಿಂದ ${ch.length===1?'ಮುಂದಿನ ರೈಲು':`ಮುಂದಿನ ${ch.length} ರೈಲುಗಳು`}`:`${ch.length===1?'Next train':`Next ${ch.length} trains`} from ${esc(sshort(B.a))}, from now`)}</p><div class="ntch n5" role="group" aria-label="${kn3?'ರೈಲು ಆಯ್ಕೆಮಾಡಿ':'Pick a train'}">${ch.map(d=>{const on=Math.abs(d[0]-g0.dep)<0.5;return`<button class="ntb ${g0.line}" data-dep="${d[0]}" data-base="${ch[0][0]}" aria-pressed="${on}"><b>${hmB(d[0])}</b>${cd(d[0])?`<small>${cd(d[0])}</small>`:''}</button>`}).join('')}</div><p class="ntr">${kn3?`ಈ ರೈಲಿನಲ್ಲಿ ${reach} ತಲುಪುವುದು <b>${hm(endT)}</b> · ಬೇರೆ ಸಮಯ ಒತ್ತಿ`:`On this train you reach ${reach} at <b>${hm(endT)}</b> · tap another time to change`}</p><div class="ntfl"><span class="ftag"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="14" r="4" fill="currentColor"/><path d="M12 4v3M4.5 9l2 1.5M19.5 9l-2 1.5M3 19h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>${kn3?'ಮೊದಲ ರೈಲು':'First train'} <b>${f!=null?hm(f):'—'}</b></span><span class="ftrk" aria-hidden="true">${pos!=null?`<i style="left:${pos.toFixed(1)}%"></i>`:''}</span><span class="ftag">${kn3?'ಕೊನೆಯ ರೈಲು':'Last train'} <b>${l!=null?hm(l):'—'}</b><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="currentColor"/></svg></span></div></div>`}
 
- const segs=[];P2.out.forEach((g,gi)=>{if(gi)segs.push('<i class="jdot"></i>');segs.push(`<span class="js m" style="flex:${Math.max(12,g.arr-g.dep)};--c:${M.lines[g.line].color}"></span>`)});
- JH=`<div class="jhero"><div class="jt"><div><small>${kn3?'ರೈಲು ಹತ್ತಿ':'Board'}</small><b>${hm(Math.round(leaveT))}</b></div><div class="jmid"><span>${dur(endT-leaveT)}</span></div><div><small>${kn3?'ತಲುಪಿ':'Arrive'}</small><b>${hm(endT)}</b></div></div><div class="jstrip"><i class="jend s"></i>${segs.join('')}<i class="jend e"></i><i class="jtrain"></i></div><div class="jlbl"><span>${esc(sshort(B.a))}</span>${nChg?`<span>🔀 ${P2.out.slice(1).map(g=>esc(sshort(g.st[0]))).join(', ')}</span>`:''}<span>${esc(sshort(B.b))}</span></div><div class="jchips"><span>🚉 ${nHops} ${kn3?'ನಿಲ್ದಾಣ':(nHops===1?'stop':'stops')}</span><span>🔀 ${nChg} ${kn3?'ಬದಲಾವಣೆ':(nChg===1?'change':'changes')}</span><span>🚇 ${dur(inMetro)}</span><span>🎫 ₹${metro}</span></div></div>`;
+ /* Smart Route Planner: route card in the style of a metro map — total door-to-door time, the lines you ride, and a schematic of every stop */
+ {const accM=accSel?Math.round(accSel.min):0,egM=egSel?Math.round(egSel.min):0,doorT=Math.round(tot),startT=leaveT-accM,endD=endT+egM;
+  const badge=g=>`<span class="srb" style="--c:${M.lines[g.line].color}">${lname(g.line)}</span>`;
+  const legIc=(x,lb)=>x?`<span class="srx" title="${esc(lb)}">${ico(x.k==='2w'?'bike':x.k==='car'?'cab':x.k,15)}<small>${Math.round(x.min)}′</small></span>`:'';
+  const seq=[legIc(accSel,kn3?'ಮೆಟ್ರೋಗೆ':'To the metro'),...P2.out.map(badge),legIc(egSel,kn3?'ಮೆಟ್ರೋದಿಂದ':'From the metro')].filter(Boolean).join('<span class="srsep" aria-hidden="true"></span>');
+  const legs=P2.out.map((g,gi)=>{const n=g.st.length;return `<div class="srl" style="--c:${M.lines[g.line].color};flex:${Math.max(1,n-1)}">${g.st.map((x,k)=>{const first=k===0,last=k===n-1;const cls=first&&gi===0?'s':last&&gi===P2.out.length-1?'e':(first||last)?'x':'';return first&&gi>0?'':`<i class="${cls}"></i>`}).join('')}</div>`}).join('');
+  const lbls=[`<span>${esc(sshort(B.a))}</span>`,...P2.out.slice(1).map(g=>`<span class="m">${kn3?'ಬದಲಿಸಿ':'Change'} · ${esc(sshort(g.st[0]))}</span>`),`<span>${esc(sshort(B.b))}</span>`].join('');
+  const facts=[`${nHops} ${kn3?'ನಿಲ್ದಾಣ':(nHops===1?'stop':'stops')}`,nChg?`${nChg} ${kn3?'ಬದಲಾವಣೆ':(nChg===1?'change':'changes')}`:(kn3?'ನೇರ ರೈಲು':'No changes'),`${kn3?'ರೈಲಿನಲ್ಲಿ':'On the train'} ${dur(inMetro)}`,`${kn3?'ಮೆಟ್ರೋ ದರ':'Metro fare'} ₹${metro}`];
+  JH=`<section class="srp" aria-label="${kn3?'ನಿಮ್ಮ ಮಾರ್ಗ':'Your route'}"><div class="srp-top"><div class="srp-min"><b>${doorT}</b><span>${kn3?'ನಿಮಿಷ':'min'}</span></div><div class="srp-when"><span>${kn3?'ಹೊರಡಿ':'Leave'} <b>${hm(Math.round(startT))}</b></span><span>${kn3?'ತಲುಪಿ':'Arrive'} <b>${hm(Math.round(endD))}</b></span></div></div>
+  <div class="srp-seq">${seq}</div>
+  <div class="srp-map" aria-hidden="true"><div class="srp-track">${legs}</div><div class="srp-lbl">${lbls}</div></div>
+  <ul class="srp-facts">${facts.map(f=>`<li>${f}</li>`).join('')}</ul></section>`}
  R.innerHTML=warn+`${JH}${ALERT}${BOARD}
  <div class="row2"><button class="btn pri bookq" id="bookQ" data-fare="${metro}" data-from="${esc(sname(B.a))}" data-to="${esc(sname(B.b))}"><span class="bq1">${ico('ticket')} ${LANG==='kn'?'ಈಗ ಟಿಕೆಟ್ ಬುಕ್ ಮಾಡಿ':'Book ticket now'} · ₹${metro}</span><span class="bq2">${LANG==='kn'?'QR ಟಿಕೆಟ್‌ನೊಂದಿಗೆ ಪ್ರಯಾಣಿಸಿ':'Travel with a QR ticket'}</span></button></div><div id="myQr"></div>
  <div class="row3 two"><button class="btn sec" id="startJ">${ico('train')} ${t('safe')}</button><button class="btn sec" id="shareBtn">${ico('change')} ${t('share')}</button></div>
@@ -2755,17 +2765,17 @@ const hesc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const HL=()=>document.documentElement.lang==='kn'?'kn':'en';
 const HT={
  en:{home:'Home',from:'From',to:'To',fromPh:'Station, area or bus stop',toPh:'Where do you want to go?',services:'Features',
-  plan:'Plan trip',notif:'Notifications',dir:'Directions',lines:'Metro lines',ticket:'Ticket',news:'News',buddy:'Life on a Metro',games:'Games',events:'Events & jobs',
+  plan:'Route planner',notif:'Notifications',dir:'Directions',lines:'Metro lines',ticket:'Ticket',news:'News',buddy:'Life on a Metro',games:'Games',events:'Events & jobs',
   linesH:'Metro lines',timings:'Timings',st:'stations',open:'Open',updates:'Latest updates',all:'See all',evH:'Coming up in Bengaluru',more:'More',
   help:'Help numbers',hl:'Namma Metro helpline',pol:'Police',amb:'Ambulance',upd:'Updated',
   ride:'Stop alert',mytk:'My tickets',zone:'Game Zone',navTrip:'Trip',navLines:'Lines',navNS:'Life on a Metro',navSvc:'Features',navZone:'Game Zone',
-  vt:{trip:'Plan trip',lines:'Metro lines',guide:'Directions',ticket:'My QR tickets',news:'News',buddy:'Life on a Metro',hub:'Game Zone',play:'Ride mode',zone:'Game Zone',city:'Events, jobs & more'}},
+  vt:{trip:'Smart Route Planner',lines:'Metro lines',guide:'Directions',ticket:'My QR tickets',news:'News',buddy:'Life on a Metro',hub:'Game Zone',play:'Ride mode',zone:'Game Zone',city:'Events, jobs & more'}},
  kn:{home:'ಮುಖಪುಟ',from:'ಎಲ್ಲಿಂದ',to:'ಎಲ್ಲಿಗೆ',fromPh:'ನಿಲ್ದಾಣ, ಪ್ರದೇಶ ಅಥವಾ ಬಸ್ ನಿಲ್ದಾಣ',toPh:'ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕು?',services:'ವೈಶಿಷ್ಟ್ಯಗಳು',
-  plan:'ಪ್ರಯಾಣ',notif:'ಅಧಿಸೂಚನೆಗಳು',dir:'ದಾರಿ',lines:'ಮಾರ್ಗಗಳು',ticket:'ಟಿಕೆಟ್',news:'ಸುದ್ದಿ',buddy:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',games:'ಆಟಗಳು',events:'ಕಾರ್ಯಕ್ರಮ, ಉದ್ಯೋಗ',
+  plan:'ರೂಟ್ ಪ್ಲಾನರ್',notif:'ಅಧಿಸೂಚನೆಗಳು',dir:'ದಾರಿ',lines:'ಮಾರ್ಗಗಳು',ticket:'ಟಿಕೆಟ್',news:'ಸುದ್ದಿ',buddy:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',games:'ಆಟಗಳು',events:'ಕಾರ್ಯಕ್ರಮ, ಉದ್ಯೋಗ',
   linesH:'ಮೆಟ್ರೋ ಮಾರ್ಗಗಳು',timings:'ಸಮಯ',st:'ನಿಲ್ದಾಣಗಳು',open:'ಚಾಲನೆಯಲ್ಲಿದೆ',updates:'ಇತ್ತೀಚಿನ ಸುದ್ದಿ',all:'ಎಲ್ಲಾ ನೋಡಿ',evH:'ಬೆಂಗಳೂರಿನಲ್ಲಿ ಮುಂದೆ',more:'ಇನ್ನಷ್ಟು',
   help:'ಸಹಾಯವಾಣಿ',hl:'ನಮ್ಮ ಮೆಟ್ರೋ ಸಹಾಯವಾಣಿ',pol:'ಪೊಲೀಸ್',amb:'ಆಂಬುಲೆನ್ಸ್',upd:'ನವೀಕರಣ',
   ride:'ನಿಲ್ದಾಣ ಎಚ್ಚರಿಕೆ',mytk:'ನನ್ನ ಟಿಕೆಟ್‌ಗಳು',zone:'ಗೇಮ್ ಜೋನ್',navTrip:'ಪ್ರಯಾಣ',navLines:'ಮಾರ್ಗಗಳು',navNS:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',navSvc:'ವೈಶಿಷ್ಟ್ಯಗಳು',navZone:'ಗೇಮ್ ಜೋನ್',
-  vt:{trip:'ಪ್ರಯಾಣ ಯೋಜನೆ',lines:'ಮೆಟ್ರೋ ಮಾರ್ಗಗಳು',guide:'ದಾರಿ',ticket:'ನನ್ನ QR ಟಿಕೆಟ್‌ಗಳು',news:'ಸುದ್ದಿ',buddy:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',hub:'ಗೇಮ್ ಜೋನ್',play:'ಪ್ರಯಾಣ ಮೋಡ್',zone:'ಗೇಮ್ ಜೋನ್',city:'ಕಾರ್ಯಕ್ರಮ, ಉದ್ಯೋಗ'}}};
+  vt:{trip:'ಸ್ಮಾರ್ಟ್ ರೂಟ್ ಪ್ಲಾನರ್',lines:'ಮೆಟ್ರೋ ಮಾರ್ಗಗಳು',guide:'ದಾರಿ',ticket:'ನನ್ನ QR ಟಿಕೆಟ್‌ಗಳು',news:'ಸುದ್ದಿ',buddy:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',hub:'ಗೇಮ್ ಜೋನ್',play:'ಪ್ರಯಾಣ ಮೋಡ್',zone:'ಗೇಮ್ ಜೋನ್',city:'ಕಾರ್ಯಕ್ರಮ, ಉದ್ಯೋಗ'}}};
 const LKN={GREEN:'ಹಸಿರು ಮಾರ್ಗ',YELLOW:'ಹಳದಿ ಮಾರ್ಗ',PURPLE:'ನೇರಳೆ ಮಾರ್ಗ',PINK:'ಗುಲಾಬಿ ಮಾರ್ಗ'};
 const TILES=[['#trip','i-route','plan','#8e2c90'],['#ticket','i-ticket','mytk','#d0452f'],['#lines','i-train','lines','#0f8a43'],['#play','i-bell','ride','#1f5fbf'],
  ['#news','i-news','news','#b86e00'],['#city','i-cal','events','#c2367a'],['#buddy','i-buddy','buddy','#d6337f'],['#zone','i-game','zone','#0f7f8a'],['#notif','i-bell','notif','#5b4bb5']];
@@ -3033,7 +3043,7 @@ const T={
  w1T:'Warning: a report was confirmed',w1B:r=>`Our safety panel checked a report against your chat and confirmed it: <b>${r}</b>. One more confirmed report locks Life on a Metro for 15 days.`,
  w2T:'Life on a Metro is locked for 15 days',w2B:(r,d)=>`Two reports were confirmed after review: <b>${r}</b>. You can use it again on <b>${d}</b>. One more report after that closes it for good. Trips, tickets, games and the rest of the app still work.`,
  w3T:'Life on a Metro is closed for your account',w3B:'Another report was confirmed after your 15-day lock. Your verified email and phone number can’t be used on Life on a Metro again. The rest of the app still works.',
- banT:'Life on a Metro is locked for you',banB:(d,r)=>`Two reports were confirmed after review: ${r}. You can come back on ${d}.`,permaT:'Life on a Metro is closed for your account',permaB:'Your verified email and phone number are blocked from Life on a Metro. Everything else in the app still works for you.',stillWorks:'Trips, tickets, games and news still work as usual.',goTrip:'Plan a trip',
+ banT:'Life on a Metro is locked for you',banB:(d,r)=>`Two reports were confirmed after review: ${r}. You can come back on ${d}.`,permaT:'Life on a Metro is closed for your account',permaB:'Your verified email and phone number are blocked from Life on a Metro. Everything else in the app still works for you.',stillWorks:'Trips, tickets, games and news still work as usual.',goTrip:'Open the route planner',
  repRule:'Reports from your Metro Buddies count as strikes: 2 strikes lock Life on a Metro for 15 days, and one more after that closes it for good.',
  caseT:'A rider reported you',caseB:(r,a,d)=>`Reason: <b>${r}</b>. Our safety panel will check it against your chat. If it’s confirmed, ${a}. You have 7 days, until <b>${d}</b>, to appeal and tell us your side.`,
  acts:['you’ll get a warning','Life on a Metro will be locked for 15 days','Life on a Metro will be closed for good'],
@@ -3924,5 +3934,140 @@ window.APP_VERSION='__APP_VERSION__';
  }catch(e){log('failed',e);console.warn('app update',e&&e.message||e)}})();
 </script>
 
+<style id="v2">/* ===== SIGNATURE LAYER v3 — "Aubergine & Brass" =====
+   A premium transit identity: ink-aubergine chrome, brushed-brass accents, porcelain (light) or
+   midnight-plum (dark) surfaces. Type: Hanken Grotesk light for big statements, Anek (wide) for
+   numbers that matter — times, fares, distances — like a station departure board. Line colours
+   appear only where they mean a metro line. Applied last, on purpose. */
+@font-face{font-family:"Anek";src:url(/fonts/anek-kannada-latin-standard-normal.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Anek";src:url(/fonts/anek-kannada-kannada-standard-normal.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C80-0CF3,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Hanken";src:url(/fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Hanken";src:url(/fonts/hanken-grotesk-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20AB,U+20AD-20C0}
+:root{
+ --f-text:"Hanken","Anek",system-ui,sans-serif;--f-num:"Anek","Hanken",system-ui,sans-serif;
+ --page:light-dark(#f2f0f4,#110b15);--bg:light-dark(#f7f6f9,#140d18);--card:light-dark(#ffffff,#1b1320);--raise:light-dark(#faf9fb,#231a29);
+ --ink:light-dark(#1a1220,#f2edf5);--mut:light-dark(#6f6579,#a99db4);--ln:light-dark(#e6e1ea,rgb(255 255 255/.08));
+ --band:#1a0f20;--band2:#2a1633;--pu:light-dark(#5d1f70,#9a4bb0);--acc:light-dark(#6a2580,#dcb672);--brass:light-dark(#a87b2f,#dcb672);--brassbg:light-dark(#f6eedd,rgb(220 182 114/.12));
+ --tint:light-dark(#f2eaf5,#2a1932);--ok:light-dark(#127a46,#62d39a);
+ --sh:0 0 0 1px var(--ln),0 1px 1px rgb(26 15 32/.03),0 6px 18px -10px rgb(26 15 32/.18);--r:18px}
+html{background:var(--page)}
+body,body.kn{font-family:var(--f-text)!important;font-size:16px;line-height:1.5;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;background:var(--page)!important}
+body.kn{font-family:"Anek","Hanken",system-ui,sans-serif!important;letter-spacing:0}
+button,input,select,textarea{font-family:inherit}
+/* --- type: light, large statements; quiet small labels; board-style numbers --- */
+h1,h2,.greet,.lm-word,.lm-hero h2,.nshead .nsword,.bhero h2,.hhero h2{font-family:var(--f-text)!important}
+.greet{font-weight:300!important;font-size:clamp(32px,9vw,40px)!important;letter-spacing:-.035em!important;line-height:1!important;margin:18px 0 6px!important}
+.greet+p{font-size:15px!important;opacity:.72!important;letter-spacing:0}
+h2{font-weight:600;letter-spacing:-.02em}
+#linesV h2,#v-lines h2:first-child{font-weight:300!important;font-size:26px!important;letter-spacing:-.03em!important;line-height:1.15}
+.hm-h h3{font-family:var(--f-text)!important;font-weight:600!important;font-size:15px!important;letter-spacing:-.01em!important;color:var(--ink)}
+.hm-h a{color:var(--brass)!important;font-weight:600!important;font-size:13.5px!important}
+.pick .ml,.pick .lb,.altst .al,.jt small,.ntt small,.lm-pvsec small,.nf-in h3,.hm-f small{text-transform:none!important;letter-spacing:.01em!important;font-weight:500!important;font-size:12.5px!important;opacity:1!important;color:var(--mut)!important}
+.hm-help b,.kpi b,.lstat b,.dep b,.jt b,.fare,#whenChips .chip b,.hm-ev .dt{font-family:var(--f-num)!important;font-stretch:112%;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+/* --- chrome: ink-aubergine bar, the network ribbon, brass detail --- */
+header{background:var(--band)!important;color:#f4eef7!important;padding-bottom:14px!important}
+header::after{display:block!important;content:"";position:absolute;left:0!important;right:0!important;top:auto!important;bottom:0;width:auto!important;height:2px;border:0!important;border-radius:0!important;
+ background:linear-gradient(90deg,#8e2c90 0 30%,#1c9a5b 30% 55%,#e9b730 55% 74%,#e5468f 74% 88%,#3a7be0 88%)!important;opacity:.95}
+header h1,header .ttl{font-family:var(--f-text)!important;font-weight:600!important;font-size:19px!important;letter-spacing:-.02em!important}
+.lang{background:transparent!important;border:1px solid rgb(220 182 114/.45)!important;color:#ecd6a6!important;font-weight:600!important;letter-spacing:0}
+/* --- surfaces: porcelain sheets with a hairline and a whisper of depth --- */
+main{background:var(--page)}
+.card,.lcard,.tk2,.news,.factc,.fig,.pcard,.gmap,.hdoor,.hsteps div,.bcard,.bmrow,.bctl>div,.nbar,.rail,.fl div,.hero div,.hm-list,.hm-grid,.hm-where{background:var(--card)!important;box-shadow:var(--sh)!important;border-radius:var(--r)!important;border:0!important}
+.hm{gap:22px!important}
+/* where-to card: a ticket with a brass rail */
+.hm-where{padding:8px 8px 8px 16px!important}
+.hm-rail i{border-color:var(--brass)!important;width:9px!important;height:9px!important;border-width:2px!important}
+.hm-rail i:last-child{background:var(--brass)!important}
+.hm-rail b{background:repeating-linear-gradient(var(--brass) 0 3px,transparent 3px 7px)!important;opacity:.55;width:1.5px!important}
+.hm-f span{font-weight:600!important;font-size:17px!important;letter-spacing:-.015em}
+.hm-f span.ph{font-weight:400!important}
+.pick{background:var(--raise)!important;border:1px solid var(--ln)!important;border-radius:14px!important}
+/* feature tiles: monochrome glyph on a porcelain chip, the line colour as a single dot */
+.hm-grid{padding:16px 8px!important;row-gap:14px!important}
+.hm-t i{position:relative;width:50px!important;height:50px!important;border-radius:16px!important;color:var(--ink)!important;background:var(--raise)!important;box-shadow:inset 0 0 0 1px var(--ln)}
+.hm-t i::after{content:"";position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.hm-t svg{width:23px!important;height:23px!important;stroke-width:1.6}
+.hm-t span{font-weight:500!important;font-size:12.5px!important;color:var(--ink);letter-spacing:-.005em}
+.hm-ln b{font-weight:600!important}
+.hm-ln em{color:var(--ok)!important;font-weight:600!important}
+.hm-nw small,.hm-ev small{font-weight:500!important}
+/* actions */
+.btn.pri,.blike{background:var(--band)!important;color:#f6efe2!important;box-shadow:inset 0 -2px 0 rgb(220 182 114/.55)!important;font-weight:600!important;letter-spacing:-.01em}
+.btn.pri:active{background:var(--band2)!important}
+.btn.sec{box-shadow:inset 0 0 0 1px var(--ln)!important;background:var(--card)!important}
+.chip[aria-pressed=true],.chip[aria-pressed="true"],#buddyV .chip[aria-pressed=true]{background:var(--band)!important;color:#f6efe2!important;border-color:var(--band)!important}
+.icb[aria-pressed=true]{background:var(--band)!important;box-shadow:none!important}
+.bhero,.hhero{background:var(--band)!important}
+a{color:var(--acc)}
+.pick:focus-visible,.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+/* tab bar: porcelain, quiet labels; the open tab rises into an aubergine circle with a brass dot */
+nav.tabs{background:color-mix(in srgb,var(--card) 92%,transparent)!important;-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+.tabs a span{font-weight:500!important;letter-spacing:-.005em!important}
+nav.tabs a:not(.ns)[aria-current=page] svg{background:radial-gradient(120% 120% at 30% 20%,#3b1f47 0%,#1a0f20 70%)!important;color:#ecd6a6!important;box-shadow:0 0 0 4px var(--card),0 10px 18px -6px rgb(26 15 32/.55)!important}
+nav.tabs a:not(.ns)[aria-current=page]::after{background:#dcb672!important}
+nav.tabs a:not(.ns)[aria-current=page] span,.tabs a[aria-current=page]{color:var(--ink)!important}
+/* Life on a Metro: keep its night mood, align it to the brand type */
+.lm-word{font-family:var(--f-text)!important;font-weight:300!important;letter-spacing:-.04em!important;font-stretch:100%}
+.lm-word .w1,.lm-word .w3{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff;filter:none!important}
+.lm-word .w2 i{display:none!important}
+.lm-word .w2 em{font-family:var(--f-text)!important;font-weight:500!important;font-style:italic!important;transform:none!important;font-size:.5em!important;color:#dcb672!important;-webkit-text-fill-color:#dcb672;letter-spacing:0!important}
+.lm-tagline{font-family:var(--f-text)!important;font-weight:400!important;font-size:16px!important;color:#e9dcef!important;letter-spacing:0}
+.lm-hero h2{font-family:var(--f-text)!important;font-weight:300!important;letter-spacing:-.03em!important;background:none!important;-webkit-text-fill-color:currentColor;color:#fff!important}
+.nshead .nsword{font-family:var(--f-text)!important;font-weight:300!important;background:none!important;-webkit-text-fill-color:currentColor;color:var(--ink)!important;letter-spacing:-.03em!important}
+.nshead .nstag{font-family:var(--f-text)!important;transform:none!important}
+/* loading screen in the same palette */
+#boot{background:var(--band)!important;font-family:var(--f-text)!important}
+.bt-board{background:#dcb672!important;color:#1a0f20!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* day & time selector: aubergine pill, brass time */
+.dopt.on{background:var(--band)!important;color:#f6efe2!important;font-weight:600!important}
+.dtime{background:rgb(220 182 114/.16)!important}
+.dtime input{color:#ecd6a6!important;font-family:var(--f-num)!important;font-stretch:112%;font-weight:600!important;letter-spacing:.02em}
+.dopt.off{border:1px solid var(--ln)!important;opacity:1!important;color:var(--mut)!important;font-weight:500!important}
+#whenChips #swap{background:var(--raise)!important;box-shadow:inset 0 0 0 1px var(--ln)!important}
+/* ===== Smart Route Planner: metro-map route card + journey line ===== */
+.srp{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:16px 16px 14px;margin:0 0 12px}
+.srp-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.srp-min{display:flex;align-items:baseline;gap:5px;line-height:.9}
+.srp-min b{font-family:var(--f-num);font-stretch:112%;font-weight:600;font-size:54px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.srp-min span{font-size:16px;font-weight:500;color:var(--mut)}
+.srp-when{display:grid;gap:2px;text-align:right;font-size:13px;color:var(--mut);padding-bottom:4px}
+.srp-when b{font-family:var(--f-num);font-stretch:112%;font-weight:600;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums;margin-left:4px}
+.srp-seq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 4px}
+.srb{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:7px;background:var(--c);color:#fff;font-size:13px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.srx{display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 8px;border-radius:7px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--ln);color:var(--ink);font-size:12.5px;font-weight:600}
+.srx small{font-size:12px;font-variant-numeric:tabular-nums}
+.srsep{width:10px;height:10px;border-top:1.5px solid var(--mut);border-right:1.5px solid var(--mut);transform:rotate(45deg) scale(.6);opacity:.7}
+.srp-map{margin:14px 2px 0}
+.srp-track{display:flex;align-items:center;gap:0;height:22px}
+.srl{position:relative;display:flex;justify-content:space-between;align-items:center;height:22px}
+.srl::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:var(--c);border-radius:3px}
+.srl i{position:relative;width:5px;height:5px;border-radius:50%;background:#fff;flex:none;opacity:.9}
+.srl i.s,.srl i.e{width:16px;height:16px;background:var(--card);border:4px solid var(--c);opacity:1}
+.srl i.x{width:18px;height:18px;background:var(--card);border:3.5px solid var(--ink);opacity:1;z-index:1;margin-right:-9px}
+.srl+.srl{margin-left:-9px}
+.srl+.srl i:first-child{display:none}
+.srp-lbl{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12.5px;font-weight:600}
+.srp-lbl span.m{color:var(--mut);font-weight:500;text-align:center}
+.srp-lbl span:last-child{text-align:right}
+.srp-facts{list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--ln);font-size:13px;color:var(--mut)}
+.srp-facts li{position:relative}
+.srp-facts li+li::before{content:"";position:absolute;left:-8px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:var(--mut);opacity:.6}
+/* journey line: one bold line per metro line, white station rings, a black-ringed interchange */
+.rail{padding:10px 12px 6px 0!important}
+.rail .r::before{left:12px!important;width:6px!important;background:var(--c)!important;border-radius:3px}
+.rail li.dash .r::before{background:repeating-linear-gradient(var(--mut) 0 3px,transparent 3px 8px)!important;width:3px!important;left:13.5px!important;border-radius:0}
+.rail .r i{left:5px!important;top:12px!important;width:20px!important;height:20px!important;border:4px solid var(--c)!important;background:var(--card)!important}
+.rail .r b.num{left:9px!important;top:13px!important;width:12px!important;height:12px!important;border:2.5px solid var(--card)!important;background:var(--card)!important;color:transparent!important;font-size:0!important;box-shadow:0 0 0 2px var(--c)}
+.rail .r .ico{left:3px!important;top:6px!important;width:24px!important;height:24px!important;background:var(--card)!important;color:var(--ink)!important;box-shadow:0 0 0 3.5px var(--ink)}
+.rail .t{font-family:var(--f-num);font-stretch:112%;font-weight:600!important;font-size:15px!important}
+.rail .n h4{font-weight:600!important;font-size:17px!important;letter-spacing:-.01em}
+.rail li.mid .mn{font-weight:500!important;font-size:15px!important}
+.rail .pill{border-radius:7px!important;font-weight:600!important;padding:3px 10px!important}
+.rail .box{background:var(--raise)!important;border:1px solid var(--ln)!important;border-radius:12px!important;font-weight:500!important}
+.stoggle{border-color:var(--ln)!important;background:var(--raise)!important;color:var(--ink)!important;font-weight:600!important;font-size:14px!important}
+.ntc{border-left:0!important;box-shadow:var(--sh),inset 4px 0 0 var(--lc)!important}
+.rcpt .tot{background:var(--band)!important;color:#f6efe2!important}
+</style>
 </body>
 </html>
