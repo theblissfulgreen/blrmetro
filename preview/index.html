@@ -3310,7 +3310,7 @@ function dialog(title,body,acts){let d=L$('#lmDlg');if(!d){d=document.createElem
  d.hidden=false;d._acts=acts;requestAnimationFrame(()=>d.classList.add('on'))}
 function closeDlg(){const d=L$('#lmDlg');if(d){d.classList.remove('on');d.hidden=true}}
 const logo=(sz=34)=>`<svg class="lm-logo" width="${sz}" height="${sz}" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="5" width="36" height="34" rx="10" fill="url(#lmlg)"/><defs><linearGradient id="lmlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5fa2"/><stop offset="1" stop-color="#8e2c90"/></linearGradient></defs><rect x="12" y="11" width="24" height="12" rx="3" fill="rgb(255 255 255/.92)"/><path d="M24 31.5c-3.4-2.4-5-4-5-5.6a2.6 2.6 0 0 1 5-1 2.6 2.6 0 0 1 5 1c0 1.6-1.6 3.2-5 5.6z" fill="#ffd84a"/><path d="M14 44l4-5M34 44l-4-5" stroke="#ff5fa2" stroke-width="3" stroke-linecap="round"/></svg>`;
-const wordmark=big=>`<div class="lm-brand ${big?'big':''}"><h1 class="lm-word" aria-label="${NAME}"><span class="w1">Life</span><span class="w2"><i></i><em>on a</em><i></i></span><span class="w3">Metro</span></h1><div class="lm-riders" aria-hidden="true"><span class="rl"></span><i class="ra">♂︎</i><i class="rb">♀︎</i><b class="sp">❤︎</b></div><p class="lm-tagline">${t('tag')}</p><p class="lm-tag2">${t('tag2')}</p></div>`;
+const wordmark=big=>`<div class="lm-brand ${big?'big':''}"><h1 class="lm-word" aria-label="${NAME}"><span class="w1">Life</span><span class="w2"><i></i><em>on a</em><i></i></span><span class="w3">Metro</span></h1><div class="lm-riders" aria-hidden="true"><span class="rl"></span><i class="ra">♂︎</i><i class="rb">♀︎</i><b class="sp">❤︎</b></div><p class="lm-tagline">${(()=>{const m=String(t('tag')).match(/^(.*?…)\s*(.*)$/);return m?`<span class="tg1">${e_(m[1])}</span> <span class="tg2">${e_(m[2])}</span>`:e_(t('tag'))})()}</p><p class="lm-tag2">${t('tag2')}</p></div>`;
 const head=big=>`<div class="lm-head">${wordmark(big)}</div>`;
 /* ---------- SIGN-UP ---------- */
 function progress(i){const st=t('stops');return `<ol class="lm-line" aria-label="Steps">${st.map((s,k)=>`<li class="${k<i?'done':k===i?'on':''}"><i></i><span>${s}</span></li>`).join('')}</ol>`}
@@ -4134,6 +4134,15 @@ body.kn .lm-tagline{font-family:"Anek",sans-serif!important;font-size:18px!impor
 /* Life on a Metro tab: the yellow dot circles the icon once when the tab opens */
 nav.tabs a.ns[aria-current=page] .nsb i{transform-origin:-15px 26px;animation:tabOrbit .75s cubic-bezier(.45,.05,.3,1) 1}
 @media (prefers-reduced-motion:reduce){nav.tabs a.ns[aria-current=page] .nsb i{animation:none}}
+/* tagline: "Swalpa ride…" in a deep-to-light blue, "swalpa vibe…" in a deep-to-light pink, both softly glowing */
+.lm-tagline{font-size:21px!important;text-shadow:none!important}
+body.kn .lm-tagline{font-size:16px!important}
+.lm-tagline .tg1,.lm-tagline .tg2{-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:0 .08em}
+.lm-tagline .tg1{background-image:linear-gradient(90deg,#2a5bff 0%,#5f97ff 45%,#bfe0ff 100%);filter:drop-shadow(0 0 6px rgb(80 140 255/.55))}
+.lm-tagline .tg2{background-image:linear-gradient(90deg,#ff2f7d 0%,#ff6fa6 45%,#ffd3e4 100%);filter:drop-shadow(0 0 6px rgb(255 79 139/.55))}
+/* the wordmark glows softly */
+.lm-word .w1,.lm-word .w3{text-shadow:0 0 14px rgb(255 255 255/.45),0 0 32px rgb(200 150 255/.3)!important}
+.lm-word .w2 em{text-shadow:0 0 12px rgb(220 182 114/.7)!important}
 /* ===== Planner boxes with depth: route-coloured edge, lifted face, solid shadow ===== */
 #v-trip{--rc:#8e2c90}
 #v-trip .card,#v-trip .srp,#v-trip .ntc,#v-trip .rail,#v-trip .warn,#v-trip .fl div,#v-trip .nbar,#v-trip .rcpt,#v-trip details.more,#v-trip .alert2,#v-trip .factc{
