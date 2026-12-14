@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><script>/* BLR Metro uses its dark Aubergine & Brass look on every phone */document.documentElement.dataset.theme='dark'</script><meta name="theme-color" content="#1a0f20">
+<head><meta charset="utf-8"><script>/* BLR Metro uses its dark Aubergine & Brass look on every phone */document.documentElement.dataset.theme='dark'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BLR Metro</title>
 <meta name="description" content="BLR Metro: Bengaluru metro guide with routes, fares, timings, nearest station, buses and city news in English and Kannada.">
@@ -3444,7 +3444,7 @@ function samplePool(){const p=S.prof;return SAMPLES.filter(x=>!S.liked[x.id]&&!S
 function vibeChips(vv,max=6){const out=[];if(vv.scene)out.push(vv.scene==='m'?'⛰ '+t('q').scene[1]:'🌊 '+t('q').scene[2]);if(vv.film)out.push(vv.film==='h'?t('q').film[1]:vv.film==='b'?t('q').film[2]:t('q').film[1]+' + '+t('q').film[2]);(vv.music||[]).forEach(m=>out.push('♪ '+musicLbl(m)));if(vv.ride)out.push(vv.ride==='w'?t('q').ride[1]:t('q').ride[2]);if(vv.when)out.push(vv.when==='m'?'☀ '+t('q').when[1]:'☾ '+t('q').when[2]);(vv.mood||[]).forEach(m=>out.push(moodLbl(m)));return out.slice(0,max).map(c=>`<span class="lm-tagc">${e_(c)}</span>`).join('')}
 const PIX={};const nPh=x=>x.photos&&x.photos.length?x.photos.length:(x.np||1);
 function card(x,top){const v=x.v||{};const bdg=x.self?(netA()?badgeOf(hopState().refs):''):x.badge;return `<div class="lm-card ${top?'top':'back'}" ${top?`id="lmCard" data-id="${x.id}"`:''}>${badgeHtml(bdg)}
- <div class="lm-led"><i></i><span>${x.self?e_(t('preview').toUpperCase()):(isSample(x.id)?e_(t('sampleTag'))+' · ':'')+e_(t('away')(bandTxt(km(x.id))).toUpperCase())}</span></div>
+ <div class="lm-led"><i></i><span>${x.self?e_(t('preview')):(isSample(x.id)?e_(t('sampleTag'))+' · ':'')+e_(t('away')(bandTxt(km(x.id))))}</span></div>
  <div class="lm-ph ${(x.self?S.prof.blur:x.blur)?'blurred':''}" data-pid="${x.id||'me'}">${avatar(x,0,'fill',PIX[x.id||'me']||0)}${nPh(x)>1?`<div class="lm-pdots">${Array.from({length:nPh(x)},(_,k)=>`<i class="${k===(PIX[x.id||'me']||0)?'on':''}"></i>`).join('')}</div>`:''}${(x.self?S.prof.blur:x.blur)?`<span class="lm-blurtag">🔒 ${x.self?t('yourBlur'):e_(t('blurredBy')(x.n))}</span>`:''}<div class="lm-shade"></div><div class="lm-who"><b>${e_(x.n)}</b><span>${e_(x.a)}</span></div>${top?`<span class="lm-stamp yes">${t('like')}</span><span class="lm-stamp no">${t('pass')}</span>`:''}</div>
  <div class="lm-cb">${v.past?`<p class="lm-past"><small>${t('pastLbl')}</small>${e_(v.past)}</p>`:''}<div class="lm-tags">${vibeChips(v)}</div>${v.st?`<p class="lm-fav"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg>${t('fav')}: <b>${e_(stLbl(v.st))}</b></p>`:''}</div>
  ${top?'<i class="lm-door l"></i><i class="lm-door r"></i>':''}</div>`}
@@ -4068,6 +4068,63 @@ nav.tabs a:not(.ns)[aria-current=page] span,.tabs a[aria-current=page]{color:var
 .stoggle{border-color:var(--ln)!important;background:var(--raise)!important;color:var(--ink)!important;font-weight:600!important;font-size:14px!important}
 .ntc{border-left:0!important;box-shadow:var(--sh),inset 4px 0 0 var(--lc)!important}
 .rcpt .tot{background:var(--band)!important;color:#f6efe2!important}
+/* ===== Life on a Metro v3: dating-app polish (photo-first cards, big round actions, Outfit type) ===== */
+@font-face{font-family:"Outfit";src:url(/fonts/outfit-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+.lm,.lm-dlg,.lm-match,.lm-toast,.lm-call{--lb:#0f0b12;--lc:#1a1520;--lc2:#231c2b;--ll:rgb(255 255 255/.08);--lt:#f7f3f9;--lm:#a69bb0;--lp:#ff4f8b;--la:#ffb547;
+ font-family:"Outfit","Anek","Hanken",system-ui,sans-serif!important;letter-spacing:-.005em}
+body.kn .lm,body.kn .lm-dlg,body.kn .lm-match{font-family:"Anek","Outfit",system-ui,sans-serif!important}
+.lm{background:var(--lb)!important}
+.lm h3,.lm h2,.lm b{letter-spacing:-.015em}
+/* top switch: one pill track, the open tab is a solid white pill */
+.lm-tabs{background:var(--lc)!important;border:0!important;border-radius:999px!important;padding:4px!important}
+.lm-tabs button{border-radius:999px!important;font-weight:600!important;font-size:14.5px!important}
+.lm-tabbar{border-radius:999px!important;background:#fff!important;box-shadow:0 4px 14px rgb(0 0 0/.35)!important}
+.lm-tabs button[aria-selected=true]{color:#120c16!important}
+.lm-tabs button i{background:var(--lp)!important}
+/* rider card: full-bleed photo, name large on the photo, distance as a floating pill */
+.lm-card{border-radius:28px!important;border:0!important;background:var(--lc)!important;box-shadow:0 18px 40px -18px rgb(0 0 0/.7)!important;overflow:hidden}
+.lm-card .lm-led{position:absolute!important;top:14px;left:14px;z-index:4;display:inline-flex!important;width:auto!important;padding:6px 12px!important;border-radius:999px!important;border:0!important;
+ background:rgb(15 11 18/.55)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-family:"Outfit",system-ui,sans-serif!important;font-size:13px!important;font-weight:600!important;letter-spacing:0!important;color:#fff!important;text-transform:none!important}
+.lm-card .lm-led i{width:7px!important;height:7px!important;background:#5be39a!important;box-shadow:0 0 0 3px rgb(91 227 154/.25)!important}
+.lm-card .lm-led span{text-transform:none!important}
+.lm-shade{background:linear-gradient(180deg,transparent 45%,rgb(10 6 13/.85) 100%)!important}
+.lm-who{left:20px!important;right:20px!important;bottom:18px!important}
+.lm-who b{font-size:34px!important;font-weight:700!important;letter-spacing:-.03em!important;line-height:1!important}
+.lm-who span{display:inline-block;margin-left:8px;font-size:22px!important;font-weight:400!important;opacity:.9}
+.lm-card .lm-cb{width:auto!important;height:auto!important;border-radius:0!important;box-shadow:none!important;font-size:inherit!important;color:inherit!important;cursor:auto!important;background:none!important;padding:16px 18px 18px!important;flex:none}
+.lm-past{background:var(--lc2)!important;border-radius:16px!important;padding:12px 14px!important;font-size:16px!important;line-height:1.4}
+.lm-past small{font-size:12.5px!important;font-weight:500!important;color:var(--lm)!important;text-transform:none!important;letter-spacing:0!important}
+.lm-tags span,.lm-tag,.lm-chip{border-radius:999px!important;background:var(--lc2)!important;border:1px solid var(--ll)!important;font-weight:500!important;font-size:13.5px!important;padding:6px 12px!important;color:var(--lt)!important}
+.lm-fav{font-size:14px!important;color:var(--lm)!important}
+.lm-fav b{color:var(--lt)!important;font-weight:600!important}
+.lm-stamp{border-radius:12px!important;font-family:"Outfit",sans-serif!important;font-weight:700!important;letter-spacing:.02em!important}
+.lm-pdots i{height:3px!important;border-radius:3px!important}
+.lm-door{display:none!important}
+/* round actions: white circles, Hop on is the big pink one */
+.lm-acts{gap:18px!important;margin-top:14px!important}
+.lm-rb{width:58px!important;height:58px!important;border-radius:50%!important;border:0!important;background:#fff!important;color:#2a2230!important;box-shadow:0 10px 24px -10px rgb(0 0 0/.6)!important}
+.lm-rb.no{color:#8a8093!important}
+.lm-rb.rep,.lm-rb.rw{width:46px!important;height:46px!important;margin-top:6px;background:var(--lc2)!important;color:var(--lt)!important;box-shadow:none!important}
+.lm-rb.rw.locked{opacity:.4!important}
+.lm-rb.yes{width:74px!important;height:74px!important;margin-top:-8px;background:var(--lp)!important;color:#fff!important;box-shadow:0 14px 30px -10px rgb(255 79 139/.75)!important}
+.lm-rb.yes svg rect:nth-child(2){fill:#ff4f8b}
+.lm-actc span{font-size:12.5px!important;font-weight:500!important;color:var(--lm)!important;letter-spacing:0!important}
+.lm-actc:has(.yes) span{color:#ffd0e1!important;font-weight:600!important}
+/* lists, pills, buttons */
+.lm-mrow{border:0!important;background:transparent!important;border-radius:18px!important;padding:10px 6px!important}
+.lm-mrow+.lm-mrow{border-top:1px solid var(--ll)!important;border-radius:0!important}
+.lm-mrow .lm-av{box-shadow:0 0 0 2.5px var(--lb),0 0 0 4.5px var(--lp)}
+.lm-mt b{font-size:17px!important;font-weight:600!important}
+.lm-mt small{font-size:14px!important;color:var(--lm)!important}
+.lm-pill{border-radius:999px!important;font-weight:600!important;font-size:12px!important}
+.lm-pill.hi{background:var(--lp)!important;animation:none!important}
+.lm-btn{border-radius:999px!important;font-weight:600!important;letter-spacing:-.01em}
+.lm-btn.pri{background:var(--lp)!important;box-shadow:0 12px 26px -12px rgb(255 79 139/.8)!important}
+.lm-btn.ghost{background:var(--lc)!important;border-color:var(--ll)!important}
+.lm-how li,.lm-how>div{border-radius:18px!important}
+.lm-msg{border-radius:20px!important;font-size:15.5px!important}
+.lm-empty h3{font-weight:700!important;font-size:22px!important;letter-spacing:-.02em}
+.lm-match h2,.lm-match b{font-family:"Outfit",sans-serif!important}
 </style>
 </body>
 </html>
