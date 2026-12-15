@@ -4267,6 +4267,11 @@ html:not([lang=kn]) #v-trip .rail .kn2{display:none}
 .tf-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0;font-size:12.5px;color:var(--mut)}
 .tf-ar{padding:2px 8px;border-radius:999px;background:var(--raise);border:1px solid var(--ln)}
 .tf-meta a{color:#dcb672;text-decoration:none;font-weight:600}
+/* News section: Tahoma (where the phone has it), otherwise the closest free match, DejaVu Sans Condensed */
+@font-face{font-family:"NewsSans";src:local("Tahoma"),url(/fonts/dejavu-sans-condensed-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20B9,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:"NewsSans";src:local("Tahoma Bold"),local("Tahoma-Bold"),url(/fonts/dejavu-sans-condensed-bold-latin.woff2) format("woff2");font-weight:600 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20B9,U+2122,U+2190-2193,U+2212}
+#v-news,#v-news *:not(svg):not(use){font-family:Tahoma,"NewsSans","Anek",sans-serif!important;letter-spacing:0!important}
+body.kn #v-news,body.kn #v-news *:not(svg):not(use){font-family:"Anek",Tahoma,"NewsSans",sans-serif!important}
 </style>
 <script>
 /* ---------- Prize Junction: contests + winners, edited from the admin page (site/prize in Firestore) ---------- */

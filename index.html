@@ -1645,6 +1645,14 @@ BOOT.set(3);
 window.IS_APP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 /* the newer app keeps its files inside the APK (it has the updater); older test builds still load the website */
 window.IS_LOCAL=window.IS_APP&&(()=>{try{return window.Capacitor.isPluginAvailable('CapacitorUpdater')}catch(e){return false}})();
+/* news freshness: drop news, commuter, top and traffic stories older than 3 days, whatever the file holds */
+window.NEWS_DAYS=3;
+window.NEWS_PRUNE=function(n){try{if(!n||typeof n!=='object')return n;const M={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+ const now=new Date(),cut=new Date(now.getFullYear(),now.getMonth(),now.getDate()-window.NEWS_DAYS).getTime();
+ const ok=x=>{const m=String(x&&x.d||'').match(/(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?\s+(\d{4})/);if(!m)return false;const mo=M[m[2].toLowerCase()];if(mo==null)return false;return new Date(+m[3],mo,+m[1]).getTime()>=cut};
+ const f=a=>Array.isArray(a)?a.filter(ok):a;n.items=f(n.items);n.top=f(n.top);n.traffic=f(n.traffic);if(n.sec)for(const k in n.sec)n.sec[k]=f(n.sec[k]);}catch(e){}return n};
+(function(){const F=window.fetch.bind(window);window.fetch=function(u,o){const url=typeof u==='string'?u:(u&&u.url)||'';const pr=F(u,o);if(!/news\.json/.test(url))return pr;
+ return pr.then(r=>r.ok?r.json().then(j=>new Response(JSON.stringify(window.NEWS_PRUNE(j)),{status:200,headers:{'Content-Type':'application/json'}})):r)}})();
 window.NEWS_URL=q=>(window.IS_LOCAL?'https://raw.githubusercontent.com/theblissfulgreen/blrmetro/main/news.json':'news.json')+(q||'');
 </script>
 
@@ -1675,6 +1683,7 @@ window.NEWS_URL=q=>(window.IS_LOCAL?'https://raw.githubusercontent.com/theblissf
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor"/></symbol>
 <symbol id="i-prize" viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 0 1-10 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 6H4.5v1.2A3 3 0 0 0 7.4 10M17 6h2.5v1.2A3 3 0 0 1 16.6 10M12 13v3.5M8.5 20h7l-.8-3.5H9.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="i-traffic" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="7" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="17" r="1.6" fill="currentColor"/><path d="M8 6H5.5M8 11H5.5M16 6h2.5M16 11h2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3.3 6.5L4 19.5l1-3.4A7.9 7.9 0 0 1 4 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10.5c.3 1.8 2.2 3.7 4 4l1.2-1.1 1.8.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 12.6l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="currentColor"/></symbol>
@@ -1690,6 +1699,7 @@ window.NEWS_URL=q=>(window.IS_LOCAL?'https://raw.githubusercontent.com/theblissf
 
 <section id="v-home" hidden><div id="homeV"></div></section>
 <section id="v-contest" hidden><div id="contestV"></div></section>
+<section id="v-traffic" hidden><div id="trafficV"></div></section>
 
 <section id="v-zone" hidden><div id="zoneV"></div></section>
 <section id="v-city" hidden><div id="cityV"></div></section>
@@ -2470,7 +2480,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el
 addEventListener('resize',()=>{if(G&&G.g==='stop'&&G.fit){G.fit()}});
 
 /* ---------- routing & events ---------- */
-function route(){const v=(location.hash||'#trip').slice(1);const ok=['home','trip','lines','guide','ticket','buddy','hub','play','news','zone','city','contest'].includes(v)?v:'trip';for(const s of['home','trip','lines','guide','ticket','buddy','hub','play','news','zone','city','contest'])$('#v-'+s).hidden=s!==ok;const navK=['play','zone','hub'].includes(ok)?'zone':['news','home','city','contest'].includes(ok)?'home':ok==='guide'?'trip':ok==='ticket'?'home':ok;if(window.__nmView)window.__nmView(ok);document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+navK)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(ok==='guide')renderGuide();if(ok==='ticket')renderTicket();if(ok==='news')renderNews();if(ok==='contest'&&window.BLRPRIZE)window.BLRPRIZE.page();if(ok==='lines')renderLines();if(ok==='play')renderPlay();if(ok==='hub')renderHub();if(ok==='buddy')renderBuddy();window.scrollTo(0,0)}
+function route(){const v=(location.hash||'#trip').slice(1);const ok=['home','trip','lines','guide','ticket','buddy','hub','play','news','zone','city','contest','traffic'].includes(v)?v:'trip';for(const s of['home','trip','lines','guide','ticket','buddy','hub','play','news','zone','city','contest','traffic'])$('#v-'+s).hidden=s!==ok;const navK=['play','zone','hub'].includes(ok)?'zone':['news','home','city','contest','traffic'].includes(ok)?'home':ok==='guide'?'trip':ok==='ticket'?'home':ok;if(window.__nmView)window.__nmView(ok);document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+navK)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(ok==='guide')renderGuide();if(ok==='ticket')renderTicket();if(ok==='news')renderNews();if(ok==='contest'&&window.BLRPRIZE)window.BLRPRIZE.page();if(ok==='traffic'&&window.BLRTRAF)window.BLRTRAF.page();if(ok==='lines')renderLines();if(ok==='play')renderPlay();if(ok==='hub')renderHub();if(ok==='buddy')renderBuddy();window.scrollTo(0,0)}
 function rerender(){renderHeader();renderTicker();renderTrip();renderHomeFact();route()}
 document.addEventListener('click',e=>{const el=e.target.closest('button,[data-when],[data-day]');if(!el)return;const d=el.dataset;
  if(d.dayset!=null){if(d.dayset==='now'){WHEN.day=0;WHEN.mode='now';WHEN.time=null}else{const nd=+d.dayset;WHEN.day=nd;if(nd===1&&WHEN.mode==='now'){const n=istNow();WHEN.mode='custom';WHEN.time=+n.hour*60+ +n.minute}}renderTrip();return}
@@ -2767,20 +2777,20 @@ const hesc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const HL=()=>document.documentElement.lang==='kn'?'kn':'en';
 const HT={
  en:{home:'Home',from:'From',to:'To',fromPh:'Station, area or bus stop',toPh:'Where do you want to go?',services:'Features',
-  plan:'Route planner',prize:'Prize Junction',notif:'Notifications',dir:'Directions',lines:'Metro lines',ticket:'Ticket',news:'News',buddy:'Life on a Metro',games:'Games',events:'Events & jobs',
+  plan:'Route planner',prize:'Prize Junction',notif:'Notifications',dir:'Directions',lines:'Metro lines',ticket:'Ticket',news:'News',traffic:'Traffic updates',buddy:'Life on a Metro',games:'Games',events:'Events & jobs',
   linesH:'Metro lines',timings:'Timings',st:'stations',open:'Open',updates:'Latest updates',all:'See all',evH:'Coming up in Bengaluru',more:'More',
   help:'Helpline',hl:'Namma Metro helpline',pol:'Police',amb:'Ambulance',upd:'Updated',
   ride:'Stop alert',mytk:'My tickets',zone:'Game Zone',navTrip:'Trip',navLines:'Lines',navNS:'Life on a Metro',navSvc:'Features',navZone:'Game Zone',
-  vt:{trip:'Smart Route Planner',lines:'Metro lines',guide:'Directions',ticket:'My QR tickets',news:'News',buddy:'Life on a Metro',hub:'Game Zone',play:'Ride mode',zone:'Game Zone',city:'Events, jobs & more',contest:'Prize Junction'}},
+  vt:{trip:'Smart Route Planner',lines:'Metro lines',guide:'Directions',ticket:'My QR tickets',news:'News',buddy:'Life on a Metro',hub:'Game Zone',play:'Ride mode',zone:'Game Zone',city:'Events, jobs & more',contest:'Prize Junction',traffic:'Traffic updates'}},
  kn:{home:'ಮುಖಪುಟ',from:'ಎಲ್ಲಿಂದ',to:'ಎಲ್ಲಿಗೆ',fromPh:'ನಿಲ್ದಾಣ, ಪ್ರದೇಶ ಅಥವಾ ಬಸ್ ನಿಲ್ದಾಣ',toPh:'ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕು?',services:'ವೈಶಿಷ್ಟ್ಯಗಳು',
-  plan:'ರೂಟ್ ಪ್ಲಾನರ್',prize:'ಬಹುಮಾನ ಜಂಕ್ಷನ್',notif:'ಅಧಿಸೂಚನೆಗಳು',dir:'ದಾರಿ',lines:'ಮಾರ್ಗಗಳು',ticket:'ಟಿಕೆಟ್',news:'ಸುದ್ದಿ',buddy:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',games:'ಆಟಗಳು',events:'ಕಾರ್ಯಕ್ರಮ, ಉದ್ಯೋಗ',
+  plan:'ರೂಟ್ ಪ್ಲಾನರ್',prize:'ಬಹುಮಾನ ಜಂಕ್ಷನ್',notif:'ಅಧಿಸೂಚನೆಗಳು',dir:'ದಾರಿ',lines:'ಮಾರ್ಗಗಳು',ticket:'ಟಿಕೆಟ್',news:'ಸುದ್ದಿ',traffic:'ಟ್ರಾಫಿಕ್ ಮಾಹಿತಿ',buddy:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',games:'ಆಟಗಳು',events:'ಕಾರ್ಯಕ್ರಮ, ಉದ್ಯೋಗ',
   linesH:'ಮೆಟ್ರೋ ಮಾರ್ಗಗಳು',timings:'ಸಮಯ',st:'ನಿಲ್ದಾಣಗಳು',open:'ಚಾಲನೆಯಲ್ಲಿದೆ',updates:'ಇತ್ತೀಚಿನ ಸುದ್ದಿ',all:'ಎಲ್ಲಾ ನೋಡಿ',evH:'ಬೆಂಗಳೂರಿನಲ್ಲಿ ಮುಂದೆ',more:'ಇನ್ನಷ್ಟು',
   help:'ಸಹಾಯವಾಣಿ',hl:'ನಮ್ಮ ಮೆಟ್ರೋ ಸಹಾಯವಾಣಿ',pol:'ಪೊಲೀಸ್',amb:'ಆಂಬುಲೆನ್ಸ್',upd:'ನವೀಕರಣ',
   ride:'ನಿಲ್ದಾಣ ಎಚ್ಚರಿಕೆ',mytk:'ನನ್ನ ಟಿಕೆಟ್‌ಗಳು',zone:'ಗೇಮ್ ಜೋನ್',navTrip:'ಪ್ರಯಾಣ',navLines:'ಮಾರ್ಗಗಳು',navNS:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',navSvc:'ವೈಶಿಷ್ಟ್ಯಗಳು',navZone:'ಗೇಮ್ ಜೋನ್',
-  vt:{trip:'ಸ್ಮಾರ್ಟ್ ರೂಟ್ ಪ್ಲಾನರ್',lines:'ಮೆಟ್ರೋ ಮಾರ್ಗಗಳು',guide:'ದಾರಿ',ticket:'ನನ್ನ QR ಟಿಕೆಟ್‌ಗಳು',news:'ಸುದ್ದಿ',buddy:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',hub:'ಗೇಮ್ ಜೋನ್',play:'ಪ್ರಯಾಣ ಮೋಡ್',zone:'ಗೇಮ್ ಜೋನ್',city:'ಕಾರ್ಯಕ್ರಮ, ಉದ್ಯೋಗ',contest:'ಬಹುಮಾನ ಜಂಕ್ಷನ್'}}};
+  vt:{trip:'ಸ್ಮಾರ್ಟ್ ರೂಟ್ ಪ್ಲಾನರ್',lines:'ಮೆಟ್ರೋ ಮಾರ್ಗಗಳು',guide:'ದಾರಿ',ticket:'ನನ್ನ QR ಟಿಕೆಟ್‌ಗಳು',news:'ಸುದ್ದಿ',buddy:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',hub:'ಗೇಮ್ ಜೋನ್',play:'ಪ್ರಯಾಣ ಮೋಡ್',zone:'ಗೇಮ್ ಜೋನ್',city:'ಕಾರ್ಯಕ್ರಮ, ಉದ್ಯೋಗ',contest:'ಬಹುಮಾನ ಜಂಕ್ಷನ್',traffic:'ಟ್ರಾಫಿಕ್ ಮಾಹಿತಿ'}}};
 const LKN={GREEN:'ಹಸಿರು ಮಾರ್ಗ',YELLOW:'ಹಳದಿ ಮಾರ್ಗ',PURPLE:'ನೇರಳೆ ಮಾರ್ಗ',PINK:'ಗುಲಾಬಿ ಮಾರ್ಗ'};
 const TILES=[['#contest','i-prize','prize','#e9b730'],['#trip','i-route','plan','#8e2c90'],['#ticket','i-ticket','mytk','#d0452f'],['#lines','i-train','lines','#0f8a43'],['#play','i-bell','ride','#1f5fbf'],
- ['#news','i-news','news','#b86e00'],['#city','i-cal','events','#c2367a'],['#buddy','i-buddy','buddy','#d6337f'],['#zone','i-game','zone','#0f7f8a'],['#notif','i-bell','notif','#5b4bb5']];
+ ['#news','i-news','news','#b86e00'],['#traffic','i-traffic','traffic','#e5468f'],['#city','i-cal','events','#c2367a'],['#buddy','i-buddy','buddy','#d6337f'],['#zone','i-game','zone','#0f7f8a'],['#notif','i-bell','notif','#5b4bb5']];
 let HN=null,HM=null;
 function hT(k){return HT[HL()][k]??HT.en[k]}
 function renderHome(){const v=H$('#homeV');if(!v)return;const L=HL(),t=hT;
@@ -4236,6 +4246,23 @@ nav.tabs a:not(.ns)[aria-current=page]::after{background:#ffd84a!important;trans
 .pz-wl div{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--ln)}
 .pz-wl div:first-child{border-top:0}
 .pz-wl span{color:#dcb672;text-align:right}
+/* ===== Traffic updates ===== */
+.tf-sub{margin:-8px 0 12px;color:var(--mut);font-size:14px}
+.tf-areas{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;scrollbar-width:none}
+.tf-areas .chip{flex:none}
+.tf-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tf-item{display:grid;grid-template-columns:14px 1fr;gap:10px;background:var(--card);border:1px solid rgb(229 70 143/.45);border-radius:18px;padding:14px 16px;
+ box-shadow:inset 0 1px 0 rgb(255 255 255/.06),0 5px 0 -1px #5a1838,0 16px 26px -14px rgb(0 0 0/.7)}
+.tf-dot{width:12px;height:12px;border-radius:50%;margin-top:5px;background:#e5468f;box-shadow:0 0 0 4px rgb(229 70 143/.2)}
+.tf-txt{margin:0;font-size:16px;font-weight:500;line-height:1.4;color:var(--ink)}
+.tf-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0;font-size:12.5px;color:var(--mut)}
+.tf-ar{padding:2px 8px;border-radius:999px;background:var(--raise);border:1px solid var(--ln)}
+.tf-meta a{color:#dcb672;text-decoration:none;font-weight:600}
+/* News section: Tahoma (where the phone has it), otherwise the closest free match, DejaVu Sans Condensed */
+@font-face{font-family:"NewsSans";src:local("Tahoma"),url(/fonts/dejavu-sans-condensed-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20B9,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:"NewsSans";src:local("Tahoma Bold"),local("Tahoma-Bold"),url(/fonts/dejavu-sans-condensed-bold-latin.woff2) format("woff2");font-weight:600 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20B9,U+2122,U+2190-2193,U+2212}
+#v-news,#v-news *:not(svg):not(use){font-family:Tahoma,"NewsSans","Anek",sans-serif!important;letter-spacing:0!important}
+body.kn #v-news,body.kn #v-news *:not(svg):not(use){font-family:"Anek",Tahoma,"NewsSans",sans-serif!important}
 </style>
 <script>
 /* ---------- Prize Junction: contests + winners, edited from the admin page (site/prize in Firestore) ---------- */
@@ -4259,6 +4286,27 @@ nav.tabs a:not(.ns)[aria-current=page]::after{background:#ffd84a!important;trans
    :`<article class="pz-card pz-soon"><div class="pz-rails" aria-hidden="true"><i></i><i></i><b></b></div><h3>${E((D&&D.soon)||t('soon'))}</h3><p>${t('soonS')}</p><button class="pz-btn" type="button" onclick="window.BLRNOTIF&&window.BLRNOTIF.open()">${L()==='kn'?'ಅಧಿಸೂಚನೆ ಆನ್ ಮಾಡಿ':'Turn on notifications'}</button></article>`)+
    (W.length?`<h3 class="pz-sub">${t('past')}</h3><div class="pz-wl">${W.map(w=>`<div><b>${E(w.name)}</b><span>${E(w.prize||'')}</span></div>`).join('')}</div>`:'')}
  window.BLRPRIZE={box,page,load};load();setInterval(load,10*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+})();
+</script>
+<script>
+/* ---------- Traffic updates: Bengaluru road news from news.json ("traffic"), last 3 days ---------- */
+(function(){const L=()=>document.documentElement.lang==='kn'?'kn':'en',E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const TX={en:{h:'Traffic updates',sub:'Bengaluru roads, last 3 days',none:'No traffic alerts in the last 3 days.',noneS:'Roads look normal. New updates arrive here every morning.',src:'Source',all:'All areas',near:'Your area',upd:'Updated'},
+  kn:{h:'ಟ್ರಾಫಿಕ್ ಮಾಹಿತಿ',sub:'ಬೆಂಗಳೂರು ರಸ್ತೆಗಳು, ಕಳೆದ 3 ದಿನ',none:'ಕಳೆದ 3 ದಿನಗಳಲ್ಲಿ ಟ್ರಾಫಿಕ್ ಎಚ್ಚರಿಕೆ ಇಲ್ಲ.',noneS:'ರಸ್ತೆಗಳು ಸಾಮಾನ್ಯವಾಗಿವೆ. ಹೊಸ ಮಾಹಿತಿ ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ.',src:'ಮೂಲ',all:'ಎಲ್ಲಾ ಪ್ರದೇಶ',near:'ನಿಮ್ಮ ಪ್ರದೇಶ',upd:'ನವೀಕರಿಸಲಾಗಿದೆ'}};
+ const t=k=>TX[L()][k];let N=null,AREA='';
+ const KW=/traffic|road|diversion|divert|closure|closed|flyover|signal|junction|jam|congestion|waterlog|tree|underpass|one-way|parking|fine|ಟ್ರಾಫಿಕ್|ರಸ್ತೆ/i;
+ const list=()=>{if(!N)return[];if(Array.isArray(N.traffic)&&N.traffic.length)return N.traffic;return (N.items||[]).filter(x=>KW.test((x.en||'')+' '+(x.kn||'')))};
+ const safe=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:null;
+ function page(){const v=document.getElementById('trafficV');if(!v)return;const all=list(),areas=[...new Set(all.flatMap(x=>x.areas||[]))].sort();
+  const shown=AREA?all.filter(x=>(x.areas||[]).includes(AREA)||!(x.areas||[]).length):all;
+  v.innerHTML=`<div class="tf-head"><h2 class="pz-h">${t('h')}</h2><p class="tf-sub">${t('sub')}${N&&N.updated?` · ${t('upd')} ${E(N.updated)}`:''}</p></div>`+
+   (areas.length?`<div class="tf-areas" role="group">${[['',t('all')],...areas.map(a=>[a,a])].map(([k,l])=>`<button class="chip" data-tfa="${E(k)}" aria-pressed="${AREA===k}">${E(l)}</button>`).join('')}</div>`:'')+
+   (shown.length?`<ol class="tf-list">${shown.map(x=>{const u=safe(x.url);return `<li class="tf-item"><span class="tf-dot" aria-hidden="true"></span><div><p class="tf-txt">${E(L()==='kn'&&x.kn?x.kn:x.en)}</p><p class="tf-meta"><span>${E(x.d||'')}</span>${(x.areas||[]).slice(0,3).map(a=>`<span class="tf-ar">${E(a)}</span>`).join('')}${u?`<a href="${E(u)}" target="_blank" rel="noopener">${E(x.src||t('src'))} ↗</a>`:''}</p></div></li>`}).join('')}</ol>`
+   :`<div class="pz-card pz-soon"><h3>${t('none')}</h3><p>${t('noneS')}</p></div>`)}
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-tfa]');if(!b)return;AREA=b.dataset.tfa;page()});
+ fetch(window.NEWS_URL?window.NEWS_URL(window.IS_LOCAL?'?t='+Date.now():''):'news.json').then(r=>r.json()).then(n=>{N=n;if(document.body.dataset.view==='traffic')page()}).catch(()=>{});
+ window.addEventListener('blr-news',e=>{N=window.NEWS_PRUNE?window.NEWS_PRUNE(e.detail):e.detail;if(document.body.dataset.view==='traffic')page()});
+ window.BLRTRAF={page};
 })();
 </script>
 </body>
