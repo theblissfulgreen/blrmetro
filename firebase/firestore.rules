@@ -186,6 +186,12 @@ service cloud.firestore {
       allow read: if isAdmin();
     }
 
+    // 180-day private safety copy of chats: written only by the server, readable only by the admin.
+    match /vault/{mid} {
+      allow read: if isAdmin();
+      match /msgs/{id} { allow read: if isAdmin(); }
+    }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;

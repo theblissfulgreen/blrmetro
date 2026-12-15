@@ -354,10 +354,17 @@ async function lastMsgs(mid, n) {
   const s = await db().collection(`matches/${mid}/msgs`).orderBy('at', 'desc').limit(n).get();
   return s.docs.map((d) => ({ by: d.get('by') || '', tx: String(d.get('tx') || d.get('sys') || ''), at: d.get('at') || 0 })).reverse();
 }
-// The whole chat, oldest first (messages that already disappeared can't be recovered).
+// The whole chat, oldest first: the 180-day safety copy (vault) plus anything still in the chat.
+// Messages that riders no longer see (disappeared, deleted, chat ended or account deleted) are marked gone.
 async function allMsgs(mid) {
-  const s = await db().collection(`matches/${mid}/msgs`).orderBy('at', 'asc').get();
-  return s.docs.map((d) => ({ by: d.get('by') || '', tx: String(d.get('tx') || d.get('sys') || ''), at: d.get('at') || 0 }));
+  const live = await db().collection(`matches/${mid}/msgs`).get();
+  const vault = await db().collection(`vault/${mid}/msgs`).get();
+  const byId = new Map();
+  const row = (d, gone) => ({ by: d.get('by') || '', tx: String(d.get('tx') || d.get('sys') || ''), at: d.get('at') || 0, ...(d.get('once') ? { once: true } : {}), ...(gone ? { gone: true } : {}) });
+  const liveIds = new Set(live.docs.map((d) => d.id));
+  for (const d of vault.docs) byId.set(d.id, row(d, !liveIds.has(d.id)));
+  for (const d of live.docs) byId.set(d.id, row(d, false));
+  return [...byId.values()].sort((a, b) => a.at - b.at);
 }
 // Save a long chat in parts of 300 messages (keeps each saved document well under Firestore's size limit).
 async function saveChat(base, key, msgs, extra) {
@@ -386,6 +393,29 @@ exports.reportEvidence = onDocumentCreated({ document: 'reports/{id}', region: R
     await saveChat(`reports/${event.params.id}/ev`, 'chat', ev, { mid });
     await event.data.ref.set({ evidenceCount: ev.length, evidenceAt: Date.now(), keepUntil: Date.now() + KEEP_DAYS * DAY }, { merge: true });
   } catch (e) { logger.warn('evidence', e); }
+});
+
+// 180-day private safety copy of every chat message. Riders never see it; only the admin can read it,
+// for safety reports and written legal requests. purgeOld deletes each message 180 days after it was sent.
+exports.vaultCopy = onDocumentCreated({ document: 'matches/{mid}/msgs/{id}', region: REGION }, async (event) => {
+  const q = event.data && event.data.data();
+  if (!q || !q.by) return;
+  const mid = event.params.mid;
+  const at = Number(q.at) || Date.now();
+  const keep = { by: String(q.by), at, savedAt: Date.now() };
+  if (q.tx != null) keep.tx = String(q.tx).slice(0, 5000);
+  if (q.sys) keep.sys = String(q.sys);
+  if (q.once) keep.once = true;
+  try {
+    const m = await db().doc(`matches/${mid}`).get();
+    const u = [...new Set([...((m.exists && m.get('u')) || []), String(q.by)])];
+    await db().doc(`vault/${mid}/msgs/${event.params.id}`).set(keep);
+    const v = db().doc(`vault/${mid}`);
+    const cur = await v.get();
+    const names = (cur.exists && cur.get('names')) || {};
+    for (const x of u) if (!names[x] || names[x] === 'Someone') names[x] = await nameOf(x);
+    await v.set({ u, names, last: at, first: cur.exists && cur.get('first') ? Math.min(cur.get('first'), at) : at }, { merge: true });
+  } catch (e) { logger.warn('vault', e); }
 });
 
 async function delWhere(col, field, value) {
@@ -435,6 +465,15 @@ exports.purgeOld = onSchedule({ schedule: 'every day 03:17', timeZone: 'Asia/Kol
   for (const d of r.docs) await db().recursiveDelete(d.ref);
   const l = await db().collection('lookupRes').where('at', '<', now - 7 * DAY).get();
   for (const d of l.docs) await db().recursiveDelete(d.ref);
+  // safety copy: delete each message 180 days after it was sent
+  const cut = now - KEEP_DAYS * DAY;
+  const vs = await db().collection('vault').where('first', '<', cut).get();
+  for (const v of vs.docs) {
+    const old = await db().collection(`vault/${v.id}/msgs`).where('at', '<', cut).get();
+    for (const d of old.docs) await d.ref.delete();
+    const rest = await db().collection(`vault/${v.id}/msgs`).orderBy('at', 'asc').limit(1).get();
+    if (rest.empty) await v.ref.delete(); else await v.ref.set({ first: rest.docs[0].get('at') || now }, { merge: true });
+  }
 });
 
 // Admin rider lookup: the admin page writes lookupReq/{id} {q}; the answer appears in lookupRes/{id}.
@@ -463,13 +502,18 @@ exports.riderLookup = onDocumentCreated({ document: 'lookupReq/{id}', region: RE
     out.reportsAbout = (await db().collection('reports').where('about', '==', uid).get()).docs.map((d) => ({ id: d.id, ...d.data() }));
     out.reportsBy = (await db().collection('reports').where('by', '==', uid).get()).docs.map((d) => ({ id: d.id, ...d.data() }));
     const ms = await db().collection('matches').where('u', 'array-contains', uid).get();
+    const vs = await db().collection('vault').where('u', 'array-contains', uid).get();
+    const seen = new Map();
+    for (const m of ms.docs) seen.set(m.id, { u: m.get('u') || [], closed: !!m.get('closed'), live: true, names: {} });
+    for (const v of vs.docs) { const c = seen.get(v.id); const names = v.get('names') || {}; if (c) c.names = names; else seen.set(v.id, { u: v.get('u') || [], closed: true, live: false, names }); }
     out.chats = [];
-    for (const m of ms.docs) {
-      const other = (m.get('u') || []).find((x) => x !== uid) || '';
-      const all = await allMsgs(m.id);
-      const withName = await nameOf(other);
-      await saveChat(`lookupRes/${event.params.id}/chats`, m.id, all, { mid: m.id, with: other, withName, closed: !!m.get('closed') });
-      out.chats.push({ mid: m.id, with: other, withName, closed: !!m.get('closed'), count: all.length });
+    for (const [mid, c] of seen) {
+      const other = c.u.find((x) => x !== uid) || '';
+      const all = await allMsgs(mid);
+      let withName = await nameOf(other); if (withName === 'Someone' && c.names[other]) withName = c.names[other];
+      const gone = all.filter((x) => x.gone).length;
+      await saveChat(`lookupRes/${event.params.id}/chats`, mid, all, { mid, with: other, withName, closed: c.closed });
+      out.chats.push({ mid, with: other, withName, closed: c.closed, removed: !c.live, count: all.length, gone });
     }
   } catch (e) { out.error = String(e && e.message || e).slice(0, 200); }
   await db().doc(`lookupRes/${event.params.id}`).set(JSON.parse(JSON.stringify(out)));
