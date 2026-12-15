@@ -338,3 +338,122 @@ exports.places = onRequest({ region: REGION, invoker: 'public', maxInstances: 3,
     res.json({ list });
   } catch (e) { logger.error('places', e); res.status(500).json({ err: 'server' }); }
 });
+
+// =====================================================================================
+// Safety, legal records and account deletion
+// - Reports made from a chat get a server-made copy of the recent messages (evidence), admin-only.
+// - "Delete my data": the person disappears for everyone at once; a sealed record (identity, reports,
+//   reported chats) is kept for 180 days as Indian IT Rules 2021 require, then removed automatically.
+// - Rider lookup for the admin page (by phone, email or account ID), with a downloadable result.
+// =====================================================================================
+const { getAuth } = require('firebase-admin/auth');
+const { getStorage } = require('firebase-admin/storage');
+const KEEP_DAYS = 180;
+
+async function lastMsgs(mid, n) {
+  const s = await db().collection(`matches/${mid}/msgs`).orderBy('at', 'desc').limit(n).get();
+  return s.docs.map((d) => ({ by: d.get('by') || '', tx: String(d.get('tx') || d.get('sys') || ''), at: d.get('at') || 0 })).reverse();
+}
+async function authInfo(uid) {
+  try {
+    const u = await getAuth().getUser(uid);
+    return { uid, email: u.email || '', phone: u.phoneNumber || '', name: u.displayName || '', providers: (u.providerData || []).map((p) => p.providerId),
+      created: u.metadata.creationTime || '', lastSignIn: u.metadata.lastSignInTime || '', disabled: !!u.disabled };
+  } catch (e) { return null; }
+}
+
+// Evidence: copy of the last 50 messages of the chat the report came from.
+exports.reportEvidence = onDocumentCreated({ document: 'reports/{id}', region: REGION }, async (event) => {
+  const r = event.data && event.data.data();
+  if (!r || !r.mid || !r.by || !r.about) return;
+  const mid = String(r.mid);
+  try {
+    const m = await db().doc(`matches/${mid}`).get();
+    const u = (m.exists && m.get('u')) || [];
+    if (!u.includes(r.by) || !u.includes(r.about)) return; // only the reporter's own chat with that person
+    const ev = await lastMsgs(mid, 50);
+    await event.data.ref.set({ evidence: ev, evidenceAt: Date.now(), keepUntil: Date.now() + KEEP_DAYS * DAY }, { merge: true });
+  } catch (e) { logger.warn('evidence', e); }
+});
+
+async function delWhere(col, field, value) {
+  const s = await db().collection(col).where(field, '==', value).get();
+  for (const d of s.docs) await d.ref.delete();
+  return s.size;
+}
+async function delColl(path) {
+  const s = await db().collection(path).get();
+  for (const d of s.docs) await d.ref.delete();
+}
+
+// "Delete my data": the app writes delReq/{uid}; the server does the rest.
+exports.deleteAccount = onDocumentCreated({ document: 'delReq/{uid}', region: REGION, timeoutSeconds: 300 }, async (event) => {
+  const uid = event.params.uid;
+  const now = Date.now();
+  const who = (await authInfo(uid)) || { uid };
+  const prof = await db().doc(`profiles/${uid}`).get();
+  const P = prof.exists ? prof.data() : {};
+  const reportsAbout = (await db().collection('reports').where('about', '==', uid).get()).docs.map((d) => ({ id: d.id, ...d.data() }));
+  const reportsBy = (await db().collection('reports').where('by', '==', uid).get()).docs.map((d) => ({ id: d.id, ...d.data() }));
+  const ms = await db().collection('matches').where('u', 'array-contains', uid).get();
+  // chats with an open report are kept in the sealed record; other chats are deleted
+  const reported = new Set([...reportsAbout, ...reportsBy].map((r) => r.mid).filter(Boolean));
+  const chats = [];
+  for (const m of ms.docs) if (reported.has(m.id)) chats.push({ mid: m.id, u: m.get('u'), msgs: await lastMsgs(m.id, 200) });
+  await db().doc(`sealed/${uid}`).set({
+    ...who, profile: { n: P.n || '', g: P.g || '', a: P.a || '' }, deletedAt: now, purgeAt: now + KEEP_DAYS * DAY,
+    reportsAbout, reportsBy, chats,
+  });
+  // remove the person everywhere
+  for (const m of ms.docs) { try { await delColl(`matches/${m.id}/msgs`); await m.ref.delete(); } catch (e) { logger.warn('del match', e); } }
+  for (const [col, f] of [['likes', 'from'], ['likes', 'to'], ['blocks', 'from'], ['shots', 'by'], ['codes', 'uid']]) { try { await delWhere(col, f, uid); } catch (e) {} }
+  for (const p of [`profiles/${uid}`, `tokens/${uid}`, `quota/${uid}`, `refs/${uid}`, `turn/${uid}`, `turnReq/${uid}`]) { try { await db().doc(p).delete(); } catch (e) {} }
+  try { await db().recursiveDelete(db().doc(`users/${uid}`)); } catch (e) {}
+  try { await getStorage().bucket().deleteFiles({ prefix: `photos/${uid}/` }); } catch (e) {}
+  try { await getAuth().deleteUser(uid); } catch (e) { logger.warn('auth delete', e.code || e); }
+  try { await event.data.ref.delete(); } catch (e) {}
+});
+
+// After 180 days: remove sealed records and old reports.
+exports.purgeOld = onSchedule({ schedule: 'every day 03:17', timeZone: 'Asia/Kolkata', region: REGION }, async () => {
+  const now = Date.now();
+  const s = await db().collection('sealed').where('purgeAt', '<', now).get();
+  for (const d of s.docs) await d.ref.delete();
+  const r = await db().collection('reports').where('at', '<', now - KEEP_DAYS * DAY).get();
+  for (const d of r.docs) await d.ref.delete();
+});
+
+// Admin rider lookup: the admin page writes lookupReq/{id} {q}; the answer appears in lookupRes/{id}.
+exports.riderLookup = onDocumentCreated({ document: 'lookupReq/{id}', region: REGION, timeoutSeconds: 120 }, async (event) => {
+  const q = String((event.data && event.data.get('q')) || '').trim();
+  const out = { q, at: Date.now(), found: false };
+  try {
+    let uid = '';
+    if (q.includes('@')) { try { uid = (await getAuth().getUserByEmail(q.toLowerCase())).uid; } catch (e) {} }
+    else if (/^\+?[\d\s-]{8,}$/.test(q)) { const ph = q.replace(/[\s-]/g, ''); const e164 = ph.startsWith('+') ? ph : (ph.length === 10 ? '+91' + ph : '+' + ph); try { uid = (await getAuth().getUserByPhoneNumber(e164)).uid; } catch (e) {} }
+    else uid = q;
+    let sealed = null;
+    if (!uid || !(await authInfo(uid))) {
+      // maybe a deleted account: search sealed records
+      const field = q.includes('@') ? 'email' : (/^\+?[\d\s-]{8,}$/.test(q) ? 'phone' : null);
+      if (field) { const v = field === 'phone' ? (q.replace(/[\s-]/g, '').startsWith('+') ? q.replace(/[\s-]/g, '') : '+91' + q.replace(/[\s-]/g, '').slice(-10)) : q.toLowerCase();
+        const s = await db().collection('sealed').where(field, '==', v).limit(1).get(); if (!s.empty) { sealed = s.docs[0].data(); uid = s.docs[0].id; } }
+      else if (uid) { const s = await db().doc(`sealed/${uid}`).get(); if (s.exists) sealed = s.data(); }
+    }
+    if (!uid) { await db().doc(`lookupRes/${event.params.id}`).set(out); return; }
+    out.uid = uid; out.found = true;
+    out.account = (await authInfo(uid)) || null;
+    out.sealed = sealed;
+    const p = await db().doc(`profiles/${uid}`).get();
+    out.profile = p.exists ? { n: p.get('n') || '', g: p.get('g') || '', a: p.get('a') || '', hidden: !!p.get('hidden'), del: !!p.get('del'), at: p.get('at') || 0, st: (p.get('v') || {}).st || '' } : null;
+    out.reportsAbout = (await db().collection('reports').where('about', '==', uid).get()).docs.map((d) => ({ id: d.id, ...d.data() }));
+    out.reportsBy = (await db().collection('reports').where('by', '==', uid).get()).docs.map((d) => ({ id: d.id, ...d.data() }));
+    const ms = await db().collection('matches').where('u', 'array-contains', uid).get();
+    out.chats = [];
+    for (const m of ms.docs) {
+      const other = (m.get('u') || []).find((x) => x !== uid) || '';
+      out.chats.push({ mid: m.id, with: other, withName: await nameOf(other), closed: !!m.get('closed'), msgs: await lastMsgs(m.id, 200) });
+    }
+  } catch (e) { out.error = String(e && e.message || e).slice(0, 200); }
+  await db().doc(`lookupRes/${event.params.id}`).set(JSON.parse(JSON.stringify(out)));
+});

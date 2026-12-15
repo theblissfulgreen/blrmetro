@@ -156,6 +156,22 @@ service cloud.firestore {
       allow read: if isMe(uid);
     }
 
+    // "Delete my data": the person asks; the server removes them and keeps a sealed 180-day record.
+    match /delReq/{uid} {
+      allow create: if signedIn() && isMe(uid);
+    }
+    // Sealed records of deleted accounts (Indian IT Rules 2021: kept 180 days), admin only.
+    match /sealed/{uid} {
+      allow read: if isAdmin();
+    }
+    // Admin rider lookup (request and answer).
+    match /lookupReq/{id} {
+      allow create, read: if isAdmin();
+    }
+    match /lookupRes/{id} {
+      allow read, delete: if isAdmin();
+    }
+
     // Prize Junction: contests and winners, public to read, edited only from the admin page
     match /site/{d} {
       allow read: if true;
