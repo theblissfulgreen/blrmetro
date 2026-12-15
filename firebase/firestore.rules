@@ -38,6 +38,7 @@ service cloud.firestore {
         && request.resource.data.about is string
         && request.resource.data.about != request.auth.uid;
       allow read, update, delete: if isAdmin();
+      match /ev/{part} { allow read: if isAdmin(); }
     }
 
     // Likes: you can like someone as yourself; you can see likes you sent and likes you received.
@@ -163,6 +164,7 @@ service cloud.firestore {
     // Sealed records of deleted accounts (Indian IT Rules 2021: kept 180 days), admin only.
     match /sealed/{uid} {
       allow read: if isAdmin();
+      match /chats/{c} { allow read: if isAdmin(); }
     }
     // Admin rider lookup (request and answer).
     match /lookupReq/{id} {
@@ -170,6 +172,7 @@ service cloud.firestore {
     }
     match /lookupRes/{id} {
       allow read, delete: if isAdmin();
+      match /chats/{c} { allow read: if isAdmin(); }
     }
 
     // Prize Junction: contests and winners, public to read, edited only from the admin page

@@ -354,6 +354,17 @@ async function lastMsgs(mid, n) {
   const s = await db().collection(`matches/${mid}/msgs`).orderBy('at', 'desc').limit(n).get();
   return s.docs.map((d) => ({ by: d.get('by') || '', tx: String(d.get('tx') || d.get('sys') || ''), at: d.get('at') || 0 })).reverse();
 }
+// The whole chat, oldest first (messages that already disappeared can't be recovered).
+async function allMsgs(mid) {
+  const s = await db().collection(`matches/${mid}/msgs`).orderBy('at', 'asc').get();
+  return s.docs.map((d) => ({ by: d.get('by') || '', tx: String(d.get('tx') || d.get('sys') || ''), at: d.get('at') || 0 }));
+}
+// Save a long chat in parts of 300 messages (keeps each saved document well under Firestore's size limit).
+async function saveChat(base, key, msgs, extra) {
+  const parts = Math.max(1, Math.ceil(msgs.length / 300));
+  for (let k = 0; k < parts; k++) await db().doc(`${base}/${key}_${String(k).padStart(3, '0')}`).set({ ...(extra || {}), part: k, parts, msgs: msgs.slice(k * 300, k * 300 + 300) });
+  return parts;
+}
 async function authInfo(uid) {
   try {
     const u = await getAuth().getUser(uid);
@@ -362,7 +373,7 @@ async function authInfo(uid) {
   } catch (e) { return null; }
 }
 
-// Evidence: copy of the last 50 messages of the chat the report came from.
+// Evidence: a copy of the WHOLE chat the report came from, kept with the report for 180 days.
 exports.reportEvidence = onDocumentCreated({ document: 'reports/{id}', region: REGION }, async (event) => {
   const r = event.data && event.data.data();
   if (!r || !r.mid || !r.by || !r.about) return;
@@ -371,8 +382,9 @@ exports.reportEvidence = onDocumentCreated({ document: 'reports/{id}', region: R
     const m = await db().doc(`matches/${mid}`).get();
     const u = (m.exists && m.get('u')) || [];
     if (!u.includes(r.by) || !u.includes(r.about)) return; // only the reporter's own chat with that person
-    const ev = await lastMsgs(mid, 50);
-    await event.data.ref.set({ evidence: ev, evidenceAt: Date.now(), keepUntil: Date.now() + KEEP_DAYS * DAY }, { merge: true });
+    const ev = await allMsgs(mid);
+    await saveChat(`reports/${event.params.id}/ev`, 'chat', ev, { mid });
+    await event.data.ref.set({ evidenceCount: ev.length, evidenceAt: Date.now(), keepUntil: Date.now() + KEEP_DAYS * DAY }, { merge: true });
   } catch (e) { logger.warn('evidence', e); }
 });
 
@@ -399,7 +411,7 @@ exports.deleteAccount = onDocumentCreated({ document: 'delReq/{uid}', region: RE
   // chats with an open report are kept in the sealed record; other chats are deleted
   const reported = new Set([...reportsAbout, ...reportsBy].map((r) => r.mid).filter(Boolean));
   const chats = [];
-  for (const m of ms.docs) if (reported.has(m.id)) chats.push({ mid: m.id, u: m.get('u'), msgs: await lastMsgs(m.id, 200) });
+  for (const m of ms.docs) if (reported.has(m.id)) chats.push({ mid: m.id, u: m.get('u'), n: (await saveChat(`sealed/${uid}/chats`, m.id, await allMsgs(m.id), { mid: m.id, u: m.get('u') })) });
   await db().doc(`sealed/${uid}`).set({
     ...who, profile: { n: P.n || '', g: P.g || '', a: P.a || '' }, deletedAt: now, purgeAt: now + KEEP_DAYS * DAY,
     reportsAbout, reportsBy, chats,
@@ -418,9 +430,11 @@ exports.deleteAccount = onDocumentCreated({ document: 'delReq/{uid}', region: RE
 exports.purgeOld = onSchedule({ schedule: 'every day 03:17', timeZone: 'Asia/Kolkata', region: REGION }, async () => {
   const now = Date.now();
   const s = await db().collection('sealed').where('purgeAt', '<', now).get();
-  for (const d of s.docs) await d.ref.delete();
+  for (const d of s.docs) await db().recursiveDelete(d.ref);
   const r = await db().collection('reports').where('at', '<', now - KEEP_DAYS * DAY).get();
-  for (const d of r.docs) await d.ref.delete();
+  for (const d of r.docs) await db().recursiveDelete(d.ref);
+  const l = await db().collection('lookupRes').where('at', '<', now - 7 * DAY).get();
+  for (const d of l.docs) await db().recursiveDelete(d.ref);
 });
 
 // Admin rider lookup: the admin page writes lookupReq/{id} {q}; the answer appears in lookupRes/{id}.
@@ -452,7 +466,10 @@ exports.riderLookup = onDocumentCreated({ document: 'lookupReq/{id}', region: RE
     out.chats = [];
     for (const m of ms.docs) {
       const other = (m.get('u') || []).find((x) => x !== uid) || '';
-      out.chats.push({ mid: m.id, with: other, withName: await nameOf(other), closed: !!m.get('closed'), msgs: await lastMsgs(m.id, 200) });
+      const all = await allMsgs(m.id);
+      const withName = await nameOf(other);
+      await saveChat(`lookupRes/${event.params.id}/chats`, m.id, all, { mid: m.id, with: other, withName, closed: !!m.get('closed') });
+      out.chats.push({ mid: m.id, with: other, withName, closed: !!m.get('closed'), count: all.length });
     }
   } catch (e) { out.error = String(e && e.message || e).slice(0, 200); }
   await db().doc(`lookupRes/${event.params.id}`).set(JSON.parse(JSON.stringify(out)));
