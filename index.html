@@ -2168,6 +2168,7 @@ function stationBody(id){const di=dayInfo(0),n=istNow(),now=+n.hour*60+ +n.minut
  return`<div style="padding:4px 4px 16px">${arr.length?`<div class="box" style="margin:0 0 10px"><b>${LANG==='kn'?'ಮುಂದಿನ ರೈಲು ಬರುವುದು':'Next train arrives in'}</b><br>${arr.join('<br>')}</div>`:''}${feedHtml(id,1)}${M.LM&&M.LM[id]?`<b style="display:block;margin-top:8px">${t('nearSt')}</b>${lmHtml(id)}`:''}<p class="note" style="margin:6px 0 6px">${ST[id].l.map(l=>lname(l)).join(' · ')}${ST[id].l.length>1?' · '+t('interchange'):''}${ST[id].ent?' · '+ST[id].ent+' '+t('exits'):''}</p><div class="scroll"><table class="tt"><thead><tr><th>${t('dir')}</th><th>${t('first')}</th><th>${t('last')}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="row2"><button class="btn sec" data-from="${id}">${t('planFrom')}</button><button class="btn sec" data-to="${id}">${t('planTo')}</button></div>${poiHtml(id)}${park}${F.length?`<h3>${t('busesNear')}</h3>${F.slice(0,8).map(([r,nm,c])=>`<div class="bus"><b>${esc(r)}</b><span>${esc(nm)}<br><small class="note" style="margin:0">${t('busEvery')} ${Math.max(5,Math.min(90,Math.round(17*60/Math.max(1,c/2))))} ${t('min')}</small></span></div>`).join('')}`:''}</div>`}
 
 /* ---------- news ---------- */
+window.BLRGEO=()=>({A:(typeof P!=='undefined'&&P)?P.A:null,ST,PROFILE});
 function myArea(){if(!PROFILE)return null;if(PROFILE.area)return PROFILE.area;const s=PROFILE.st&&ST[PROFILE.st];if(!s||!P||!P.A)return null;let b=null,bd=1e9;P.A.forEach(x=>{const d=hav(s.lat,s.lon,x[2],x[3]);if(d<bd){bd=d;b=x[0]}});return bd<=4?b:null}
 function renderTicker(){const a=myArea();const items=[...NEWS].sort((x,y)=>(y.areas.includes(a)?1:0)-(x.areas.includes(a)?1:0));$('#ticker').innerHTML=items.map(n=>`<span><b>${esc(n.d)}</b>${esc(n[LANG])}</span>`).join('')}
 function pickFacts(){let i=store.get('nm_factIdx')||0;const f=[FACTS[i%FACTS.length],FACTS[(i+1)%FACTS.length]];return f}
@@ -4257,7 +4258,21 @@ nav.tabs a:not(.ns)[aria-current=page]::after{background:#ffd84a!important;trans
 .tf-txt{margin:0;font-size:16px;font-weight:500;line-height:1.4;color:var(--ink)}
 .tf-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0;font-size:12.5px;color:var(--mut)}
 .tf-ar{padding:2px 8px;border-radius:999px;background:var(--raise);border:1px solid var(--ln)}
-.tf-meta a{color:#dcb672;text-decoration:none;font-weight:600}
+.tf-meta a{color:#dcb672;text-decoration:none;font-weight:600}/* Traffic v2: type filters, near-you section, coloured type tags */
+.tf-types{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none}
+.tf-types .chip{flex:none;display:inline-flex;align-items:center;gap:6px}
+.tf-types .chip i{width:8px;height:8px;border-radius:50%;background:var(--tc)}
+.tf-types .chip b{font-weight:700;font-size:11.5px;opacity:.8}
+.tf-types .chip.tf-zero{opacity:.5}
+.tf-sec{margin:6px 0 22px}
+.tf-h{margin:0 0 4px;font-size:17px;font-weight:700;color:var(--ink)}
+.tf-where{margin:0 0 10px;font-size:13px;color:var(--mut)}
+.tf-empty{margin:4px 0 0;padding:14px 16px;border-radius:16px;background:var(--raise);border:1px dashed var(--ln);color:var(--mut);font-size:14px}
+.tf-near{padding:14px;border-radius:22px;background:linear-gradient(180deg,rgb(229 70 143/.10),transparent 70%);border:1px solid rgb(229 70 143/.35)}
+.tf-item{border-color:color-mix(in srgb,var(--tc,#e5468f) 55%,transparent)}
+.tf-dot{background:var(--tc,#e5468f);box-shadow:0 0 0 4px color-mix(in srgb,var(--tc,#e5468f) 22%,transparent)}
+.tf-cat{margin:0 0 4px;font-size:12px;font-weight:700;color:var(--tc,#e5468f)}
+
 /* News section: Tahoma (where the phone has it), otherwise the closest free match, DejaVu Sans Condensed */
 @font-face{font-family:"NewsSans";src:local("Tahoma"),url(/fonts/dejavu-sans-condensed-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20B9,U+2122,U+2190-2193,U+2212}
 @font-face{font-family:"NewsSans";src:local("Tahoma Bold"),local("Tahoma-Bold"),url(/fonts/dejavu-sans-condensed-bold-latin.woff2) format("woff2");font-weight:600 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20B9,U+2122,U+2190-2193,U+2212}
@@ -4289,24 +4304,59 @@ body.kn #v-news,body.kn #v-news *:not(svg):not(use){font-family:"Anek",Tahoma,"N
 })();
 </script>
 <script>
-/* ---------- Traffic updates: Bengaluru road news from news.json ("traffic"), last 3 days ---------- */
+/* ---------- Traffic updates: near you first, then major updates across Bengaluru (news.json "traffic", last 3 days) ---------- */
 (function(){const L=()=>document.documentElement.lang==='kn'?'kn':'en',E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const TX={en:{h:'Traffic updates',sub:'Bengaluru roads, last 3 days',none:'No traffic alerts in the last 3 days.',noneS:'Roads look normal. New updates arrive here every morning.',src:'Source',all:'All areas',near:'Your area',upd:'Updated'},
-  kn:{h:'ಟ್ರಾಫಿಕ್ ಮಾಹಿತಿ',sub:'ಬೆಂಗಳೂರು ರಸ್ತೆಗಳು, ಕಳೆದ 3 ದಿನ',none:'ಕಳೆದ 3 ದಿನಗಳಲ್ಲಿ ಟ್ರಾಫಿಕ್ ಎಚ್ಚರಿಕೆ ಇಲ್ಲ.',noneS:'ರಸ್ತೆಗಳು ಸಾಮಾನ್ಯವಾಗಿವೆ. ಹೊಸ ಮಾಹಿತಿ ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ.',src:'ಮೂಲ',all:'ಎಲ್ಲಾ ಪ್ರದೇಶ',near:'ನಿಮ್ಮ ಪ್ರದೇಶ',upd:'ನವೀಕರಿಸಲಾಗಿದೆ'}};
- const t=k=>TX[L()][k];let N=null,AREA='';
- const KW=/traffic|road|diversion|divert|closure|closed|flyover|signal|junction|jam|congestion|waterlog|tree|underpass|one-way|parking|fine|ಟ್ರಾಫಿಕ್|ರಸ್ತೆ/i;
- const list=()=>{if(!N)return[];if(Array.isArray(N.traffic)&&N.traffic.length)return N.traffic;return (N.items||[]).filter(x=>KW.test((x.en||'')+' '+(x.kn||'')))};
+ const TX={en:{h:'Traffic updates',sub:'Bengaluru roads, last 3 days',upd:'Updated',src:'Source',all:'All',
+   near:'Near you',nearAt:a=>`Around ${a}`,nearSt:s=>`Around your home station, ${s}`,nearNone:'No traffic alerts near you right now.',nearOff:'Turn on location, or choose your home station in the first-time questions, to see alerts near you.',
+   city:'Major updates across Bengaluru',cityNone:'No other alerts across the city.',none:'No traffic alerts in the last 3 days.',noneS:'Roads look normal. New updates arrive here every morning.',typeNone:'None of these right now.',locating:'Finding your area…',
+   cat:{closure:'Road closure',diversion:'Diversion',advisory:'Traffic advisory',works:'Roadworks',metro:'Metro work',vip:'VIP movement',water:'Waterlogging',event:'Event traffic'}},
+  kn:{h:'ಟ್ರಾಫಿಕ್ ಮಾಹಿತಿ',sub:'ಬೆಂಗಳೂರು ರಸ್ತೆಗಳು, ಕಳೆದ 3 ದಿನ',upd:'ನವೀಕರಿಸಲಾಗಿದೆ',src:'ಮೂಲ',all:'ಎಲ್ಲಾ',
+   near:'ನಿಮ್ಮ ಹತ್ತಿರ',nearAt:a=>`${a} ಸುತ್ತಮುತ್ತ`,nearSt:s=>`ನಿಮ್ಮ ಮನೆಯ ನಿಲ್ದಾಣ ${s} ಸುತ್ತಮುತ್ತ`,nearNone:'ಈಗ ನಿಮ್ಮ ಹತ್ತಿರ ಟ್ರಾಫಿಕ್ ಎಚ್ಚರಿಕೆ ಇಲ್ಲ.',nearOff:'ಹತ್ತಿರದ ಎಚ್ಚರಿಕೆಗಳಿಗೆ ಸ್ಥಳ ಆನ್ ಮಾಡಿ, ಅಥವಾ ಮೊದಲ ಪ್ರಶ್ನೆಗಳಲ್ಲಿ ಮನೆಯ ನಿಲ್ದಾಣ ಆರಿಸಿ.',
+   city:'ಬೆಂಗಳೂರಿನಾದ್ಯಂತ ಪ್ರಮುಖ ಮಾಹಿತಿ',cityNone:'ನಗರದಲ್ಲಿ ಬೇರೆ ಎಚ್ಚರಿಕೆ ಇಲ್ಲ.',none:'ಕಳೆದ 3 ದಿನಗಳಲ್ಲಿ ಟ್ರಾಫಿಕ್ ಎಚ್ಚರಿಕೆ ಇಲ್ಲ.',noneS:'ರಸ್ತೆಗಳು ಸಾಮಾನ್ಯವಾಗಿವೆ. ಹೊಸ ಮಾಹಿತಿ ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ.',typeNone:'ಈಗ ಇವು ಯಾವುದೂ ಇಲ್ಲ.',locating:'ನಿಮ್ಮ ಪ್ರದೇಶ ಹುಡುಕುತ್ತಿದೆ…',
+   cat:{closure:'ರಸ್ತೆ ಬಂದ್',diversion:'ಮಾರ್ಗ ಬದಲಾವಣೆ',advisory:'ಟ್ರಾಫಿಕ್ ಸೂಚನೆ',works:'ರಸ್ತೆ ಕಾಮಗಾರಿ',metro:'ಮೆಟ್ರೋ ಕಾಮಗಾರಿ',vip:'ವಿಐಪಿ ಸಂಚಾರ',water:'ನೀರು ನಿಲ್ಲುವಿಕೆ',event:'ಕಾರ್ಯಕ್ರಮ ಟ್ರಾಫಿಕ್'}}};
+ const t=k=>TX[L()][k];
+ const CATS=['closure','diversion','advisory','works','metro','vip','water','event'];
+ const COL={closure:'#e5484d',diversion:'#f08c2e',advisory:'#3e8ef7',works:'#d9a13b',metro:'#9b6bf2',vip:'#e5468f',water:'#2bb3c0',event:'#3fb27f'};
+ const AREAS=["Koramangala","HSR Layout","BTM Layout","Bellandur","Marathahalli","Sarjapur Road","Electronic City","Whitefield","ITPL","KR Puram","Indiranagar","Domlur","Hebbal","Yelahanka","Manyata Tech Park","Nagawara","RT Nagar","Banaswadi","Kalyan Nagar","Shivajinagar","Malleshwaram","Rajajinagar","Vijayanagar","Jayanagar","JP Nagar","Banashankari","Basavanagudi","Bannerghatta Road","Kengeri","RR Nagar","Peenya","Yeshwanthpur","Hennur","Majestic","KR Market","MG Road","Silk Board","Bommanahalli","Hulimavu","Arekere","Kanakapura Road","Mysuru Road","Mahadevapura","Hoskote","Attibele"];
+ const KW=/traffic|road|diversion|divert|closure|closed|flyover|signal|junction|jam|congestion|waterlog|underpass|one-way|vip|convoy|ಟ್ರಾಫಿಕ್|ರಸ್ತೆ/i;
+ function guess(x){if(x.cat&&CATS.includes(x.cat))return x.cat;const s=((x.en||'')+' ').toLowerCase();
+  if(/vip|convoy|president|prime minister|chief minister|governor visit|motorcade/.test(s))return 'vip';
+  if(/waterlog|flood|rain/.test(s))return 'water';
+  if(/metro (work|construction|pillar|viaduct|girder)|bmrcl work|pink line work|blue line work/.test(s))return 'metro';
+  if(/divert|diversion|alternative route|alternate route/.test(s))return 'diversion';
+  if(/closed|closure|shut|blocked|no entry/.test(s))return 'closure';
+  if(/work|repair|construction|asphalt|white-?topping|flyover|underpass|pothole|pipeline/.test(s))return 'works';
+  if(/match|concert|rally|procession|festival|marathon|event|protest/.test(s))return 'event';
+  return 'advisory'}
+ const list=()=>{if(!N)return[];const a=Array.isArray(N.traffic)&&N.traffic.length?N.traffic:(N.items||[]).filter(x=>KW.test((x.en||'')+' '+(x.kn||'')));return a.map(x=>({...x,_c:guess(x)}))};
  const safe=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:null;
- function page(){const v=document.getElementById('trafficV');if(!v)return;const all=list(),areas=[...new Set(all.flatMap(x=>x.areas||[]))].sort();
-  const shown=AREA?all.filter(x=>(x.areas||[]).includes(AREA)||!(x.areas||[]).length):all;
+ let N=null,CAT='',HERE=null,LOCST='',asked=false;
+ const hv=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+ const G=()=>{try{return window.BLRGEO?window.BLRGEO():{}}catch(e){return {}}};
+ function areaPts(){try{const A=G().A;if(!A)return null;const m={};for(const a of A)if(AREAS.includes(a[0])&&!m[a[0]])m[a[0]]=[a[2],a[3]];return m}catch(e){return null}}
+ function homeStation(){try{const g=G(),PR=g.PROFILE,STS=g.ST;if(!PR||!PR.st||!STS)return null;const s=STS[PR.st];if(!s||s.lat==null)return null;return {lat:s.lat,lon:s.lon,name:L()==='kn'&&s.kn?s.kn:(s.n||PR.st)}}catch(e){return null}}
+ // where "near you" is: phone location first; if that's off or fails, the home station picked in the first-time questions
+ function locate(){if(asked)return;asked=true;LOCST='busy';
+  const fallback=()=>{const h=homeStation();HERE=h?{lat:h.lat,lon:h.lon,via:'st',st:h.name}:null;LOCST='done';page()};
+  try{if(!navigator.geolocation)return fallback();let done=false;const to=setTimeout(()=>{if(!done){done=true;fallback()}},9000);
+   navigator.geolocation.getCurrentPosition(p=>{if(done)return;done=true;clearTimeout(to);HERE={lat:p.coords.latitude,lon:p.coords.longitude,via:'gps'};LOCST='done';page()},()=>{if(done)return;done=true;clearTimeout(to);fallback()},{enableHighAccuracy:false,timeout:8000,maximumAge:600000})}catch(e){fallback()}}
+ function nearSet(){const pts=areaPts();if(!HERE||!pts)return null;const d=Object.entries(pts).map(([n,[a,b]])=>[n,hv(HERE.lat,HERE.lon,a,b)]).sort((x,y)=>x[1]-y[1]);
+  if(!d.length)return null;const set=new Set(d.filter(x=>x[1]<=5).map(x=>x[0]));if(set.size<2)d.slice(0,2).forEach(x=>set.add(x[0]));return {set,label:d[0][0]}}
+ const item=x=>{const u=safe(x.url),c=x._c,col=COL[c];return `<li class="tf-item" style="--tc:${col}"><span class="tf-dot" aria-hidden="true"></span><div><p class="tf-cat">${E(t('cat')[c])}</p><p class="tf-txt">${E(L()==='kn'&&x.kn?x.kn:x.en)}</p><p class="tf-meta"><span>${E(x.d||'')}</span>${(x.areas||[]).slice(0,3).map(a=>`<span class="tf-ar">${E(a)}</span>`).join('')}${u?`<a href="${E(u)}" target="_blank" rel="noopener">${E(x.src||t('src'))} ↗</a>`:''}</p></div></li>`};
+ function page(){const v=document.getElementById('trafficV');if(!v)return;locate();
+  const all=list(),shown=CAT?all.filter(x=>x._c===CAT):all,ns=nearSet();
+  const near=ns?shown.filter(x=>(x.areas||[]).some(a=>ns.set.has(a))):[],nearIds=new Set(near),city=shown.filter(x=>!nearIds.has(x));
+  const cnt=c=>all.filter(x=>x._c===c).length;
+  const nearHead=ns?(HERE.via==='st'?t('nearSt')(HERE.st):t('nearAt')(ns.label)):'';
   v.innerHTML=`<div class="tf-head"><h2 class="pz-h">${t('h')}</h2><p class="tf-sub">${t('sub')}${N&&N.updated?` · ${t('upd')} ${E(N.updated)}`:''}</p></div>`+
-   (areas.length?`<div class="tf-areas" role="group">${[['',t('all')],...areas.map(a=>[a,a])].map(([k,l])=>`<button class="chip" data-tfa="${E(k)}" aria-pressed="${AREA===k}">${E(l)}</button>`).join('')}</div>`:'')+
-   (shown.length?`<ol class="tf-list">${shown.map(x=>{const u=safe(x.url);return `<li class="tf-item"><span class="tf-dot" aria-hidden="true"></span><div><p class="tf-txt">${E(L()==='kn'&&x.kn?x.kn:x.en)}</p><p class="tf-meta"><span>${E(x.d||'')}</span>${(x.areas||[]).slice(0,3).map(a=>`<span class="tf-ar">${E(a)}</span>`).join('')}${u?`<a href="${E(u)}" target="_blank" rel="noopener">${E(x.src||t('src'))} ↗</a>`:''}</p></div></li>`}).join('')}</ol>`
-   :`<div class="pz-card pz-soon"><h3>${t('none')}</h3><p>${t('noneS')}</p></div>`)}
- document.addEventListener('click',e=>{const b=e.target.closest('[data-tfa]');if(!b)return;AREA=b.dataset.tfa;page()});
- fetch(window.NEWS_URL?window.NEWS_URL(window.IS_LOCAL?'?t='+Date.now():''):'news.json').then(r=>r.json()).then(n=>{N=n;if(document.body.dataset.view==='traffic')page()}).catch(()=>{});
+   `<div class="tf-types" role="group">${[['',t('all'),all.length],...CATS.map(c=>[c,t('cat')[c],cnt(c)])].map(([k,l,n])=>`<button class="chip tf-type${n?'':' tf-zero'}" data-tft="${k}" aria-pressed="${CAT===k}"${k?` style="--tc:${COL[k]}"`:''}>${k?'<i aria-hidden="true"></i>':''}${E(l)}${n?` <b>${n}</b>`:''}</button>`).join('')}</div>`+
+   (!all.length?`<div class="pz-card pz-soon"><h3>${t('none')}</h3><p>${t('noneS')}</p></div>`:
+   `<section class="tf-sec tf-near"><h3 class="tf-h">📍 ${t('near')}</h3>${LOCST==='busy'?`<p class="tf-empty">${t('locating')}</p>`:!ns?`<p class="tf-empty">${t('nearOff')}</p>`:`<p class="tf-where">${E(nearHead)}</p>`+(near.length?`<ol class="tf-list">${near.map(item).join('')}</ol>`:`<p class="tf-empty">${CAT?t('typeNone'):t('nearNone')}</p>`)}</section>`+
+   `<section class="tf-sec"><h3 class="tf-h">${t('city')}</h3>${city.length?`<ol class="tf-list">${city.map(item).join('')}</ol>`:`<p class="tf-empty">${CAT&&!near.length?t('typeNone'):t('cityNone')}</p>`}</section>`)}
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-tft]');if(!b)return;CAT=b.dataset.tft;page();try{document.querySelector(`[data-tft="${CAT}"]`).scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}catch(_){}});
+ fetch(window.NEWS_URL?window.NEWS_URL(window.IS_LOCAL?'?t='+Date.now():''):'news.json').then(r=>r.json()).then(n=>{N=window.NEWS_PRUNE?window.NEWS_PRUNE(n):n;if(document.body.dataset.view==='traffic')page()}).catch(()=>{});
  window.addEventListener('blr-news',e=>{N=window.NEWS_PRUNE?window.NEWS_PRUNE(e.detail):e.detail;if(document.body.dataset.view==='traffic')page()});
- window.BLRTRAF={page};
+ window.BLRTRAF={page,_set:n=>{N=n;page()},_here:h=>{HERE=h;LOCST='done';asked=true;page()}};
 })();
 </script>
 </body>
