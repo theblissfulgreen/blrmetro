@@ -35,10 +35,12 @@ jobs:
           K: ${{ secrets.CF_TURN_KEY_ID }}
           T: ${{ secrets.CF_TURN_API_TOKEN }}
           PK: ${{ secrets.PLACES_KEY }}
+          HK: ${{ secrets.HERE_KEY }}
         run: |
           : > functions/.env
           if [ -n "$K" ] && [ -n "$T" ]; then printf 'CF_TURN_KEY_ID=%s\nCF_TURN_API_TOKEN=%s\n' "$K" "$T" > functions/.env; echo "relay key set"; else echo "no relay key yet (calls use free STUN only)"; fi
           if [ -n "$PK" ]; then printf 'PLACES_KEY=%s\n' "$PK" >> functions/.env; echo "places key set"; else echo "no places key yet"; fi
+          if [ -n "$HK" ]; then printf 'HERE_KEY=%s\n' "$HK" >> functions/.env; echo "here key set"; else echo "no here key yet (live traffic alerts off)"; fi
 
       - name: Install server code packages
         run: |

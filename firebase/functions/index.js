@@ -518,3 +518,136 @@ exports.riderLookup = onDocumentCreated({ document: 'lookupReq/{id}', region: RE
   } catch (e) { out.error = String(e && e.message || e).slice(0, 200); }
   await db().doc(`lookupRes/${event.params.id}`).set(JSON.parse(JSON.stringify(out)));
 });
+
+// ====================================================================================
+// Live traffic for the Traffic page. The SERVER asks HERE and Google on a timer and saves one copy in
+// site/traffic; riders only read that copy, so usage is the same for 10 or 10,000 riders.
+//   HERE live incidents: every 15 min from 6 am to midnight, hourly from midnight to 6 am (key: HERE_KEY)
+//   Google road board (20 home <-> tech-park stretches): every 30 min, 6 am to midnight (key: PLACES_KEY,
+//   with "Routes API" enabled). Home -> office before 2 pm, office -> home after.
+// Hard daily caps stop any surprise bill: HERE 120 calls/day, Google 900 calls/day.
+// ====================================================================================
+const HERE_CAP = 120, ROUTES_CAP = 900;
+const BLR_BBOX = '77.45,12.82,77.80,13.15'; // west,south,east,north
+const ROADS = [
+  // [home area, [lat,lon], office area, [lat,lon], road]
+  ['Silk Board', [12.91743, 77.62281], 'Marathahalli', [12.95652, 77.70111], 'Outer Ring Road'],
+  ['Domlur', [12.96117, 77.63738], 'Marathahalli', [12.95652, 77.70111], 'Old Airport Road'],
+  ['Indiranagar', [12.9719, 77.6412], 'Marathahalli', [12.95652, 77.70111], 'Old Airport Road'],
+  ['Sarjapur Road', [12.911, 77.685], 'Marathahalli', [12.95652, 77.70111], 'Outer Ring Road'],
+  ['Koramangala', [12.92496, 77.63453], 'Bellandur', [12.92316, 77.67035], 'Outer Ring Road'],
+  ['HSR Layout', [12.90358, 77.64962], 'Bellandur', [12.92316, 77.67035], 'Outer Ring Road'],
+  ['Marathahalli', [12.95652, 77.70111], 'ITPL', [12.986, 77.737], 'Whitefield Main Road'],
+  ['KR Puram', [13.00012, 77.67688], 'ITPL', [12.986, 77.737], 'Old Madras Road'],
+  ['Indiranagar', [12.9719, 77.6412], 'ITPL', [12.986, 77.737], 'Old Airport Road'],
+  ['Silk Board', [12.91743, 77.62281], 'Electronic City', [12.84712, 77.67102], 'Hosur Road'],
+  ['BTM Layout', [12.91674, 77.60977], 'Electronic City', [12.84712, 77.67102], 'Hosur Road'],
+  ['JP Nagar', [12.91055, 77.58323], 'Electronic City', [12.84712, 77.67102], 'Hosur Road'],
+  ['Hebbal', [13.04157, 77.59075], 'Manyata Tech Park', [13.045, 77.62], 'Outer Ring Road'],
+  ['Malleshwaram', [13.00872, 77.56909], 'Manyata Tech Park', [13.045, 77.62], 'Bellary Road'],
+  ['Kalyan Nagar', [13.028, 77.64], 'Manyata Tech Park', [13.045, 77.62], 'Outer Ring Road'],
+  ['Yelahanka', [13.10337, 77.57687], 'Manyata Tech Park', [13.045, 77.62], 'Bellary Road'],
+  ['Yeshwanthpur', [13.023, 77.55], 'Peenya', [13.01096, 77.50687], 'Tumakuru Road'],
+  ['Rajajinagar', [12.98431, 77.55722], 'MG Road', [12.97551, 77.60658], 'West of Chord Road'],
+  ['Hebbal', [13.04157, 77.59075], 'MG Road', [12.97551, 77.60658], 'Bellary Road'],
+  ['Kengeri', [12.92355, 77.47292], 'MG Road', [12.97551, 77.60658], 'Mysuru Road'],
+];
+const istNow = () => new Date(Date.now() + 5.5 * 3600e3); // use getUTC* on this for India time
+
+async function takeQuota(kind, n, cap) {
+  const day = istNow().toISOString().slice(0, 10);
+  const ref = db().doc(`usage/traffic-${day}`);
+  return db().runTransaction(async (tx) => {
+    const s = await tx.get(ref);
+    const used = (s.exists && s.get(kind)) || 0;
+    if (used + n > cap) return false;
+    tx.set(ref, { [kind]: used + n, day }, { merge: true });
+    return true;
+  });
+}
+
+const HERE_CAT = (d) => {
+  const ty = String(d.type || '').toLowerCase(), txt = ((d.description && d.description.value) || '') + ' ' + ((d.summary && d.summary.value) || '');
+  if (d.roadClosed || ty.includes('closure')) return 'closure';
+  if (ty.includes('accident')) return 'accident';
+  if (ty.includes('congestion')) return 'jam';
+  if (/metro/i.test(txt)) return 'metro';
+  if (ty.includes('construction') || ty.includes('lane')) return 'works';
+  if (ty.includes('plannedevent') || ty.includes('planned_event') || ty.includes('event')) return 'event';
+  if (ty.includes('weather') || /flood|waterlog/i.test(txt)) return 'water';
+  if (ty.includes('disabled') || ty.includes('hazard')) return 'hazard';
+  return 'advisory';
+};
+
+async function fetchHere() {
+  const key = process.env.HERE_KEY;
+  if (!key) return null;
+  if (!(await takeQuota('here', 1, HERE_CAP))) return null;
+  const url = `https://data.traffic.hereapi.com/v7/incidents?in=bbox:${BLR_BBOX}&locationReferencing=shape&lang=en-US&apiKey=${encodeURIComponent(key)}`;
+  const r = await fetch(url);
+  if (!r.ok) { logger.warn('here', r.status, (await r.text()).slice(0, 300)); return null; }
+  const j = await r.json();
+  const out = [];
+  for (const x of j.results || []) {
+    const d = x.incidentDetails || {}, loc = x.location || {};
+    const pts = ((loc.shape && loc.shape.links) || []).flatMap((l) => l.points || []);
+    const mid = pts.length ? pts[Math.floor(pts.length / 2)] : null;
+    if (!mid) continue;
+    const crit = String(d.criticality || '').toLowerCase();
+    if (crit === 'lowimpact' && !d.roadClosed) continue; // skip very small items
+    out.push({
+      id: String(d.id || d.originalId || ''),
+      c: HERE_CAT(d),
+      en: String((d.description && d.description.value) || (d.summary && d.summary.value) || '').slice(0, 220),
+      road: String(loc.description || '').slice(0, 80),
+      lat: Math.round(mid.lat * 1e4) / 1e4, lon: Math.round(mid.lng * 1e4) / 1e4,
+      crit, closed: !!d.roadClosed,
+      start: d.startTime || '', end: d.endTime || '',
+    });
+  }
+  const rank = { critical: 0, major: 1, minor: 2, lowimpact: 3 };
+  out.sort((a, b) => (rank[a.crit] ?? 2) - (rank[b.crit] ?? 2));
+  return out.slice(0, 40);
+}
+
+async function fetchRoads(toOffice) {
+  const key = process.env.PLACES_KEY;
+  if (!key) return null;
+  if (!(await takeQuota('routes', ROADS.length, ROUTES_CAP))) return null;
+  const one = async ([home, h, office, o, road]) => {
+    const [from, fp, to, tp] = toOffice ? [home, h, office, o] : [office, o, home, h];
+    try {
+      const r = await fetch('https://routes.googleapis.com/directions/v2:computeRoutes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'routes.duration,routes.staticDuration,routes.distanceMeters' },
+        body: JSON.stringify({
+          origin: { location: { latLng: { latitude: fp[0], longitude: fp[1] } } },
+          destination: { location: { latLng: { latitude: tp[0], longitude: tp[1] } } },
+          travelMode: 'DRIVE', routingPreference: 'TRAFFIC_AWARE',
+        }),
+      });
+      if (!r.ok) { logger.warn('routes', r.status, (await r.text()).slice(0, 200)); return null; }
+      const rt = ((await r.json()).routes || [])[0];
+      if (!rt) return null;
+      const sec = (v) => Math.round(parseFloat(String(v || '0').replace('s', '')) / 60);
+      return { from, to, road, now: sec(rt.duration), free: sec(rt.staticDuration), km: Math.round((rt.distanceMeters || 0) / 100) / 10 };
+    } catch (e) { logger.warn('routes', e.message); return null; }
+  };
+  const res = await Promise.all(ROADS.map(one));
+  return res.filter(Boolean);
+}
+
+exports.liveTraffic = onSchedule({ schedule: 'every 15 minutes', timeZone: 'Asia/Kolkata', region: REGION, timeoutSeconds: 120 }, async () => {
+  const t = istNow(), hr = t.getUTCHours(), min = t.getUTCMinutes();
+  const night = hr < 6;
+  if (night && min >= 15) return; // midnight to 6 am: once an hour
+  const ref = db().doc('site/traffic');
+  const upd = { at: Date.now() };
+  try { const inc = await fetchHere(); if (inc) { upd.inc = inc; upd.incAt = Date.now(); } } catch (e) { logger.warn('here', e.message); }
+  // road board: twice an hour (on the :00 and :30 runs), not at night
+  const boardRun = !night && (min < 15 || (min >= 30 && min < 45));
+  if (boardRun) {
+    try { const roads = await fetchRoads(hr < 14); if (roads && roads.length) { upd.roads = roads; upd.roadsAt = Date.now(); upd.dir = hr < 14 ? 'in' : 'out'; } } catch (e) { logger.warn('roads', e.message); }
+  }
+  await ref.set(upd, { merge: true });
+});
