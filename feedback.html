@@ -67,6 +67,14 @@ button[disabled]{opacity:.6}
 <p class="lead">Thanks for testing! Tap what fits, add anything you like, and send. It takes about two minutes.</p></header>
 
 <form id="f" novalidate>
+ <fieldset><legend>About you</legend><p class="hint">Use the Gmail address you joined the test with, so we can match your feedback.</p>
+  <div class="row">
+   <label><span class="small">Your name *</span><input type="text" name="name" maxlength="60" autocomplete="name" required></label>
+   <label><span class="small">Email *</span><input type="email" name="contact" maxlength="100" autocomplete="email" inputmode="email" required></label>
+  </div>
+  <label style="display:block;margin-top:10px"><span class="small">Phone model (optional)</span><input type="text" name="dev" maxlength="80" placeholder="e.g. Oppo Reno 15C"></label>
+ </fieldset>
+
  <fieldset><legend>Overall, how do you rate the app?</legend>
   <div class="stars" id="stars" role="radiogroup" aria-label="Overall rating">
    <label><input type="radio" name="rate" value="1" aria-label="1 star"><span>★</span></label>
@@ -95,20 +103,13 @@ button[disabled]{opacity:.6}
  <fieldset><legend>Anything else?</legend><p class="hint">What should we fix, add or remove? If something broke, what were you doing?</p>
   <textarea name="txt" maxlength="1500" placeholder="Your comments"></textarea></fieldset>
 
- <fieldset><legend>About you <span class="hint" style="font-weight:400">(optional)</span></legend>
-  <div class="row">
-   <label><span class="small">Your name</span><input type="text" name="name" maxlength="60" autocomplete="name"></label>
-   <label><span class="small">Email or phone, if we may reply</span><input type="text" name="contact" maxlength="100" autocomplete="email"></label>
-  </div>
-  <label style="display:block;margin-top:10px"><span class="small">Phone model</span><input type="text" name="dev" maxlength="80" placeholder="e.g. Oppo Reno 15C"></label>
- </fieldset>
 
  <p class="err" id="err" hidden></p>
  <button type="submit" id="go">Send feedback</button>
 </form>
 
 <div class="done" id="done" hidden><div style="font-size:44px">🚇</div><h2>Thank you!</h2><p>Your feedback reached the BLR Metro team. Keep riding and testing.</p></div>
-<p class="foot">Answers go only to the BLR Metro team at The Blissful Green. <a href="/privacy.html">Privacy policy</a></p>
+<p class="foot">Answers, including your name and email, go only to the BLR Metro team at The Blissful Green, and may be summarised for Google Play as part of app testing. <a href="/privacy.html">Privacy policy</a></p>
 </main>
 <script>
 (function(){
@@ -133,9 +134,13 @@ button[disabled]{opacity:.6}
  const S=v=>({stringValue:String(v)}),I=v=>({integerValue:String(v)}),A=a=>({arrayValue:{values:a.map(S)}});
  f.addEventListener('submit',async e=>{e.preventDefault();err.hidden=true;
   const rate=+(vals('rate')[0]||0),rec=vals('rec')[0],txt=el('txt').value.trim();
+  const nm=el('name').value.trim(),em=el('contact').value.trim();
+  const bad=(m,n)=>{err.textContent=m;err.hidden=false;el(n).focus();el(n).scrollIntoView({block:'center',behavior:'smooth'})};
+  if(nm.length<2)return bad('Please enter your name.','name');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return bad('Please enter a valid email address, like name@gmail.com.','contact');
   if(!rate&&!txt&&!vals('used').length){err.textContent='Please give a star rating or write a comment before sending.';err.hidden=false;return}
   const fields={at:I(Date.now()),rate:I(rate),rec:I(rec==null?-1:+rec),used:A(vals('used')),good:A(vals('good')),bad:A(vals('bad')),lom:S(vals('lom')[0]||''),
-   txt:S(txt.slice(0,1500)),name:S(el('name').value.trim().slice(0,60)),contact:S(el('contact').value.trim().slice(0,100)),dev:S(el('dev').value.trim().slice(0,80)),ua:S(navigator.userAgent.slice(0,200))};
+   txt:S(txt.slice(0,1500)),name:S(nm.slice(0,60)),contact:S(em.slice(0,100)),dev:S(el('dev').value.trim().slice(0,80)),ua:S(navigator.userAgent.slice(0,200))};
   go.disabled=true;go.textContent='Sending…';
   try{const r=await fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields})});
    if(!r.ok)throw new Error('status '+r.status);
