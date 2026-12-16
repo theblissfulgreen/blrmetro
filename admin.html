@@ -29,7 +29,7 @@ button.ok{color:var(--ok)}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .pill{display:inline-block;font-size:.75rem;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--bad);color:var(--card)}
 .msg{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px}
-.usage{margin-top:10px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;max-width:520px}.usage small{opacity:.7}.ub{margin-top:8px}.ub span{display:block;font-size:14px}.ub i{display:block;height:8px;border-radius:99px;background:var(--ln);overflow:hidden;margin-top:4px}.ub em{display:block;height:100%}#uref{margin-top:8px;font:inherit;padding:4px 12px;border-radius:99px;border:1px solid var(--ln);background:none;color:inherit;cursor:pointer}
+.pzl{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}.pzl li,.pzc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--ln);border-radius:12px}.pzl li div{display:grid}.pzc{display:block}.pzc.off{opacity:.6}.pzch{display:flex;justify-content:space-between;align-items:center;gap:10px}.pzb{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.pzb button{padding:3px 10px}.del{color:var(--bad)}.pzadd{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.pzadd input{flex:1 1 180px}.pzform{margin:10px 0;padding:10px 12px;border:1px dashed var(--ln);border-radius:12px}.pzform summary{cursor:pointer;font-weight:600}.pzform label{display:block;margin:8px 0}.pzform input:not([type=date]),.pzform textarea{width:100%}.pzsave{margin-top:16px}.usage{margin-top:10px;background:var(--card);color:var(--ink);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;max-width:520px}.usage small{opacity:.7}.ub{margin-top:8px}.ub span{display:block;font-size:14px}.ub i{display:block;height:8px;border-radius:99px;background:var(--ln);overflow:hidden;margin-top:4px}.ub em{display:block;height:100%}#uref{margin-top:8px;font:inherit;padding:4px 12px;border-radius:99px;border:1px solid var(--ln);background:none;color:inherit;cursor:pointer}
 details.ev{margin-top:8px}details.ev summary{cursor:pointer;font-weight:600}.evl{display:grid;gap:6px;margin-top:6px;max-height:420px;overflow:auto}.evm{padding:8px 10px;border-radius:10px;background:rgba(127,127,127,.12)}.evm.them{border-left:3px solid #d33}.evm.rep{border-left:3px solid #3a7}.evm b{color:#b8860b}table.lk{border-collapse:collapse;margin:10px 0}table.lk td{padding:4px 12px 4px 0;vertical-align:top}
 </style>
 </head>
@@ -69,23 +69,36 @@ function drawTools(){app_.innerHTML=`<div class="bar tabs"><button data-tab="ope
    await setDoc(doc(fs,'quota',uid),{refs:n,lockUntil:0,used:0},{merge:true});m.textContent=`Done – that rider now counts ${n} friends. Reopen the app to see it.`}catch(e){m.textContent='Could not save: '+(e.code||e.message)}}}
 async function drawPrize(){const bar=`<div class="bar tabs"><button data-tab="open">Reported, still visible</button><button data-tab="hidden">Hidden</button><button data-tab="all">All</button><button data-tab="tools">Test tools</button><button data-tab="prize" aria-pressed="true">Prize Junction</button><button data-tab="lookup">Rider lookup</button><span style="flex:1"></span><button id="so">Sign out</button></div>`;
  app_.innerHTML=bar+'<div class="msg">Loading…</div>';let d={};try{const x=await getDoc(doc(fs,'site','prize'));d=x.exists()?x.data():{}}catch(e){app_.innerHTML=bar+`<div class="msg">Could not load: ${esc(e.code||e.message)}</div>`;return}
- const W=(d.winners||[]).map(w=>`${w.name}${w.prize?' | '+w.prize:''}`).join('\n');const C=(d.contests||[])[0]||{};
- app_.innerHTML=bar+`<div class="msg pz-ed"><h3 style="margin-top:0">Winners’ Platform (shown at the top of Features)</h3>
- <p class="meta">One winner per line: <b>Name | what they won</b>. Example: <i>Farheen | a ₹500 Namma Metro card</i>. Leave empty to show “Winners will be announced here”.</p>
- <textarea id="pzW" rows="5" style="width:100%">${esc(W)}</textarea>
- <h3>Current contest (Prize Junction)</h3><p class="meta">Leave the title empty when no contest is running – riders then see the “coming soon” message below.</p>
- <label>Title<input id="pzT" value="${esc(C.title||'')}" style="width:100%"></label>
- <label>Prize<input id="pzP" value="${esc(C.prize||'')}" style="width:100%"></label>
- <label>About the contest<textarea id="pzD" rows="3" style="width:100%">${esc(C.desc||'')}</textarea></label>
- <label>How to take part<textarea id="pzH" rows="3" style="width:100%">${esc(C.how||'')}</textarea></label>
- <label>Last day <input id="pzE" type="date" value="${esc(C.ends||'')}"></label>
- <h3>Coming-soon message</h3><label><input id="pzS" value="${esc(d.soon||'')}" placeholder="Exciting contests are on the way" style="width:100%"></label>
- <p><button class="pri" id="pzSave">Save and publish</button> <span id="pzM" class="meta"></span></p><p class="meta">Riders see changes the next time they open Features (within about 10 minutes if the app is already open).</p></div>`;
- $('#pzSave').onclick=async()=>{const m=$('#pzM');m.textContent='Saving…';
-  const winners=$('#pzW').value.split('\n').map(l=>l.trim()).filter(Boolean).slice(0,20).map(l=>{const[a,...b]=l.split('|');return{name:a.trim().slice(0,60),prize:b.join('|').trim().slice(0,120)}}).filter(w=>w.name);
-  const title=$('#pzT').value.trim().slice(0,100);
-  const contests=title?[{title,prize:$('#pzP').value.trim().slice(0,120),desc:$('#pzD').value.trim().slice(0,600),how:$('#pzH').value.trim().slice(0,600),ends:$('#pzE').value||'',on:true}]:[];
-  try{await setDoc(doc(fs,'site','prize'),{winners,contests,soon:$('#pzS').value.trim().slice(0,120),updatedAt:Date.now()});m.textContent='Published ✓'}catch(e){m.textContent='Could not save: '+(e.code||e.message)}}}
+ let WIN=(d.winners||[]).map(w=>({name:w.name||'',prize:w.prize||''}));let CON=(d.contests||[]).map(c=>({title:c.title||'',prize:c.prize||'',desc:c.desc||'',how:c.how||'',ends:c.ends||'',on:c.on!==false}));let SOON=d.soon||'';
+ const draw=()=>{app_.innerHTML=bar+`<div class="msg pz-ed">
+ <h3 style="margin-top:0">Winners’ Platform <small class="meta">(shown at the top of Features, newest first)</small></h3>
+ ${WIN.length?`<ol class="pzl">${WIN.map((w,k)=>`<li><div><b>${esc(w.name)}</b><span class="meta">${esc(w.prize||'–')}</span></div><span class="pzb">${k?`<button data-wup="${k}" title="Move up">↑</button>`:''}<button class="del" data-wdel="${k}">Delete</button></span></li>`).join('')}</ol>`:`<p class="meta">No winners yet. Riders see “Winners will be announced here”.</p>`}
+ <div class="pzadd"><input id="wN" placeholder="Winner’s name, e.g. Farheen"><input id="wP" placeholder="What they won, e.g. a ₹500 Namma Metro card"><button id="wAdd">+ Add winner</button></div>
+ <h3>Contests at Prize Junction <small class="meta">(riders see every contest switched on)</small></h3>
+ ${CON.length?CON.map((c,k)=>`<div class="pzc${c.on?'':' off'}"><div class="pzch"><b>${esc(c.title)}</b><span class="pzb"><label class="meta"><input type="checkbox" data-con="${k}" ${c.on?'checked':''}> Shown to riders</label><button data-cedit="${k}">Edit</button><button class="del" data-cdel="${k}">Delete</button></span></div><p class="meta">${c.prize?'Prize: '+esc(c.prize)+' · ':''}${c.ends?'Last day: '+esc(c.ends):'No last day'}${c.ends&&Date.parse(c.ends)+864e5<Date.now()?' · <b>ended – hidden automatically</b>':''}</p></div>`).join(''):`<p class="meta">No contests. Riders see the coming-soon message below.</p>`}
+ <details id="cForm" class="pzform"${EDIT!=null?' open':''}><summary>${EDIT!=null?'Edit contest':'+ Add contest'}</summary>
+  <label>Title<input id="cT" value="${esc(EDIT!=null?CON[EDIT].title:'')}"></label>
+  <label>Prize<input id="cP" value="${esc(EDIT!=null?CON[EDIT].prize:'')}"></label>
+  <label>About the contest<textarea id="cD" rows="3">${esc(EDIT!=null?CON[EDIT].desc:'')}</textarea></label>
+  <label>How to take part<textarea id="cH" rows="3">${esc(EDIT!=null?CON[EDIT].how:'')}</textarea></label>
+  <label>Last day <input id="cE" type="date" value="${esc(EDIT!=null?CON[EDIT].ends:'')}"></label>
+  <p><button id="cOk">${EDIT!=null?'Update contest':'Add contest'}</button> ${EDIT!=null?'<button id="cCancel">Cancel</button>':''}</p></details>
+ <h3>Coming-soon message</h3><input id="pzS" value="${esc(SOON)}" placeholder="Exciting contests are on the way" style="width:100%">
+ <p class="pzsave"><button class="pri" id="pzSave">Save and publish</button> <span id="pzM" class="meta">${DIRTY?'You have changes that are not published yet.':''}</span></p><p class="meta">Riders see changes the next time they open Features (within about 10 minutes if the app is already open).</p></div>`;
+  const ch=()=>{DIRTY=true};
+  $('#pzS').oninput=e=>{SOON=e.target.value;ch()};
+  $('#wAdd').onclick=()=>{const n=$('#wN').value.trim().slice(0,60),pz=$('#wP').value.trim().slice(0,120);if(!n){$('#wN').focus();return}WIN.unshift({name:n,prize:pz});ch();draw()};
+  app_.querySelectorAll('[data-wdel]').forEach(b=>b.onclick=()=>{WIN.splice(+b.dataset.wdel,1);ch();draw()});
+  app_.querySelectorAll('[data-wup]').forEach(b=>b.onclick=()=>{const k=+b.dataset.wup;[WIN[k-1],WIN[k]]=[WIN[k],WIN[k-1]];ch();draw()});
+  app_.querySelectorAll('[data-cdel]').forEach(b=>b.onclick=()=>{if(!confirmDel(CON[+b.dataset.cdel].title))return;CON.splice(+b.dataset.cdel,1);EDIT=null;ch();draw()});
+  app_.querySelectorAll('[data-cedit]').forEach(b=>b.onclick=()=>{EDIT=+b.dataset.cedit;draw();$('#cT').focus()});
+  app_.querySelectorAll('[data-con]').forEach(b=>b.onchange=()=>{CON[+b.dataset.con].on=b.checked;ch();draw()});
+  if($('#cCancel'))$('#cCancel').onclick=()=>{EDIT=null;draw()};
+  $('#cOk').onclick=()=>{const c={title:$('#cT').value.trim().slice(0,100),prize:$('#cP').value.trim().slice(0,120),desc:$('#cD').value.trim().slice(0,600),how:$('#cH').value.trim().slice(0,600),ends:$('#cE').value||'',on:true};
+   if(!c.title){$('#cT').focus();return}if(EDIT!=null){c.on=CON[EDIT].on;CON[EDIT]=c}else CON.unshift(c);EDIT=null;ch();draw()};
+  $('#pzSave').onclick=async()=>{const m=$('#pzM');m.textContent='Saving…';
+   try{await setDoc(doc(fs,'site','prize'),{winners:WIN.slice(0,20),contests:CON.slice(0,10),soon:SOON.trim().slice(0,120),updatedAt:Date.now()});DIRTY=false;m.textContent='Published ✓'}catch(e){m.textContent='Could not save: '+(e.code||e.message)}}};
+ let EDIT=null,DIRTY=false;const confirmDel=t=>window.confirm('Delete the contest “'+t+'”? This takes effect when you click Save and publish.');draw()}
 /* chats are saved in parts; they load when you open them */
 function evBox(label,path,pref,about,labels){return `<details class="ev" data-evpath="${esc(path)}" data-evpref="${esc(pref||'')}" data-about="${esc(about)}" data-lb="${esc(labels||'')}"><summary>${label}</summary><div class="evl"><p class="meta">Loading…</p></div></details>`}
 async function loadChat(path,pref){const r=await getDocs(collection(fs,...path.split('/')));return r.docs.filter(d=>!pref||d.id.startsWith(pref+'_')).sort((a,b)=>a.id<b.id?-1:1).flatMap(d=>d.data().msgs||[])}
