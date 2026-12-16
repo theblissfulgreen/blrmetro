@@ -4348,6 +4348,10 @@ body.kn #v-news,body.kn #v-news *:not(svg):not(use){font-family:"Anek",Tahoma,"N
 .tr-board{border-left:4px solid #3e8ef7}
 @media (prefers-reduced-motion:reduce){.tr-sec>summary::after{transition:none}}
 .tr-st{white-space:nowrap}.tr-sum{white-space:nowrap}.tr-dir{padding:0 16px 8px;margin:0}
+/* bottom Close button for opened sections */
+.xclose{display:flex;align-items:center;justify-content:center;gap:6px;width:calc(100% - 24px);margin:6px 12px 12px;padding:10px 14px;border-radius:12px;border:1px solid var(--ln);background:transparent;color:var(--brass,#dcb672);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.xclose:active{transform:translateY(1px)}
+.xmid{list-style:none}.xmid .xclose{width:auto;margin:6px 0 6px 8px}
 </style>
 <script>
 /* ---------- Prize Junction: contests + winners, edited from the admin page (site/prize in Firestore) ---------- */
@@ -4477,6 +4481,23 @@ body.kn #v-news,body.kn #v-news *:not(svg):not(use){font-family:"Anek",Tahoma,"N
  fetch(window.NEWS_URL?window.NEWS_URL(window.IS_LOCAL?'?t='+Date.now():''):'news.json').then(r=>r.json()).then(n=>{N=window.NEWS_PRUNE?window.NEWS_PRUNE(n):n;if(document.body.dataset.view==='traffic')page()}).catch(()=>{});
  window.addEventListener('blr-news',e=>{N=window.NEWS_PRUNE?window.NEWS_PRUNE(e.detail):e.detail;if(document.body.dataset.view==='traffic')page()});
  window.BLRTRAF={page,_set:n=>{N=n;page()},_here:h=>{HERE=h;LOCST='done';asked=true;page()},_live:o=>{LIVE=o;LIVEAT=Date.now();page()}};
+})();
+</script>
+<script>
+/* ---------- A "Close" button at the bottom of every opened section, so long lists can be closed without scrolling back up ---------- */
+(function(){const kn=()=>document.documentElement.lang==='kn';const lbl=()=>kn()?'▲ ಮುಚ್ಚಿ':'▲ Close',lblS=()=>kn()?'▲ ನಿಲ್ದಾಣಗಳನ್ನು ಮರೆಮಾಡಿ':'▲ Hide stops';
+ const back=el=>{try{const r=el.getBoundingClientRect();if(r.top<70||r.top>innerHeight-80)el.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){}};
+ function addTo(d){if(!d.open||d.querySelector(':scope>.xclose'))return;const sum=d.querySelector(':scope>summary');if(!sum)return;
+  if(d.scrollHeight-sum.offsetHeight<180)return; // short sections don't need it
+  const b=document.createElement('button');b.type='button';b.className='xclose';b.textContent=lbl();
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();d.open=false;back(sum)});d.appendChild(b)}
+ document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.tagName==='DETAILS'){if(d.open)requestAnimationFrame(()=>addTo(d));else{const x=d.querySelector(':scope>.xclose');x&&x.remove()}}},true);
+ // journey line station lists (the "N stops" buttons)
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-midg]');if(!t)return;
+  setTimeout(()=>{const g=t.dataset.midg,open=t.getAttribute('aria-expanded')==='true';document.querySelectorAll(`.xmid[data-xg="${g}"]`).forEach(x=>x.remove());
+   if(!open)return;const mids=document.querySelectorAll(`.rail li.mid[data-g="${g}"]`);if(mids.length<4)return;const last=mids[mids.length-1];
+   const li=document.createElement('li');li.className='xmid';li.dataset.xg=g;const b=document.createElement('button');b.type='button';b.className='xclose';b.textContent=lblS();
+   b.addEventListener('click',()=>{t.click();back(t)});li.appendChild(b);last.after(li)},0)},false);
 })();
 </script>
 </body>
