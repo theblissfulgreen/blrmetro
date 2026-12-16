@@ -1,6 +1,28 @@
 {
- "updated": "15 Dec 2026",
+ "updated": "16 Dec 2026",
  "items": [
+  {
+   "d": "15 Dec 2026",
+   "en": "Pink Line underground trial runs were extended from Shivajinagar to Pottery Town on Tuesday, a new milestone for the corridor.",
+   "kn": "ಪಿಂಕ್ ಲೈನ್ ಸುರಂಗ ಮಾರ್ಗದ ಪ್ರಾಯೋಗಿಕ ಸಂಚಾರ ಮಂಗಳವಾರ ಶಿವಾಜಿನಗರದಿಂದ ಪಾಟರಿ ಟೌನ್‌ವರೆಗೆ ವಿಸ್ತರಣೆಯಾಗಿದೆ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-pink-line-metro-trial-run-extends-from-shivajinagar-to-pottery-town-4255571",
+   "areas": [
+    "Shivajinagar",
+    "Nagawara"
+   ]
+  },
+  {
+   "d": "15 Dec 2026",
+   "en": "For the 16 December ODI, police urged fans to use Metro and BMTC; Cubbon Road parking is reserved for BMTC buses, with cab pickups at BRV Ground.",
+   "kn": "ಡಿ.16ರ ಏಕದಿನ ಪಂದ್ಯಕ್ಕೆ ಮೆಟ್ರೋ, ಬಿಎಂಟಿಸಿ ಬಳಸಲು ಪೊಲೀಸರ ಮನವಿ; ಕಬ್ಬನ್ ರಸ್ತೆಯಲ್ಲಿ ಬಿಎಂಟಿಸಿ ಬಸ್‌ಗಳಿಗೆ ಮಾತ್ರ ನಿಲುಗಡೆ, ಕ್ಯಾಬ್ ಪಿಕಪ್ ಬಿಆರ್‌ವಿ ಮೈದಾನದಲ್ಲಿ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/india-sri-lanka-odi-bengaluru-police-announce-traffic-curbs-parking-restrictions-around-chinnaswamy-stadium-on-december-16-4255713",
+   "areas": [
+    "MG Road",
+    "Shivajinagar"
+   ]
+  },
   {
    "d": "14 Dec 2026",
    "en": "Two-wheelers will be exempted from toll on the Electronics City flyover as NHAI plans barrier-free toll collection there by March 2027.",
@@ -13,134 +35,141 @@
    ]
   },
   {
-   "d": "9 Dec 2026",
-   "en": "A pole-guided lane corridor at Munnekolala railway crossing has cut traffic clearance after gate opening from about 20 minutes to 5–7 minutes.",
-   "kn": "ಮುನ್ನೇಕೊಳಾಲ ರೈಲ್ವೆ ಕ್ರಾಸಿಂಗ್‌ನಲ್ಲಿ ಕಂಬಗಳ ಲೇನ್ ಕಾರಿಡಾರ್‌ನಿಂದ ಗೇಟ್ ತೆರೆದ ನಂತರ ವಾಹನ ತೆರವು ಸಮಯ ಸುಮಾರು 20 ನಿಮಿಷದಿಂದ 5–7 ನಿಮಿಷಕ್ಕೆ ಇಳಿದಿದೆ.",
-   "src": "The Bengaluru Live",
-   "url": "https://thebengalurulive.com/munnekolala-railway-crossing-new-pole-corridor-cuts-traffic-clearance-time-from-20-minutes-to-5-7-minutes-after-gate-opens/",
+   "d": "13 Dec 2026",
+   "en": "BMRCL commissioned the DRDO traction substation on Blue Line Phase 2A, allowing further dynamic train testing on the ORR corridor.",
+   "kn": "ಬ್ಲೂ ಲೈನ್ ಹಂತ 2ಎಯಲ್ಲಿ ಡಿಆರ್‌ಡಿಒ ಟ್ರ್ಯಾಕ್ಷನ್ ಉಪಕೇಂದ್ರಕ್ಕೆ ಬಿಎಂಆರ್‌ಸಿಎಲ್ ಚಾಲನೆ ನೀಡಿದ್ದು, ಹೊರವರ್ತುಲ ರಸ್ತೆ ಮಾರ್ಗದಲ್ಲಿ ರೈಲು ಪರೀಕ್ಷೆ ಮುಂದುವರಿಯಲಿದೆ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bmrcl-commissions-drdo-traction-and-auxiliary-substation-on-namma-metro-blue-line-phase-2a-4252252",
    "areas": [
-    "Marathahalli"
+    "Marathahalli",
+    "Silk Board",
+    "KR Puram"
+   ]
+  }
+ ],
+ "traffic": [
+  {
+   "d": "15 Dec 2026",
+   "cat": "event",
+   "en": "No parking on Queen's Road, MG Road, Cubbon Road, Raj Bhavan Road and nearby streets from 10 am to 10 pm on 16 December for the ODI.",
+   "kn": "ಏಕದಿನ ಪಂದ್ಯದ ಕಾರಣ ಡಿ.16ರಂದು ಬೆಳಿಗ್ಗೆ 10ರಿಂದ ರಾತ್ರಿ 10ರವರೆಗೆ ಕ್ವೀನ್ಸ್ ರಸ್ತೆ, ಎಂಜಿ ರಸ್ತೆ, ಕಬ್ಬನ್ ರಸ್ತೆ, ರಾಜಭವನ ರಸ್ತೆಗಳಲ್ಲಿ ನಿಲುಗಡೆ ನಿಷೇಧ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/india-sri-lanka-odi-bengaluru-police-announce-traffic-curbs-parking-restrictions-around-chinnaswamy-stadium-on-december-16-4255713",
+   "areas": [
+    "MG Road",
+    "Shivajinagar"
    ]
   },
   {
-   "d": "9 Dec 2026",
-   "en": "The Supreme Court held a BMTC bus driver fully to blame for a 2021 crash that killed a scooter rider, restoring full compensation.",
-   "kn": "2021ರಲ್ಲಿ ಸ್ಕೂಟರ್ ಸವಾರೆಯ ಸಾವಿಗೆ ಕಾರಣವಾದ ಅಪಘಾತಕ್ಕೆ ಬಿಎಂಟಿಸಿ ಬಸ್ ಚಾಲಕನೇ ಸಂಪೂರ್ಣ ಹೊಣೆ ಎಂದು ಸುಪ್ರೀಂ ಕೋರ್ಟ್ ಹೇಳಿ, ಪೂರ್ಣ ಪರಿಹಾರವನ್ನು ಮರುಸ್ಥಾಪಿಸಿದೆ.",
+   "d": "15 Dec 2026",
+   "cat": "advisory",
+   "en": "ODI parking: St Joseph's school ground, UB City, Shivajinagar bus station first floor, Freedom Park and Garuda Mall; Ola, Uber and auto pickups at BRV Ground.",
+   "kn": "ಪಂದ್ಯಕ್ಕೆ ಪಾರ್ಕಿಂಗ್: ಸೇಂಟ್ ಜೋಸೆಫ್ಸ್ ಶಾಲಾ ಮೈದಾನ, ಯುಬಿ ಸಿಟಿ, ಶಿವಾಜಿನಗರ ಬಸ್ ನಿಲ್ದಾಣ, ಫ್ರೀಡಂ ಪಾರ್ಕ್, ಗರುಡಾ ಮಾಲ್; ಕ್ಯಾಬ್, ಆಟೋ ಪಿಕಪ್ ಬಿಆರ್‌ವಿ ಮೈದಾನದಲ್ಲಿ.",
    "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bmtc-driver-solely-responsible-for-womans-death-in-bengaluru-accident-rules-sc-4249077",
-   "areas": []
-  },
-  {
-   "d": "9 Dec 2026",
-   "en": "Minister Krishna Byre Gowda told the Assembly encroachments were cleared along about 1,400 km of Bengaluru roads to ease traffic and free footpaths.",
-   "kn": "ಸಂಚಾರ ಸುಗಮಗೊಳಿಸಲು ಮತ್ತು ಪಾದಚಾರಿ ಮಾರ್ಗ ತೆರವುಗೊಳಿಸಲು ಬೆಂಗಳೂರಿನ ಸುಮಾರು 1,400 ಕಿ.ಮೀ. ರಸ್ತೆಗಳಲ್ಲಿ ಒತ್ತುವರಿ ತೆರವು ಮಾಡಲಾಗಿದೆ ಎಂದು ಸಚಿವ ಕೃಷ್ಣ ಬೈರೇಗೌಡ ವಿಧಾನಸಭೆಗೆ ತಿಳಿಸಿದರು.",
-   "src": "PTI via Oneindia",
-   "url": "https://www.oneindia.com/bengaluru/bengaluru-civic-drive-1-400-km-of-roads-cleared-of-encroachments-2-5-lakh-tonnes-of-debris-removed-8283959.html",
-   "areas": []
-  },
-  {
-   "d": "8 Dec 2026",
-   "en": "Over 50 Bengaluru auto drivers were lured by fake ride bookings to one spot outside a bike-taxi association's office early on Tuesday.",
-   "kn": "ಮಂಗಳವಾರ ಮುಂಜಾನೆ ನಕಲಿ ರೈಡ್ ಬುಕ್ಕಿಂಗ್‌ಗಳ ಮೂಲಕ 50ಕ್ಕೂ ಹೆಚ್ಚು ಆಟೋ ಚಾಲಕರನ್ನು ಬೈಕ್ ಟ್ಯಾಕ್ಸಿ ಸಂಘದ ಕಚೇರಿ ಎದುರು ಒಂದೇ ಸ್ಥಳಕ್ಕೆ ಕರೆಸಲಾಯಿತು.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/one-location-50-bookings-no-passengers-bengaluru-autos-fall-for-alleged-hoax-outside-bike-taxi-associations-office-4249620",
-   "areas": []
-  },
-  {
-   "d": "5 Dec 2026",
-   "en": "Trial runs began on the Pink Line's underground section, starting between SG Palya and Shivajinagar; public opening is expected around May 2027.",
-   "kn": "ಗುಲಾಬಿ ಮಾರ್ಗದ ಸುರಂಗ ವಿಭಾಗದಲ್ಲಿ ಎಸ್‌ಜಿ ಪಾಳ್ಯ–ಶಿವಾಜಿನಗರ ನಡುವೆ ಪ್ರಾಯೋಗಿಕ ಸಂಚಾರ ಆರಂಭವಾಗಿದೆ; 2027ರ ಮೇ ವೇಳೆಗೆ ಸಾರ್ವಜನಿಕರಿಗೆ ತೆರೆಯುವ ನಿರೀಕ್ಷೆ.",
-   "src": "The South First",
-   "url": "https://thesouthfirst.com/karnataka/namma-metro-begins-trial-runs-on-pink-lines-longest-underground-stretch/",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/india-sri-lanka-odi-bengaluru-police-announce-traffic-curbs-parking-restrictions-around-chinnaswamy-stadium-on-december-16-4255713",
    "areas": [
+    "MG Road",
     "Shivajinagar",
-    "Nagawara",
-    "Kalyan Nagar"
+    "Majestic"
    ]
   },
   {
-   "d": "3 Dec 2026",
-   "en": "BMRCL invited feasibility-study tenders for two possible airport metro links: Kattamnallur Gate–KIA and a Pink Line extension from Nagawara.",
-   "kn": "ವಿಮಾನ ನಿಲ್ದಾಣಕ್ಕೆ ಎರಡು ಹೊಸ ಮೆಟ್ರೋ ಸಂಪರ್ಕಗಳ ಕಾರ್ಯಸಾಧ್ಯತಾ ಅಧ್ಯಯನಕ್ಕೆ ಬಿಎಂಆರ್‌ಸಿಎಲ್ ಟೆಂಡರ್ ಕರೆದಿದೆ: ಕಟ್ಟಮ್ನಲ್ಲೂರು ಗೇಟ್–ಕೆಐಎ ಮತ್ತು ನಾಗವಾರದಿಂದ ಗುಲಾಬಿ ಮಾರ್ಗ ವಿಸ್ತರಣೆ.",
-   "src": "Oneindia",
-   "url": "https://www.oneindia.com/bengaluru/bengaluru-airport-may-get-2-more-metro-links-as-bmrcl-invites-feasibility-study-tenders-8277631.html",
+   "d": "15 Dec 2026",
+   "cat": "advisory",
+   "en": "Heavy congestion was reported in south-eastern Bengaluru; Old Madras Road was suggested as a detour for Indiranagar-bound traffic.",
+   "kn": "ಆಗ್ನೇಯ ಬೆಂಗಳೂರಿನಲ್ಲಿ ಭಾರಿ ದಟ್ಟಣೆ; ಇಂದಿರಾನಗರ ಕಡೆ ಹೋಗುವವರಿಗೆ ಹಳೆ ಮದ್ರಾಸ್ ರಸ್ತೆ ಪರ್ಯಾಯ ಮಾರ್ಗ ಎಂದು ಸಲಹೆ.",
+   "src": "Goodreturns",
+   "url": "https://malayalam.goodreturns.in/news/bengaluru-traffic-update-dec-15-2026-avoid-congested-routes-011-43477.html",
    "areas": [
-    "Nagawara",
-    "Hoskote",
-    "Yelahanka"
+    "Indiranagar",
+    "Domlur"
    ]
   },
   {
-   "d": "Dec 2026",
-   "en": "Bengaluru North City Corporation approved paying about ₹11 crore in cash to acquire 26 properties for the Yelahanka rail underbridge approach roads.",
-   "kn": "ಯಲಹಂಕ ರೈಲ್ವೆ ಕೆಳಸೇತುವೆಯ ಸಂಪರ್ಕ ರಸ್ತೆಗಳಿಗೆ 26 ಆಸ್ತಿಗಳನ್ನು ಸ್ವಾಧೀನಪಡಿಸಲು ಸುಮಾರು ₹11 ಕೋಟಿ ನಗದು ಪಾವತಿಗೆ ಬೆಂಗಳೂರು ಉತ್ತರ ನಗರ ಪಾಲಿಕೆ ಅನುಮೋದನೆ ನೀಡಿದೆ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bncc-approves-to-pay-rs-11-crore-cash-to-acquire-26-properties-for-yelahanka-rub-4249954",
+   "d": "14 Dec 2026",
+   "cat": "works",
+   "en": "Hennur Traffic Police warned of likely congestion on Hennur–Bagalur Main Road as GBA white-topping work continues.",
+   "kn": "ಹೆಣ್ಣೂರು–ಬಾಗಲೂರು ಮುಖ್ಯರಸ್ತೆಯಲ್ಲಿ ಜಿಬಿಎ ವೈಟ್‌ಟಾಪಿಂಗ್ ಕಾಮಗಾರಿ ನಡೆಯುತ್ತಿದ್ದು ದಟ್ಟಣೆ ಸಾಧ್ಯತೆ ಎಂದು ಹೆಣ್ಣೂರು ಸಂಚಾರ ಪೊಲೀಸರ ಎಚ್ಚರಿಕೆ.",
+   "src": "Hennur Traffic Police (X)",
+   "url": "https://x.com/Hennur22943732",
    "areas": [
-    "Yelahanka"
+    "Hennur",
+    "Kalyan Nagar",
+    "Hebbal"
    ]
   },
   {
-   "d": "Nov 2026",
-   "en": "BMTC has invited tenders for 200 diesel minibuses to run metro feeder services on narrow roads; bids close on 22 December.",
-   "kn": "ಕಿರಿದಾದ ರಸ್ತೆಗಳಲ್ಲಿ ಮೆಟ್ರೋ ಫೀಡರ್ ಸೇವೆಗಾಗಿ 200 ಡೀಸೆಲ್ ಮಿನಿ ಬಸ್‌ಗಳಿಗೆ ಬಿಎಂಟಿಸಿ ಟೆಂಡರ್ ಕರೆದಿದೆ; ಬಿಡ್ ಸಲ್ಲಿಕೆಗೆ ಡಿಸೆಂಬರ್ 22 ಕೊನೆ ದಿನ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bmtc-floats-tenders-to-buy-200-minibuses-for-metro-feeder-routes-4232832",
-   "areas": []
+   "d": "13 Dec 2026",
+   "cat": "closure",
+   "en": "For the Bengaluru Jaatre finale at Manekshaw Parade Ground, K.R. Road was closed to vehicles till 11 pm and parking banned on 15 roads.",
+   "kn": "ಮಾಣೆಕ್‌ಷಾ ಪರೇಡ್ ಮೈದಾನದ ಬೆಂಗಳೂರು ಜಾತ್ರೆ ಸಮಾರೋಪಕ್ಕಾಗಿ ಕೆ.ಆರ್. ರಸ್ತೆ ರಾತ್ರಿ 11ರವರೆಗೆ ಬಂದ್, 15 ರಸ್ತೆಗಳಲ್ಲಿ ನಿಲುಗಡೆ ನಿಷೇಧ.",
+   "src": "The Bengaluru Live",
+   "url": "https://thebengalurulive.com/bengaluru-jaatre-manekshaw-parade-ground-traffic-advisory-parking-banned-15-roads-kr-road-closed-december-13/",
+   "areas": [
+    "MG Road",
+    "Shivajinagar"
+   ]
   }
  ],
  "sec": {
   "blr": [
+   {
+    "d": "15 Dec 2026",
+    "en": "CM D.K. Shivakumar said Karnataka will send its proposal for Bengaluru's second airport to the Centre within the next few days.",
+    "kn": "ಬೆಂಗಳೂರಿನ ಎರಡನೇ ವಿಮಾನ ನಿಲ್ದಾಣದ ಪ್ರಸ್ತಾವನೆಯನ್ನು ಕೆಲವೇ ದಿನಗಳಲ್ಲಿ ಕೇಂದ್ರಕ್ಕೆ ಕಳುಹಿಸಲಾಗುವುದು ಎಂದು ಸಿಎಂ ಡಿ.ಕೆ. ಶಿವಕುಮಾರ್ ಹೇಳಿದರು.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengalurus-second-airport-proposal-to-be-sent-to-centre-in-next-few-days-says-cm-dk-shivakumar-4255795"
+   },
+   {
+    "d": "15 Dec 2026",
+    "en": "Kempegowda International Airport began Phase 2 of Terminal 2 construction and launched Point Merge and semi-mixed parallel runway operations.",
+    "kn": "ಕೆಂಪೇಗೌಡ ಅಂತರರಾಷ್ಟ್ರೀಯ ವಿಮಾನ ನಿಲ್ದಾಣದಲ್ಲಿ ಟರ್ಮಿನಲ್ 2ರ ಎರಡನೇ ಹಂತದ ನಿರ್ಮಾಣ ಆರಂಭ; ಪಾಯಿಂಟ್ ಮರ್ಜ್ ಹಾಗೂ ಸಮಾನಾಂತರ ರನ್‌ವೇ ಕಾರ್ಯಾಚರಣೆ ಶುರು.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengalurus-kempegowda-international-airport-begins-t2-expansion-launches-simultaneous-runway-operations-4255071"
+   },
+   {
+    "d": "15 Dec 2026",
+    "en": "Police Commissioner R. Hitendra rode a police motorcycle to check night patrol staff in RR Nagar.",
+    "kn": "ಪೊಲೀಸ್ ಆಯುಕ್ತ ಆರ್. ಹಿತೇಂದ್ರ ಅವರು ಪೊಲೀಸ್ ಬೈಕ್‌ನಲ್ಲಿ ಆರ್‌ಆರ್ ನಗರದಲ್ಲಿ ರಾತ್ರಿ ಗಸ್ತು ಸಿಬ್ಬಂದಿಯನ್ನು ಪರಿಶೀಲಿಸಿದರು.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-chief-police-commissioner-r-hitendra-conducts-night-patrol-on-motorcycle-4255792"
+   },
+   {
+    "d": "15 Dec 2026",
+    "en": "CM Shivakumar reviewed KPSC and KEA recruitment; the state said exams to hire 15,000 school teachers will be held from January.",
+    "kn": "ಕೆಪಿಎಸ್‌ಸಿ, ಕೆಇಎ ನೇಮಕಾತಿ ಕುರಿತು ಸಿಎಂ ಶಿವಕುಮಾರ್ ಪರಿಶೀಲನೆ; 15,000 ಶಾಲಾ ಶಿಕ್ಷಕರ ನೇಮಕಾತಿ ಪರೀಕ್ಷೆ ಜನವರಿಯಿಂದ ನಡೆಯಲಿದೆ.",
+    "src": "The South First",
+    "url": "https://thesouthfirst.com/karnataka/karnataka-cm-shivakumar-reviews-recruitment-process-amid-probe-into-kpsc-irregularities"
+   },
    {
     "d": "14 Dec 2026",
     "en": "The Supreme Court told Karnataka's election commission to hold Bengaluru's five civic corporation polls by 15 February 2027 and file an undertaking.",
     "kn": "ಬೆಂಗಳೂರಿನ ಐದು ನಗರ ಪಾಲಿಕೆಗಳ ಚುನಾವಣೆಯನ್ನು 2027ರ ಫೆಬ್ರವರಿ 15ರೊಳಗೆ ನಡೆಸಿ, ಮುಚ್ಚಳಿಕೆ ಸಲ್ಲಿಸುವಂತೆ ಸುಪ್ರೀಂ ಕೋರ್ಟ್ ರಾಜ್ಯ ಚುನಾವಣಾ ಆಯೋಗಕ್ಕೆ ಸೂಚಿಸಿದೆ.",
     "src": "Deccan Herald",
     "url": "https://www.deccanherald.com/india/karnataka/bengaluru/stop-delaying-bengaluru-civic-polls-supreme-court-seeks-undertaking-from-karnataka-sec-to-conduct-polls-by-february-4253468"
-   },
-   {
-    "d": "13 Dec 2026",
-    "en": "CM D.K. Shivakumar said the state will form a committee to study demands for reserving private-sector jobs, including IT-BT, for Kannadigas.",
-    "kn": "ಐಟಿ-ಬಿಟಿ ಸೇರಿ ಖಾಸಗಿ ವಲಯದ ಉದ್ಯೋಗಗಳಲ್ಲಿ ಕನ್ನಡಿಗರಿಗೆ ಮೀಸಲಾತಿ ಬೇಡಿಕೆ ಅಧ್ಯಯನಕ್ಕೆ ಸಮಿತಿ ರಚಿಸುವುದಾಗಿ ಸಿಎಂ ಡಿ.ಕೆ. ಶಿವಕುಮಾರ್ ಹೇಳಿದರು.",
-    "src": "ThePrint",
-    "url": "https://theprint.in/india/ktaka-to-form-committee-to-study-job-reservation-for-kannadigas-in-pvt-sector-cm-shivakumar/3125611/"
-   },
-   {
-    "d": "13 Dec 2026",
-    "en": "Police arrested a man for allegedly suffocating a 40-year-old makeup artist after an argument at a rented house in Supraja Nagar.",
-    "kn": "ಸುಪ್ರಜಾ ನಗರದ ಬಾಡಿಗೆ ಮನೆಯಲ್ಲಿ ಜಗಳದ ನಂತರ 40 ವರ್ಷದ ಮೇಕಪ್ ಕಲಾವಿದೆಯನ್ನು ಉಸಿರುಗಟ್ಟಿಸಿ ಕೊಂದ ಆರೋಪದಲ್ಲಿ ವ್ಯಕ್ತಿಯ ಬಂಧನ.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-man-held-for-killing-woman-over-personal-dispute-4253067"
-   },
-   {
-    "d": "12 Dec 2026",
-    "en": "The Karnataka Assembly's eight-day Belagavi session ended with 21 of 23 introduced Bills passed; CM Shivakumar announced ₹18,000 crore for Kittur Karnataka.",
-    "kn": "ಎಂಟು ದಿನಗಳ ಬೆಳಗಾವಿ ಅಧಿವೇಶನ ಮುಕ್ತಾಯ; ಮಂಡಿಸಿದ 23ರಲ್ಲಿ 21 ಮಸೂದೆಗಳು ಅಂಗೀಕಾರ. ಕಿತ್ತೂರು ಕರ್ನಾಟಕಕ್ಕೆ ₹18,000 ಕೋಟಿ ಎಂದು ಸಿಎಂ ಶಿವಕುಮಾರ್ ಘೋಷಣೆ.",
-    "src": "ThePrint",
-    "url": "https://theprint.in/india/karnataka-assembly-adjourned-sine-die-21-of-23-bills-passed-in-eight-day-belagavi-session/3123893/"
-   },
-   {
-    "d": "12 Dec 2026",
-    "en": "The GBA has identified 208 vending zones for about 8,000 street vendors, but vendor unions say the survey has flaws and many lack ID cards.",
-    "kn": "ಸುಮಾರು 8,000 ಬೀದಿ ವ್ಯಾಪಾರಿಗಳಿಗಾಗಿ ಜಿಬಿಎ 208 ವ್ಯಾಪಾರ ವಲಯಗಳನ್ನು ಗುರುತಿಸಿದೆ; ಸಮೀಕ್ಷೆಯಲ್ಲಿ ದೋಷಗಳಿವೆ, ಹಲವರಿಗೆ ಗುರುತಿನ ಚೀಟಿ ಇಲ್ಲ ಎಂದು ಸಂಘಗಳು ಹೇಳುತ್ತಿವೆ.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/gba-identifies-208-vending-zones-across-bengaluru-8000-vendors-4252253"
    }
   ],
   "india": [
    {
-    "d": "14 Dec 2026",
-    "en": "PM Modi arrived in Miami for the 21st G20 Leaders' Summit on 14–15 December, his 13th G20 summit.",
-    "kn": "ಡಿಸೆಂಬರ್ 14–15ರ 21ನೇ ಜಿ20 ಶೃಂಗಸಭೆಗಾಗಿ ಪ್ರಧಾನಿ ಮೋದಿ ಮಿಯಾಮಿಗೆ ಆಗಮಿಸಿದರು; ಇದು ಅವರ 13ನೇ ಜಿ20 ಶೃಂಗಸಭೆ.",
-    "src": "ANI",
-    "url": "https://www.aninews.in/news/world/us/tiranga-illuminates-miami-skyline-as-pm-modi-arrives-for-21st-g20-summit20261214090321/"
+    "d": "15 Dec 2026",
+    "en": "Sensex fell 142.64 points to 84,459.91 and Nifty slipped 30.90 points to 25,900.60 as early trade-deal gains faded.",
+    "kn": "ಸೆನ್ಸೆಕ್ಸ್ 142.64 ಅಂಕ ಕುಸಿದು 84,459.91ಕ್ಕೆ, ನಿಫ್ಟಿ 30.90 ಅಂಕ ಇಳಿದು 25,900.60ಕ್ಕೆ ಮುಕ್ತಾಯ.",
+    "src": "Business Standard",
+    "url": "https://www.business-standard.com/markets/news/stock-market-live-december-15-nse-bse-sensex-today-nifty50-gift-nifty-india-us-trade-deal-ipo-today-126121500116_1.html"
    },
    {
     "d": "14 Dec 2026",
-    "en": "Sensex ended almost flat at 84,602.55 on Monday while Nifty rose 9.70 points to 25,931.50; realty and pharma stocks gained.",
-    "kn": "ಸೋಮವಾರ ಸೆನ್ಸೆಕ್ಸ್ ಬಹುತೇಕ ಸ್ಥಿರವಾಗಿ 84,602.55ಕ್ಕೆ ಮುಕ್ತಾಯ; ನಿಫ್ಟಿ 9.70 ಅಂಕ ಏರಿ 25,931.50ಕ್ಕೆ. ರಿಯಲ್ಟಿ, ಫಾರ್ಮಾ ಷೇರುಗಳು ಏರಿಕೆ.",
-    "src": "Business Standard",
-    "url": "https://www.business-standard.com/markets/news/stock-market-live-december-14-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-oyo-ipo-today-126121400075_1.html"
+    "en": "At the G20 opening plenary in Miami, PM Modi proposed three initiatives: G20 DEEP, G20 FAIR and G20 FAST.",
+    "kn": "ಮಿಯಾಮಿಯ ಜಿ20 ಉದ್ಘಾಟನಾ ಅಧಿವೇಶನದಲ್ಲಿ ಪ್ರಧಾನಿ ಮೋದಿ ಜಿ20 ಡೀಪ್, ಫೇರ್ ಮತ್ತು ಫಾಸ್ಟ್ ಎಂಬ ಮೂರು ಉಪಕ್ರಮಗಳನ್ನು ಪ್ರಸ್ತಾಪಿಸಿದರು.",
+    "src": "PMIndia",
+    "url": "https://www.pmindia.gov.in/en/news_updates/pm-addresses-the-opening-plenary-session-of-g20-leaders-summit-in-miami/"
+   },
+   {
+    "d": "14 Dec 2026",
+    "en": "India's retail inflation rose to 6.17% in November from 6.09% in October, the highest since October 2024; food inflation was 9.04%.",
+    "kn": "ನವೆಂಬರ್‌ನಲ್ಲಿ ಚಿಲ್ಲರೆ ಹಣದುಬ್ಬರ ಶೇ 6.09ರಿಂದ ಶೇ 6.17ಕ್ಕೆ ಏರಿಕೆ, ಅಕ್ಟೋಬರ್ 2024ರ ನಂತರದ ಗರಿಷ್ಠ; ಆಹಾರ ಹಣದುಬ್ಬರ ಶೇ 9.04.",
+    "src": "The Tribune",
+    "url": "https://www.tribuneindia.com/news/business/cpi-inflation-climbs-to-6-17-in-november-highest-since-october-2024"
    },
    {
     "d": "13 Dec 2026",
@@ -148,36 +177,29 @@
     "kn": "ರಾಜ್ಯಗಳ ಅರ್ಧದಷ್ಟು ಅನುಮೋದನೆ ಬಳಿಕ, ಸಂಸತ್ತು ಮತ್ತು ವಿಧಾನಸಭೆಗಳ ವಿಸ್ತರಣೆ ಹಾಗೂ ಶೇ 33 ಮಹಿಳಾ ಮೀಸಲಾತಿ ಕಾನೂನಿಗೆ ರಾಷ್ಟ್ರಪತಿ ಅಂಕಿತ ಹಾಕಿದ್ದಾರೆ.",
     "src": "Bloomberg",
     "url": "https://www.bloomberg.com/news/articles/2026-12-13/india-clears-parliament-expansion-law-in-political-win-for-modi"
-   },
-   {
-    "d": "12 Dec 2026",
-    "en": "India and Canada concluded talks on a trade deal to cut or remove nearly all tariffs during PM Modi's Ottawa meeting with PM Carney.",
-    "kn": "ಒಟ್ಟಾವಾದಲ್ಲಿ ಪ್ರಧಾನಿ ಮೋದಿ–ಕಾರ್ನಿ ಭೇಟಿಯ ವೇಳೆ ಬಹುತೇಕ ಎಲ್ಲ ಸುಂಕಗಳನ್ನು ಕಡಿತ ಅಥವಾ ರದ್ದುಗೊಳಿಸುವ ವ್ಯಾಪಾರ ಒಪ್ಪಂದದ ಮಾತುಕತೆ ಪೂರ್ಣಗೊಂಡಿದೆ.",
-    "src": "CBS News",
-    "url": "https://www.cbsnews.com/news/canada-india-free-trade-deal-tariffs/"
-   },
-   {
-    "d": "12 Dec 2026",
-    "en": "PM Modi addressed the Indian diaspora in Toronto during a two-day Canada visit covering Toronto and Ottawa, with trade and energy on the agenda.",
-    "kn": "ಟೊರೊಂಟೊ ಮತ್ತು ಒಟ್ಟಾವಾ ಒಳಗೊಂಡ ಎರಡು ದಿನಗಳ ಕೆನಡಾ ಭೇಟಿಯಲ್ಲಿ ಪ್ರಧಾನಿ ಮೋದಿ ಟೊರೊಂಟೊದಲ್ಲಿ ಭಾರತೀಯ ಸಮುದಾಯ ಉದ್ದೇಶಿಸಿ ಮಾತನಾಡಿದರು; ವ್ಯಾಪಾರ, ಇಂಧನ ಚರ್ಚೆಯ ಕಾರ್ಯಸೂಚಿಯಲ್ಲಿವೆ.",
-    "src": "ANI",
-    "url": "https://www.aninews.in/news/world/us/pm-modis-mantra-to-indian-diaspora-in-canada-says-we-dream-we-deliver20261212070725/"
    }
   ],
   "world": [
+   {
+    "d": "15 Dec 2026",
+    "en": "The G20 summit in Miami closed with the Doral Declaration, which called freedom of navigation in Hormuz, Bab al-Mandeb and the Black Sea essential.",
+    "kn": "ಮಿಯಾಮಿ ಜಿ20 ಶೃಂಗಸಭೆ ಡೋರಲ್ ಘೋಷಣೆಯೊಂದಿಗೆ ಮುಕ್ತಾಯ; ಹಾರ್ಮುಜ್, ಬಾಬ್ ಅಲ್-ಮಂದೇಬ್, ಕಪ್ಪು ಸಮುದ್ರದಲ್ಲಿ ಮುಕ್ತ ಸಂಚಾರ ಅಗತ್ಯ ಎಂದು ಉಲ್ಲೇಖ.",
+    "src": "Al Jazeera",
+    "url": "https://www.aljazeera.com/news/2026/12/15/ukraine-ai-energy-security-dominate-final-day-of-g20-discussions"
+   },
+   {
+    "d": "14 Dec 2026",
+    "en": "A magnitude-5.8 earthquake struck Huining County in China's Gansu province at 5:13 am; no casualties were immediately reported.",
+    "kn": "ಚೀನಾದ ಗಾನ್ಸು ಪ್ರಾಂತ್ಯದ ಹುಯಿನಿಂಗ್‌ನಲ್ಲಿ ಬೆಳಿಗ್ಗೆ 5:13ಕ್ಕೆ 5.8 ತೀವ್ರತೆಯ ಭೂಕಂಪ; ತಕ್ಷಣಕ್ಕೆ ಸಾವುನೋವಿನ ವರದಿ ಇಲ್ಲ.",
+    "src": "The Standard",
+    "url": "https://www.thestandard.com.hk/china/article/351308/Magnitude-58-earthquake-strikes-Gansus-Huining-county-at-shallow-10km-depth"
+   },
    {
     "d": "14 Dec 2026",
     "en": "Russia's Defence Ministry announced a conditional ceasefire in Ukraine for Western Christmas, from 24 to 26 December, alongside New Year and Orthodox Christmas pauses.",
     "kn": "ಪಾಶ್ಚಿಮಾತ್ಯ ಕ್ರಿಸ್ಮಸ್ ಪ್ರಯುಕ್ತ ಡಿಸೆಂಬರ್ 24ರಿಂದ 26ರವರೆಗೆ ಉಕ್ರೇನ್‌ನಲ್ಲಿ ಷರತ್ತುಬದ್ಧ ಕದನ ವಿರಾಮವನ್ನು ರಷ್ಯಾ ರಕ್ಷಣಾ ಸಚಿವಾಲಯ ಘೋಷಿಸಿದೆ.",
     "src": "Al Jazeera",
     "url": "https://www.aljazeera.com/news/2026/12/14/russia-agrees-additional-holiday-pause-in-hostilities-against-ukraine"
-   },
-   {
-    "d": "14 Dec 2026",
-    "en": "The G20 summit opened at Trump's Doral resort in Miami, with Russia's Putin addressing leaders by video link from Moscow.",
-    "kn": "ಮಿಯಾಮಿಯ ಟ್ರಂಪ್ ಡೊರಲ್ ರೆಸಾರ್ಟ್‌ನಲ್ಲಿ ಜಿ20 ಶೃಂಗಸಭೆ ಆರಂಭ; ರಷ್ಯಾ ಅಧ್ಯಕ್ಷ ಪುಟಿನ್ ಮಾಸ್ಕೋದಿಂದ ವಿಡಿಯೋ ಮೂಲಕ ಭಾಷಣ ಮಾಡಿದರು.",
-    "src": "Al Jazeera",
-    "url": "https://www.aljazeera.com/news/liveblog/2026/12/14/live-trump-hosts-world-leaders-near-miami-for-g20-summit"
    },
    {
     "d": "14 Dec 2026",
@@ -192,23 +214,24 @@
     "kn": "ಹಾರ್ಮುಜ್ ಜಲಸಂಧಿಯಲ್ಲಿ ಐದು ತೈಲ ಟ್ಯಾಂಕರ್‌ಗಳು ಸಮುದ್ರ ಗಣಿಗೆ ಡಿಕ್ಕಿ ಹೊಡೆದಿವೆ ಎಂದು ಇರಾನ್‌ನ ಐಆರ್‌ಜಿಸಿ ಹೇಳಿದೆ; ಇದು ಸುಳ್ಳು ಎಂದು ಅಮೆರಿಕ ಸೆಂಟ್ರಲ್ ಕಮಾಂಡ್ ಹೇಳಿದೆ.",
     "src": "CNBC",
     "url": "https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html"
-   },
-   {
-    "d": "13 Dec 2026",
-    "en": "The death toll from blasts at Serbia's Prva Iskra explosives factory rose to 14, and the government tightened security at military sites.",
-    "kn": "ಸರ್ಬಿಯಾದ ಪ್ರ್ವಾ ಇಸ್ಕ್ರಾ ಸ್ಫೋಟಕ ಕಾರ್ಖಾನೆ ಸ್ಫೋಟದ ಸಾವಿನ ಸಂಖ್ಯೆ 14ಕ್ಕೆ ಏರಿಕೆ; ಸೇನಾ ತಾಣಗಳಲ್ಲಿ ಭದ್ರತೆ ಹೆಚ್ಚಳ.",
-    "src": "CBC News",
-    "url": "https://www.cbc.ca/news/world/serbia-explosives-factory-blast-death-toll-9.7459608"
    }
   ],
   "page3": [
    {
-    "d": "14 Dec 2026",
-    "en": "The trailer launch of Shah Rukh Khan's 'King', directed by Siddharth Anand and due on 24 December, drew wide attention online.",
-    "kn": "ಸಿದ್ಧಾರ್ಥ್ ಆನಂದ್ ನಿರ್ದೇಶನದ, ಡಿಸೆಂಬರ್ 24ಕ್ಕೆ ಬಿಡುಗಡೆಯಾಗಲಿರುವ ಶಾರುಖ್ ಖಾನ್ ಅವರ 'ಕಿಂಗ್' ಟ್ರೇಲರ್ ಬಿಡುಗಡೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಭಾರಿ ಗಮನ ಸೆಳೆದಿದೆ.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/entertainment/shah-rukh-khans-king-trailer-release-anticipation-builds-over-much-hyped-launch-4253608",
-    "sub": "bollywood"
+    "sub": "bollywood",
+    "d": "15 Dec 2026",
+    "en": "Shah Rukh Khan's 'King' trailer was set for release at 12:15 pm on 15 December after a one-day delay; the film opens 24 December.",
+    "kn": "ಶಾರುಖ್ ಖಾನ್ ಅವರ 'ಕಿಂಗ್' ಟ್ರೇಲರ್ ಒಂದು ದಿನ ತಡವಾಗಿ ಡಿ.15ರ ಮಧ್ಯಾಹ್ನ 12:15ಕ್ಕೆ ಬಿಡುಗಡೆ; ಚಿತ್ರ ಡಿ.24ರಂದು ತೆರೆಗೆ.",
+    "src": "Bollywood Hungama",
+    "url": "https://www.bollywoodhungama.com/news/bollywood/shah-rukh-khan-confirms-king-trailer-release-on-december-15-to-be-out-at-1215-pm/"
+   },
+   {
+    "sub": "bollywood",
+    "d": "15 Dec 2026",
+    "en": "The trailer of Ajay Devgn and Akshay Kumar's 'Golmaal 5' was cleared with a U/A 16+ certificate and runs 3 minutes 44 seconds.",
+    "kn": "ಅಜಯ್ ದೇವಗನ್–ಅಕ್ಷಯ್ ಕುಮಾರ್ ಅಭಿನಯದ 'ಗೋಲ್‌ಮಾಲ್ 5' ಟ್ರೇಲರ್‌ಗೆ ಯು/ಎ 16+ ಪ್ರಮಾಣಪತ್ರ; ಅವಧಿ 3 ನಿಮಿಷ 44 ಸೆಕೆಂಡ್.",
+    "src": "Bollywood Hungama",
+    "url": "https://www.bollywoodhungama.com/news/bollywood/breaking-ajay-devgn-akshay-kumar-starrer-golmaal-5-trailer-passed-with-u-a-16-certificate-to-be-a-3-minute-44-second-long-laugh-riot/"
    },
    {
     "d": "14 Dec 2026",
@@ -219,6 +242,14 @@
     "sub": "bollywood"
    },
    {
+    "sub": "sandalwood",
+    "d": "14 Dec 2026",
+    "en": "Kannada film 'Hubballi Hunters', released on 11 December, has collected about ₹1.98 crore net in its first four days.",
+    "kn": "ಡಿ.11ರಂದು ಬಿಡುಗಡೆಯಾದ ಕನ್ನಡ ಚಿತ್ರ 'ಹುಬ್ಬಳ್ಳಿ ಹಂಟರ್ಸ್' ಮೊದಲ ನಾಲ್ಕು ದಿನಗಳಲ್ಲಿ ಸುಮಾರು ₹1.98 ಕೋಟಿ ನಿವ್ವಳ ಗಳಿಸಿದೆ.",
+    "src": "Sacnilk",
+    "url": "https://www.sacnilk.com/latest-boxoffice-collection/kannada-movies-2026"
+   },
+   {
     "d": "14 Dec 2026",
     "en": "John Travolta will receive the Princess Grace Foundation-USA's Prince Rainier III Award at a gala on 30 January.",
     "kn": "ಜನವರಿ 30ರ ಸಮಾರಂಭದಲ್ಲಿ ಜಾನ್ ಟ್ರಾವೋಲ್ಟಾ ಅವರಿಗೆ ಪ್ರಿನ್ಸೆಸ್ ಗ್ರೇಸ್ ಫೌಂಡೇಶನ್‌ನ ಪ್ರಿನ್ಸ್ ರೈನಿಯರ್ III ಪ್ರಶಸ್ತಿ ಪ್ರದಾನ.",
@@ -227,47 +258,31 @@
     "sub": "hollywood"
    },
    {
+    "sub": "hollywood",
+    "d": "13 Dec 2026",
+    "en": "'Zero A.D.: The Birth of Christ' topped the US weekend box office with about $14 million, ahead of 'Sunrise on the Reaping'.",
+    "kn": "'ಜೀರೋ ಎ.ಡಿ.: ದಿ ಬರ್ತ್ ಆಫ್ ಕ್ರೈಸ್ಟ್' ಸುಮಾರು 1.4 ಕೋಟಿ ಡಾಲರ್ ಗಳಿಕೆಯೊಂದಿಗೆ ಅಮೆರಿಕದ ವಾರಾಂತ್ಯ ಬಾಕ್ಸ್ ಆಫೀಸ್‌ನಲ್ಲಿ ಅಗ್ರಸ್ಥಾನ.",
+    "src": "The Numbers",
+    "url": "https://www.the-numbers.com/weekend-box-office-chart"
+   },
+   {
     "d": "13 Dec 2026",
     "en": "Priyadarshi's 'Idupu Khayitham' led the Telugu box office in the second weekend of December, while most small releases struggled.",
     "kn": "ಡಿಸೆಂಬರ್ ಎರಡನೇ ವಾರಾಂತ್ಯದಲ್ಲಿ ಪ್ರಿಯದರ್ಶಿ ಅವರ 'ಇಡುಪು ಖಯಿತಂ' ತೆಲುಗು ಬಾಕ್ಸ್ ಆಫೀಸ್‌ನಲ್ಲಿ ಮುಂಚೂಣಿಯಲ್ಲಿತ್ತು; ಬಹುತೇಕ ಸಣ್ಣ ಚಿತ್ರಗಳು ಹಿನ್ನಡೆ ಕಂಡವು.",
     "src": "Telugu360",
     "url": "https://www.telugu360.com/weekend-box-office-idupu-kayitham-dominates/",
     "sub": "tollywood"
-   },
-   {
-    "d": "12 Dec 2026",
-    "en": "Angel Studios' 'Zero A.D.: The Birth of Christ' was tracking about $13.5 million to lead the US weekend, ahead of 'The Hunger Games'.",
-    "kn": "ಏಂಜೆಲ್ ಸ್ಟುಡಿಯೋಸ್‌ನ 'ಝೀರೋ ಎ.ಡಿ.' ಸುಮಾರು 13.5 ಮಿಲಿಯನ್ ಡಾಲರ್‌ನೊಂದಿಗೆ 'ದಿ ಹಂಗರ್ ಗೇಮ್ಸ್' ಅನ್ನು ಹಿಂದಿಕ್ಕಿ ಅಮೆರಿಕ ವಾರಾಂತ್ಯದಲ್ಲಿ ಮುಂಚೂಣಿಯಲ್ಲಿದೆ.",
-    "src": "Deadline",
-    "url": "https://deadline.com/2026/12/box-office-zero-a-d-birth-of-christ-hunger-games-1237248222/",
-    "sub": "hollywood"
-   },
-   {
-    "sub": "tollywood",
-    "d": "11 Dec 2026",
-    "en": "Priyadarshi's Telugu film 'Idupu Khayitham' was set for theatrical release on 11 December after completing censor formalities.",
-    "kn": "ಸೆನ್ಸಾರ್ ಪ್ರಕ್ರಿಯೆ ಮುಗಿಸಿದ ಪ್ರಿಯದರ್ಶಿ ಅಭಿನಯದ ತೆಲುಗು ಚಿತ್ರ 'ಇಡುಪು ಖಾಯಿತಂ' ಡಿಸೆಂಬರ್ 11ರಂದು ಚಿತ್ರಮಂದಿರಗಳಿಗೆ ಬರಲು ಸಜ್ಜಾಗಿತ್ತು.",
-    "src": "The Hans India",
-    "url": "https://www.thehansindia.com/cinema/tollywood/priyadarshis-idupu-khayitham-release-trailer-will-be-out-tomorrow-1148397"
-   },
-   {
-    "sub": "hollywood",
-    "d": "11 Dec 2026",
-    "en": "Netflix won US rights to the 2030 and 2034 men's FIFA World Cups in a deal worth nearly $4 billion, Variety reported, outbidding Fox.",
-    "kn": "2030 ಮತ್ತು 2034ರ ಪುರುಷರ ಫಿಫಾ ವಿಶ್ವಕಪ್‌ಗಳ ಅಮೆರಿಕ ಪ್ರಸಾರ ಹಕ್ಕುಗಳನ್ನು ನೆಟ್‌ಫ್ಲಿಕ್ಸ್ ಸುಮಾರು 4 ಶತಕೋಟಿ ಡಾಲರ್ ಒಪ್ಪಂದದಲ್ಲಿ ಪಡೆದಿದೆ ಎಂದು ವೆರೈಟಿ ವರದಿ.",
-    "src": "Variety",
-    "url": "https://variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-1236972516/"
-   },
-   {
-    "sub": "sandalwood",
-    "d": "8 Dec 2026",
-    "en": "Kantara star Rishab Shetty will inaugurate Cine Talkies 2026, a three-day event on Indian cinema in Mumbai from December 11 to 13.",
-    "kn": "ಡಿಸೆಂಬರ್ 11ರಿಂದ 13ರವರೆಗೆ ಮುಂಬೈನಲ್ಲಿ ನಡೆಯುವ ಭಾರತೀಯ ಸಿನಿಮಾ ಕುರಿತ ಮೂರು ದಿನಗಳ 'ಸಿನಿ ಟಾಕೀಸ್ 2026' ಅನ್ನು ಕಾಂತಾರ ನಟ ರಿಷಬ್ ಶೆಟ್ಟಿ ಉದ್ಘಾಟಿಸಲಿದ್ದಾರೆ.",
-    "src": "IANS",
-    "url": "https://ianslive.in/rishab-shetty-to-inaugurate-cine-talkies-2026--20261208173142"
    }
   ],
   "sports": [
+   {
+    "sub": "india",
+    "d": "15 Dec 2026",
+    "en": "The Hockey India League announced a restructured ownership and commercial model.",
+    "kn": "ಹಾಕಿ ಇಂಡಿಯಾ ಲೀಗ್ ಹೊಸ ಮಾಲೀಕತ್ವ ಮತ್ತು ವಾಣಿಜ್ಯ ಮಾದರಿಯನ್ನು ಪ್ರಕಟಿಸಿದೆ.",
+    "src": "The Bridge",
+    "url": "https://thebridge.in/"
+   },
    {
     "d": "14 Dec 2026",
     "en": "Karnataka beat Tripura by six wickets in the Vijay Hazare Trophy in Ranchi, chasing 293 in 43.2 overs with Nikin Jose's unbeaten 121.",
@@ -275,6 +290,22 @@
     "src": "ESPNcricinfo",
     "url": "https://www.espncricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/karnataka-vs-tripura-elite-group-d-1546813/live-cricket-score",
     "sub": "blr"
+   },
+   {
+    "sub": "world",
+    "d": "13 Dec 2026",
+    "en": "Leaders Lazio beat Roma 2–1 in the Rome derby through a Zaccagni penalty to open a six-point gap in Serie A.",
+    "kn": "ರೋಮ್ ಡರ್ಬಿಯಲ್ಲಿ ಜಾಕಾನಿ ಪೆನಾಲ್ಟಿ ಗೋಲಿನಿಂದ ಲಾಜಿಯೊ 2–1ರಿಂದ ರೋಮಾವನ್ನು ಸೋಲಿಸಿ ಸೀರಿ ಎ ಅಗ್ರಸ್ಥಾನದಲ್ಲಿ ಆರು ಅಂಕಗಳ ಮುನ್ನಡೆ ಪಡೆಯಿತು.",
+    "src": "ESPN",
+    "url": "https://www.espn.com/soccer/match/_/gameId/401875007"
+   },
+   {
+    "sub": "world",
+    "d": "13 Dec 2026",
+    "en": "Real Madrid thrashed Osasuna 5–0 in La Liga, while Atlético Madrid were held 2–2 at home by Valencia.",
+    "kn": "ಲಾ ಲಿಗಾದಲ್ಲಿ ರಿಯಲ್ ಮ್ಯಾಡ್ರಿಡ್ 5–0ರಿಂದ ಒಸಾಸುನಾವನ್ನು ಮಣಿಸಿತು; ಅಟ್ಲೆಟಿಕೊ ಮ್ಯಾಡ್ರಿಡ್–ವೆಲೆನ್ಸಿಯಾ ಪಂದ್ಯ 2–2 ಡ್ರಾ.",
+    "src": "AP",
+    "url": "https://www.wsls.com/sports/2026/12/13/lazio-wins-rome-derby-to-extend-serie-a-lead-real-madrid-enjoys-rout-bayern-loses-again/"
    },
    {
     "d": "13 Dec 2026",
@@ -299,46 +330,6 @@
     "src": "India.com",
     "url": "https://www.india.com/sports/cricket/ind-vs-sl-1st-odi-virat-kohli-and-rohit-sharmas-centuries-go-in-vain-as-sri-lanka-defeat-hosts-by-6-wickets-8552907/",
     "sub": "blr"
-   },
-   {
-    "sub": "india",
-    "d": "12 Dec 2026",
-    "en": "India Women's one-off Test against South Africa in Gqeberha ended in a draw, with India six wickets down chasing 178 on the final day.",
-    "kn": "ಗ್ಕೆಬರ್ಹಾದಲ್ಲಿ ದಕ್ಷಿಣ ಆಫ್ರಿಕಾ ವಿರುದ್ಧದ ಭಾರತ ಮಹಿಳೆಯರ ಏಕೈಕ ಟೆಸ್ಟ್ ಡ್ರಾ; ಕೊನೆಯ ದಿನ 178 ರನ್ ಗುರಿ ಬೆನ್ನಟ್ಟಿದ ಭಾರತ 6 ವಿಕೆಟ್ ಕಳೆದುಕೊಂಡಿತ್ತು.",
-    "src": "ESPNcricinfo",
-    "url": "https://www.cricinfo.com/series/india-women-in-south-africa-2026-27-1543874/south-africa-women-vs-india-women-only-test-1543896/match-report-4"
-   },
-   {
-    "sub": "world",
-    "d": "12 Dec 2026",
-    "en": "Liverpool were held 0–0 by Leeds United at Anfield in the Premier League, failing to score at home for the fourth time this season.",
-    "kn": "ಪ್ರೀಮಿಯರ್ ಲೀಗ್‌ನಲ್ಲಿ ಆನ್‌ಫೀಲ್ಡ್‌ನಲ್ಲಿ ಲಿವರ್‌ಪೂಲ್–ಲೀಡ್ಸ್ ಯುನೈಟೆಡ್ ಪಂದ್ಯ 0–0 ಡ್ರಾ; ಈ ಋತುವಿನಲ್ಲಿ ತವರಿನಲ್ಲಿ ಲಿವರ್‌ಪೂಲ್ ನಾಲ್ಕನೇ ಬಾರಿ ಗೋಲು ಗಳಿಸಲಿಲ್ಲ.",
-    "src": "NBC Sports",
-    "url": "https://www.nbcsports.com/soccer/live/liverpool-vs-leeds-live-updates-score-goals-highlights-stats-2026-december-12"
-   },
-   {
-    "sub": "india",
-    "d": "10 Dec 2026",
-    "en": "Javokhir Sindarov drew Game 13 with D Gukesh in Geneva to win the world chess title 7½–5½, ending Gukesh's reign.",
-    "kn": "ಜಿನೀವಾದಲ್ಲಿ ಡಿ. ಗುಕೇಶ್ ವಿರುದ್ಧ 13ನೇ ಪಂದ್ಯ ಡ್ರಾ ಮಾಡಿಕೊಂಡ ಜಾವೋಖಿರ್ ಸಿಂಡರೋವ್ 7½–5½ರಿಂದ ವಿಶ್ವ ಚೆಸ್ ಪ್ರಶಸ್ತಿ ಗೆದ್ದರು; ಗುಕೇಶ್ ಆಳ್ವಿಕೆ ಅಂತ್ಯ.",
-    "src": "ESPN",
-    "url": "https://www.espn.com/chess/story/_/id/50740555/gukesh-sindarov-live-fide-world-chess-championship-2026-game-13-latest-updates"
-   },
-   {
-    "d": "9 Dec 2026",
-    "sub": "blr",
-    "en": "Bengaluru FC beat Mohun Bagan 1–0 in Kolkata, helped by a 41st-minute own goal, to go top of the ISL table.",
-    "kn": "41ನೇ ನಿಮಿಷದ ಸ್ವಗೋಲಿನ ನೆರವಿನಿಂದ ಬೆಂಗಳೂರು ಎಫ್‌ಸಿ ಕೋಲ್ಕತ್ತಾದಲ್ಲಿ ಮೋಹನ್ ಬಗಾನ್ ವಿರುದ್ಧ 1–0 ಜಯ ಗಳಿಸಿ ಐಎಸ್‌ಎಲ್ ಅಗ್ರಸ್ಥಾನಕ್ಕೇರಿತು.",
-    "src": "myKhel",
-    "url": "https://www.mykhel.com/football/isl-2026-27-bengaluru-fc-beat-mohun-bagan-1-0-to-end-mariners-unbeaten-home-run-claim-top-spot-461303.html"
-   },
-   {
-    "d": "9 Dec 2026",
-    "en": "Kylian Mbappé scored twice as Real Madrid won 4–2 at Arsenal, becoming the first team into the Champions League Round of 16.",
-    "kn": "ಕಿಲಿಯನ್ ಎಂಬಾಪೆ ಎರಡು ಗೋಲು ಗಳಿಸಿದ ಪಂದ್ಯದಲ್ಲಿ ರಿಯಲ್ ಮ್ಯಾಡ್ರಿಡ್ ಆರ್ಸೆನಲ್ ವಿರುದ್ಧ 4–2 ಜಯ ಸಾಧಿಸಿ ಚಾಂಪಿಯನ್ಸ್ ಲೀಗ್ 16ರ ಘಟ್ಟ ತಲುಪಿದ ಮೊದಲ ತಂಡವಾಯಿತು.",
-    "src": "Al Jazeera",
-    "url": "https://aljazeera.com/sports/liveblog/2026/12/9/arsenal-vs-real-madrid-live-uefa-champions-league",
-    "sub": "world"
    }
   ]
  },
@@ -346,82 +337,82 @@
   {
    "cat": "india",
    "d": "14 Dec 2026",
-   "en": "PM Modi arrived in Miami for the 21st G20 Leaders' Summit on 14–15 December, his 13th G20 summit.",
-   "kn": "ಡಿಸೆಂಬರ್ 14–15ರ 21ನೇ ಜಿ20 ಶೃಂಗಸಭೆಗಾಗಿ ಪ್ರಧಾನಿ ಮೋದಿ ಮಿಯಾಮಿಗೆ ಆಗಮಿಸಿದರು; ಇದು ಅವರ 13ನೇ ಜಿ20 ಶೃಂಗಸಭೆ.",
-   "src": "ANI",
-   "url": "https://www.aninews.in/news/world/us/tiranga-illuminates-miami-skyline-as-pm-modi-arrives-for-21st-g20-summit20261214090321/"
+   "en": "India's retail inflation rose to 6.17% in November from 6.09% in October, the highest since October 2024; food inflation was 9.04%.",
+   "kn": "ನವೆಂಬರ್‌ನಲ್ಲಿ ಚಿಲ್ಲರೆ ಹಣದುಬ್ಬರ ಶೇ 6.09ರಿಂದ ಶೇ 6.17ಕ್ಕೆ ಏರಿಕೆ, ಅಕ್ಟೋಬರ್ 2024ರ ನಂತರದ ಗರಿಷ್ಠ; ಆಹಾರ ಹಣದುಬ್ಬರ ಶೇ 9.04.",
+   "src": "The Tribune",
+   "url": "https://www.tribuneindia.com/news/business/cpi-inflation-climbs-to-6-17-in-november-highest-since-october-2024"
   },
   {
    "cat": "india",
-   "d": "13 Dec 2026",
-   "en": "The President gave assent to the law expanding Parliament and state assemblies with a 33% women's quota, after ratification by at least half the states.",
-   "kn": "ರಾಜ್ಯಗಳ ಅರ್ಧದಷ್ಟು ಅನುಮೋದನೆ ಬಳಿಕ, ಸಂಸತ್ತು ಮತ್ತು ವಿಧಾನಸಭೆಗಳ ವಿಸ್ತರಣೆ ಹಾಗೂ ಶೇ 33 ಮಹಿಳಾ ಮೀಸಲಾತಿ ಕಾನೂನಿಗೆ ರಾಷ್ಟ್ರಪತಿ ಅಂಕಿತ ಹಾಕಿದ್ದಾರೆ.",
-   "src": "Bloomberg",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-13/india-clears-parliament-expansion-law-in-political-win-for-modi"
+   "d": "14 Dec 2026",
+   "en": "At the G20 opening plenary in Miami, PM Modi proposed three initiatives: G20 DEEP, G20 FAIR and G20 FAST.",
+   "kn": "ಮಿಯಾಮಿಯ ಜಿ20 ಉದ್ಘಾಟನಾ ಅಧಿವೇಶನದಲ್ಲಿ ಪ್ರಧಾನಿ ಮೋದಿ ಜಿ20 ಡೀಪ್, ಫೇರ್ ಮತ್ತು ಫಾಸ್ಟ್ ಎಂಬ ಮೂರು ಉಪಕ್ರಮಗಳನ್ನು ಪ್ರಸ್ತಾಪಿಸಿದರು.",
+   "src": "PMIndia",
+   "url": "https://www.pmindia.gov.in/en/news_updates/pm-addresses-the-opening-plenary-session-of-g20-leaders-summit-in-miami/"
+  },
+  {
+   "cat": "world",
+   "d": "15 Dec 2026",
+   "en": "The G20 summit in Miami closed with the Doral Declaration, which called freedom of navigation in Hormuz, Bab al-Mandeb and the Black Sea essential.",
+   "kn": "ಮಿಯಾಮಿ ಜಿ20 ಶೃಂಗಸಭೆ ಡೋರಲ್ ಘೋಷಣೆಯೊಂದಿಗೆ ಮುಕ್ತಾಯ; ಹಾರ್ಮುಜ್, ಬಾಬ್ ಅಲ್-ಮಂದೇಬ್, ಕಪ್ಪು ಸಮುದ್ರದಲ್ಲಿ ಮುಕ್ತ ಸಂಚಾರ ಅಗತ್ಯ ಎಂದು ಉಲ್ಲೇಖ.",
+   "src": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/15/ukraine-ai-energy-security-dominate-final-day-of-g20-discussions"
   },
   {
    "cat": "world",
    "d": "14 Dec 2026",
-   "en": "Russia's Defence Ministry announced a conditional ceasefire in Ukraine for Western Christmas, from 24 to 26 December, alongside New Year and Orthodox Christmas pauses.",
-   "kn": "ಪಾಶ್ಚಿಮಾತ್ಯ ಕ್ರಿಸ್ಮಸ್ ಪ್ರಯುಕ್ತ ಡಿಸೆಂಬರ್ 24ರಿಂದ 26ರವರೆಗೆ ಉಕ್ರೇನ್‌ನಲ್ಲಿ ಷರತ್ತುಬದ್ಧ ಕದನ ವಿರಾಮವನ್ನು ರಷ್ಯಾ ರಕ್ಷಣಾ ಸಚಿವಾಲಯ ಘೋಷಿಸಿದೆ.",
-   "src": "Al Jazeera",
-   "url": "https://www.aljazeera.com/news/2026/12/14/russia-agrees-additional-holiday-pause-in-hostilities-against-ukraine"
-  },
-  {
-   "cat": "world",
-   "d": "14 Dec 2026",
-   "en": "The G20 summit opened at Trump's Doral resort in Miami, with Russia's Putin addressing leaders by video link from Moscow.",
-   "kn": "ಮಿಯಾಮಿಯ ಟ್ರಂಪ್ ಡೊರಲ್ ರೆಸಾರ್ಟ್‌ನಲ್ಲಿ ಜಿ20 ಶೃಂಗಸಭೆ ಆರಂಭ; ರಷ್ಯಾ ಅಧ್ಯಕ್ಷ ಪುಟಿನ್ ಮಾಸ್ಕೋದಿಂದ ವಿಡಿಯೋ ಮೂಲಕ ಭಾಷಣ ಮಾಡಿದರು.",
-   "src": "Al Jazeera",
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/14/live-trump-hosts-world-leaders-near-miami-for-g20-summit"
+   "en": "A magnitude-5.8 earthquake struck Huining County in China's Gansu province at 5:13 am; no casualties were immediately reported.",
+   "kn": "ಚೀನಾದ ಗಾನ್ಸು ಪ್ರಾಂತ್ಯದ ಹುಯಿನಿಂಗ್‌ನಲ್ಲಿ ಬೆಳಿಗ್ಗೆ 5:13ಕ್ಕೆ 5.8 ತೀವ್ರತೆಯ ಭೂಕಂಪ; ತಕ್ಷಣಕ್ಕೆ ಸಾವುನೋವಿನ ವರದಿ ಇಲ್ಲ.",
+   "src": "The Standard",
+   "url": "https://www.thestandard.com.hk/china/article/351308/Magnitude-58-earthquake-strikes-Gansus-Huining-county-at-shallow-10km-depth"
   },
   {
    "cat": "metro",
-   "d": "5 Dec 2026",
-   "en": "Trial runs began on the Pink Line's underground section, starting between SG Palya and Shivajinagar; public opening is expected around May 2027.",
-   "kn": "ಗುಲಾಬಿ ಮಾರ್ಗದ ಸುರಂಗ ವಿಭಾಗದಲ್ಲಿ ಎಸ್‌ಜಿ ಪಾಳ್ಯ–ಶಿವಾಜಿನಗರ ನಡುವೆ ಪ್ರಾಯೋಗಿಕ ಸಂಚಾರ ಆರಂಭವಾಗಿದೆ; 2027ರ ಮೇ ವೇಳೆಗೆ ಸಾರ್ವಜನಿಕರಿಗೆ ತೆರೆಯುವ ನಿರೀಕ್ಷೆ.",
-   "src": "The South First",
-   "url": "https://thesouthfirst.com/karnataka/namma-metro-begins-trial-runs-on-pink-lines-longest-underground-stretch/"
-  },
-  {
-   "cat": "bengaluru",
-   "d": "14 Dec 2026",
-   "en": "The Supreme Court told Karnataka's election commission to hold Bengaluru's five civic corporation polls by 15 February 2027 and file an undertaking.",
-   "kn": "ಬೆಂಗಳೂರಿನ ಐದು ನಗರ ಪಾಲಿಕೆಗಳ ಚುನಾವಣೆಯನ್ನು 2027ರ ಫೆಬ್ರವರಿ 15ರೊಳಗೆ ನಡೆಸಿ, ಮುಚ್ಚಳಿಕೆ ಸಲ್ಲಿಸುವಂತೆ ಸುಪ್ರೀಂ ಕೋರ್ಟ್ ರಾಜ್ಯ ಚುನಾವಣಾ ಆಯೋಗಕ್ಕೆ ಸೂಚಿಸಿದೆ.",
+   "d": "15 Dec 2026",
+   "en": "Pink Line underground trial runs were extended from Shivajinagar to Pottery Town on Tuesday, a new milestone for the corridor.",
+   "kn": "ಪಿಂಕ್ ಲೈನ್ ಸುರಂಗ ಮಾರ್ಗದ ಪ್ರಾಯೋಗಿಕ ಸಂಚಾರ ಮಂಗಳವಾರ ಶಿವಾಜಿನಗರದಿಂದ ಪಾಟರಿ ಟೌನ್‌ವರೆಗೆ ವಿಸ್ತರಣೆಯಾಗಿದೆ.",
    "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/stop-delaying-bengaluru-civic-polls-supreme-court-seeks-undertaking-from-karnataka-sec-to-conduct-polls-by-february-4253468"
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-pink-line-metro-trial-run-extends-from-shivajinagar-to-pottery-town-4255571"
   },
   {
    "cat": "bengaluru",
-   "d": "13 Dec 2026",
-   "en": "CM D.K. Shivakumar said the state will form a committee to study demands for reserving private-sector jobs, including IT-BT, for Kannadigas.",
-   "kn": "ಐಟಿ-ಬಿಟಿ ಸೇರಿ ಖಾಸಗಿ ವಲಯದ ಉದ್ಯೋಗಗಳಲ್ಲಿ ಕನ್ನಡಿಗರಿಗೆ ಮೀಸಲಾತಿ ಬೇಡಿಕೆ ಅಧ್ಯಯನಕ್ಕೆ ಸಮಿತಿ ರಚಿಸುವುದಾಗಿ ಸಿಎಂ ಡಿ.ಕೆ. ಶಿವಕುಮಾರ್ ಹೇಳಿದರು.",
-   "src": "ThePrint",
-   "url": "https://theprint.in/india/ktaka-to-form-committee-to-study-job-reservation-for-kannadigas-in-pvt-sector-cm-shivakumar/3125611/"
+   "d": "15 Dec 2026",
+   "en": "CM D.K. Shivakumar said Karnataka will send its proposal for Bengaluru's second airport to the Centre within the next few days.",
+   "kn": "ಬೆಂಗಳೂರಿನ ಎರಡನೇ ವಿಮಾನ ನಿಲ್ದಾಣದ ಪ್ರಸ್ತಾವನೆಯನ್ನು ಕೆಲವೇ ದಿನಗಳಲ್ಲಿ ಕೇಂದ್ರಕ್ಕೆ ಕಳುಹಿಸಲಾಗುವುದು ಎಂದು ಸಿಎಂ ಡಿ.ಕೆ. ಶಿವಕುಮಾರ್ ಹೇಳಿದರು.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengalurus-second-airport-proposal-to-be-sent-to-centre-in-next-few-days-says-cm-dk-shivakumar-4255795"
+  },
+  {
+   "cat": "bengaluru",
+   "d": "15 Dec 2026",
+   "en": "Kempegowda International Airport began Phase 2 of Terminal 2 construction and launched Point Merge and semi-mixed parallel runway operations.",
+   "kn": "ಕೆಂಪೇಗೌಡ ಅಂತರರಾಷ್ಟ್ರೀಯ ವಿಮಾನ ನಿಲ್ದಾಣದಲ್ಲಿ ಟರ್ಮಿನಲ್ 2ರ ಎರಡನೇ ಹಂತದ ನಿರ್ಮಾಣ ಆರಂಭ; ಪಾಯಿಂಟ್ ಮರ್ಜ್ ಹಾಗೂ ಸಮಾನಾಂತರ ರನ್‌ವೇ ಕಾರ್ಯಾಚರಣೆ ಶುರು.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengalurus-kempegowda-international-airport-begins-t2-expansion-launches-simultaneous-runway-operations-4255071"
   },
   {
    "cat": "bollywood",
-   "d": "14 Dec 2026",
-   "en": "The trailer launch of Shah Rukh Khan's 'King', directed by Siddharth Anand and due on 24 December, drew wide attention online.",
-   "kn": "ಸಿದ್ಧಾರ್ಥ್ ಆನಂದ್ ನಿರ್ದೇಶನದ, ಡಿಸೆಂಬರ್ 24ಕ್ಕೆ ಬಿಡುಗಡೆಯಾಗಲಿರುವ ಶಾರುಖ್ ಖಾನ್ ಅವರ 'ಕಿಂಗ್' ಟ್ರೇಲರ್ ಬಿಡುಗಡೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಭಾರಿ ಗಮನ ಸೆಳೆದಿದೆ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/entertainment/shah-rukh-khans-king-trailer-release-anticipation-builds-over-much-hyped-launch-4253608"
+   "d": "15 Dec 2026",
+   "en": "Shah Rukh Khan's 'King' trailer was set for release at 12:15 pm on 15 December after a one-day delay; the film opens 24 December.",
+   "kn": "ಶಾರುಖ್ ಖಾನ್ ಅವರ 'ಕಿಂಗ್' ಟ್ರೇಲರ್ ಒಂದು ದಿನ ತಡವಾಗಿ ಡಿ.15ರ ಮಧ್ಯಾಹ್ನ 12:15ಕ್ಕೆ ಬಿಡುಗಡೆ; ಚಿತ್ರ ಡಿ.24ರಂದು ತೆರೆಗೆ.",
+   "src": "Bollywood Hungama",
+   "url": "https://www.bollywoodhungama.com/news/bollywood/shah-rukh-khan-confirms-king-trailer-release-on-december-15-to-be-out-at-1215-pm/"
   },
   {
    "cat": "hollywood",
-   "d": "14 Dec 2026",
-   "en": "John Travolta will receive the Princess Grace Foundation-USA's Prince Rainier III Award at a gala on 30 January.",
-   "kn": "ಜನವರಿ 30ರ ಸಮಾರಂಭದಲ್ಲಿ ಜಾನ್ ಟ್ರಾವೋಲ್ಟಾ ಅವರಿಗೆ ಪ್ರಿನ್ಸೆಸ್ ಗ್ರೇಸ್ ಫೌಂಡೇಶನ್‌ನ ಪ್ರಿನ್ಸ್ ರೈನಿಯರ್ III ಪ್ರಶಸ್ತಿ ಪ್ರದಾನ.",
-   "src": "Variety",
-   "url": "https://variety.com/2026/awards/news/film-news-in-brief-dec-14-2026-1236973926"
+   "d": "13 Dec 2026",
+   "en": "'Zero A.D.: The Birth of Christ' topped the US weekend box office with about $14 million, ahead of 'Sunrise on the Reaping'.",
+   "kn": "'ಜೀರೋ ಎ.ಡಿ.: ದಿ ಬರ್ತ್ ಆಫ್ ಕ್ರೈಸ್ಟ್' ಸುಮಾರು 1.4 ಕೋಟಿ ಡಾಲರ್ ಗಳಿಕೆಯೊಂದಿಗೆ ಅಮೆರಿಕದ ವಾರಾಂತ್ಯ ಬಾಕ್ಸ್ ಆಫೀಸ್‌ನಲ್ಲಿ ಅಗ್ರಸ್ಥಾನ.",
+   "src": "The Numbers",
+   "url": "https://www.the-numbers.com/weekend-box-office-chart"
   },
   {
    "cat": "business",
-   "d": "14 Dec 2026",
-   "en": "Sensex ended almost flat at 84,602.55 on Monday while Nifty rose 9.70 points to 25,931.50; realty and pharma stocks gained.",
-   "kn": "ಸೋಮವಾರ ಸೆನ್ಸೆಕ್ಸ್ ಬಹುತೇಕ ಸ್ಥಿರವಾಗಿ 84,602.55ಕ್ಕೆ ಮುಕ್ತಾಯ; ನಿಫ್ಟಿ 9.70 ಅಂಕ ಏರಿ 25,931.50ಕ್ಕೆ. ರಿಯಲ್ಟಿ, ಫಾರ್ಮಾ ಷೇರುಗಳು ಏರಿಕೆ.",
+   "d": "15 Dec 2026",
+   "en": "Sensex fell 142.64 points to 84,459.91 and Nifty slipped 30.90 points to 25,900.60 as early trade-deal gains faded.",
+   "kn": "ಸೆನ್ಸೆಕ್ಸ್ 142.64 ಅಂಕ ಕುಸಿದು 84,459.91ಕ್ಕೆ, ನಿಫ್ಟಿ 30.90 ಅಂಕ ಇಳಿದು 25,900.60ಕ್ಕೆ ಮುಕ್ತಾಯ.",
    "src": "Business Standard",
-   "url": "https://www.business-standard.com/markets/news/stock-market-live-december-14-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-oyo-ipo-today-126121400075_1.html"
+   "url": "https://www.business-standard.com/markets/news/stock-market-live-december-15-nse-bse-sensex-today-nifty50-gift-nifty-india-us-trade-deal-ipo-today-126121500116_1.html"
   }
  ],
  "fuel": {
@@ -452,8 +443,8 @@
    "venue": "M. Chinnaswamy Stadium",
    "area": "MG Road",
    "price": "",
-   "src": "India.com",
-   "url": "https://www.india.com/sports/cricket/ind-vs-sl-1st-odi-virat-kohli-and-rohit-sharmas-centuries-go-in-vain-as-sri-lanka-defeat-hosts-by-6-wickets-8552907/"
+   "src": "District",
+   "url": "https://www.district.in/events/muthoot-fincorp-series-2nd-odi--india-vs-sri-lanka--bengaluru-buy-tickets"
   },
   {
    "title": "World Tennis League, Season 5",
@@ -651,14 +642,6 @@
   }
  ],
  "biz": [
-  {
-   "title": "AMRUT 2.0 Pitch-Pilot-Scale Startup Challenge",
-   "en": "MoHUA invites startups with urban water solutions; grants up to ₹20 lakh in three milestone tranches.",
-   "kn": "ನಗರ ನೀರು ಪರಿಹಾರ ನೀಡುವ ಸ್ಟಾರ್ಟಪ್‌ಗಳಿಗೆ ಕೇಂದ್ರದಿಂದ ಆಹ್ವಾನ; ಮೂರು ಹಂತಗಳಲ್ಲಿ ₹20 ಲಕ್ಷವರೆಗೆ ಅನುದಾನ.",
-   "deadline": "15 Dec 2026",
-   "src": "MyGov",
-   "url": "https://innovateindia.mygov.in/ipps-startup/"
-  },
   {
    "title": "Cancer AI & Technology Challenge 2.0 (CATCH 2.0)",
    "en": "IndiaAI and National Cancer Grid fund up to 10 pilot teams with up to ₹50 lakh each.",
