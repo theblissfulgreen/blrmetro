@@ -1683,7 +1683,7 @@ window.NEWS_URL=q=>(window.IS_LOCAL?'https://raw.githubusercontent.com/theblissf
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor"/></symbol>
 <symbol id="i-prize" viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 0 1-10 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 6H4.5v1.2A3 3 0 0 0 7.4 10M17 6h2.5v1.2A3 3 0 0 1 16.6 10M12 13v3.5M8.5 20h7l-.8-3.5H9.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
-<symbol id="i-traffic" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="7" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="17" r="1.6" fill="currentColor"/><path d="M8 6H5.5M8 11H5.5M16 6h2.5M16 11h2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-traffic" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="7" r="2.1" fill="#ff4d4f"/><circle cx="12" cy="12" r="2.1" fill="#f5b82e"/><circle cx="12" cy="17" r="2.1" fill="#2fbf71"/><path d="M8 6H5.5M8 11H5.5M16 6h2.5M16 11h2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3.3 6.5L4 19.5l1-3.4A7.9 7.9 0 0 1 4 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10.5c.3 1.8 2.2 3.7 4 4l1.2-1.1 1.8.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 12.6l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="currentColor"/></symbol>
@@ -2790,8 +2790,8 @@ const HT={
   ride:'ನಿಲ್ದಾಣ ಎಚ್ಚರಿಕೆ',mytk:'ನನ್ನ ಟಿಕೆಟ್‌ಗಳು',zone:'ಗೇಮ್ ಜೋನ್',navTrip:'ಪ್ರಯಾಣ',navLines:'ಮಾರ್ಗಗಳು',navNS:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',navSvc:'ವೈಶಿಷ್ಟ್ಯಗಳು',navZone:'ಗೇಮ್ ಜೋನ್',
   vt:{trip:'ಸ್ಮಾರ್ಟ್ ರೂಟ್ ಪ್ಲಾನರ್',lines:'ಮೆಟ್ರೋ ಮಾರ್ಗಗಳು',guide:'ದಾರಿ',ticket:'ನನ್ನ QR ಟಿಕೆಟ್‌ಗಳು',news:'ಸುದ್ದಿ',buddy:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',hub:'ಗೇಮ್ ಜೋನ್',play:'ಪ್ರಯಾಣ ಮೋಡ್',zone:'ಗೇಮ್ ಜೋನ್',city:'ಕಾರ್ಯಕ್ರಮ, ಉದ್ಯೋಗ',contest:'ಬಹುಮಾನ ಜಂಕ್ಷನ್',traffic:'ಟ್ರಾಫಿಕ್ ಮಾಹಿತಿ'}}};
 const LKN={GREEN:'ಹಸಿರು ಮಾರ್ಗ',YELLOW:'ಹಳದಿ ಮಾರ್ಗ',PURPLE:'ನೇರಳೆ ಮಾರ್ಗ',PINK:'ಗುಲಾಬಿ ಮಾರ್ಗ'};
-const TILES=[['#contest','i-prize','prize','#e9b730'],['#trip','i-route','plan','#8e2c90'],['#ticket','i-ticket','mytk','#d0452f'],['#lines','i-train','lines','#0f8a43'],['#play','i-bell','ride','#1f5fbf'],
- ['#news','i-news','news','#b86e00'],['#traffic','i-traffic','traffic','#e5468f'],['#city','i-cal','events','#c2367a'],['#buddy','i-buddy','buddy','#d6337f'],['#zone','i-game','zone','#0f7f8a'],['#notif','i-bell','notif','#5b4bb5']];
+const TILES=[['#contest','i-prize','prize','#e9b730'],['#trip','i-route','plan','#8e2c90'],['#traffic','i-traffic','traffic','#e5468f','hot'],['#ticket','i-ticket','mytk','#d0452f'],['#lines','i-train','lines','#0f8a43'],['#play','i-bell','ride','#1f5fbf'],
+ ['#news','i-news','news','#b86e00'],['#city','i-cal','events','#c2367a'],['#buddy','i-buddy','buddy','#d6337f'],['#zone','i-game','zone','#0f7f8a'],['#notif','i-bell','notif','#5b4bb5']];
 let HN=null,HM=null;
 function hT(k){return HT[HL()][k]??HT.en[k]}
 function renderHome(){const v=H$('#homeV');if(!v)return;const L=HL(),t=hT;
@@ -2800,7 +2800,7 @@ function renderHome(){const v=H$('#homeV');if(!v)return;const L=HL(),t=hT;
  const set=x=>x&&!/tap|choose|ಆಯ್ಕೆ/i.test(x);
  let h=`<div class="hm">`;
  h+=window.BLRPRIZE?window.BLRPRIZE.box():'';
- h+=`<div><div class="hm-h"><h3>${t('services')}</h3></div><nav class="hm-grid" aria-label="${t('services')}">${TILES.map(([href,ic,k,c])=>`<a class="hm-t" href="${href}" style="--c:${c}"><i><svg aria-hidden="true"><use href="#${ic}"/></svg></i><span>${t(k)}</span></a>`).join('')}</nav></div>`;
+ h+=`<div><div class="hm-h"><h3>${t('services')}</h3></div><nav class="hm-grid" aria-label="${t('services')}">${TILES.map(([href,ic,k,c,hot])=>`<a class="hm-t${hot?' is-hot':''}" href="${href}" style="--c:${c}"><i><svg aria-hidden="true"><use href="#${ic}"/></svg></i><span>${t(k)}</span>${hot?'<sup class="hot">HOT</sup>':''}</a>`).join('')}</nav></div>`;
  if(false&&HM&&HM.lines){const S={};for(const s of HM.stations)S[s[0]]=s;
   h+=`<div><div class="hm-h"><h3>${t('linesH')}</h3><a href="#lines">${t('timings')} ›</a></div><div class="hm-list">`+
   Object.entries(HM.lines).map(([k,l])=>{const a=S[l.seq[0][0]],b=S[l.seq[l.seq.length-1][0]];const nm=x=>x?(L==='kn'?x[2]:x[1]):'';
@@ -4343,6 +4343,11 @@ body.kn #v-news,body.kn #v-news *:not(svg):not(use){font-family:"Anek",Tahoma,"N
 .xclose{display:flex;align-items:center;justify-content:center;gap:6px;width:calc(100% - 24px);margin:6px 12px 12px;padding:10px 14px;border-radius:12px;border:1px solid var(--ln);background:transparent;color:var(--brass,#dcb672);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .xclose:active{transform:translateY(1px)}
 .xmid{list-style:none}.xmid .xclose{width:auto;margin:6px 0 6px 8px}
+/* HOT badge on a Features tile (Traffic updates) */
+.hm-t.is-hot{position:relative}
+.hm-t .hot{position:absolute;top:6px;right:6px;padding:2px 6px;border-radius:99px;background:linear-gradient(135deg,#ff4d4f,#ff8a3d);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.06em;line-height:1.3;box-shadow:0 2px 6px rgb(255 77 79/.45);animation:hotGlow 2.4s ease-in-out infinite}
+@keyframes hotGlow{50%{box-shadow:0 2px 12px rgb(255 77 79/.8)}}
+@media (prefers-reduced-motion:reduce){.hm-t .hot{animation:none}}
 </style>
 <script>
 /* ---------- Prize Junction: contests + winners, edited from the admin page (site/prize in Firestore) ---------- */
