@@ -4293,6 +4293,36 @@ nav.tabs a:not(.ns)[aria-current=page]::after{background:#ffd84a!important;trans
 @font-face{font-family:"NewsSans";src:local("Tahoma Bold"),local("Tahoma-Bold"),url(/fonts/dejavu-sans-condensed-bold-latin.woff2) format("woff2");font-weight:600 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20B9,U+2122,U+2190-2193,U+2212}
 #v-news,#v-news *:not(svg):not(use){font-family:Tahoma,"NewsSans","Anek",sans-serif!important;letter-spacing:0!important}
 body.kn #v-news,body.kn #v-news *:not(svg):not(use){font-family:"Anek",Tahoma,"NewsSans",sans-serif!important}
+/* Traffic v4: simple, grouped, tap-to-open */
+.tr-near{margin:4px 0 14px;padding:14px;border-radius:20px;background:linear-gradient(180deg,rgb(229 70 143/.10),transparent 75%);border:1px solid rgb(229 70 143/.35)}
+.tr-near .tf-h{margin-bottom:6px}
+.tr-ok{margin:2px 0 0;font-size:15px;color:var(--ink)}
+.tr-list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px}
+.tr-row{display:flex;gap:12px;align-items:flex-start;padding:10px 2px;border-top:1px solid var(--ln)}
+.tr-list .tr-row:first-child{border-top:0}
+.tr-dot{flex:none;width:10px;height:10px;margin-top:6px;border-radius:50%;background:var(--tc,#e5468f);box-shadow:0 0 0 3px color-mix(in srgb,var(--tc,#e5468f) 25%,transparent)}
+.tr-t{margin:0;font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.35}
+.tr-w{font-weight:500;color:var(--ink)}
+.tr-x{margin:3px 0 0;font-size:14px;color:var(--mut);line-height:1.4}
+.tr-m{margin:4px 0 0;font-size:12.5px;color:var(--mut)}
+.tr-m a{color:#dcb672;text-decoration:none;font-weight:600}
+.tr-foot{text-align:right}
+.tr-across{margin:18px 2px 8px;font-size:13px;font-weight:700;color:var(--mut)}
+.tr-sec{margin:0 0 10px;border-radius:18px;background:var(--raise);border:1px solid var(--ln);overflow:hidden}
+.tr-sec[data-sec]{border-left:4px solid var(--tc)}
+.tr-sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px}
+.tr-sec>summary::-webkit-details-marker{display:none}
+.tr-sec>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .2s}
+.tr-sec[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.tr-st{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--ink)}
+.tr-st .tr-dot{margin-top:0}
+.tr-sum{margin-left:auto;font-size:13px;color:var(--mut);text-align:right}
+.tr-n{margin-left:auto;min-width:28px;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--tc) 22%,transparent);color:var(--ink);font-weight:800;font-size:13px;text-align:center}
+.tr-sec>.tr-list,.tr-sec>.tf-roads{padding:0 14px 12px}
+.tr-sec>.tr-foot{padding:0 16px 12px}
+.tr-board{border-left:4px solid #3e8ef7}
+@media (prefers-reduced-motion:reduce){.tr-sec>summary::after{transition:none}}
+.tr-st{white-space:nowrap}.tr-sum{white-space:nowrap}.tr-dir{padding:0 16px 8px;margin:0}
 </style>
 <script>
 /* ---------- Prize Junction: contests + winners, edited from the admin page (site/prize in Firestore) ---------- */
@@ -4370,29 +4400,54 @@ body.kn #v-news,body.kn #v-news *:not(svg):not(use){font-family:"Anek",Tahoma,"N
    navigator.geolocation.getCurrentPosition(p=>{if(done)return;done=true;clearTimeout(to);HERE={lat:p.coords.latitude,lon:p.coords.longitude,via:'gps'};LOCST='done';page()},()=>{if(done)return;done=true;clearTimeout(to);fallback()},{enableHighAccuracy:false,timeout:8000,maximumAge:600000})}catch(e){fallback()}}
  function nearSet(){const pts=areaPts();if(!HERE||!pts)return null;const d=Object.entries(pts).map(([n,[a,b]])=>[n,hv(HERE.lat,HERE.lon,a,b)]).sort((x,y)=>x[1]-y[1]);
   if(!d.length)return null;const set=new Set(d.filter(x=>x[1]<=5).map(x=>x[0]));if(set.size<2)d.slice(0,2).forEach(x=>set.add(x[0]));return {set,label:d[0][0]}}
- const isNear=(x,ns)=>x.live&&HERE?hv(HERE.lat,HERE.lon,x.lat,x.lon)<=5:(x.areas||[]).some(a=>ns.set.has(a));
+ // ---- grouping into simple, readable alerts ----
+ const SEV=['accident','jam','closure','diversion','vip','works','metro','water','event','advisory'];
+ const TITLE={en:{accident:'Accident',jam:'Heavy traffic',closure:'Road closed',diversion:'Traffic diverted',works:'Roadworks',metro:'Metro construction',vip:'VIP movement',advisory:'Traffic advisory',water:'Waterlogging',event:'Event traffic'},
+  kn:{accident:'ಅಪಘಾತ',jam:'ಭಾರಿ ಟ್ರಾಫಿಕ್',closure:'ರಸ್ತೆ ಬಂದ್',diversion:'ಮಾರ್ಗ ಬದಲಾವಣೆ',works:'ರಸ್ತೆ ಕಾಮಗಾರಿ',metro:'ಮೆಟ್ರೋ ಕಾಮಗಾರಿ',vip:'ವಿಐಪಿ ಸಂಚಾರ',advisory:'ಟ್ರಾಫಿಕ್ ಸೂಚನೆ',water:'ನೀರು ನಿಲ್ಲುವಿಕೆ',event:'ಕಾರ್ಯಕ್ರಮ ಟ್ರಾಫಿಕ್'}};
+ const SECT={en:{accident:'Accidents',jam:'Heavy traffic',closure:'Road closures',diversion:'Diversions',works:'Roadworks',metro:'Metro construction',vip:'VIP movement',advisory:'Traffic advisories',water:'Waterlogging',event:'Event traffic'},
+  kn:{accident:'ಅಪಘಾತಗಳು',jam:'ಭಾರಿ ಟ್ರಾಫಿಕ್',closure:'ರಸ್ತೆ ಬಂದ್',diversion:'ಮಾರ್ಗ ಬದಲಾವಣೆ',works:'ರಸ್ತೆ ಕಾಮಗಾರಿ',metro:'ಮೆಟ್ರೋ ಕಾಮಗಾರಿ',vip:'ವಿಐಪಿ ಸಂಚಾರ',advisory:'ಟ್ರಾಫಿಕ್ ಸೂಚನೆಗಳು',water:'ನೀರು ನಿಲ್ಲುವಿಕೆ',event:'ಕಾರ್ಯಕ್ರಮ ಟ್ರಾಫಿಕ್'}};
+ const W={en:{spots:n=>`${n} spots`,near:a=>`near ${a}`,usually:m=>`usually ${m} min`,slow:n=>n?`${n} slow right now`:'all moving normally',clear:a=>`All clear around ${a} right now`,clearSt:s=>`All clear around your home station, ${s}`,across:'Across Bengaluru',news:'From traffic police and news',tapOpen:'Tap a section to see details',now:'now'},
+  kn:{spots:n=>`${n} ಸ್ಥಳಗಳು`,near:a=>`${a} ಹತ್ತಿರ`,usually:m=>`ಸಾಮಾನ್ಯವಾಗಿ ${m} ನಿಮಿಷ`,slow:n=>n?`${n} ರಸ್ತೆ ನಿಧಾನ`:'ಎಲ್ಲಾ ಸಾಮಾನ್ಯ',clear:a=>`${a} ಸುತ್ತಮುತ್ತ ಈಗ ಯಾವ ಸಮಸ್ಯೆಯೂ ಇಲ್ಲ`,clearSt:s=>`ನಿಮ್ಮ ಮನೆಯ ನಿಲ್ದಾಣ ${s} ಸುತ್ತಮುತ್ತ ಸಮಸ್ಯೆ ಇಲ್ಲ`,across:'ಬೆಂಗಳೂರಿನಾದ್ಯಂತ',news:'ಟ್ರಾಫಿಕ್ ಪೊಲೀಸ್ ಮತ್ತು ಸುದ್ದಿ',tapOpen:'ವಿವರಗಳಿಗೆ ವಿಭಾಗ ಒತ್ತಿ',now:'ಈಗ'}};
+ const w=k=>W[L()][k];
+ const BORING=/^(closed|road closed|closure|congestion|slow traffic|queuing traffic|construction|roadworks?)\.?$/i;
+ function groups(){const out=[],idx=new Map();
+  for(const x of liveItems()){const place=(x.road&&x.road.trim())||(x.areas[0]?w('near')(x.areas[0]):'');const key=x._c+'|'+(place||x.lat.toFixed(2)+','+x.lon.toFixed(2)).toLowerCase();
+   let g=idx.get(key);if(!g){g={live:true,_c:x._c,place,areas:[...x.areas],lat:x.lat,lon:x.lon,n:0,at:x.at,info:'',pts:[]};idx.set(key,g);out.push(g)}
+   g.n++;g.pts.push([x.lat,x.lon]);for(const a of x.areas)if(!g.areas.includes(a))g.areas.push(a);
+   const d=(x.en||'').trim();if(d&&!BORING.test(d)&&d.length>g.info.length&&d.toLowerCase()!==String(x.road||'').toLowerCase())g.info=d}
+  // heavy traffic from the live road board (much slower than usual)
+  const R=(LIVE&&fresh(LIVE.roadsAt,75)&&LIVE.roads)||[];
+  for(const r of R){if(!r.free||r.now/r.free<1.5)continue;out.push({live:true,board:true,_c:'jam',place:`${r.from} → ${r.to}`,areas:[r.from,r.to],n:1,at:LIVE.roadsAt,info:`${r.road} · ${r.now} ${t('min')} (${w('usually')(r.free)})`})}
+  for(const x of newsItems())out.push({...x,news:true});
+  return out}
+ const gNear=(g,ns)=>{if(!ns)return false;if(g.live&&!g.board&&HERE)return g.pts.some(([a,b])=>hv(HERE.lat,HERE.lon,a,b)<=5);return (g.areas||[]).some(a=>ns.set.has(a))};
  const mins=at=>Math.max(0,Math.round((Date.now()-at)/60e3));
- const item=x=>{const u=safe(x.url),c=x._c,col=COL[c];
-  const meta=x.live?`<span class="tf-live">${t('live')}</span><span>${t('ago')(mins(x.at))}</span>${(x.areas||[]).slice(0,2).map(a=>`<span class="tf-ar">${E(a)}</span>`).join('')}<span class="tf-by">${t('hereSrc')}</span>`
-   :`<span>${E(x.d||'')}</span>${(x.areas||[]).slice(0,3).map(a=>`<span class="tf-ar">${E(a)}</span>`).join('')}${u?`<a href="${E(u)}" target="_blank" rel="noopener">${E(x.src||t('src'))} ↗</a>`:''}`;
-  const txt=x.live?(x.road&&x.en&&!x.en.toLowerCase().includes(String(x.road).toLowerCase().slice(0,12))?`${x.road}: ${x.en}`:(x.en||x.road)):(L()==='kn'&&x.kn?x.kn:x.en);
-  return `<li class="tf-item${x.live?' tf-isl':''}" style="--tc:${col}"><span class="tf-dot" aria-hidden="true"></span><div><p class="tf-cat">${E(t('cat')[c])}</p><p class="tf-txt">${E(txt)}</p><p class="tf-meta">${meta}</p></div></li>`};
- function board(ns){const R=(LIVE&&fresh(LIVE.roadsAt,75)&&LIVE.roads)||[];
-  if(!R.length)return `<section class="tf-sec"><h3 class="tf-h">🚗 ${t('board')}</h3><p class="tf-empty">${t('boardWait')}</p></section>`;
+ function row(g){const col=COL[g._c],u=safe(g.url);
+  if(g.news)return `<li class="tr-row" style="--tc:${col}"><i class="tr-dot" aria-hidden="true"></i><div><p class="tr-t">${E(TITLE[L()][g._c])}</p><p class="tr-x">${E(L()==='kn'&&g.kn?g.kn:g.en)}</p><p class="tr-m">${E(g.d||'')}${u?` · <a href="${E(u)}" target="_blank" rel="noopener">${E(g.src||t('src'))} ↗</a>`:''}</p></div></li>`;
+  const where=[g.place,g.n>1?w('spots')(g.n):''].filter(Boolean).join(' · ');
+  return `<li class="tr-row" style="--tc:${col}"><i class="tr-dot" aria-hidden="true"></i><div><p class="tr-t">${E(TITLE[L()][g._c])}${where?` <span class="tr-w">· ${E(where)}</span>`:''}</p>${g.info?`<p class="tr-x">${E(g.info)}</p>`:''}<p class="tr-m"><span class="tf-live">${t('live')}</span> ${t('ago')(mins(g.at))}</p></div></li>`}
+ const ord=g=>SEV.indexOf(g._c);
+ function boardHtml(ns,open){const R=(LIVE&&fresh(LIVE.roadsAt,75)&&LIVE.roads)||[];
+  const lvl=r=>{const q=r.now/Math.max(1,r.free||r.now);return q>=1.6?'red':q>=1.25?'amb':'grn'};const slow=R.filter(r=>lvl(r)!=='grn').length;
   const nearR=r=>ns&&(ns.set.has(r.from)||ns.set.has(r.to));const rows=[...R].sort((a,b)=>(nearR(b)-nearR(a))||((b.now/(b.free||b.now))-(a.now/(a.free||a.now))));
-  const lvl=r=>{const q=r.now/Math.max(1,r.free||r.now);return q>=1.6?'red':q>=1.25?'amb':'grn'};
-  return `<section class="tf-sec tf-board"><h3 class="tf-h">🚗 ${t('board')} <span class="tf-live">${t('live')}</span></h3><p class="tf-where">${LIVE.dir==='out'?t('boardOut'):t('boardIn')} · ${t('ago')(mins(LIVE.roadsAt))}</p><ol class="tf-roads">${rows.map(r=>`<li class="tf-road ${lvl(r)}${nearR(r)?' nr':''}"><div><p class="tf-rt">${E(r.from)} → ${E(r.to)}</p><p class="tf-rr">${E(r.road)}${r.free?` · ${t('usual')(r.free)}`:''}</p></div><p class="tf-rn"><b>${r.now}</b> ${t('min')}</p></li>`).join('')}</ol></section>`}
+  return `<details class="tr-sec tr-board"${open?' open':''}><summary><span class="tr-st">🚗 ${t('board')}</span><span class="tr-sum">${R.length?w('slow')(slow):''}</span></summary>${R.length?`<p class="tr-m tr-dir">${LIVE.dir==='out'?t('boardOut'):t('boardIn')} · ${t('ago')(mins(LIVE.roadsAt))}</p><ol class="tf-roads">${rows.map(r=>`<li class="tf-road ${lvl(r)}${nearR(r)?' nr':''}"><div><p class="tf-rt">${E(r.from)} → ${E(r.to)}</p><p class="tf-rr">${E(r.road)}${r.free?` · ${t('usual')(r.free)}`:''}</p></div><p class="tf-rn"><b>${r.now}</b> ${t('min')}</p></li>`).join('')}</ol>`:`<p class="tr-m tr-dir">${t('boardWait')}</p>`}</details>`}
+ function secHtml(c,list,open){return `<details class="tr-sec" data-sec="${c}" style="--tc:${COL[c]}"${open?' open':''}><summary><span class="tr-st"><i class="tr-dot" aria-hidden="true"></i>${E(SECT[L()][c])}</span><span class="tr-n">${list.length}</span></summary><ol class="tr-list">${list.map(row).join('')}</ol></details>`}
  function page(){const v=document.getElementById('trafficV');if(!v)return;locate();loadLive(false);
   if(!timer)timer=setInterval(()=>{if(document.body.dataset.view==='traffic'){loadLive(true)}},5*60e3);
-  const all=list(),shown=CAT?all.filter(x=>x._c===CAT):all,ns=nearSet();
-  const near=ns?shown.filter(x=>isNear(x,ns)):[],nearIds=new Set(near),city=shown.filter(x=>!nearIds.has(x));
-  const cnt=c=>all.filter(x=>x._c===c).length;
+  const all=groups().sort((a,b)=>ord(a)-ord(b)),ns=nearSet();
+  const near=ns?all.filter(g=>gNear(g,ns)).slice(0,6):[];
+  const by={};for(const g of all)(by[g._c]=by[g._c]||[]).push(g);
+  const cats=SEV.filter(c=>by[c]&&by[c].length);
+  if(CAT&&!cats.includes(CAT))CAT='';
   const nearHead=ns?(HERE.via==='st'?t('nearSt')(HERE.st):t('nearAt')(ns.label)):'';
-  v.innerHTML=`<div class="tf-head"><h2 class="pz-h">${t('h')}</h2><p class="tf-sub">${t('sub')}${LIVE&&LIVE.incAt?` · ${t('upd')} ${t('ago')(mins(LIVE.incAt))}`:N&&N.updated?` · ${t('upd')} ${E(N.updated)}`:''}</p></div>`+
-   `<div class="tf-types" role="group">${[['',t('all'),all.length],...CATS.map(c=>[c,t('cat')[c],cnt(c)])].map(([k,l,n])=>`<button class="chip tf-type${n?'':' tf-zero'}" data-tft="${k}" aria-pressed="${CAT===k}"${k?` style="--tc:${COL[k]}"`:''}>${k?'<i aria-hidden="true"></i>':''}${E(l)}${n?` <b>${n}</b>`:''}</button>`).join('')}</div>`+
-   `<section class="tf-sec tf-near"><h3 class="tf-h">📍 ${t('near')}</h3>${LOCST==='busy'?`<p class="tf-empty">${t('locating')}</p>`:!ns?`<p class="tf-empty">${t('nearOff')}</p>`:`<p class="tf-where">${E(nearHead)}</p>`+(near.length?`<ol class="tf-list">${near.map(item).join('')}</ol>`:`<p class="tf-empty">${CAT?t('typeNone'):t('nearNone')}</p>`)}</section>`+
-   board(ns)+
-   `<section class="tf-sec"><h3 class="tf-h">${t('city')}</h3>${city.length?`<ol class="tf-list">${city.map(item).join('')}</ol>`:!all.length?`<div class="pz-card pz-soon"><h3>${t('none')}</h3><p>${t('noneS')}</p></div>`:`<p class="tf-empty">${CAT&&!near.length?t('typeNone'):t('cityNone')}</p>`}</section>`}
+  const clearTxt=ns?(HERE.via==='st'?w('clearSt')(HERE.st):w('clear')(ns.label)):'';
+  v.innerHTML=`<div class="tf-head"><h2 class="pz-h">${t('h')}</h2><p class="tf-sub">${LIVE&&LIVE.incAt?`${t('upd')} ${t('ago')(mins(LIVE.incAt))}`:N&&N.updated?`${t('upd')} ${E(N.updated)}`:''}</p></div>`+
+   (cats.length?`<div class="tf-types" role="group">${[['',t('all'),0],...cats.map(c=>[c,SECT[L()][c],by[c].length])].map(([k,l,n])=>`<button class="chip tf-type" data-tft="${k}" aria-pressed="${CAT===k}"${k?` style="--tc:${COL[k]}"`:''}>${k?'<i aria-hidden="true"></i>':''}${E(l)}${n?` <b>${n}</b>`:''}</button>`).join('')}</div>`:'')+
+   `<section class="tr-near"><h3 class="tf-h">📍 ${t('near')}</h3>${LOCST==='busy'?`<p class="tr-ok">${t('locating')}</p>`:!ns?`<p class="tr-ok">${t('nearOff')}</p>`:near.length?`<p class="tf-where">${E(nearHead)}</p><ol class="tr-list">${near.map(row).join('')}</ol>`:`<p class="tr-ok">✓ ${E(clearTxt)}</p>`}</section>`+
+   (CAT?secHtml(CAT,by[CAT],true):'')+
+   boardHtml(ns,false)+
+   (cats.filter(c=>c!==CAT).length?`<h3 class="tr-across">${w('across')}</h3>`+cats.filter(c=>c!==CAT).map(c=>secHtml(c,by[c],false)).join(''):'')+
+   (!all.length&&!(LIVE&&LIVE.roads&&LIVE.roads.length)?`<div class="pz-card pz-soon"><h3>${t('none')}</h3><p>${t('noneS')}</p></div>`:'')}
  document.addEventListener('click',e=>{const b=e.target.closest('[data-tft]');if(!b)return;CAT=b.dataset.tft;page();try{document.querySelector(`[data-tft="${CAT}"]`).scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}catch(_){}});
  fetch(window.NEWS_URL?window.NEWS_URL(window.IS_LOCAL?'?t='+Date.now():''):'news.json').then(r=>r.json()).then(n=>{N=window.NEWS_PRUNE?window.NEWS_PRUNE(n):n;if(document.body.dataset.view==='traffic')page()}).catch(()=>{});
  window.addEventListener('blr-news',e=>{N=window.NEWS_PRUNE?window.NEWS_PRUNE(e.detail):e.detail;if(document.body.dataset.view==='traffic')page()});
