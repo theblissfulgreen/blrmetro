@@ -3184,7 +3184,7 @@ const today=()=>{try{return new Date().toLocaleDateString(LK()==='kn'?'kn-IN':'e
 const fmtD=ms=>{try{return new Date(ms).toLocaleDateString(LK()==='kn'?'kn-IN':'en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'})}catch(e){return''}};
 
 /* ---------- real riders (Firebase): public profile cards, nearby list, reports ---------- */
-const SHOW_SAMPLES=true; /* switch to false once enough real riders have joined */
+const SHOW_SAMPLES=false; /* switch to false once enough real riders have joined */
 const NETK='nm_lm_net';
 let NET=(()=>{try{const x=JSON.parse(localStorage.getItem(NETK));return x&&x.p?x:{since:0,p:{}}}catch(e){return{since:0,p:{}}}})();
 const netSave=()=>{try{localStorage.setItem(NETK,JSON.stringify(NET))}catch(e){}};
