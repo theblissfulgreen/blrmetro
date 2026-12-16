@@ -3924,21 +3924,37 @@ if(!window.IS_LOCAL&&'serviceWorker' in navigator&&(location.protocol==='https:'
 .nf-done{width:100%;margin-top:16px;padding:12px;border:0;border-radius:14px;background:#8e2c90;color:#fff;font:inherit;font-weight:800;font-size:16px}
 </style>
 <script>
-/* App updates: the app opens from the copy inside the phone. In the background it checks for a newer version,
-   downloads it, and switches to it the next time the app is opened. */
+/* App updates: the app opens from the copy inside the phone and checks for a newer version.
+   - Found while the app is starting (loading screen): download it (about 2 MB) and switch to it straight away.
+   - Found when the app comes back after 5+ minutes away: switch to it straight away.
+   - Otherwise (short switch away, or a slow download): download quietly and switch the next time.
+   If a new version ever fails to start, the updater goes back to the previous working one by itself. */
 window.APP_VERSION='__APP_VERSION__';
-(async()=>{if(!window.IS_LOCAL)return;const C=window.Capacitor,U=C.Plugins&&C.Plugins.CapacitorUpdater,H=C.Plugins&&C.Plugins.CapacitorHttp;
+(async()=>{if(!window.IS_LOCAL)return;const C=window.Capacitor,U=C.Plugins&&C.Plugins.CapacitorUpdater,H=C.Plugins&&C.Plugins.CapacitorHttp,AP=C.Plugins&&C.Plugins.App;
  const log=(step,err)=>{try{localStorage.setItem('blr_upd',JSON.stringify({at:Date.now(),step,err:err?String(err&&err.message||err).slice(0,160):''}))}catch(e){}};
  if(!U){log('no updater');return}
  try{await U.notifyAppReady()}catch(e){}
  if(!H){log('no http');return}
- try{log('checking');const r=await H.get({url:'https://github.com/theblissfulgreen/blrmetro/releases/download/ota/latest.json?t='+Date.now()});
-  const j=typeof r.data==='string'?JSON.parse(r.data):r.data;if(!j||!j.version||!j.url){log('no info (http '+(r&&r.status)+')');return}
-  if(j.version===window.APP_VERSION){log('up to date');return}
-  const l=await U.list().catch(()=>({bundles:[]}));let b=(l.bundles||[]).find(x=>x.version===j.version&&x.status!=='error');
-  log('downloading '+j.version);if(!b)b=await U.download({url:j.url,version:j.version,checksum:j.checksum||''});
-  if(b&&b.id){await U.next({id:b.id});log('ready '+j.version+' – reopen the app')}else log('download gave no bundle');
- }catch(e){log('failed',e);console.warn('app update',e&&e.message||e)}})();
+ const BOOT=Date.now();let busy=false,awayAt=0;
+ const within=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r('slow'),ms))]);
+ async function check(mode){if(busy)return;busy=true;
+  try{log('checking ('+mode+')');const r=await H.get({url:'https://github.com/theblissfulgreen/blrmetro/releases/download/ota/latest.json?t='+Date.now()});
+   const j=typeof r.data==='string'?JSON.parse(r.data):r.data;if(!j||!j.version||!j.url){log('no info (http '+(r&&r.status)+')');return}
+   if(j.version===window.APP_VERSION){log('up to date');return}
+   const l=await U.list().catch(()=>({bundles:[]}));let b=(l.bundles||[]).find(x=>x.version===j.version&&x.status!=='error');
+   const now=mode==='start'||mode==='back';
+   if(!b){log('downloading '+j.version);const dl=U.download({url:j.url,version:j.version,checksum:j.checksum||''});
+    const got=now?await within(dl,mode==='start'?12000:8000):await dl;
+    if(got==='slow'){dl.then(x=>{if(x&&x.id)U.next({id:x.id}).then(()=>log('ready '+j.version+' – applies next time')).catch(()=>{})}).catch(e=>log('failed',e));log('slow download – applies next time');return}
+    b=got}
+   if(!b||!b.id){log('download gave no bundle');return}
+   let tried='';try{tried=localStorage.getItem('blr_upd_try')||''}catch(e){}
+   if(now&&tried!==j.version&&(mode==='back'||Date.now()-BOOT<20000)){try{localStorage.setItem('blr_upd_try',j.version)}catch(e){}log('applying '+j.version);await U.set({id:b.id});return}
+   await U.next({id:b.id});log('ready '+j.version+' – applies next time')
+  }catch(e){log('failed',e);console.warn('app update',e&&e.message||e)}finally{busy=false}}
+ check('start');
+ if(AP&&AP.addListener)AP.addListener('appStateChange',({isActive})=>{if(!isActive){awayAt=Date.now();return}if(!awayAt)return;const away=Date.now()-awayAt;awayAt=0;check(away>=5*60e3?'back':'quick')});
+})();
 </script>
 
 <style id="v2">/* ===== SIGNATURE LAYER v3 — "Aubergine & Brass" =====
