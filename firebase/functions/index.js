@@ -525,7 +525,7 @@ exports.riderLookup = onDocumentCreated({ document: 'lookupReq/{id}', region: RE
 //   HERE live incidents: every 15 min from 6 am to midnight, hourly from midnight to 6 am (key: HERE_KEY)
 //   Google road board (20 home <-> tech-park stretches): every 30 min, 6 am to midnight (key: PLACES_KEY,
 //   with "Routes API" enabled). Home -> office before 2 pm, office -> home after.
-// Hard daily caps stop any surprise bill: HERE 120 calls/day, Google 900 calls/day.
+// Hard daily caps stop any surprise bill: HERE 120 calls/day, Google 900 calls/day. (keys added 16 Dec 2026)
 // ====================================================================================
 const HERE_CAP = 120, ROUTES_CAP = 900;
 const BLR_BBOX = '77.45,12.82,77.80,13.15'; // west,south,east,north
