@@ -1650,7 +1650,15 @@ window.NEWS_DAYS=3;
 window.NEWS_PRUNE=function(n){try{if(!n||typeof n!=='object')return n;const M={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
  const now=new Date(),cut=new Date(now.getFullYear(),now.getMonth(),now.getDate()-window.NEWS_DAYS).getTime();
  const ok=x=>{const m=String(x&&x.d||'').match(/(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?\s+(\d{4})/);if(!m)return false;const mo=M[m[2].toLowerCase()];if(mo==null)return false;return new Date(+m[3],mo,+m[1]).getTime()>=cut};
- const f=a=>Array.isArray(a)?a.filter(ok):a;n.items=f(n.items);n.top=f(n.top);n.traffic=f(n.traffic);if(n.sec)for(const k in n.sec)n.sec[k]=f(n.sec[k]);}catch(e){}return n};
+ const f=a=>Array.isArray(a)?a.filter(ok):a;n.items=f(n.items);n.top=f(n.top);n.traffic=f(n.traffic);if(n.sec)for(const k in n.sec)n.sec[k]=f(n.sec[k]);
+ // events stay until their last day; jobs until their last date, or 30 days after posting
+ const today=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+ const lastDate=(txt,guessPast)=>{const t=String(txt||'');const re=/(\d{1,2})(?:\s*[–-]\s*(\d{1,2}))?\s+([A-Za-z]{3})[a-z]*\.?(?:,?\s+(\d{4}))?/g;let m,last=null;while((m=re.exec(t)))last=m;if(!last)return null;
+  const mo=M[last[3].toLowerCase()];if(mo==null)return null;const day=+(last[2]||last[1]);const ys=t.match(/\d{4}/g);let y=last[4]?+last[4]:ys?+ys[ys.length-1]:now.getFullYear();
+  let d=new Date(y,mo,day).getTime();if(!last[4]&&!ys){if(guessPast&&d>today+864e5)d=new Date(y-1,mo,day).getTime();if(!guessPast&&d<today-60*864e5)d=new Date(y+1,mo,day).getTime()}return d};
+ if(Array.isArray(n.events))n.events=n.events.filter(e=>{const d=lastDate(e&&e.date,false);return d==null||d>=today});
+ if(Array.isArray(n.jobs))n.jobs=n.jobs.filter(j=>{if(!j)return false;const ld=lastDate(j['last date']||j.last||j.deadline,false);if(ld!=null)return ld>=today;const pd=lastDate(j.posted,true);return pd==null||pd>=today-30*864e5});
+ if(Array.isArray(n.biz))n.biz=n.biz.filter(x=>{const d=lastDate(x&&x.deadline,false);return d==null||d>=today});}catch(e){}return n};
 (function(){const F=window.fetch.bind(window);window.fetch=function(u,o){const url=typeof u==='string'?u:(u&&u.url)||'';const pr=F(u,o);if(!/news\.json/.test(url))return pr;
  return pr.then(r=>r.ok?r.json().then(j=>new Response(JSON.stringify(window.NEWS_PRUNE(j)),{status:200,headers:{'Content-Type':'application/json'}})):r)}})();
 window.NEWS_URL=q=>(window.IS_LOCAL?'https://raw.githubusercontent.com/theblissfulgreen/blrmetro/main/news.json':'news.json')+(q||'');
@@ -2790,8 +2798,8 @@ const HT={
   ride:'ನಿಲ್ದಾಣ ಎಚ್ಚರಿಕೆ',mytk:'ನನ್ನ ಟಿಕೆಟ್‌ಗಳು',zone:'ಗೇಮ್ ಜೋನ್',navTrip:'ಪ್ರಯಾಣ',navLines:'ಮಾರ್ಗಗಳು',navNS:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',navSvc:'ವೈಶಿಷ್ಟ್ಯಗಳು',navZone:'ಗೇಮ್ ಜೋನ್',
   vt:{trip:'ಸ್ಮಾರ್ಟ್ ರೂಟ್ ಪ್ಲಾನರ್',lines:'ಮೆಟ್ರೋ ಮಾರ್ಗಗಳು',guide:'ದಾರಿ',ticket:'ನನ್ನ QR ಟಿಕೆಟ್‌ಗಳು',news:'ಸುದ್ದಿ',buddy:'ಲೈಫ್ ಆನ್ ಎ ಮೆಟ್ರೋ',hub:'ಗೇಮ್ ಜೋನ್',play:'ಪ್ರಯಾಣ ಮೋಡ್',zone:'ಗೇಮ್ ಜೋನ್',city:'ಕಾರ್ಯಕ್ರಮ, ಉದ್ಯೋಗ',contest:'ಬಹುಮಾನ ಜಂಕ್ಷನ್',traffic:'ಟ್ರಾಫಿಕ್ ಮಾಹಿತಿ'}}};
 const LKN={GREEN:'ಹಸಿರು ಮಾರ್ಗ',YELLOW:'ಹಳದಿ ಮಾರ್ಗ',PURPLE:'ನೇರಳೆ ಮಾರ್ಗ',PINK:'ಗುಲಾಬಿ ಮಾರ್ಗ'};
-const TILES=[['#contest','i-prize','prize','#e9b730'],['#trip','i-route','plan','#8e2c90'],['#traffic','i-traffic','traffic','#e5468f','hot'],['#ticket','i-ticket','mytk','#d0452f'],['#lines','i-train','lines','#0f8a43'],['#play','i-bell','ride','#1f5fbf'],
- ['#news','i-news','news','#b86e00'],['#city','i-cal','events','#c2367a'],['#buddy','i-buddy','buddy','#d6337f'],['#zone','i-game','zone','#0f7f8a'],['#notif','i-bell','notif','#5b4bb5']];
+const TILES=[['#contest','i-prize','prize','#e9b730'],['#trip','i-route','plan','#8e2c90'],['#traffic','i-traffic','traffic','#e5468f','hot'],['#buddy','i-buddy','buddy','#d6337f','excl'],['#ticket','i-ticket','mytk','#d0452f'],['#lines','i-train','lines','#0f8a43'],
+ ['#play','i-bell','ride','#1f5fbf'],['#news','i-news','news','#b86e00','fresh'],['#city','i-cal','events','#c2367a','new'],['#zone','i-game','zone','#0f7f8a'],['#notif','i-bell','notif','#5b4bb5']];
 let HN=null,HM=null;
 function hT(k){return HT[HL()][k]??HT.en[k]}
 function renderHome(){const v=H$('#homeV');if(!v)return;const L=HL(),t=hT;
@@ -2800,7 +2808,7 @@ function renderHome(){const v=H$('#homeV');if(!v)return;const L=HL(),t=hT;
  const set=x=>x&&!/tap|choose|ಆಯ್ಕೆ/i.test(x);
  let h=`<div class="hm">`;
  h+=window.BLRPRIZE?window.BLRPRIZE.box():'';
- h+=`<div><div class="hm-h"><h3>${t('services')}</h3></div><nav class="hm-grid" aria-label="${t('services')}">${TILES.map(([href,ic,k,c,hot])=>`<a class="hm-t${hot?' is-hot':''}" href="${href}" style="--c:${c}"><i><svg aria-hidden="true"><use href="#${ic}"/></svg></i><span>${t(k)}</span>${hot?'<sup class="hot">HOT</sup>':''}</a>`).join('')}</nav></div>`;
+ h+=`<div><div class="hm-h"><h3>${t('services')}</h3></div><nav class="hm-grid" aria-label="${t('services')}">${TILES.map(([href,ic,k,c,bd])=>`<a class="hm-t${bd?' is-hot':''}" href="${href}" style="--c:${c}"><i><svg aria-hidden="true"><use href="#${ic}"/></svg></i><span>${t(k)}</span>${bd?`<sup class="hot b-${bd}">${({hot:'HOT',excl:'EXCLUSIVE',fresh:'FRESH',new:'NEW'})[bd]}</sup>`:''}</a>`).join('')}</nav></div>`;
  if(false&&HM&&HM.lines){const S={};for(const s of HM.stations)S[s[0]]=s;
   h+=`<div><div class="hm-h"><h3>${t('linesH')}</h3><a href="#lines">${t('timings')} ›</a></div><div class="hm-list">`+
   Object.entries(HM.lines).map(([k,l])=>{const a=S[l.seq[0][0]],b=S[l.seq[l.seq.length-1][0]];const nm=x=>x?(L==='kn'?x[2]:x[1]):'';
@@ -4357,6 +4365,10 @@ body.kn #v-news,body.kn #v-news *:not(svg):not(use){font-family:"Anek",Tahoma,"N
 .hm-t .hot{position:absolute;top:6px;right:6px;padding:2px 6px;border-radius:99px;background:linear-gradient(135deg,#ff4d4f,#ff8a3d);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.06em;line-height:1.3;box-shadow:0 2px 6px rgb(255 77 79/.45);animation:hotGlow 2.4s ease-in-out infinite}
 @keyframes hotGlow{50%{box-shadow:0 2px 12px rgb(255 77 79/.8)}}
 @media (prefers-reduced-motion:reduce){.hm-t .hot{animation:none}}
+.hm-t .hot.b-excl{background:linear-gradient(135deg,#f5c542,#e9a92a);color:#2a1630;box-shadow:0 2px 6px rgb(245 197 66/.45);animation:none;letter-spacing:.04em;font-size:8.5px;right:2px}
+.hm-t .hot.b-fresh{background:linear-gradient(135deg,#2bb3c0,#3e8ef7);box-shadow:0 2px 6px rgb(62 142 247/.45);animation:none}
+.hm-t .hot.b-new{background:linear-gradient(135deg,#2fbf71,#1f9d5c);box-shadow:0 2px 6px rgb(47 191 113/.45);animation:none}
+.hm-t.is-hot i::after{display:none}
 </style>
 <script>
 /* ---------- Prize Junction: contests + winners, edited from the admin page (site/prize in Firestore) ---------- */
