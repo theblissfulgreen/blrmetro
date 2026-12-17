@@ -3385,7 +3385,7 @@ const AU=()=>window.BLRAUTH||null;const AUTH_T0=Date.now();
 const authOk=()=>{const A=AU();return !!(A&&A.ready&&A.emailOk()&&A.phoneOk())};
 function authStep(gate){const A=AU();let h='';
  const head2=gate?`<h2 class="lm-h">${at('gateT')}</h2><p class="lm-sub">${at('gateS')}</p>`:`<h2 class="lm-h">${t('vT')}</h2><p class="lm-sub">${t('vS')}</p>`;
- const msg=A&&A.msg?`<p class="${A.msg.ok?'lm-hint lm-aok':'lm-err'}">${e_(A.msg.ok?at(A.msg.k):aerr(A.msg.c))}</p>`:'';
+ const msg=A&&A.msg?`<p class="${A.msg.ok?'lm-hint lm-aok':'lm-err'}">${e_(A.msg.ok?at(A.msg.k):aerr(A.msg.c))}</p>${!A.msg.ok&&A.msg.d?`<p class="lm-hint" style="font-size:12px;opacity:.75;word-break:break-word">Error: ${e_(A.msg.d)}</p>`:''}`:'';
  if(!A||!A.ready){const slow=(A&&A.failed)||Date.now()-AUTH_T0>12000;if(!slow)setTimeout(()=>{if(isOpen())render()},12500);h=`<div class="lm-ver"><p class="lm-hint">${slow?at('offline'):at('loading')}</p>${slow?`<button class="lm-btn sm" data-lmretry="1">${at('retry')}</button>`:''}</div>`}
  else if(!A.emailOk()){
   if(A.needConfirm){h=`<div class="lm-ver"><label><b>${at('confT')}</b></label><p class="lm-hint">${at('confB')}</p>
@@ -3764,7 +3764,7 @@ A.emailOk=()=>!!(A.user&&A.user.emailVerified);
 A.phoneOk=()=>!!(A.user&&A.user.phoneNumber);
 const redraw=()=>{try{if(document.body.dataset.view==='buddy'&&window.__nmLM)window.__nmLM.render()}catch(e){}};
 const set=o=>{Object.assign(A,o);redraw()};
-const fail=e=>set({busy:false,msg:{c:(e&&e.code)||'x'}});
+const fail=e=>{let d='';try{d=[e&&e.code,e&&e.message].filter(Boolean).join(' · ').slice(0,180)}catch(_){}console.warn('sign-in',d);set({busy:false,msg:{c:(e&&e.code)||'x',d}})};
 window.BLRAUTH=A;
 let auth;
 try{
