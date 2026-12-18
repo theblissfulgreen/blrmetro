@@ -38,7 +38,7 @@ details.ev{margin-top:8px}details.ev summary{cursor:pointer;font-weight:600}.evl
 <main id="app"><div class="msg">Loading…</div></main>
 <script type="module">
 import {initializeApp,getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut,
- getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs,query,where} from '/js/fb.js';
+ getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs,query,where,limit} from '/js/fb.js';
 const ADMIN='theblissfulgreen@gmail.com';
 const app=initializeApp({apiKey:"AIzaSyC-7u0v3Wmv5Kqgvdlipn5MiAr2JCdKc-M",authDomain:"blr-metro.firebaseapp.com",projectId:"blr-metro",
  storageBucket:"blr-metro.firebasestorage.app",messagingSenderId:"2388468951",appId:"1:2388468951:web:27d1ff0ac49f39cec27c92"});
@@ -133,14 +133,15 @@ async function drawFeedback(){const bar=lookBar().replace('data-tab="lookup" ari
 const SV_ACTS=['Show 2 fingers ✌️ next to the face','Thumbs up 👍','Touch an ear with one hand','Open palm ✋ next to the face'];
 const fkey=u=>{let h=5381;for(let i=0;i<u.length;i++)h=(((h<<5)+h)+u.charCodeAt(i))>>>0;return 'k'+h.toString(36)};
 const scoreTxt=(sc,i)=>{if(!sc)return '<span class="meta">not checked yet</span>';const m=i===0?sc.m0:sc.ma;if(!sc.n)return '<b style="color:var(--bad)">no face found</b>';
- return m<.5?`<b style="color:var(--ok)">match (${m.toFixed(2)})</b>`:m<.6?`<b style="color:#c78a00">not sure (${m.toFixed(2)})</b>`:`<b style="color:var(--bad)">different person (${m.toFixed(2)})</b>`};
+ return m<.6?`<b style="color:var(--ok)">match (${m.toFixed(2)})</b>`:m<.7?`<b style="color:#c78a00">not sure (${m.toFixed(2)})</b>`:`<b style="color:var(--bad)">different person (${m.toFixed(2)})</b>`};
 async function drawSelfie(){const bar=lookBar().replace('data-tab="lookup" aria-pressed="true"','data-tab="lookup"');
  app_.innerHTML=bar+'<div class="msg">Loading selfie checks…</div>';let faces=[],revs=[];
- try{faces=(await getDocs(query(collection(fs,'faces'),where('st','==','pending')))).docs.map(d=>({uid:d.id,...d.data()}));
+ let okFaces=[];try{faces=(await getDocs(query(collection(fs,'faces'),where('st','==','pending')))).docs.map(d=>({uid:d.id,...d.data()}));
+  okFaces=(await getDocs(query(collection(fs,'faces'),where('st','==','ok'),limit(60)))).docs.map(d=>({uid:d.id,...d.data()}));
   revs=(await getDocs(query(collection(fs,'photoReview'),where('st','==','pending')))).docs.map(d=>({id:d.id,...d.data()}))}
  catch(e){app_.innerHTML=bar+`<div class="msg">Could not load (${esc(e.code||e.message)})</div>`;return}
  const prof={},face={};
- for(const uid of new Set([...faces.map(f=>f.uid),...revs.map(r=>r.uid)])){try{const p=await getDoc(doc(fs,'profiles',uid));prof[uid]=p.exists()?p.data():{}}catch(e){prof[uid]={}}}
+ for(const uid of new Set([...faces.map(f=>f.uid),...revs.map(r=>r.uid),...okFaces.map(f=>f.uid)])){try{const p=await getDoc(doc(fs,'profiles',uid));prof[uid]=p.exists()?p.data():{}}catch(e){prof[uid]={}}}
  for(const r of revs){if(!face[r.uid]){try{const f=await getDoc(doc(fs,'faces',r.uid));face[r.uid]=f.exists()?f.data():{}}catch(e){face[r.uid]={}}}}
  const img=(u,big)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" style="width:${big?150:96}px;height:${big?150:96}px;border-radius:12px;object-fit:cover;background:var(--ln)"></a>`:'';
  let h=`<div class="msg" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="ok" id="svNudge">📣 Remind riders without a selfie</button><span class="meta" id="svNudgeOut">Sends one phone notification to every rider whose selfie isn't approved yet. Riders already waiting for you are skipped.</span></div>`;
@@ -154,7 +155,11 @@ async function drawSelfie(){const bar=lookBar().replace('data-tab="lookup" aria-
  h+=revs.sort((a,b)=>(a.at||0)-(b.at||0)).map(r=>{const P=prof[r.uid]||{},F=face[r.uid]||{},sc=r.sc;return `<div class="msg"><div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
   <div>${img(r.url,1)}<div class="meta">Photo sent</div></div><div>${F.url?img(F.url,1):img((P.photos||[])[0],1)}<div class="meta">${F.url?'Their selfie':'Their main photo (selfie already deleted)'}</div></div>
   <div style="flex:1;min-width:200px"><b>${esc(P.n||'Rider')}</b> <span class="meta">${esc(r.uid)} · ${when(r.at)}</span><p>${sc?scoreTxt({...sc,m0:sc.ma},1):'<span class="meta">score coming…</span>'}</p>
-  <div class="acts"><button class="ok" data-rvok="${esc(r.id)}" data-uid="${esc(r.uid)}" data-url="${esc(r.url)}">✅ Approve photo</button><button class="bad" data-rvno="${esc(r.id)}">Reject</button></div></div></div></div>`}).join('');
+  <div class="acts"><button class="ok" data-rvok="${esc(r.id)}" data-uid="${esc(r.uid)}" data-url="${esc(r.url)}" data-inprof="${(P.photos||[]).includes(r.url)?1:0}">✅ Approve photo</button><button class="bad" data-rvno="${esc(r.id)}">Reject</button></div></div></div></div>`}).join('');
+ h+=`<div class="msg"><h3 style="margin-top:0">Verified riders (${okFaces.length})</h3><p class="meta">What other riders can see. A photo is shown automatically when it matches the selfie; you can override any photo.</p></div>`;
+ h+=okFaces.map(f=>{const P=prof[f.uid]||{},ph=P.photos||[],okL=P.phOk||[],rev=f.rev||{};return `<div class="msg"><b>${esc(P.n||'Rider')}</b> <span class="meta">${esc(f.uid)}</span> <button data-svchk="${esc(f.uid)}" style="margin-left:8px">↻ Recheck photos</button>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">${ph.map((u,i)=>{const k=fkey(u),vis=okL.includes(u);return `<div>${img(u)}<div class="meta">Photo ${i+1}: ${scoreTxt((f.ph||{})[k],i)}<br>${vis?'<b style="color:var(--ok)">Visible</b>':'<b style="color:var(--bad)">Hidden</b>'}${rev[k]?' (your choice)':''}</div>
+   ${vis?`<button class="bad" data-svrev="${esc(f.uid)}" data-k="${k}" data-v="no">Hide</button>`:`<button class="ok" data-svrev="${esc(f.uid)}" data-k="${k}" data-v="ok">Show this photo</button>`}</div>`}).join('')||'<span class="meta">No photos.</span>'}</div></div>`}).join('');
  app_.innerHTML=bar+h;
  const busy=(b,f)=>async()=>{b.disabled=true;try{await f();drawSelfie()}catch(e){b.disabled=false;alertBox('Could not save: '+(e.code||e.message))}};
  const nb=app_.querySelector('#svNudge'),no=app_.querySelector('#svNudgeOut');if(nb)nb.onclick=async()=>{if(!confirm('Send the selfie reminder to every rider without an approved selfie?'))return;nb.disabled=true;no.textContent='Sending…';
@@ -163,7 +168,9 @@ async function drawSelfie(){const bar=lookBar().replace('data-tab="lookup" aria-
  app_.querySelectorAll('[data-svok]').forEach(b=>b.onclick=busy(b,()=>setDoc(doc(fs,'faces',b.dataset.svok),{st:'ok',okAt:Date.now()},{merge:true})));
  app_.querySelectorAll('[data-svno]').forEach(b=>b.onclick=busy(b,()=>setDoc(doc(fs,'faces',b.dataset.svno),{st:'no',why:'admin',noAt:Date.now()},{merge:true})));
  app_.querySelectorAll('[data-rvok]').forEach(b=>b.onclick=busy(b,async()=>{const uid=b.dataset.uid,url=b.dataset.url,fr=doc(fs,'faces',uid);const f=await getDoc(fr);const F=f.exists()?f.data():{};
-  const rev={...(F.rev||{}),[fkey(url)]:'ok'},add=[...new Set([...(F.add||[]),url])];await setDoc(fr,{rev,add},{merge:true});await setDoc(doc(fs,'photoReview',b.dataset.rvok),{st:'ok',doneAt:Date.now()},{merge:true})}));
+  const rev={...(F.rev||{}),[fkey(url)]:'ok'};const upd={rev};if(b.dataset.inprof!=='1')upd.add=[...new Set([...(F.add||[]),url])];await setDoc(fr,upd,{merge:true});await setDoc(doc(fs,'photoReview',b.dataset.rvok),{st:'ok',doneAt:Date.now()},{merge:true})}));
+ app_.querySelectorAll('[data-svrev]').forEach(b=>b.onclick=busy(b,async()=>{const fr=doc(fs,'faces',b.dataset.svrev);const f=await getDoc(fr);const F=f.exists()?f.data():{};await setDoc(fr,{rev:{...(F.rev||{}),[b.dataset.k]:b.dataset.v}},{merge:true});await new Promise(z=>setTimeout(z,2500))}));
+ app_.querySelectorAll('[data-svchk]').forEach(b=>b.onclick=busy(b,async()=>{await setDoc(doc(fs,'faces',b.dataset.svchk),{chk:Date.now()},{merge:true});await new Promise(z=>setTimeout(z,6000))}));
  app_.querySelectorAll('[data-rvno]').forEach(b=>b.onclick=busy(b,()=>setDoc(doc(fs,'photoReview',b.dataset.rvno),{st:'no',doneAt:Date.now()},{merge:true})));
 }
 function drawLookup(){app_.innerHTML=lookBar()+`<div class="msg"><h3 style="margin-top:0">Rider lookup</h3><p class="meta">Search by mobile number (e.g. 9876543210), email, or account ID. Deleted accounts are found too while their 180-day sealed record exists.</p>

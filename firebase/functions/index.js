@@ -672,8 +672,8 @@ exports.liveTraffic = onSchedule({ schedule: 'every 15 minutes', timeZone: 'Asia
    with the face key here on the server, and only matching photos are shown to other riders (profiles.phOk).
    Rule (Option A): photo 1 must clearly be the rider (largest face matches); photos 2 and 3 must
    include the rider somewhere (group photos are fine). Photos the admin approves by hand always count. */
-const FACE_OK = 0.5;     // same person
-const FACE_MAYBE = 0.6;  // not sure (rider can send it for review)
+const FACE_OK = 0.6;     // same person (the face library's standard threshold; strangers score higher)
+const FACE_MAYBE = 0.7;  // not sure
 const BUCKET = 'blr-metro.firebasestorage.app';
 let FACE = null;
 async function faceEngine() {
@@ -738,8 +738,20 @@ async function faceGate(uid) {
     if (ph[k] || rev[k] === 'ok') continue;
     try { ph[k] = await photoScore(u, F.d); changed = true; } catch (e) { logger.warn('face score', e.message || e); }
   }
-  const ok = photos.filter((u, i) => rev[urlKey(u)] === 'ok' || (ph[urlKey(u)] && photoOk(i, ph[urlKey(u)])));
-  if (changed) await fref.set({ ph }, { merge: true });
+  // admin decisions win: rev 'ok' = always show, rev 'no' = always hide
+  const ok = photos.filter((u, i) => rev[urlKey(u)] !== 'no' && (rev[urlKey(u)] === 'ok' || (ph[urlKey(u)] && photoOk(i, ph[urlKey(u)]))));
+  // tell the rider once about each photo that is hidden because it doesn't match (not ones the admin hid)
+  const nm = { ...(F.nm || {}) };
+  const fresh = photos.filter((u) => !ok.includes(u) && rev[urlKey(u)] !== 'no' && ph[urlKey(u)] && !nm[urlKey(u)]);
+  for (const u of fresh) nm[urlKey(u)] = Date.now();
+  if (changed || fresh.length) await fref.set({ ph, nm }, { merge: true });
+  if (fresh.length) {
+    try {
+      await pushTo(uid, { en: 'Photo doesn’t match your selfie', kn: 'ಫೋಟೋ ನಿಮ್ಮ ಸೆಲ್ಫಿಗೆ ಹೊಂದುತ್ತಿಲ್ಲ' },
+        { en: `${fresh.length === 1 ? 'One of your photos is' : fresh.length + ' of your photos are'} hidden from other riders. Open Life on a Metro → Me to send it for review or replace it.`,
+          kn: 'ನಿಮ್ಮ ಫೋಟೋ ಇತರರಿಗೆ ಮರೆಮಾಡಲಾಗಿದೆ. ಪರಿಶೀಲನೆಗೆ ಕಳುಹಿಸಲು ಅಥವಾ ಬದಲಿಸಲು Life on a Metro → Me ತೆರೆಯಿರಿ.' });
+    } catch (e) {}
+  }
   const same = P.sv === true && Array.isArray(P.phOk) && P.phOk.length === ok.length && P.phOk.every((u, i) => u === ok[i]);
   if (!same) await pref.set({ sv: true, phOk: ok }, { merge: true });
 }
@@ -760,7 +772,7 @@ exports.selfieCheck = onDocumentWritten({ document: 'selfieReq/{uid}', region: R
     return;
   }
   // a new selfie replaces the old key; keep earlier approval only if this is the same face
-  const same = prev.st === 'ok' && Array.isArray(prev.d) && fdist(prev.d, f[0].d) < FACE_MAYBE;
+  const same = prev.st === 'ok' && Array.isArray(prev.d) && fdist(prev.d, f[0].d) < FACE_OK;
   await fref.set({ st: same ? 'ok' : 'pending', d: f[0].d, at: after.at || Date.now(), url: after.url, act: after.act ?? null, why: null, ph: {}, rev: prev.rev || {}, add: prev.add || [] }, { merge: false });
   // score current photos now, so the admin sees how they compare
   try {
@@ -779,7 +791,7 @@ exports.selfieCheck = onDocumentWritten({ document: 'selfieReq/{uid}', region: R
 // 2) Admin approves / rejects, or approves a photo by hand: recheck what others may see.
 exports.faceChanged = onDocumentUpdated({ document: 'faces/{uid}', region: REGION, memory: '1GiB', timeoutSeconds: 120 }, async (event) => {
   const b = event.data.before.data() || {}, a = event.data.after.data() || {};
-  if (b.st === a.st && JSON.stringify(b.rev || {}) === JSON.stringify(a.rev || {})) return;
+  if (b.st === a.st && JSON.stringify(b.rev || {}) === JSON.stringify(a.rev || {}) && b.chk === a.chk) return;
   // keep as little as possible: once the admin has decided, the selfie photo itself is deleted (the face key stays)
   if (b.st === 'pending' && (a.st === 'ok' || a.st === 'no')) {
     try { await getStorage().bucket().deleteFiles({ prefix: `selfies/${event.params.uid}/` }); } catch (e) {}
@@ -801,7 +813,13 @@ exports.photoGate = onDocumentWritten({ document: 'profiles/{uid}', region: REGI
 // 4b) Admin rejects a photo sent for review: delete the photo file.
 exports.photoReviewDone = onDocumentUpdated({ document: 'photoReview/{id}', region: REGION }, async (event) => {
   const b = event.data.before.data() || {}, a = event.data.after.data() || {};
-  if (b.st === a.st || a.st !== 'no') return;
+  if (b.st === a.st || (a.st !== 'no' && a.st !== 'ok')) return;
+  if (a.st === 'ok') {
+    try { await pushTo(a.uid, { en: 'Photo approved ✅', kn: 'ಫೋಟೋ ಅನುಮೋದಿಸಲಾಗಿದೆ ✅' }, { en: 'Your photo is now visible to other riders.', kn: 'ನಿಮ್ಮ ಫೋಟೋ ಈಗ ಇತರರಿಗೆ ಕಾಣುತ್ತದೆ.' }); } catch (e) {}
+    return;
+  }
+  try { await pushTo(a.uid, { en: 'Photo not approved', kn: 'ಫೋಟೋ ಅನುಮೋದನೆಯಾಗಿಲ್ಲ' }, { en: 'It doesn’t match your selfie, so it stays hidden. Open Life on a Metro → Me to replace it.', kn: 'ಅದು ನಿಮ್ಮ ಸೆಲ್ಫಿಗೆ ಹೊಂದದ ಕಾರಣ ಮರೆಮಾಡಲಾಗಿದೆ. ಬದಲಿಸಲು Life on a Metro → Me ತೆರೆಯಿರಿ.' }); } catch (e) {}
+  // a separate copy sent only for review is deleted; a photo on the profile stays until the rider replaces or removes it
   const m = String(a.url || '').match(/^https:\/\/firebasestorage\.googleapis\.com\/v0\/b\/([^/]+)\/o\/([^?]+)/);
   if (!m || m[1] !== BUCKET) return;
   const path = decodeURIComponent(m[2]);
