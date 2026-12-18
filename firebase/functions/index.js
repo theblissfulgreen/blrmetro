@@ -717,6 +717,8 @@ async function faceGate(uid) {
     if (P.sv || P.phOk) await pref.set({ sv: false, phOk: [] }, { merge: true });
     return;
   }
+  // tidy-up for selfies approved before photos were auto-deleted
+  if (F.url) { try { await getStorage().bucket().deleteFiles({ prefix: `selfies/${uid}/` }); await fref.set({ url: null, photoGone: Date.now() }, { merge: true }); } catch (e) {} }
   const photos = Array.isArray(P.photos) ? P.photos : [];
   const ph = { ...(F.ph || {}) }, rev = F.rev || {};
   let changed = false;
