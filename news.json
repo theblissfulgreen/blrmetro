@@ -1,6 +1,26 @@
 {
- "updated": "17 Dec 2026",
+ "updated": "18 Dec 2026",
  "items": [
+  {
+   "d": "17 Dec 2026",
+   "en": "BMRCL clarified that passengers can stay inside the Namma Metro network for 230 minutes; overstaying costs Rs 50 an hour, up to Rs 100.",
+   "kn": "ನಮ್ಮ ಮೆಟ್ರೋ ಜಾಲದಲ್ಲಿ ಪ್ರಯಾಣಿಕರು 230 ನಿಮಿಷ ಇರಬಹುದು ಎಂದು BMRCL ಸ್ಪಷ್ಟಪಡಿಸಿದೆ; ಹೆಚ್ಚು ಸಮಯಕ್ಕೆ ಗಂಟೆಗೆ ₹50, ಗರಿಷ್ಠ ₹100 ದಂಡ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/passengers-can-stay-in-bengaluru-metro-network-for-230-mins-bmrcl-4258501",
+   "areas": []
+  },
+  {
+   "d": "17 Dec 2026",
+   "en": "The Yellow Line averaged 83,979 daily riders in November, well below the 2.4 lakh projected, with weak last-mile links cited.",
+   "kn": "ಹಳದಿ ಮಾರ್ಗದಲ್ಲಿ ನವೆಂಬರ್‌ನಲ್ಲಿ ದಿನಕ್ಕೆ ಸರಾಸರಿ 83,979 ಪ್ರಯಾಣಿಕರು; ಅಂದಾಜಿಸಿದ 2.4 ಲಕ್ಷಕ್ಕಿಂತ ಬಹಳ ಕಡಿಮೆ, ಕೊನೆಯ ಹಂತದ ಸಂಪರ್ಕ ಕೊರತೆ ಕಾರಣ.",
+   "src": "Metro Rail News",
+   "url": "https://metrorailnews.in/bengaluru-metro-yellow-line-ridership-below-dpr/",
+   "areas": [
+    "Silk Board",
+    "Bommanahalli",
+    "Electronic City"
+   ]
+  },
   {
    "d": "15 Dec 2026",
    "en": "Pink Line underground trial runs extended from Shivajinagar to Pottery Town; trials towards Nagawara expected to start in January.",
@@ -11,195 +31,205 @@
     "Shivajinagar",
     "Nagawara"
    ]
-  },
-  {
-   "d": "15 Dec 2026",
-   "en": "For the 16 December ODI, police urged fans to use Metro and BMTC; Cubbon Road parking is reserved for BMTC buses, with cab pickups at BRV Ground.",
-   "kn": "ಡಿ.16ರ ಏಕದಿನ ಪಂದ್ಯಕ್ಕೆ ಮೆಟ್ರೋ, ಬಿಎಂಟಿಸಿ ಬಳಸಲು ಪೊಲೀಸರ ಮನವಿ; ಕಬ್ಬನ್ ರಸ್ತೆಯಲ್ಲಿ ಬಿಎಂಟಿಸಿ ಬಸ್‌ಗಳಿಗೆ ಮಾತ್ರ ನಿಲುಗಡೆ, ಕ್ಯಾಬ್ ಪಿಕಪ್ ಬಿಆರ್‌ವಿ ಮೈದಾನದಲ್ಲಿ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/india-sri-lanka-odi-bengaluru-police-announce-traffic-curbs-parking-restrictions-around-chinnaswamy-stadium-on-december-16-4255713",
-   "areas": [
-    "MG Road",
-    "Shivajinagar"
-   ]
-  },
-  {
-   "d": "14 Dec 2026",
-   "en": "Two-wheelers will be exempted from toll on the Electronics City flyover as NHAI plans barrier-free toll collection there by March 2027.",
-   "kn": "ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ ಮೇಲ್ಸೇತುವೆಯಲ್ಲಿ ದ್ವಿಚಕ್ರ ವಾಹನಗಳಿಗೆ ಟೋಲ್ ವಿನಾಯಿತಿ; 2027ರ ಮಾರ್ಚ್ ವೇಳೆಗೆ ತಡೆರಹಿತ ಟೋಲ್ ಸಂಗ್ರಹಕ್ಕೆ ಎನ್‌ಎಚ್‌ಎಐ ಯೋಜನೆ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/two-wheelers-to-be-exempt-from-toll-charges-at-bengalurus-electronics-city-flyover-4253066",
-   "areas": [
-    "Electronic City",
-    "Bommanahalli"
-   ]
   }
  ],
  "traffic": [
   {
+   "d": "17 Dec 2026",
+   "en": "Cracks found at joints on the Ragigudda double-decker flyover near HSR Layout; BMRCL repairs have half the road barricaded, slowing peak traffic.",
+   "kn": "ಎಚ್‌ಎಸ್‌ಆರ್ ಲೇಔಟ್ ಬಳಿ ರಾಗಿಗುಡ್ಡ ಡಬಲ್ ಡೆಕ್ಕರ್ ಮೇಲ್ಸೇತುವೆ ಜೋಡಣೆಗಳಲ್ಲಿ ಬಿರುಕು; BMRCL ದುರಸ್ತಿಗಾಗಿ ಅರ್ಧ ರಸ್ತೆ ಬಂದ್, ದಟ್ಟಣೆ ಹೆಚ್ಚಳ.",
+   "src": "Asianet Newsable",
+   "url": "https://newsable.asianetnews.com/karnataka-news/bengaluru-ragigudda-double-decker-flyover-develops-cracks-8-months-after-opening-articleshow-nx63u89",
+   "cat": "metro",
+   "areas": [
+    "HSR Layout",
+    "BTM Layout",
+    "Silk Board"
+   ]
+  },
+  {
    "d": "15 Dec 2026",
-   "cat": "event",
-   "en": "No parking on Queen's Road, MG Road, Cubbon Road, Raj Bhavan Road and nearby streets from 10 am to 10 pm on 16 December for the ODI.",
-   "kn": "ಏಕದಿನ ಪಂದ್ಯದ ಕಾರಣ ಡಿ.16ರಂದು ಬೆಳಿಗ್ಗೆ 10ರಿಂದ ರಾತ್ರಿ 10ರವರೆಗೆ ಕ್ವೀನ್ಸ್ ರಸ್ತೆ, ಎಂಜಿ ರಸ್ತೆ, ಕಬ್ಬನ್ ರಸ್ತೆ, ರಾಜಭವನ ರಸ್ತೆಗಳಲ್ಲಿ ನಿಲುಗಡೆ ನಿಷೇಧ.",
+   "en": "The stalled Varthur elevated corridor will go ahead with space left for a future metro line; work is to restart within 10 days.",
+   "kn": "ಸ್ಥಗಿತಗೊಂಡಿದ್ದ ವರ್ತೂರು ಎಲಿವೇಟೆಡ್ ಕಾರಿಡಾರ್ ಭವಿಷ್ಯದ ಮೆಟ್ರೋಗೆ ಜಾಗ ಬಿಟ್ಟು ಮುಂದುವರಿಯಲಿದೆ; 10 ದಿನಗಳಲ್ಲಿ ಕಾಮಗಾರಿ ಪುನರಾರಂಭ.",
    "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/india-sri-lanka-odi-bengaluru-police-announce-traffic-curbs-parking-restrictions-around-chinnaswamy-stadium-on-december-16-4255713",
-   "areas": [
-    "MG Road",
-    "Shivajinagar"
-   ]
-  },
-  {
-   "d": "15 Dec 2026",
-   "cat": "advisory",
-   "en": "ODI parking: St Joseph's school ground, UB City, Shivajinagar bus station first floor, Freedom Park and Garuda Mall; Ola, Uber and auto pickups at BRV Ground.",
-   "kn": "ಪಂದ್ಯಕ್ಕೆ ಪಾರ್ಕಿಂಗ್: ಸೇಂಟ್ ಜೋಸೆಫ್ಸ್ ಶಾಲಾ ಮೈದಾನ, ಯುಬಿ ಸಿಟಿ, ಶಿವಾಜಿನಗರ ಬಸ್ ನಿಲ್ದಾಣ, ಫ್ರೀಡಂ ಪಾರ್ಕ್, ಗರುಡಾ ಮಾಲ್; ಕ್ಯಾಬ್, ಆಟೋ ಪಿಕಪ್ ಬಿಆರ್‌ವಿ ಮೈದಾನದಲ್ಲಿ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/india-sri-lanka-odi-bengaluru-police-announce-traffic-curbs-parking-restrictions-around-chinnaswamy-stadium-on-december-16-4255713",
-   "areas": [
-    "MG Road",
-    "Shivajinagar",
-    "Majestic"
-   ]
-  },
-  {
-   "d": "15 Dec 2026",
-   "cat": "advisory",
-   "en": "Heavy congestion was reported in south-eastern Bengaluru; Old Madras Road was suggested as a detour for Indiranagar-bound traffic.",
-   "kn": "ಆಗ್ನೇಯ ಬೆಂಗಳೂರಿನಲ್ಲಿ ಭಾರಿ ದಟ್ಟಣೆ; ಇಂದಿರಾನಗರ ಕಡೆ ಹೋಗುವವರಿಗೆ ಹಳೆ ಮದ್ರಾಸ್ ರಸ್ತೆ ಪರ್ಯಾಯ ಮಾರ್ಗ ಎಂದು ಸಲಹೆ.",
-   "src": "Goodreturns",
-   "url": "https://malayalam.goodreturns.in/news/bengaluru-traffic-update-dec-15-2026-avoid-congested-routes-011-43477.html",
-   "areas": [
-    "Indiranagar",
-    "Domlur"
-   ]
-  },
-  {
-   "d": "14 Dec 2026",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengalurus-varthur-elevated-corridor-to-go-ahead-minister-krishna-byre-gowda-promises-metro-space-too-4254310",
    "cat": "works",
-   "en": "Hennur Traffic Police warned of likely congestion on Hennur–Bagalur Main Road as GBA white-topping work continues.",
-   "kn": "ಹೆಣ್ಣೂರು–ಬಾಗಲೂರು ಮುಖ್ಯರಸ್ತೆಯಲ್ಲಿ ಜಿಬಿಎ ವೈಟ್‌ಟಾಪಿಂಗ್ ಕಾಮಗಾರಿ ನಡೆಯುತ್ತಿದ್ದು ದಟ್ಟಣೆ ಸಾಧ್ಯತೆ ಎಂದು ಹೆಣ್ಣೂರು ಸಂಚಾರ ಪೊಲೀಸರ ಎಚ್ಚರಿಕೆ.",
-   "src": "Hennur Traffic Police (X)",
-   "url": "https://x.com/Hennur22943732",
    "areas": [
-    "Hennur",
-    "Kalyan Nagar",
-    "Hebbal"
+    "Whitefield",
+    "Sarjapur Road",
+    "Marathahalli"
    ]
   }
  ],
  "sec": {
   "blr": [
    {
+    "d": "18 Dec 2026",
+    "en": "Bengaluru North City Corporation approved a Rs 4.46 crore plan for 641 kW of rooftop solar on 18 civic buildings.",
+    "kn": "ಬೆಂಗಳೂರು ಉತ್ತರ ನಗರ ಪಾಲಿಕೆ 18 ಕಟ್ಟಡಗಳಲ್ಲಿ 641 ಕಿಲೋವ್ಯಾಟ್ ಮೇಲ್ಛಾವಣಿ ಸೌರ ಘಟಕಗಳಿಗೆ ₹4.46 ಕೋಟಿ ಯೋಜನೆಗೆ ಅನುಮೋದನೆ ನೀಡಿದೆ.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-north-city-corporation-plans-641-kw-rooftop-solar-installations-4258684"
+   },
+   {
+    "d": "17 Dec 2026",
+    "en": "The State Election Commission told the Supreme Court it needs 68 days and proposed GBA polls on February 22 or March 12, 2027.",
+    "kn": "ರಾಜ್ಯ ಚುನಾವಣಾ ಆಯೋಗ 68 ದಿನ ಬೇಕು ಎಂದು ಸುಪ್ರೀಂ ಕೋರ್ಟ್‌ಗೆ ತಿಳಿಸಿ, ಜಿಬಿಎ ಚುನಾವಣೆಗೆ ಫೆ. 22 ಅಥವಾ ಮಾ. 12 ದಿನಾಂಕ ಪ್ರಸ್ತಾಪಿಸಿದೆ.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/in-an-affidavit-to-supreme-court-sec-proposes-two-schedules-for-gba-polls-says-68-days-needed-4257943"
+   },
+   {
+    "d": "17 Dec 2026",
+    "en": "GBA extended automated building-plan approvals to all five corporations and plans drone surveys to spot deviations from approved plans.",
+    "kn": "ಸ್ವಯಂಚಾಲಿತ ಕಟ್ಟಡ ನಕ್ಷೆ ಅನುಮೋದನೆಯನ್ನು ಜಿಬಿಎ ಐದೂ ಪಾಲಿಕೆಗಳಿಗೆ ವಿಸ್ತರಿಸಿದ್ದು, ನಿಯಮ ಉಲ್ಲಂಘನೆ ಪತ್ತೆಗೆ ಡ್ರೋನ್ ಸಮೀಕ್ಷೆ ನಡೆಸಲಿದೆ.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/drones-to-keep-watch-on-bengaluru-buildings-flag-deviations-from-approved-plans-4258536"
+   },
+   {
+    "d": "17 Dec 2026",
+    "en": "Bagalur police arrested five cab drivers for allegedly damaging a Green SM taxi and assaulting its driver near the airport.",
+    "kn": "ವಿಮಾನ ನಿಲ್ದಾಣದ ಬಳಿ ಗ್ರೀನ್ ಎಸ್‌ಎಂ ಟ್ಯಾಕ್ಸಿ ಜಖಂಗೊಳಿಸಿ ಚಾಲಕನ ಮೇಲೆ ಹಲ್ಲೆ ಆರೋಪದಲ್ಲಿ ಐವರು ಕ್ಯಾಬ್ ಚಾಲಕರನ್ನು ಬಾಗಲೂರು ಪೊಲೀಸರು ಬಂಧಿಸಿದ್ದಾರೆ.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/five-bengaluru-cabbies-arrested-for-vandalising-green-sm-taxi-assaulting-driver-4258557"
+   },
+   {
     "d": "17 Dec 2026",
     "en": "Bengaluru North City Corporation raised Rs 200 crore through municipal bonds listed on NSE, the city's first such issue in 29 years.",
     "kn": "ಬೆಂಗಳೂರು ಉತ್ತರ ನಗರ ಪಾಲಿಕೆ 29 ವರ್ಷಗಳ ಬಳಿಕ ಮೊದಲ ಬಾರಿಗೆ NSEಯಲ್ಲಿ ಪಟ್ಟಿಯಾದ ಮುನಿಸಿಪಲ್ ಬಾಂಡ್‌ಗಳ ಮೂಲಕ ₹200 ಕೋಟಿ ಸಂಗ್ರಹಿಸಿದೆ.",
     "src": "Deccan Herald",
     "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-returns-to-bond-market-after-29-years-raises-rs-200-crore-4257306"
-   },
-   {
-    "d": "16 Dec 2026",
-    "en": "After the Supreme Court set a February 15 deadline for Bengaluru civic polls, the ruling Congress is weighing legal options to seek more time.",
-    "kn": "ಬೆಂಗಳೂರು ಪಾಲಿಕೆ ಚುನಾವಣೆಗೆ ಸುಪ್ರೀಂ ಕೋರ್ಟ್ ಫೆಬ್ರವರಿ 15ರ ಗಡುವು ನೀಡಿದ ಬಳಿಕ, ಹೆಚ್ಚಿನ ಸಮಯ ಕೋರಲು ಆಡಳಿತಾರೂಢ ಕಾಂಗ್ರೆಸ್ ಕಾನೂನು ಆಯ್ಕೆಗಳನ್ನು ಪರಿಶೀಲಿಸುತ್ತಿದೆ.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/congress-weighs-legal-options-to-seek-more-time-for-bengaluru-civic-polls-after-supreme-court-order-4255721"
-   },
-   {
-    "d": "15 Dec 2026",
-    "en": "Police Commissioner R. Hitendra rode a police motorcycle to check night patrol staff in RR Nagar.",
-    "kn": "ಪೊಲೀಸ್ ಆಯುಕ್ತ ಆರ್. ಹಿತೇಂದ್ರ ಅವರು ಪೊಲೀಸ್ ಬೈಕ್‌ನಲ್ಲಿ ಆರ್‌ಆರ್ ನಗರದಲ್ಲಿ ರಾತ್ರಿ ಗಸ್ತು ಸಿಬ್ಬಂದಿಯನ್ನು ಪರಿಶೀಲಿಸಿದರು.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-chief-police-commissioner-r-hitendra-conducts-night-patrol-on-motorcycle-4255792"
-   },
-   {
-    "d": "15 Dec 2026",
-    "en": "Bengaluru police arrested seven people in four drug cases and seized narcotics worth Rs 1.21 crore.",
-    "kn": "ಬೆಂಗಳೂರು ಪೊಲೀಸರು ನಾಲ್ಕು ಮಾದಕವಸ್ತು ಪ್ರಕರಣಗಳಲ್ಲಿ ಏಳು ಜನರನ್ನು ಬಂಧಿಸಿ ₹1.21 ಕೋಟಿ ಮೌಲ್ಯದ ಡ್ರಗ್ಸ್ ವಶಪಡಿಸಿಕೊಂಡಿದ್ದಾರೆ.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-seven-arrested-in-four-drug-cases-narcotics-worth-rs-121-crore-seized-4254733"
-   },
-   {
-    "d": "15 Dec 2026",
-    "en": "CM D.K. Shivakumar said Karnataka will send its proposal for Bengaluru's second airport to the Centre within the next few days.",
-    "kn": "ಬೆಂಗಳೂರಿನ ಎರಡನೇ ವಿಮಾನ ನಿಲ್ದಾಣದ ಪ್ರಸ್ತಾವನೆಯನ್ನು ಕೆಲವೇ ದಿನಗಳಲ್ಲಿ ಕೇಂದ್ರಕ್ಕೆ ಕಳುಹಿಸಲಾಗುವುದು ಎಂದು ಸಿಎಂ ಡಿ.ಕೆ. ಶಿವಕುಮಾರ್ ಹೇಳಿದರು.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengalurus-second-airport-proposal-to-be-sent-to-centre-in-next-few-days-says-cm-dk-shivakumar-4255795"
    }
   ],
   "india": [
    {
-    "d": "16 Dec 2026",
-    "en": "India and the European Union signed their free trade agreement in Brussels, with PM Modi present; it still needs ratification.",
-    "kn": "ಪ್ರಧಾನಿ ಮೋದಿ ಉಪಸ್ಥಿತಿಯಲ್ಲಿ ಭಾರತ ಮತ್ತು ಯುರೋಪಿಯನ್ ಒಕ್ಕೂಟ ಬ್ರಸೆಲ್ಸ್‌ನಲ್ಲಿ ಮುಕ್ತ ವ್ಯಾಪಾರ ಒಪ್ಪಂದಕ್ಕೆ ಸಹಿ ಹಾಕಿದವು; ಇದಕ್ಕೆ ಇನ್ನೂ ಅನುಮೋದನೆ ಬೇಕಿದೆ.",
+    "d": "17 Dec 2026",
+    "en": "The death toll in the Chinakuri No. 3 coal mine blast in West Bengal rose to 36 as rescue work entered a fifth day.",
+    "kn": "ಪಶ್ಚಿಮ ಬಂಗಾಳದ ಚಿನಕುರಿ ನಂ.3 ಕಲ್ಲಿದ್ದಲು ಗಣಿ ಸ್ಫೋಟದ ಸಾವಿನ ಸಂಖ್ಯೆ 36ಕ್ಕೆ ಏರಿದೆ; ರಕ್ಷಣಾ ಕಾರ್ಯ ಐದನೇ ದಿನಕ್ಕೆ.",
     "src": "Business Standard",
-    "url": "https://www.business-standard.com/economy/news/india-belgium-strategic-partnership-modi-de-wever-mobility-investment-energy-126121601414_1.html"
+    "url": "https://www.business-standard.com/india-news/chinakuri-mine-death-toll-rises-to-33-experts-flag-low-survival-chances-126121701299_1.html"
    },
    {
-    "d": "16 Dec 2026",
-    "en": "The death toll from the Chinakuri coal mine blast near Asansol, West Bengal, rose to 18, with dozens of miners feared trapped.",
-    "kn": "ಪಶ್ಚಿಮ ಬಂಗಾಳದ ಅಸನ್ಸೋಲ್ ಬಳಿಯ ಚಿನಾಕುರಿ ಕಲ್ಲಿದ್ದಲು ಗಣಿ ಸ್ಫೋಟದಲ್ಲಿ ಮೃತರ ಸಂಖ್ಯೆ 18ಕ್ಕೆ ಏರಿದ್ದು, ಹಲವು ಕಾರ್ಮಿಕರು ಸಿಲುಕಿರುವ ಶಂಕೆ ಇದೆ.",
-    "src": "AP",
-    "url": "https://www.ksat.com/news/world/2026/12/16/india-coal-mine-blast-death-toll-climbs-to-18-as-dozens-remain-trapped-underground/"
+    "d": "17 Dec 2026",
+    "en": "The Supreme Court barred construction in Ganga floodplain zones across 11 states and ordered unauthorised structures removed.",
+    "kn": "11 ರಾಜ್ಯಗಳ ಗಂಗಾ ಪ್ರವಾಹ ಪ್ರದೇಶಗಳಲ್ಲಿ ನಿರ್ಮಾಣ ನಿಷೇಧಿಸಿದ ಸುಪ್ರೀಂ ಕೋರ್ಟ್, ಅನಧಿಕೃತ ಕಟ್ಟಡ ತೆರವಿಗೆ ಆದೇಶಿಸಿದೆ.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/no-construction-in-any-ganga-floodplain-zone-supreme-court-tells-11-states-4258232"
    },
    {
-    "d": "16 Dec 2026",
-    "en": "Sensex fell 923 points to 83,537 and Nifty ended at 25,667, led by losses in IT and bank stocks.",
-    "kn": "ಐಟಿ ಮತ್ತು ಬ್ಯಾಂಕ್ ಷೇರುಗಳ ಕುಸಿತದಿಂದ ಸೆನ್ಸೆಕ್ಸ್ 923 ಅಂಕ ಇಳಿದು 83,537ಕ್ಕೆ, ನಿಫ್ಟಿ 25,667ಕ್ಕೆ ಮುಕ್ತಾಯಗೊಂಡವು.",
+    "d": "17 Dec 2026",
+    "en": "The Supreme Court stayed a Karnataka High Court order in the Vijay Mallya loan case; SBI says about Rs 8,752 crore is still due.",
+    "kn": "ವಿಜಯ್ ಮಲ್ಯ ಸಾಲ ಪ್ರಕರಣದಲ್ಲಿ ಕರ್ನಾಟಕ ಹೈಕೋರ್ಟ್ ಆದೇಶಕ್ಕೆ ಸುಪ್ರೀಂ ಕೋರ್ಟ್ ತಡೆ; ಇನ್ನೂ ₹8,752 ಕೋಟಿ ಬಾಕಿ ಇದೆ ಎಂದು ಎಸ್‌ಬಿಐ.",
     "src": "Business Standard",
-    "url": "https://www.business-standard.com/markets/news/stock-market-live-december-16-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-ipo-today-126121600094_1.html"
+    "url": "https://www.business-standard.com/india-news/sc-stays-hc-order-in-vijay-mallya-case-sbi-says-8-752-crore-still-due-126121701171_1.html"
    },
    {
-    "d": "16 Dec 2026",
-    "en": "President Murmu and PM Modi paid tribute to soldiers of the 1971 war on Vijay Diwas, marking its 55th anniversary.",
-    "kn": "ವಿಜಯ ದಿವಸದ 55ನೇ ವಾರ್ಷಿಕೋತ್ಸವದಂದು ರಾಷ್ಟ್ರಪತಿ ಮುರ್ಮು ಮತ್ತು ಪ್ರಧಾನಿ ಮೋದಿ 1971ರ ಯುದ್ಧದ ಯೋಧರಿಗೆ ಗೌರವ ಸಲ್ಲಿಸಿದರು.",
-    "src": "ANI",
-    "url": "https://www.aninews.in/news/national/general-news/president-murmu-pays-tribute-to-1971-war-heroes-on-vijay-diwas-remembers-armed-forces-supreme-sacrifice20261216082927/"
-   },
-   {
-    "d": "16 Dec 2026",
-    "en": "Tribal protesters entered the Chhattisgarh Assembly complex in Nava Raipur; the Chief Minister and legislators had been evacuated beforehand.",
-    "kn": "ಆದಿವಾಸಿ ಪ್ರತಿಭಟನಾಕಾರರು ನವ ರಾಯಪುರದ ಛತ್ತೀಸ್‌ಗಢ ವಿಧಾನಸಭೆ ಆವರಣಕ್ಕೆ ನುಗ್ಗಿದರು; ಮುಖ್ಯಮಂತ್ರಿ ಮತ್ತು ಶಾಸಕರನ್ನು ಮೊದಲೇ ಸ್ಥಳಾಂತರಿಸಲಾಗಿತ್ತು.",
+    "d": "17 Dec 2026",
+    "en": "Adani Group is in talks with IndiGo co-founder Rakesh Gangwal on a partnership for its planned airline venture, Reuters reported.",
+    "kn": "ಯೋಜಿತ ವಿಮಾನಯಾನ ಉದ್ಯಮಕ್ಕಾಗಿ ಇಂಡಿಗೊ ಸಹಸಂಸ್ಥಾಪಕ ರಾಕೇಶ್ ಗಂಗ್ವಾಲ್ ಜೊತೆ ಅದಾನಿ ಸಮೂಹ ಮಾತುಕತೆ ನಡೆಸುತ್ತಿದೆ ಎಂದು ರಾಯಿಟರ್ಸ್ ವರದಿ.",
     "src": "Business Standard",
-    "url": "https://www.business-standard.com/india-news/chhattisgarh-assembly-chaos-why-tribal-protesters-stormed-the-premises-126121600249_1.html"
+    "url": "https://business-standard.com/industry/aviation/adani-in-talks-with-indigo-co-founder-rakesh-gangwal-over-airline-venture-126121701360_1.html"
+   },
+   {
+    "d": "17 Dec 2026",
+    "en": "Sensex rose 49 points to 83,586.55 while Nifty slipped 6 points to 25,660.25 in a muted session led by IT losses.",
+    "kn": "ಮಂದ ವಹಿವಾಟಿನಲ್ಲಿ ಸೆನ್ಸೆಕ್ಸ್ 49 ಅಂಕ ಏರಿ 83,586.55ಕ್ಕೆ, ನಿಫ್ಟಿ 6 ಅಂಕ ಇಳಿದು 25,660.25ಕ್ಕೆ ಮುಕ್ತಾಯ; ಐಟಿ ಷೇರುಗಳಲ್ಲಿ ಕುಸಿತ.",
+    "src": "Business Today",
+    "url": "https://www.businesstoday.in/markets/stocks/story/closing-bell-sensex-rises-49-points-nifty-ends-at-25660-it-shares-top-losers-574074-2026-12-17"
    }
   ],
   "world": [
+   {
+    "d": "17 Dec 2026",
+    "en": "The Philippine Senate voted 15-4 to convict Vice President Sara Duterte on an unexplained-wealth charge, removing her from office.",
+    "kn": "ವಿವರಿಸಲಾಗದ ಸಂಪತ್ತಿನ ಆರೋಪದಲ್ಲಿ ಫಿಲಿಪ್ಪೀನ್ಸ್ ಸೆನೆಟ್ 15-4 ಮತಗಳಿಂದ ಉಪಾಧ್ಯಕ್ಷೆ ಸಾರಾ ಡುಟರ್ಟೆ ಅವರನ್ನು ದೋಷಿ ಎಂದು ತೀರ್ಮಾನಿಸಿ ಹುದ್ದೆಯಿಂದ ತೆಗೆದಿದೆ.",
+    "src": "ABC News",
+    "url": "https://www.abc.net.au/news/2026-12-17/philippines-vice-president-sara-duterte-impeachment-vote/107509604"
+   },
+   {
+    "d": "17 Dec 2026",
+    "en": "The US House and Senate overrode President Trump's veto of the Epstein files bill, the first override of his second term.",
+    "kn": "ಎಪ್‌ಸ್ಟೀನ್ ಕಡತಗಳ ಮಸೂದೆಗೆ ಅಧ್ಯಕ್ಷ ಟ್ರಂಪ್ ನೀಡಿದ್ದ ವೀಟೋವನ್ನು ಅಮೆರಿಕ ಸಂಸತ್ತಿನ ಎರಡೂ ಸದನಗಳು ತಳ್ಳಿಹಾಕಿವೆ; ಅವರ ಎರಡನೇ ಅವಧಿಯಲ್ಲಿ ಇದೇ ಮೊದಲು.",
+    "src": "CBS News",
+    "url": "https://www.cbsnews.com/news/epstein-bill-house-overrides-trump-veto/"
+   },
+   {
+    "d": "17 Dec 2026",
+    "en": "Iran's Revolutionary Guards said two tankers hit mines in the Strait of Hormuz; recent tanker attacks lifted oil prices about 4%.",
+    "kn": "ಹಾರ್ಮುಜ್ ಜಲಸಂಧಿಯಲ್ಲಿ ಎರಡು ಟ್ಯಾಂಕರ್‌ಗಳು ನೆಲಬಾಂಬ್‌ಗೆ ಸಿಲುಕಿವೆ ಎಂದು ಇರಾನ್ ರೆವಲ್ಯೂಷನರಿ ಗಾರ್ಡ್ಸ್ ಹೇಳಿದೆ; ತೈಲ ಬೆಲೆ ಸುಮಾರು 4% ಏರಿಕೆ.",
+    "src": "Reuters via US News",
+    "url": "https://www.usnews.com/news/world/articles/2026-12-17/iran-says-two-tankers-hit-mines-during-oil-transfers-as-part-of-new-hormuz-management-phase"
+   },
+   {
+    "d": "17 Dec 2026",
+    "en": "A rain-triggered landslide in Peru's Huancavelica region killed at least 13 people and destroyed 23 homes; four are missing.",
+    "kn": "ಪೆರುವಿನ ಹುವಾಂಕಾವೆಲಿಕಾ ಪ್ರದೇಶದಲ್ಲಿ ಮಳೆಯಿಂದ ಭೂಕುಸಿತ; ಕನಿಷ್ಠ 13 ಸಾವು, 23 ಮನೆಗಳು ನಾಶ, ನಾಲ್ವರು ನಾಪತ್ತೆ.",
+    "src": "Al Jazeera",
+    "url": "https://www.aljazeera.com/news/2026/12/17/landslide-in-perus-andean-region-kills-at-least-13"
+   },
    {
     "d": "16 Dec 2026",
     "en": "The UN Security Council failed for the 11th time to agree on a successor to Secretary-General Guterres, whose term ends this month.",
     "kn": "ಈ ತಿಂಗಳು ಅವಧಿ ಮುಗಿಯುವ ಮಹಾಕಾರ್ಯದರ್ಶಿ ಗುಟೆರಸ್ ಅವರ ಉತ್ತರಾಧಿಕಾರಿ ಆಯ್ಕೆಯಲ್ಲಿ ವಿಶ್ವಸಂಸ್ಥೆ ಭದ್ರತಾ ಮಂಡಳಿ 11ನೇ ಬಾರಿಯೂ ಒಮ್ಮತಕ್ಕೆ ಬರಲಿಲ್ಲ.",
     "src": "AP",
     "url": "https://www.wnct.com/news/politics/ap-with-time-running-out-un-fails-to-agree-on-a-successor-to-guterres-for-the-11th-time/"
-   },
-   {
-    "d": "16 Dec 2026",
-    "en": "EU leaders agreed at a Brussels summit to move ahead with all remaining membership negotiation clusters for Ukraine.",
-    "kn": "ಬ್ರಸೆಲ್ಸ್ ಶೃಂಗಸಭೆಯಲ್ಲಿ ಉಕ್ರೇನ್‌ನ ಸದಸ್ಯತ್ವದ ಉಳಿದ ಎಲ್ಲಾ ಮಾತುಕತೆ ವಿಭಾಗಗಳನ್ನು ಮುಂದುವರಿಸಲು ಯುರೋಪಿಯನ್ ಒಕ್ಕೂಟದ ನಾಯಕರು ಒಪ್ಪಿದರು.",
-    "src": "Bloomberg",
-    "url": "https://www.bloomberg.com/news/articles/2026-12-16/eu-leaders-greenlight-all-membership-negotiations-with-ukraine"
-   },
-   {
-    "d": "16 Dec 2026",
-    "en": "Israeli artillery fire struck a UN position in southern Syria, killing four Nepalese peacekeepers; Israel's military called it inadvertent.",
-    "kn": "ದಕ್ಷಿಣ ಸಿರಿಯಾದ ವಿಶ್ವಸಂಸ್ಥೆ ನೆಲೆಗೆ ಇಸ್ರೇಲಿ ಫಿರಂಗಿ ದಾಳಿ ಬಡಿದು ನಾಲ್ವರು ನೇಪಾಳಿ ಶಾಂತಿಪಾಲಕರು ಮೃತಪಟ್ಟರು; ಇದು ಉದ್ದೇಶಪೂರ್ವಕವಲ್ಲ ಎಂದು ಇಸ್ರೇಲ್ ಸೇನೆ ಹೇಳಿದೆ.",
-    "src": "Al Jazeera",
-    "url": "https://www.aljazeera.com/news/2026/12/16/israeli-military-inadvertently-fires-on-un-facility-in-southern-syria"
-   },
-   {
-    "d": "16 Dec 2026",
-    "en": "Russia and Ukraine held the second day of a major prisoner exchange via Belarus, observed by US envoys Witkoff and Kushner.",
-    "kn": "ಅಮೆರಿಕದ ರಾಯಭಾರಿಗಳಾದ ವಿಟ್‌ಕಾಫ್ ಮತ್ತು ಕುಶ್ನರ್ ಸಮ್ಮುಖದಲ್ಲಿ ರಷ್ಯಾ ಮತ್ತು ಉಕ್ರೇನ್ ಬೆಲಾರಸ್ ಮೂಲಕ ಬೃಹತ್ ಕೈದಿಗಳ ವಿನಿಮಯದ ಎರಡನೇ ದಿನ ನಡೆಸಿದವು.",
-    "src": "CBS News",
-    "url": "https://www.cbsnews.com/news/russia-ukraine-war-kushner-witkoff-prisoner-swap-second-day/"
-   },
-   {
-    "d": "16 Dec 2026",
-    "en": "South Korean President Lee Jae Myung will hold a summit with US President Trump at Mar-a-Lago on Friday.",
-    "kn": "ದಕ್ಷಿಣ ಕೊರಿಯಾ ಅಧ್ಯಕ್ಷ ಲೀ ಜೇ ಮ್ಯುಂಗ್ ಶುಕ್ರವಾರ ಮಾರ್-ಎ-ಲಾಗೋದಲ್ಲಿ ಅಮೆರಿಕ ಅಧ್ಯಕ್ಷ ಟ್ರಂಪ್ ಜೊತೆ ಶೃಂಗಸಭೆ ನಡೆಸಲಿದ್ದಾರೆ.",
-    "src": "Korea Herald",
-    "url": "https://www.koreaherald.com/article/10971128"
    }
   ],
   "page3": [
+   {
+    "d": "18 Dec 2026",
+    "en": "Sathish Ninasam's political comedy Ayogya 2, sequel to the 2018 hit, starts streaming on ZEE5 in Kannada.",
+    "kn": "ಸತೀಶ್ ನೀನಾಸಂ ಅವರ ರಾಜಕೀಯ ಹಾಸ್ಯ ಚಿತ್ರ 'ಅಯೋಗ್ಯ 2' ಇಂದಿನಿಂದ ZEE5ನಲ್ಲಿ ಕನ್ನಡದಲ್ಲಿ ಸ್ಟ್ರೀಮ್ ಆಗುತ್ತಿದೆ.",
+    "src": "Public TV",
+    "url": "https://publictv.in/ayogya-2-streaming-on-ott-sathish-ninasam/",
+    "sub": "sandalwood"
+   },
+   {
+    "d": "17 Dec 2026",
+    "en": "Avengers: Doomsday opened in India with about ₹131.5 crore net on day one, close to Pushpa 2's opening record.",
+    "kn": "ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ ಭಾರತದಲ್ಲಿ ಮೊದಲ ದಿನ ಸುಮಾರು ₹131.5 ಕೋಟಿ ನಿವ್ವಳ ಗಳಿಸಿದ್ದು, ಪುಷ್ಪ 2 ದಾಖಲೆಯ ಸಮೀಪ ಬಂದಿದೆ.",
+    "src": "Sacnilk",
+    "url": "https://www.sacnilk.com/quicknews/Avengers_Doomsday_2026_Box_Office_Collection_Day_1",
+    "sub": "hollywood"
+   },
+   {
+    "d": "17 Dec 2026",
+    "en": "Avengers: Doomsday earned an estimated $101.3 million overseas on its first day, led by China and a UK record.",
+    "kn": "ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ ಮೊದಲ ದಿನ ವಿದೇಶಗಳಲ್ಲಿ ಅಂದಾಜು 101.3 ದಶಲಕ್ಷ ಡಾಲರ್ ಗಳಿಸಿದೆ; ಚೀನಾ ಮುಂದು, ಬ್ರಿಟನ್‌ನಲ್ಲಿ ದಾಖಲೆ.",
+    "src": "Screen Daily",
+    "url": "https://www.screendaily.com/news/avengers-doomsday-posts-101-3m-international-opening-day-box-office-led-by-china-uk-record/5223512.article",
+    "sub": "hollywood"
+   },
+   {
+    "d": "17 Dec 2026",
+    "en": "Advance booking for Shah Rukh Khan's King opened a week before its December 24 release, with premium ticket prices.",
+    "kn": "ಶಾರುಖ್ ಖಾನ್ ಅವರ 'ಕಿಂಗ್' ಡಿ. 24ರ ಬಿಡುಗಡೆಗೆ ಒಂದು ವಾರ ಮುಂಚೆ ಮುಂಗಡ ಬುಕಿಂಗ್ ಆರಂಭ; ಟಿಕೆಟ್ ದರ ದುಬಾರಿ.",
+    "src": "Kalinga TV",
+    "url": "https://kalingatv.com/entertainment/king-advance-booking-december/",
+    "sub": "bollywood"
+   },
+   {
+    "d": "17 Dec 2026",
+    "en": "Police detained a suspect in Rajasthan over the firing outside Balaji Telefilms' office in Andheri; no one was hurt.",
+    "kn": "ಅಂಧೇರಿಯ ಬಾಲಾಜಿ ಟೆಲಿಫಿಲ್ಮ್ಸ್ ಕಚೇರಿ ಹೊರಗೆ ನಡೆದ ಗುಂಡಿನ ದಾಳಿ ಪ್ರಕರಣದಲ್ಲಿ ರಾಜಸ್ಥಾನದಲ್ಲಿ ಶಂಕಿತನನ್ನು ವಶಕ್ಕೆ ಪಡೆಯಲಾಗಿದೆ; ಯಾರಿಗೂ ಗಾಯವಿಲ್ಲ.",
+    "src": "ANI",
+    "url": "https://www.aninews.in/news/national/general-news/balaji-telefilms-firing-case-mumbai-crime-branch-takes-one-accused-into-custody-from-jaipur20261217130417/",
+    "sub": "bollywood"
+   },
+   {
+    "d": "17 Dec 2026",
+    "en": "Vishwak Sen's ENE Repeat, the Ee Nagaraniki Emaindi sequel by Tharun Bhascker, is now streaming on Netflix in five languages.",
+    "kn": "ವಿಶ್ವಕ್ ಸೇನ್ ಅಭಿನಯದ, ತರುಣ್ ಭಾಸ್ಕರ್ ನಿರ್ದೇಶನದ 'ENE ರಿಪೀಟ್' ಈಗ ನೆಟ್‌ಫ್ಲಿಕ್ಸ್‌ನಲ್ಲಿ ಐದು ಭಾಷೆಗಳಲ್ಲಿ ಲಭ್ಯ.",
+    "src": "The Hans India",
+    "url": "https://www.thehansindia.com/cinema/vishwak-sens-ene-repeat-and-dhanush-om-ott-streaming-dates-are-out-1152184",
+    "sub": "tollywood"
+   },
+   {
+    "d": "16 Dec 2026",
+    "en": "Prabhas announced his next film with Aavesham director Jithu Madhavan, produced by UV Creations.",
+    "kn": "ಪ್ರಭಾಸ್ ತಮ್ಮ ಮುಂದಿನ ಚಿತ್ರವನ್ನು 'ಆವೇಶಂ' ನಿರ್ದೇಶಕ ಜಿತು ಮಾಧವನ್ ಜೊತೆ ಘೋಷಿಸಿದ್ದಾರೆ; ಯುವಿ ಕ್ರಿಯೇಷನ್ಸ್ ನಿರ್ಮಾಣ.",
+    "src": "ANI",
+    "url": "https://www.aninews.in/news/entertainment/out-of-box/prabhas-teams-up-with-aavesham-director-jithu-madhavan-for-his-next-film20261216114353/",
+    "sub": "tollywood"
+   },
    {
     "sub": "bollywood",
     "d": "16 Dec 2026",
@@ -207,30 +237,6 @@
     "kn": "ಶಾರುಖ್ ಖಾನ್ ಅವರ 'ಕಿಂಗ್' ಟ್ರೇಲರ್‌ಗೆ ಕರಣ್ ಜೋಹರ್, ರಾಮ್ ಗೋಪಾಲ್ ವರ್ಮಾ ಮೆಚ್ಚುಗೆ; ಚಿತ್ರ ಡಿಸೆಂಬರ್ 24ರಂದು ತೆರೆಗೆ.",
     "src": "Bollywood Hungama",
     "url": "https://www.bollywoodhungama.com/news/features/king-trailer-out-karan-johar-declares-shah-rukh-khan-starrer-beyond-blockbuster-ram-gopal-varma-calls-it-avengers-ka-baap/"
-   },
-   {
-    "sub": "hollywood",
-    "d": "16 Dec 2026",
-    "en": "Avengers: Doomsday became the first Hollywood film to cross ₹100 crore in day-one advance bookings in India.",
-    "kn": "ಭಾರತದಲ್ಲಿ ಮೊದಲ ದಿನದ ಮುಂಗಡ ಬುಕ್ಕಿಂಗ್‌ನಲ್ಲಿ ₹100 ಕೋಟಿ ದಾಟಿದ ಮೊದಲ ಹಾಲಿವುಡ್ ಚಿತ್ರ 'ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ'.",
-    "src": "Bollywood Hungama",
-    "url": "https://www.bollywoodhungama.com/news/box-office-special-features/history-made-avengers-doomsday-becomes-first-hollywood-film-to-cross-rs-100-crores-in-day-1-advance-bookings-in-india/"
-   },
-   {
-    "sub": "hollywood",
-    "d": "16 Dec 2026",
-    "en": "A Wall Street analyst warned that mixed reviews of Avengers: Doomsday could hurt its theatrical run, ahead of its December 18 US release.",
-    "kn": "'ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ'ಗೆ ಬಂದ ಮಿಶ್ರ ವಿಮರ್ಶೆಗಳು ಚಿತ್ರಮಂದಿರ ಓಟಕ್ಕೆ ಧಕ್ಕೆ ತರಬಹುದು ಎಂದು ವಾಲ್ ಸ್ಟ್ರೀಟ್ ವಿಶ್ಲೇಷಕರ ಎಚ್ಚರಿಕೆ.",
-    "src": "The Hollywood Reporter",
-    "url": "https://www.hollywoodreporter.com/business/business-news/avengers-doomsday-marvel-quality-disney-analyst-alarm-bells-1236778134/"
-   },
-   {
-    "sub": "hollywood",
-    "d": "16 Dec 2026",
-    "en": "Trans rights protesters disrupted the Harry Potter world premiere in London's Leicester Square.",
-    "kn": "ಲಂಡನ್‌ನ ಲೆಸ್ಟರ್ ಸ್ಕ್ವೇರ್‌ನಲ್ಲಿ ನಡೆದ 'ಹ್ಯಾರಿ ಪಾಟರ್' ವಿಶ್ವ ಪ್ರೀಮಿಯರ್‌ಗೆ ತೃತೀಯಲಿಂಗಿ ಹಕ್ಕುಗಳ ಪ್ರತಿಭಟನಾಕಾರರಿಂದ ಅಡ್ಡಿ.",
-    "src": "The Hollywood Reporter",
-    "url": "https://www.hollywoodreporter.com/tv/tv-news/jk-rowling-protestors-harry-potter-world-premiere-1236778185/"
    },
    {
     "sub": "tollywood",
@@ -241,46 +247,30 @@
     "url": "https://www.123telugu.com/mnews/dada-trailer-balakrishna-packs-a-mass-punch-hk.html"
    },
    {
-    "sub": "tollywood",
-    "d": "16 Dec 2026",
-    "en": "Naga Chaitanya's Vrushakarma has collected about ₹49.6 crore Telugu net in 13 days, though daily collections are slowing.",
-    "kn": "ನಾಗ ಚೈತನ್ಯ ಅವರ 'ವೃಷಕರ್ಮ' 13 ದಿನಗಳಲ್ಲಿ ತೆಲುಗಿನಲ್ಲಿ ಸುಮಾರು ₹49.6 ಕೋಟಿ ನಿವ್ವಳ ಗಳಿಕೆ; ದೈನಂದಿನ ಕಲೆಕ್ಷನ್ ಇಳಿಮುಖ.",
-    "src": "Sacnilk",
-    "url": "https://www.sacnilk.com/quicknews/Vrushakarma_2026_Box_Office_Collection_Day_13"
-   },
-   {
     "sub": "sandalwood",
     "d": "16 Dec 2026",
     "en": "Low-budget Kannada horror-comedy Hubballi Hunters, featuring North Karnataka creators, has grossed about ₹2.87 crore in its first five days.",
     "kn": "ಉತ್ತರ ಕರ್ನಾಟಕದ ಪ್ರತಿಭೆಗಳ 'ಹುಬ್ಬಳ್ಳಿ ಹಂಟರ್ಸ್' ಐದು ದಿನಗಳಲ್ಲಿ ಸುಮಾರು ₹2.87 ಕೋಟಿ ಒಟ್ಟು ಗಳಿಕೆ.",
     "src": "TV9 Kannada",
     "url": "https://tv9kannada.com/entertainment/sandalwood/hubballi-hunters-box-office-collection-day-5-low-budget-kannada-film-earns-3-crore-gross-1273762.html"
-   },
-   {
-    "sub": "sandalwood",
-    "d": "16 Dec 2026",
-    "en": "A year-end review looks at the much-hyped Kannada films of 2026 that stumbled at the box office.",
-    "kn": "2026ರಲ್ಲಿ ಭಾರಿ ನಿರೀಕ್ಷೆ ಹುಟ್ಟಿಸಿ ಬಾಕ್ಸ್ ಆಫೀಸ್‌ನಲ್ಲಿ ಮುಗ್ಗರಿಸಿದ ಕನ್ನಡ ಸಿನಿಮಾಗಳ ವರ್ಷಾಂತ್ಯ ಪಕ್ಷಿನೋಟ.",
-    "src": "TV9 Kannada",
-    "url": "https://tv9kannada.com/entertainment/sandalwood/year-ender-2026-biggest-anticipated-kannada-movies-that-disappointed-at-the-box-office-1273803.html"
-   },
-   {
-    "sub": "bollywood",
-    "d": "15 Dec 2026",
-    "en": "The trailer of Ajay Devgn and Akshay Kumar's 'Golmaal 5' was cleared with a U/A 16+ certificate and runs 3 minutes 44 seconds.",
-    "kn": "ಅಜಯ್ ದೇವಗನ್–ಅಕ್ಷಯ್ ಕುಮಾರ್ ಅಭಿನಯದ 'ಗೋಲ್‌ಮಾಲ್ 5' ಟ್ರೇಲರ್‌ಗೆ ಯು/ಎ 16+ ಪ್ರಮಾಣಪತ್ರ; ಅವಧಿ 3 ನಿಮಿಷ 44 ಸೆಕೆಂಡ್.",
-    "src": "Bollywood Hungama",
-    "url": "https://www.bollywoodhungama.com/news/bollywood/breaking-ajay-devgn-akshay-kumar-starrer-golmaal-5-trailer-passed-with-u-a-16-certificate-to-be-a-3-minute-44-second-long-laugh-riot/"
    }
   ],
   "sports": [
    {
-    "sub": "blr",
+    "d": "18 Dec 2026",
+    "en": "The Aditya Birla-Times Group consortium completed its about ₹16,660 crore purchase of RCB; the team keeps its name.",
+    "kn": "ಆದಿತ್ಯ ಬಿರ್ಲಾ-ಟೈಮ್ಸ್ ಗ್ರೂಪ್ ಒಕ್ಕೂಟ ಸುಮಾರು ₹16,660 ಕೋಟಿಗೆ ಆರ್‌ಸಿಬಿ ಖರೀದಿ ಪೂರ್ಣಗೊಳಿಸಿದೆ; ತಂಡದ ಹೆಸರು ಬದಲಾಗುವುದಿಲ್ಲ.",
+    "src": "ANI",
+    "url": "https://www.aninews.in/news/sports/cricket/royal-challengers-bengaluru-enters-its-next-era-new-owners-reaffirm-commitment-to-its-identity-and-legacy20261218000624/",
+    "sub": "blr"
+   },
+   {
     "d": "17 Dec 2026",
-    "en": "Bengaluru FC host East Bengal in the ISL at Sree Kanteerava Stadium tonight, with kick-off at 7:30 pm.",
-    "kn": "ಇಂದು ರಾತ್ರಿ 7:30ಕ್ಕೆ ಶ್ರೀ ಕಂಠೀರವ ಕ್ರೀಡಾಂಗಣದಲ್ಲಿ ಐಎಸ್‌ಎಲ್‌ನಲ್ಲಿ ಬೆಂಗಳೂರು ಎಫ್‌ಸಿ–ಈಸ್ಟ್ ಬೆಂಗಾಲ್ ಮುಖಾಮುಖಿ.",
+    "en": "Bengaluru FC came back from 3-1 down to draw 3-3 with East Bengal at Kanteerava, with Mihailo Perović scoring twice.",
+    "kn": "ಕಂಠೀರವದಲ್ಲಿ 1-3ರಿಂದ ಹಿನ್ನಡೆಯಲ್ಲಿದ್ದ ಬೆಂಗಳೂರು ಎಫ್‌ಸಿ ಈಸ್ಟ್ ಬೆಂಗಾಲ್ ವಿರುದ್ಧ 3-3 ಡ್ರಾ ಸಾಧಿಸಿತು; ಮಿಹೈಲೊ ಪೆರೊವಿಚ್ ಎರಡು ಗೋಲು.",
     "src": "Khel Now",
-    "url": "https://khelnow.com/football/indian-football-isl-2026-27-bengaluru-fc-vs-east-bengal-fc-preview"
+    "url": "https://khelnow.com/football/indian-football-isl-2026-27-bengaluru-fc-vs-east-bengal-fc-match-report",
+    "sub": "blr"
    },
    {
     "sub": "blr",
@@ -299,12 +289,20 @@
     "url": "https://www.espncricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/karnataka-vs-bengal-elite-group-d-1546831/live-cricket-score"
    },
    {
-    "sub": "india",
+    "d": "17 Dec 2026",
+    "en": "PR Sreejesh said he was disappointed that hockey missed the IOC's first sports list for Brisbane 2032; it goes to a second review.",
+    "kn": "ಬ್ರಿಸ್ಬೇನ್ 2032ರ ಐಒಸಿ ಮೊದಲ ಪಟ್ಟಿಯಲ್ಲಿ ಹಾಕಿ ಇಲ್ಲದಿರುವುದಕ್ಕೆ ಪಿ.ಆರ್. ಶ್ರೀಜೇಶ್ ನಿರಾಶೆ ವ್ಯಕ್ತಪಡಿಸಿದ್ದಾರೆ; ಎರಡನೇ ಸುತ್ತಿನ ಪರಿಶೀಲನೆ ಬಾಕಿ.",
+    "src": "India.com",
+    "url": "https://www.india.com/sports/hockey/pr-sreejesh-disappointed-as-hockey-misses-iocs-first-list-for-brisbane-2032-olympics-8554243/",
+    "sub": "india"
+   },
+   {
     "d": "16 Dec 2026",
-    "en": "Rohit Sharma struck his 37th ODI century in just 72 balls, his second successive hundred against Sri Lanka.",
-    "kn": "ರೋಹಿತ್ ಶರ್ಮಾ ಕೇವಲ 72 ಎಸೆತಗಳಲ್ಲಿ 37ನೇ ಏಕದಿನ ಶತಕ; ಶ್ರೀಲಂಕಾ ವಿರುದ್ಧ ಸತತ ಎರಡನೇ ಶತಕ.",
-    "src": "Outlook India",
-    "url": "https://www.outlookindia.com/sports/cricket/rohit-sharma-37th-odi-century-41st-list-a-ton-ind-vs-sl-2nd-odi-bengaluru-records"
+    "en": "At the IPL 2027 auction, Mumbai Indians bought Matheesha Pathirana for a record ₹28 crore; KKR signed Ben Stokes for ₹14 crore.",
+    "kn": "ಐಪಿಎಲ್ 2027 ಹರಾಜಿನಲ್ಲಿ ಮುಂಬೈ ಇಂಡಿಯನ್ಸ್ ದಾಖಲೆಯ ₹28 ಕೋಟಿಗೆ ಮತೀಶ ಪತಿರಣ ಖರೀದಿಸಿದೆ; ಕೆಕೆಆರ್ ₹14 ಕೋಟಿಗೆ ಬೆನ್ ಸ್ಟೋಕ್ಸ್ ಪಡೆದಿದೆ.",
+    "src": "Wisden",
+    "url": "https://www.wisden.com/series/ipl-2027/cricket-news/ipl-2027-auction-full-list-players-sold-final-bid-price",
+    "sub": "india"
    },
    {
     "sub": "india",
@@ -315,12 +313,20 @@
     "url": "https://theprint.in/sport/shooting-archery-badminton-squash-wrestling-confirmed-for-2030-cwg/3128209/"
    },
    {
-    "sub": "india",
-    "d": "16 Dec 2026",
-    "en": "The 16th Hockey India Senior Women National Championship began in Kolkata, with Rajasthan thrashing Jammu & Kashmir 9-0.",
-    "kn": "ಕೋಲ್ಕತ್ತಾದಲ್ಲಿ 16ನೇ ಹಾಕಿ ಇಂಡಿಯಾ ಹಿರಿಯ ಮಹಿಳಾ ರಾಷ್ಟ್ರೀಯ ಚಾಂಪಿಯನ್‌ಶಿಪ್ ಆರಂಭ; ಜಮ್ಮು-ಕಾಶ್ಮೀರ ವಿರುದ್ಧ ರಾಜಸ್ಥಾನಕ್ಕೆ 9-0 ಜಯ.",
-    "src": "IANS",
-    "url": "https://ianslive.in/six-teams-begin-with-wins-as-16th-hockey-india-sr-women-national-cship-gets-underway--20261216191810"
+    "d": "17 Dec 2026",
+    "en": "Anrich Nortje took 6-75 as England slid from 244/1 to 342/9 on day one of the first Test against South Africa.",
+    "kn": "ದಕ್ಷಿಣ ಆಫ್ರಿಕಾ ವಿರುದ್ಧ ಮೊದಲ ಟೆಸ್ಟ್‌ನ ಮೊದಲ ದಿನ ಆನ್ರಿಚ್ ನಾರ್ಟ್ಜೆ 75ಕ್ಕೆ 6 ವಿಕೆಟ್; ಇಂಗ್ಲೆಂಡ್ 244/1ರಿಂದ 342/9ಕ್ಕೆ ಕುಸಿತ.",
+    "src": "Sky Sports",
+    "url": "https://www.skysports.com/cricket/news/13624937/england-collapse-against-south-africa-in-first-test-as-anrich-nortje-stars-after-runs-for-ben-duckett-emilio-gay-and-asa-tribe",
+    "sub": "world"
+   },
+   {
+    "d": "17 Dec 2026",
+    "en": "New Zealand reached 240/4 at stumps on day one of the Adelaide Test against Australia, with Latham scoring 82.",
+    "kn": "ಅಡಿಲೇಡ್ ಟೆಸ್ಟ್‌ನ ಮೊದಲ ದಿನದಾಟದ ಅಂತ್ಯಕ್ಕೆ ಆಸ್ಟ್ರೇಲಿಯಾ ವಿರುದ್ಧ ನ್ಯೂಜಿಲೆಂಡ್ 4 ವಿಕೆಟ್‌ಗೆ 240; ಲೇಥಮ್ 82 ರನ್.",
+    "src": "ESPNcricinfo",
+    "url": "https://www.espncricinfo.com/series/new-zealand-in-australia-2026-27-1528680/australia-vs-new-zealand-2nd-test-1528712/match-report",
+    "sub": "world"
    },
    {
     "sub": "world",
@@ -329,213 +335,209 @@
     "kn": "ವಿಕ್ಟರ್ ಮುನೋಜ್ ಎರಡು ಗೋಲು; ಬೋರ್ನ್‌ಮೌತ್ ವಿರುದ್ಧ 4-2 ಜಯದೊಂದಿಗೆ ಲಿವರ್‌ಪೂಲ್ ಕರಬಾವೊ ಕಪ್ ಸೆಮಿಫೈನಲ್‌ಗೆ.",
     "src": "Sky Sports",
     "url": "https://skysports.com/football/news/13624413/liverpool-4-2-bournemouth-victor-munoz-scores-two-to-send-reds-through-in-carabao-cup-quarter-final"
-   },
-   {
-    "sub": "world",
-    "d": "16 Dec 2026",
-    "en": "Quinten Timber's goal gave Crystal Palace a 1-0 win over Sunderland and a place in the Carabao Cup semi-finals.",
-    "kn": "ಕ್ವಿಂಟೆನ್ ಟಿಂಬರ್ ಗೋಲಿನಿಂದ ಸಂಡರ್‌ಲ್ಯಾಂಡ್ ವಿರುದ್ಧ ಕ್ರಿಸ್ಟಲ್ ಪ್ಯಾಲೇಸ್‌ಗೆ 1-0 ಜಯ, ಕರಬಾವೊ ಕಪ್ ಸೆಮಿಫೈನಲ್ ಪ್ರವೇಶ.",
-    "src": "Sky Sports",
-    "url": "https://www.skysports.com/football/news/13624375/crystal-palace-1-0-sunderland-quinten-timber-fires-eagles-into-carabao-cup-semi-finals-as-thomas-franks-side-earn-back-to-back-wins"
-   },
-   {
-    "sub": "world",
-    "d": "16 Dec 2026",
-    "en": "Alessia Russo's hat-trick led Arsenal to a 6-1 win at Inter Milan, but they must go through the Women's Champions League play-offs.",
-    "kn": "ಅಲೆಸ್ಸಿಯಾ ರುಸ್ಸೋ ಹ್ಯಾಟ್ರಿಕ್; ಇಂಟರ್ ಮಿಲಾನ್ ವಿರುದ್ಧ ಆರ್ಸೆನಲ್‌ಗೆ 6-1 ಜಯ, ಆದರೂ ಮಹಿಳಾ ಚಾಂಪಿಯನ್ಸ್ ಲೀಗ್ ಪ್ಲೇಆಫ್ ಆಡಬೇಕು.",
-    "src": "ESPN",
-    "url": "https://www.espn.co.uk/football/report/_/gameId/401916971"
    }
   ]
  },
  "top": [
   {
    "cat": "bengaluru",
+   "d": "18 Dec 2026",
+   "en": "Bengaluru North City Corporation approved a Rs 4.46 crore plan for 641 kW of rooftop solar on 18 civic buildings.",
+   "kn": "ಬೆಂಗಳೂರು ಉತ್ತರ ನಗರ ಪಾಲಿಕೆ 18 ಕಟ್ಟಡಗಳಲ್ಲಿ 641 ಕಿಲೋವ್ಯಾಟ್ ಮೇಲ್ಛಾವಣಿ ಸೌರ ಘಟಕಗಳಿಗೆ ₹4.46 ಕೋಟಿ ಯೋಜನೆಗೆ ಅನುಮೋದನೆ ನೀಡಿದೆ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-north-city-corporation-plans-641-kw-rooftop-solar-installations-4258684"
+  },
+  {
+   "cat": "india",
    "d": "17 Dec 2026",
-   "en": "Bengaluru North City Corporation raised Rs 200 crore through municipal bonds listed on NSE, the city's first such issue in 29 years.",
-   "kn": "ಬೆಂಗಳೂರು ಉತ್ತರ ನಗರ ಪಾಲಿಕೆ 29 ವರ್ಷಗಳ ಬಳಿಕ ಮೊದಲ ಬಾರಿಗೆ NSEಯಲ್ಲಿ ಪಟ್ಟಿಯಾದ ಮುನಿಸಿಪಲ್ ಬಾಂಡ್‌ಗಳ ಮೂಲಕ ₹200 ಕೋಟಿ ಸಂಗ್ರಹಿಸಿದೆ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-returns-to-bond-market-after-29-years-raises-rs-200-crore-4257306"
-  },
-  {
-   "cat": "india",
-   "d": "16 Dec 2026",
-   "en": "India and the European Union signed their free trade agreement in Brussels, with PM Modi present; it still needs ratification.",
-   "kn": "ಪ್ರಧಾನಿ ಮೋದಿ ಉಪಸ್ಥಿತಿಯಲ್ಲಿ ಭಾರತ ಮತ್ತು ಯುರೋಪಿಯನ್ ಒಕ್ಕೂಟ ಬ್ರಸೆಲ್ಸ್‌ನಲ್ಲಿ ಮುಕ್ತ ವ್ಯಾಪಾರ ಒಪ್ಪಂದಕ್ಕೆ ಸಹಿ ಹಾಕಿದವು; ಇದಕ್ಕೆ ಇನ್ನೂ ಅನುಮೋದನೆ ಬೇಕಿದೆ.",
+   "en": "The death toll in the Chinakuri No. 3 coal mine blast in West Bengal rose to 36 as rescue work entered a fifth day.",
+   "kn": "ಪಶ್ಚಿಮ ಬಂಗಾಳದ ಚಿನಕುರಿ ನಂ.3 ಕಲ್ಲಿದ್ದಲು ಗಣಿ ಸ್ಫೋಟದ ಸಾವಿನ ಸಂಖ್ಯೆ 36ಕ್ಕೆ ಏರಿದೆ; ರಕ್ಷಣಾ ಕಾರ್ಯ ಐದನೇ ದಿನಕ್ಕೆ.",
    "src": "Business Standard",
-   "url": "https://www.business-standard.com/economy/news/india-belgium-strategic-partnership-modi-de-wever-mobility-investment-energy-126121601414_1.html"
-  },
-  {
-   "cat": "india",
-   "d": "16 Dec 2026",
-   "en": "The death toll from the Chinakuri coal mine blast near Asansol, West Bengal, rose to 18, with dozens of miners feared trapped.",
-   "kn": "ಪಶ್ಚಿಮ ಬಂಗಾಳದ ಅಸನ್ಸೋಲ್ ಬಳಿಯ ಚಿನಾಕುರಿ ಕಲ್ಲಿದ್ದಲು ಗಣಿ ಸ್ಫೋಟದಲ್ಲಿ ಮೃತರ ಸಂಖ್ಯೆ 18ಕ್ಕೆ ಏರಿದ್ದು, ಹಲವು ಕಾರ್ಮಿಕರು ಸಿಲುಕಿರುವ ಶಂಕೆ ಇದೆ.",
-   "src": "AP",
-   "url": "https://www.ksat.com/news/world/2026/12/16/india-coal-mine-blast-death-toll-climbs-to-18-as-dozens-remain-trapped-underground/"
+   "url": "https://www.business-standard.com/india-news/chinakuri-mine-death-toll-rises-to-33-experts-flag-low-survival-chances-126121701299_1.html"
   },
   {
    "cat": "world",
-   "d": "16 Dec 2026",
-   "en": "The UN Security Council failed for the 11th time to agree on a successor to Secretary-General Guterres, whose term ends this month.",
-   "kn": "ಈ ತಿಂಗಳು ಅವಧಿ ಮುಗಿಯುವ ಮಹಾಕಾರ್ಯದರ್ಶಿ ಗುಟೆರಸ್ ಅವರ ಉತ್ತರಾಧಿಕಾರಿ ಆಯ್ಕೆಯಲ್ಲಿ ವಿಶ್ವಸಂಸ್ಥೆ ಭದ್ರತಾ ಮಂಡಳಿ 11ನೇ ಬಾರಿಯೂ ಒಮ್ಮತಕ್ಕೆ ಬರಲಿಲ್ಲ.",
-   "src": "AP",
-   "url": "https://www.wnct.com/news/politics/ap-with-time-running-out-un-fails-to-agree-on-a-successor-to-guterres-for-the-11th-time/"
+   "d": "17 Dec 2026",
+   "en": "The Philippine Senate voted 15-4 to convict Vice President Sara Duterte on an unexplained-wealth charge, removing her from office.",
+   "kn": "ವಿವರಿಸಲಾಗದ ಸಂಪತ್ತಿನ ಆರೋಪದಲ್ಲಿ ಫಿಲಿಪ್ಪೀನ್ಸ್ ಸೆನೆಟ್ 15-4 ಮತಗಳಿಂದ ಉಪಾಧ್ಯಕ್ಷೆ ಸಾರಾ ಡುಟರ್ಟೆ ಅವರನ್ನು ದೋಷಿ ಎಂದು ತೀರ್ಮಾನಿಸಿ ಹುದ್ದೆಯಿಂದ ತೆಗೆದಿದೆ.",
+   "src": "ABC News",
+   "url": "https://www.abc.net.au/news/2026-12-17/philippines-vice-president-sara-duterte-impeachment-vote/107509604"
   },
   {
    "cat": "world",
-   "d": "16 Dec 2026",
-   "en": "EU leaders agreed at a Brussels summit to move ahead with all remaining membership negotiation clusters for Ukraine.",
-   "kn": "ಬ್ರಸೆಲ್ಸ್ ಶೃಂಗಸಭೆಯಲ್ಲಿ ಉಕ್ರೇನ್‌ನ ಸದಸ್ಯತ್ವದ ಉಳಿದ ಎಲ್ಲಾ ಮಾತುಕತೆ ವಿಭಾಗಗಳನ್ನು ಮುಂದುವರಿಸಲು ಯುರೋಪಿಯನ್ ಒಕ್ಕೂಟದ ನಾಯಕರು ಒಪ್ಪಿದರು.",
-   "src": "Bloomberg",
-   "url": "https://www.bloomberg.com/news/articles/2026-12-16/eu-leaders-greenlight-all-membership-negotiations-with-ukraine"
-  },
-  {
-   "cat": "bengaluru",
-   "d": "16 Dec 2026",
-   "en": "After the Supreme Court set a February 15 deadline for Bengaluru civic polls, the ruling Congress is weighing legal options to seek more time.",
-   "kn": "ಬೆಂಗಳೂರು ಪಾಲಿಕೆ ಚುನಾವಣೆಗೆ ಸುಪ್ರೀಂ ಕೋರ್ಟ್ ಫೆಬ್ರವರಿ 15ರ ಗಡುವು ನೀಡಿದ ಬಳಿಕ, ಹೆಚ್ಚಿನ ಸಮಯ ಕೋರಲು ಆಡಳಿತಾರೂಢ ಕಾಂಗ್ರೆಸ್ ಕಾನೂನು ಆಯ್ಕೆಗಳನ್ನು ಪರಿಶೀಲಿಸುತ್ತಿದೆ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/congress-weighs-legal-options-to-seek-more-time-for-bengaluru-civic-polls-after-supreme-court-order-4255721"
-  },
-  {
-   "cat": "bollywood",
-   "d": "16 Dec 2026",
-   "en": "Karan Johar and Ram Gopal Varma hailed the trailer of Shah Rukh Khan's King, which releases in theatres on December 24.",
-   "kn": "ಶಾರುಖ್ ಖಾನ್ ಅವರ 'ಕಿಂಗ್' ಟ್ರೇಲರ್‌ಗೆ ಕರಣ್ ಜೋಹರ್, ರಾಮ್ ಗೋಪಾಲ್ ವರ್ಮಾ ಮೆಚ್ಚುಗೆ; ಚಿತ್ರ ಡಿಸೆಂಬರ್ 24ರಂದು ತೆರೆಗೆ.",
-   "src": "Bollywood Hungama",
-   "url": "https://www.bollywoodhungama.com/news/features/king-trailer-out-karan-johar-declares-shah-rukh-khan-starrer-beyond-blockbuster-ram-gopal-varma-calls-it-avengers-ka-baap/"
-  },
-  {
-   "cat": "hollywood",
-   "d": "16 Dec 2026",
-   "en": "Avengers: Doomsday became the first Hollywood film to cross ₹100 crore in day-one advance bookings in India.",
-   "kn": "ಭಾರತದಲ್ಲಿ ಮೊದಲ ದಿನದ ಮುಂಗಡ ಬುಕ್ಕಿಂಗ್‌ನಲ್ಲಿ ₹100 ಕೋಟಿ ದಾಟಿದ ಮೊದಲ ಹಾಲಿವುಡ್ ಚಿತ್ರ 'ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ'.",
-   "src": "Bollywood Hungama",
-   "url": "https://www.bollywoodhungama.com/news/box-office-special-features/history-made-avengers-doomsday-becomes-first-hollywood-film-to-cross-rs-100-crores-in-day-1-advance-bookings-in-india/"
-  },
-  {
-   "cat": "business",
-   "d": "16 Dec 2026",
-   "en": "Sensex fell 923 points to 83,537 and Nifty ended at 25,667, led by losses in IT and bank stocks.",
-   "kn": "ಐಟಿ ಮತ್ತು ಬ್ಯಾಂಕ್ ಷೇರುಗಳ ಕುಸಿತದಿಂದ ಸೆನ್ಸೆಕ್ಸ್ 923 ಅಂಕ ಇಳಿದು 83,537ಕ್ಕೆ, ನಿಫ್ಟಿ 25,667ಕ್ಕೆ ಮುಕ್ತಾಯಗೊಂಡವು.",
-   "src": "Business Standard",
-   "url": "https://www.business-standard.com/markets/news/stock-market-live-december-16-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-ipo-today-126121600094_1.html"
+   "d": "17 Dec 2026",
+   "en": "The US House and Senate overrode President Trump's veto of the Epstein files bill, the first override of his second term.",
+   "kn": "ಎಪ್‌ಸ್ಟೀನ್ ಕಡತಗಳ ಮಸೂದೆಗೆ ಅಧ್ಯಕ್ಷ ಟ್ರಂಪ್ ನೀಡಿದ್ದ ವೀಟೋವನ್ನು ಅಮೆರಿಕ ಸಂಸತ್ತಿನ ಎರಡೂ ಸದನಗಳು ತಳ್ಳಿಹಾಕಿವೆ; ಅವರ ಎರಡನೇ ಅವಧಿಯಲ್ಲಿ ಇದೇ ಮೊದಲು.",
+   "src": "CBS News",
+   "url": "https://www.cbsnews.com/news/epstein-bill-house-overrides-trump-veto/"
   },
   {
    "cat": "metro",
-   "d": "15 Dec 2026",
-   "en": "Pink Line underground trial runs extended from Shivajinagar to Pottery Town; trials towards Nagawara expected to start in January.",
-   "kn": "ಪಿಂಕ್ ಲೈನ್ ಸುರಂಗ ಮಾರ್ಗದ ಪ್ರಾಯೋಗಿಕ ಸಂಚಾರ ಶಿವಾಜಿನಗರದಿಂದ ಪಾಟರಿ ಟೌನ್‌ವರೆಗೆ ವಿಸ್ತರಣೆ; ನಾಗವಾರದತ್ತ ಪ್ರಯೋಗ ಜನವರಿಯಲ್ಲಿ ಆರಂಭ ನಿರೀಕ್ಷೆ.",
+   "d": "17 Dec 2026",
+   "en": "BMRCL clarified that passengers can stay inside the Namma Metro network for 230 minutes; overstaying costs Rs 50 an hour, up to Rs 100.",
+   "kn": "ನಮ್ಮ ಮೆಟ್ರೋ ಜಾಲದಲ್ಲಿ ಪ್ರಯಾಣಿಕರು 230 ನಿಮಿಷ ಇರಬಹುದು ಎಂದು BMRCL ಸ್ಪಷ್ಟಪಡಿಸಿದೆ; ಹೆಚ್ಚು ಸಮಯಕ್ಕೆ ಗಂಟೆಗೆ ₹50, ಗರಿಷ್ಠ ₹100 ದಂಡ.",
    "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-pink-line-metro-trial-run-extends-from-shivajinagar-to-pottery-town-4255571"
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/passengers-can-stay-in-bengaluru-metro-network-for-230-mins-bmrcl-4258501"
+  },
+  {
+   "cat": "bengaluru",
+   "d": "17 Dec 2026",
+   "en": "The State Election Commission told the Supreme Court it needs 68 days and proposed GBA polls on February 22 or March 12, 2027.",
+   "kn": "ರಾಜ್ಯ ಚುನಾವಣಾ ಆಯೋಗ 68 ದಿನ ಬೇಕು ಎಂದು ಸುಪ್ರೀಂ ಕೋರ್ಟ್‌ಗೆ ತಿಳಿಸಿ, ಜಿಬಿಎ ಚುನಾವಣೆಗೆ ಫೆ. 22 ಅಥವಾ ಮಾ. 12 ದಿನಾಂಕ ಪ್ರಸ್ತಾಪಿಸಿದೆ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/in-an-affidavit-to-supreme-court-sec-proposes-two-schedules-for-gba-polls-says-68-days-needed-4257943"
+  },
+  {
+   "cat": "india",
+   "d": "17 Dec 2026",
+   "en": "The Supreme Court barred construction in Ganga floodplain zones across 11 states and ordered unauthorised structures removed.",
+   "kn": "11 ರಾಜ್ಯಗಳ ಗಂಗಾ ಪ್ರವಾಹ ಪ್ರದೇಶಗಳಲ್ಲಿ ನಿರ್ಮಾಣ ನಿಷೇಧಿಸಿದ ಸುಪ್ರೀಂ ಕೋರ್ಟ್, ಅನಧಿಕೃತ ಕಟ್ಟಡ ತೆರವಿಗೆ ಆದೇಶಿಸಿದೆ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/no-construction-in-any-ganga-floodplain-zone-supreme-court-tells-11-states-4258232"
+  },
+  {
+   "cat": "business",
+   "d": "17 Dec 2026",
+   "en": "Sensex rose 49 points to 83,586.55 while Nifty slipped 6 points to 25,660.25 in a muted session led by IT losses.",
+   "kn": "ಮಂದ ವಹಿವಾಟಿನಲ್ಲಿ ಸೆನ್ಸೆಕ್ಸ್ 49 ಅಂಕ ಏರಿ 83,586.55ಕ್ಕೆ, ನಿಫ್ಟಿ 6 ಅಂಕ ಇಳಿದು 25,660.25ಕ್ಕೆ ಮುಕ್ತಾಯ; ಐಟಿ ಷೇರುಗಳಲ್ಲಿ ಕುಸಿತ.",
+   "src": "Business Today",
+   "url": "https://www.businesstoday.in/markets/stocks/story/closing-bell-sensex-rises-49-points-nifty-ends-at-25660-it-shares-top-losers-574074-2026-12-17"
+  },
+  {
+   "cat": "bollywood",
+   "d": "17 Dec 2026",
+   "en": "Advance booking for Shah Rukh Khan's King opened a week before its December 24 release, with premium ticket prices.",
+   "kn": "ಶಾರುಖ್ ಖಾನ್ ಅವರ 'ಕಿಂಗ್' ಡಿ. 24ರ ಬಿಡುಗಡೆಗೆ ಒಂದು ವಾರ ಮುಂಚೆ ಮುಂಗಡ ಬುಕಿಂಗ್ ಆರಂಭ; ಟಿಕೆಟ್ ದರ ದುಬಾರಿ.",
+   "src": "Kalinga TV",
+   "url": "https://kalingatv.com/entertainment/king-advance-booking-december/"
+  },
+  {
+   "cat": "hollywood",
+   "d": "17 Dec 2026",
+   "en": "Avengers: Doomsday opened in India with about ₹131.5 crore net on day one, close to Pushpa 2's opening record.",
+   "kn": "ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ ಭಾರತದಲ್ಲಿ ಮೊದಲ ದಿನ ಸುಮಾರು ₹131.5 ಕೋಟಿ ನಿವ್ವಳ ಗಳಿಸಿದ್ದು, ಪುಷ್ಪ 2 ದಾಖಲೆಯ ಸಮೀಪ ಬಂದಿದೆ.",
+   "src": "Sacnilk",
+   "url": "https://www.sacnilk.com/quicknews/Avengers_Doomsday_2026_Box_Office_Collection_Day_1"
   }
  ],
  "fuel": {
   "petrol": 111.68,
-  "d": "16 Dec 2026",
+  "d": "17 Dec 2026",
   "src": "Goodreturns",
   "url": "https://www.goodreturns.in/petrol-price-in-bangalore.html"
  },
  "events": [
   {
    "title": "Sunburn Arena ft. DJ Snake",
-   "kn": "ಸನ್‌ಬರ್ನ್ ಅರೀನಾ – ಡಿಜೆ ಸ್ನೇಕ್",
+   "kn": "ಸನ್‌ಬರ್ನ್ ಅರೆನಾ ಫೀಟ್. ಡಿಜೆ ಸ್ನೇಕ್",
    "cat": "music",
    "date": "18 Dec 2026",
-   "time": "4 pm",
-   "venue": "NICE Grounds (BIEC Grounds)",
+   "time": "4:00 pm",
+   "venue": "NICE Grounds",
    "area": "",
-   "price": "",
-   "src": "Time Out India",
-   "url": "https://www.timeout.com/india/news/dj-snake-returns-to-india-to-headline-sunburn-festival-2026-this-december-090926"
+   "price": "From Rs 2250",
+   "src": "LiveFiesta",
+   "url": "https://www.livefiesta.com/events/sunburn-arena-ft-dj-snake/bengaluru-2026"
   },
   {
-   "title": "Progressively Worse Year - Comedy Panel",
-   "kn": "ಪ್ರೋಗ್ರೆಸಿವ್ಲಿ ವರ್ಸ್ ಇಯರ್ – ಕಾಮಿಡಿ ಪ್ಯಾನೆಲ್",
+   "title": "Progressively Worse Year 2026 - Comedy Panel Show",
+   "kn": "ಪ್ರೋಗ್ರೆಸಿವ್ಲಿ ವರ್ಸ್ ಇಯರ್ 2026 - ಕಾಮಿಡಿ ಪ್ಯಾನೆಲ್ ಶೋ",
    "cat": "comedy",
    "date": "20 Dec 2026",
    "time": "4:00 pm",
-   "venue": "Rangasthala",
-   "area": "",
-   "price": "",
-   "src": "District",
-   "url": "https://www.district.in/events/progressively-worse-year-comedy-panel-dec20-2026-buy-tickets"
+   "venue": "Rangasthala, Mahatma Gandhi Rd",
+   "area": "MG Road",
+   "price": "Rs 399",
+   "src": "AllEvents",
+   "url": "https://allevents.in/bangalore/progressively-worse-year-2026-comedy-panel-show-tickets/80001770088346"
   },
   {
-   "title": "Thump Celebration Bengaluru | Half Marathon and 10K Run 2026",
-   "kn": "ಥಂಪ್ ಸೆಲೆಬ್ರೇಷನ್ ಬೆಂಗಳೂರು ಹಾಫ್ ಮ್ಯಾರಥಾನ್ ಮತ್ತು 10ಕೆ ಓಟ",
+   "title": "Thump! Celebration Bengaluru 1/2 Marathon and 10K Run 2026",
+   "kn": "ಥಂಪ್! ಸೆಲೆಬ್ರೇಶನ್ ಬೆಂಗಳೂರು ಹಾಫ್ ಮ್ಯಾರಥಾನ್ ಮತ್ತು 10ಕೆ ಓಟ",
    "cat": "sports",
    "date": "20 Dec 2026",
-   "time": "",
+   "time": "5:45 am",
    "venue": "NICE Road Check Post, Hosakerehalli",
    "area": "",
-   "price": "",
-   "src": "District",
-   "url": "https://www.district.in/events/thump-celebration-bengaluru-12-marathon-and-10k-run-2026-dec19-2026-buy-tickets"
+   "price": "Rs 1700 (half marathon)",
+   "src": "IndiaRunning",
+   "url": "https://www.indiarunning.com/events/thump_celebration_bengaluru_12_marathon_and_10k_run_2026_38459"
   },
   {
    "title": "Standing Up by Kunal Kamra",
-   "kn": "ಸ್ಟ್ಯಾಂಡಿಂಗ್ ಅಪ್ – ಕುನಾಲ್ ಕಮ್ರಾ",
+   "kn": "ಕುನಾಲ್ ಕಾಮ್ರಾ ಅವರ ಸ್ಟ್ಯಾಂಡಿಂಗ್ ಅಪ್",
    "cat": "comedy",
    "date": "25 Dec 2026",
    "time": "",
-   "venue": "Dr. BR Ambedkar Bhavan",
+   "venue": "Dr B.R. Ambedkar Bhavan, Vasanth Nagar",
    "area": "",
    "price": "",
-   "src": "District",
-   "url": "https://www.district.in/events/standing-up-by-kunal-kamra-dec25-2026-buy-tickets"
+   "src": "Outgoing",
+   "url": "https://www.outgoing.world/activity/standing-up-by-kunal-kamra-9f1ad6e360c9"
   },
   {
    "title": "The Holiday Market by The Gourmet Baazaar",
-   "kn": "ದಿ ಹಾಲಿಡೇ ಮಾರ್ಕೆಟ್ – ದಿ ಗೌರ್ಮೆ ಬಜಾರ್",
+   "kn": "ದಿ ಗೌರ್ಮೆಟ್ ಬಾಜಾರ್ ಹಾಲಿಡೇ ಮಾರ್ಕೆಟ್",
    "cat": "food",
    "date": "26-27 Dec 2026",
    "time": "",
    "venue": "Jayamahal Palace",
    "area": "",
-   "price": "",
+   "price": "Free",
    "src": "EventsAroundMe",
    "url": "https://eventsaroundme.in/event/e962913b-f15d-40d1-94a6-7165d3f4386f"
   },
   {
-   "title": "Biggest Open Air New Year Eve Party | Euphoria 2027",
-   "kn": "ಯೂಫೋರಿಯಾ 2027 – ಹೊಸ ವರ್ಷದ ಮುನ್ನಾದಿನದ ಪಾರ್ಟಿ",
+   "title": "Biggest Open Air New Year Party 2027 - Euphoria",
+   "kn": "ಹೊಸ ವರ್ಷದ ಬಯಲು ಪಾರ್ಟಿ 2027 - ಯುಫೋರಿಯಾ",
    "cat": "music",
    "date": "31 Dec 2026",
    "time": "8:00 pm",
    "venue": "Publik, Bellandur",
    "area": "Bellandur",
    "price": "",
-   "src": "District",
-   "url": "https://www.district.in/events/biggest-open-air-new-year-eve-party-euphoria-2027-dec31-2026-buy-tickets"
+   "src": "AllEvents",
+   "url": "https://allevents.in/bangalore/new-year-party-2027/"
   },
   {
-   "title": "Pratyush Chaubey Live | Bengaluru",
+   "title": "Pratyush Chaubey Live",
    "kn": "ಪ್ರತ್ಯೂಷ್ ಚೌಬೆ ಲೈವ್",
    "cat": "comedy",
    "date": "9 Jan 2027",
    "time": "8:00 pm",
-   "venue": "The Underground Comedy Club",
-   "area": "",
+   "venue": "The Underground Comedy Club, KHB Colony, 5th Block",
+   "area": "Koramangala",
+   "price": "From Rs 499",
+   "src": "Oazis",
+   "url": "https://oazis.app/en/event/pratyush-chaubey-live-bengaluru-bengaluru"
+  },
+  {
+   "title": "Mamooli Mota by Karunesh Talwar",
+   "kn": "ಕರುಣೇಶ್ ತಲ್ವಾರ್ ಅವರ ಮಾಮೂಲಿ ಮೋಟಾ",
+   "cat": "comedy",
+   "date": "10 Jan 2027",
+   "time": "8:00 pm",
+   "venue": "Samarthanam Auditorium",
+   "area": "HSR Layout",
    "price": "",
-   "src": "District",
-   "url": "https://www.district.in/events/pratyush-chaubey-live-bengaluru-jan9-2027-buy-tickets"
+   "src": "Passly",
+   "url": "https://www.passly.in/concerts-in-bangalore"
   },
   {
    "title": "Yohani Live in Concert",
-   "kn": "ಯೊಹಾನಿ ಲೈವ್ ಇನ್ ಕನ್ಸರ್ಟ್",
+   "kn": "ಯೋಹಾನಿ ಲೈವ್ ಸಂಗೀತ ಕಛೇರಿ",
    "cat": "music",
    "date": "16 Jan 2027",
    "time": "7:00 pm",
    "venue": "Orion Mall",
    "area": "",
-   "price": "",
+   "price": "From Rs 699",
    "src": "District",
    "url": "https://www.district.in/events/yohani-live-in-concert-jan16-2027-buy-tickets"
   },
   {
    "title": "Gotilo India Tour ft. Aditya Gadhvi",
-   "kn": "ಗೋಟಿಲೋ ಇಂಡಿಯಾ ಟೂರ್ – ಆದಿತ್ಯ ಗಢ್ವಿ",
+   "kn": "ಗೋಟಿಲೋ ಇಂಡಿಯಾ ಟೂರ್ - ಆದಿತ್ಯ ಗಢವಿ",
    "cat": "music",
    "date": "16 Jan 2027",
    "time": "",
@@ -548,37 +550,37 @@
  ],
  "jobs": [
   {
+   "role": "Software Development Engineer I (Global Finance Services)",
+   "company": "Amazon",
+   "sector": "tech",
+   "exp": "1-3 yrs",
+   "area": "",
+   "posted": "6 Dec",
+   "src": "jobfound.org",
+   "url": "https://jobfound.org/job/amazon-is-hiring-for-software-development-engineer-i-bengaluru-india-6-december-2026"
+  },
+  {
+   "role": "Software Development Engineer (Purchase Experience)",
+   "company": "Amazon",
+   "sector": "tech",
+   "exp": "2-4 yrs",
+   "area": "",
+   "posted": "9 Dec",
+   "src": "jobfound.org",
+   "url": "https://jobfound.org/job/amazon-is-hiring-for-software-development-engineer-amazon-bengaluru-karnataka-india-india-9-december-2026"
+  },
+  {
    "role": "Developer L1",
    "company": "Wipro",
    "sector": "tech",
-   "exp": "",
-   "area": "",
-   "posted": "7 Dec 2026",
-   "src": "Wipro Careers",
-   "url": "https://careers.wipro.com/job/Bengaluru-DEVELOPER-L1-IND-560035/1379342355/"
-  },
-  {
-   "role": "Software Dev Engineer II, Global WHS",
-   "company": "Amazon",
-   "sector": "tech",
-   "exp": "",
+   "exp": "0-1 yrs",
    "area": "",
    "posted": "",
-   "src": "Levels.fyi",
-   "url": "https://www.levels.fyi/jobs/title/software-engineer/location/bengaluru-ind"
+   "src": "softojobs",
+   "url": "https://softojobs.com/job/wipro-hiring-developer-l1-in-bengaluru-onsite"
   },
   {
-   "role": "Principal Backend Software Engineer (Bengaluru or Remote)",
-   "company": "Atlassian",
-   "sector": "tech",
-   "exp": "",
-   "area": "",
-   "posted": "",
-   "src": "Atlassian Careers",
-   "url": "https://www.atlassian.com/company/careers/all-jobs"
-  },
-  {
-   "role": "Operations Senior Analyst (Nostro reconciliation)",
+   "role": "Operations Senior Analyst (Nostro reconciliations)",
    "company": "ANZ",
    "sector": "finance",
    "exp": "3+ yrs",
@@ -588,36 +590,26 @@
    "url": "https://careers.anz.com/job/Bengaluru-Operations-Senior-Analyst/1368281066"
   },
   {
-   "role": "Intern (quantitative research support), State Street Global Advisors",
-   "company": "State Street",
-   "sector": "finance",
-   "exp": "Freshers",
-   "area": "",
-   "last date": "18 Dec 2026",
-   "src": "OffCampusJobs4u",
-   "url": "https://offcampusjobs4u.com/state-street-internship-2026-intern-bangalore/"
-  },
-  {
-   "role": "General Manager / Legal Advisor (3 posts)",
+   "role": "Legal Advisor / GM (Law) / DGM (Law) - 3 contract posts",
    "company": "BMRCL (Namma Metro)",
    "sector": "govt",
    "exp": "",
    "area": "",
-   "posted": "4 Dec 2026",
-   "last date": "5 Jan 2027",
-   "src": "KPSC Vaani",
-   "url": "https://kpscvaani.com/job-news/bmrcl-recruitment-2026-general-manager-legal-advis/5151/"
+   "posted": "4 Dec",
+   "last date": "5 Jan",
+   "src": "RojgarPulse",
+   "url": "https://www.rojgarpulse.in/jobs/bmrcl-legal-advisor-gm-dgm-contract-2026"
   },
   {
-   "role": "Head – Career Development Services (contractual)",
+   "role": "Head - Career Development Services (contract)",
    "company": "IIM Bangalore",
    "sector": "govt",
    "exp": "",
    "area": "",
-   "posted": "7 Dec 2026",
-   "last date": "22 Dec 2026",
-   "src": "MySarkariNaukri",
-   "url": "https://www.mysarkarinaukri.com/find/indian-institute-of-management-bangalore-jobs/171428"
+   "posted": "7 Dec",
+   "last date": "22 Dec",
+   "src": "FreeJobAlert",
+   "url": "https://www.freejobalert.com/articles/iimb-head-recruitment-2026-3088474"
   },
   {
    "role": "Pre-University Lecturer (778 posts)",
@@ -625,72 +617,90 @@
    "sector": "govt",
    "exp": "",
    "area": "",
-   "posted": "26 Nov 2026",
-   "last date": "25 Dec 2026",
-   "src": "MySarkariNaukri",
-   "url": "https://www.mysarkarinaukri.com/karnataka-examination-authority-jobs/169730/"
+   "posted": "26 Nov",
+   "last date": "25 Dec",
+   "src": "FreeJobAlert",
+   "url": "https://www.freejobalert.com/articles/kea-lecturer-recruitment-2026-3085148"
   },
   {
-   "role": "AI Implementation Intern (Remote)",
+   "role": "SDE Intern (2027-2028 batch)",
+   "company": "Juspay",
+   "sector": "startup",
+   "exp": "Intern",
+   "area": "",
+   "posted": "14 Dec",
+   "src": "HireDoor",
+   "url": "https://hiredoor.in/jobs/sde-intern-e69b09"
+  },
+  {
+   "role": "AI Implementation Intern",
    "company": "Sprinto",
    "sector": "startup",
-   "exp": "",
+   "exp": "Intern",
    "area": "",
    "posted": "",
-   "src": "Hiredoor",
-   "url": "https://hiredoor.in/jobs/ai-implementation-intern-839c8f"
+   "src": "StudentSmart",
+   "url": "https://www.studentsmart.co.in/student/internships/sprinto-ai-implementation-intern"
   },
   {
-   "role": "Software Engineer Intern",
+   "role": "Software Engineering Intern (Backend, Onsite)",
    "company": "Enterpret",
    "sector": "startup",
-   "exp": "Freshers",
+   "exp": "Intern",
    "area": "",
    "posted": "",
-   "src": "OffCampusJobs4u",
-   "url": "https://offcampusjobs4u.com/enterpret-internship-2026-software-engineer-intern-bengaluru"
+   "src": "zapply.jobs",
+   "url": "https://zapply.jobs/jobs/7bd14379-bf7e-4815-908d-2017c10f7e7a/"
   }
  ],
  "biz": [
   {
-   "title": "VentuRISE Global Startup Challenge 2027",
-   "en": "Karnataka govt and TiE Bangalore challenge for electronics, aerospace-defence and clean-mobility startups with prototypes; free entry, US$300,000 prize pool.",
-   "kn": "ಮಾದರಿ ಹೊಂದಿರುವ ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್, ಏರೋಸ್ಪೇಸ್-ರಕ್ಷಣೆ ಮತ್ತು ಶುದ್ಧ ಸಾರಿಗೆ ಸ್ಟಾರ್ಟಪ್‌ಗಳಿಗೆ ಕರ್ನಾಟಕ ಸರ್ಕಾರ ಮತ್ತು ಟೈ ಬೆಂಗಳೂರು ಸವಾಲು; ಉಚಿತ ಪ್ರವೇಶ, 3 ಲಕ್ಷ ಡಾಲರ್ ಬಹುಮಾನ.",
+   "title": "VentuRISE 2027 Global Startup Challenge",
+   "en": "Karnataka govt and TiE Bangalore challenge with US$300,000 prizes for ESDM, aerospace and defence, and clean mobility startups with prototypes.",
+   "kn": "ESDM, ಏರೋಸ್ಪೇಸ್ ಮತ್ತು ರಕ್ಷಣೆ, ಸ್ವಚ್ಛ ಸಾರಿಗೆ ಸ್ಟಾರ್ಟ್‌ಅಪ್‌ಗಳಿಗೆ ಕರ್ನಾಟಕ ಸರ್ಕಾರ ಮತ್ತು ಟೈ ಬೆಂಗಳೂರು ಸವಾಲು; 3 ಲಕ್ಷ ಡಾಲರ್ ಬಹುಮಾನ.",
    "deadline": "31 Dec 2026",
-   "src": "StartupGrantsIndia",
-   "url": "https://www.startupgrantsindia.com/venturise-global-startup-challenge-2027"
+   "src": "Sahyadri Startups",
+   "url": "https://sahyadristartups.com/apply-now/venturise-2027-global-startup-challenge/"
   },
   {
-   "title": "ELEVATE Unnati 2026 (Startup Karnataka)",
-   "en": "One-time grant-in-aid up to Rs 50 lakh for Karnataka startups where SC/ST founders hold at least 55% equity.",
-   "kn": "ಎಸ್‌ಸಿ/ಎಸ್‌ಟಿ ಸಂಸ್ಥಾಪಕರು ಕನಿಷ್ಠ 55% ಪಾಲು ಹೊಂದಿರುವ ಕರ್ನಾಟಕ ಸ್ಟಾರ್ಟಪ್‌ಗಳಿಗೆ ₹50 ಲಕ್ಷದವರೆಗೆ ಒಂದು ಬಾರಿಯ ಅನುದಾನ.",
+   "title": "ELEVATE Unnati 2026",
+   "en": "Startup Karnataka one-time grant of up to Rs 50 lakh for startups led by SC/ST founders.",
+   "kn": "ಎಸ್‌ಸಿ/ಎಸ್‌ಟಿ ಸಂಸ್ಥಾಪಕರ ಸ್ಟಾರ್ಟ್‌ಅಪ್‌ಗಳಿಗೆ ಸ್ಟಾರ್ಟ್‌ಅಪ್ ಕರ್ನಾಟಕದಿಂದ ₹50 ಲಕ್ಷದವರೆಗೆ ಒಮ್ಮೆಯ ಅನುದಾನ.",
    "deadline": "4 Jan 2027",
-   "src": "StartupGrantsIndia",
-   "url": "https://www.startupgrantsindia.com/elevate-unnati-2026-startup-karnataka-grant"
+   "src": "Sahyadri Startups",
+   "url": "https://sahyadristartups.com/apply-now/elevate-unnati-2026-karnataka-sc-st-grant/"
   },
   {
-   "title": "DST NIDHI-iTBI Ignition Grant, 2nd Cohort (Siddaganga TBI, Tumakuru)",
-   "en": "Seed grant up to Rs 5 lakh for innovators and young startups to build prototypes within 12-14 months.",
-   "kn": "12-14 ತಿಂಗಳಲ್ಲಿ ಮಾದರಿ ನಿರ್ಮಿಸಲು ಆವಿಷ್ಕಾರಕರು ಮತ್ತು ಹೊಸ ಸ್ಟಾರ್ಟಪ್‌ಗಳಿಗೆ ₹5 ಲಕ್ಷದವರೆಗೆ ಬೀಜ ಅನುದಾನ.",
+   "title": "DST NIDHI-iTBI Ignition Grant - Siddaganga TBI",
+   "en": "Up to Rs 5 lakh for innovators and early-stage startups to build product prototypes, via Siddaganga Incubation Foundation, Tumakuru.",
+   "kn": "ಉತ್ಪನ್ನ ಮಾದರಿ ನಿರ್ಮಿಸಲು ಹೊಸ ಆವಿಷ್ಕಾರಕರು ಮತ್ತು ಆರಂಭಿಕ ಸ್ಟಾರ್ಟ್‌ಅಪ್‌ಗಳಿಗೆ ₹5 ಲಕ್ಷದವರೆಗೆ ಅನುದಾನ - ಸಿದ್ಧಗಂಗಾ ಇನ್ಕ್ಯುಬೇಶನ್, ತುಮಕೂರು.",
    "deadline": "25 Dec 2026",
-   "src": "StartupGrantsIndia",
-   "url": "https://www.startupgrantsindia.com/siddaganga-tbi-dst-nidhi-itbi-ignition-grant-cohort-2"
+   "src": "Sahyadri Startups",
+   "url": "https://sahyadristartups.com/apply-now/siddaganga-tbi-dst-nidhi-itbi-ignition-grant/"
   },
   {
    "title": "Bakers Technology Fair 2027",
-   "en": "Bakery and confectionery trade expo showcasing equipment, technology, ingredients and packaging at Tripura Vasini, Palace Ground.",
-   "kn": "ಅರಮನೆ ಮೈದಾನದ ತ್ರಿಪುರವಾಸಿನಿಯಲ್ಲಿ ಉಪಕರಣ, ತಂತ್ರಜ್ಞಾನ, ಪದಾರ್ಥ ಮತ್ತು ಪ್ಯಾಕೇಜಿಂಗ್ ಪ್ರದರ್ಶಿಸುವ ಬೇಕರಿ ಹಾಗೂ ಮಿಠಾಯಿ ವ್ಯಾಪಾರ ಮೇಳ.",
+   "en": "Three-day baking, confectionery and snacks trade fair at Tripura Vasini, Palace Grounds, Bengaluru.",
+   "kn": "ಅರಮನೆ ಮೈದಾನದ ತ್ರಿಪುರವಾಸಿನಿಯಲ್ಲಿ ಬೇಕರಿ, ಸಿಹಿತಿಂಡಿ ಮತ್ತು ತಿಂಡಿಗಳ ಮೂರು ದಿನದ ವ್ಯಾಪಾರ ಮೇಳ.",
    "deadline": "20-22 Jan 2027",
-   "src": "Canton Fair (cantonfair.net)",
-   "url": "https://www.cantonfair.net/event/62056-bakers-technology-fair"
+   "src": "10times",
+   "url": "https://10times.com/e1df-3sr3-ph4s-1"
   },
   {
-   "title": "IMTEX, Tooltech & Digital Manufacturing 2027",
-   "en": "IMTMA's machine tool and manufacturing technology exhibition at BIEC, Bengaluru; visitor hours 10:00-17:00.",
-   "kn": "ಬೆಂಗಳೂರಿನ ಬಿಐಇಸಿಯಲ್ಲಿ ಐಎಂಟಿಎಂಎ ಯಂತ್ರೋಪಕರಣ ಮತ್ತು ಉತ್ಪಾದನಾ ತಂತ್ರಜ್ಞಾನ ಪ್ರದರ್ಶನ; ಸಂದರ್ಶಕರ ಸಮಯ ಬೆಳಿಗ್ಗೆ 10 ರಿಂದ ಸಂಜೆ 5.",
+   "title": "India HoReCa Expo 2027",
+   "en": "Trade show for hotel, restaurant and catering supplies and equipment at Palace Grounds, Bengaluru.",
+   "kn": "ಅರಮನೆ ಮೈದಾನದಲ್ಲಿ ಹೋಟೆಲ್, ರೆಸ್ಟೋರೆಂಟ್ ಮತ್ತು ಕೇಟರಿಂಗ್ ಸಾಮಗ್ರಿ ಹಾಗೂ ಉಪಕರಣಗಳ ವ್ಯಾಪಾರ ಪ್ರದರ್ಶನ.",
+   "deadline": "20-22 Jan 2027",
+   "src": "TradeIndia",
+   "url": "https://www.tradeindia.com/tradeshows/127131/india-horeca-expo-2027.html"
+  },
+  {
+   "title": "IMTEX 2027 with Tooltech and Digital Manufacturing",
+   "en": "IMTMA's machine tool and manufacturing technology exhibition at BIEC, Tumakuru Road, with over 1,300 exhibitors from 24 countries.",
+   "kn": "ತುಮಕೂರು ರಸ್ತೆಯ BIEC ನಲ್ಲಿ IMTMA ಯಂತ್ರೋಪಕರಣ ಮತ್ತು ಉತ್ಪಾದನಾ ತಂತ್ರಜ್ಞಾನ ಪ್ರದರ್ಶನ; 24 ದೇಶಗಳ 1,300ಕ್ಕೂ ಹೆಚ್ಚು ಪ್ರದರ್ಶಕರು.",
    "deadline": "21-27 Jan 2027",
-   "src": "IMTEX (IMTMA)",
-   "url": "https://www.imtex.in/"
+   "src": "IMTEX",
+   "url": "https://www.imtex.in/about-the-event.php"
   }
  ]
 }
