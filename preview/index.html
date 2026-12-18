@@ -3507,7 +3507,7 @@ function svHtml(){if(netA()&&(!SV||Date.now()-(SV._t||0)>60000))loadSV();const s
  const no=st==='no';return `<div class="lm-sv ${no?'no':''}"><span>🤳</span><div><b>${e_(no?t('svNo'):t('svT'))}</b><small>${e_(no?(SV.why==='many'?t('svMany'):SV.why==='admin'?t('svAdm'):t('svNoFace')):t('svWhy'))}</small></div><button class="lm-btn sm pri" data-lmsv="1">${e_(no?t('svAgain'):t('svStart'))}</button></div>`}
 function phHidden(i,u){if(!SV||SV.st!=='ok'||!SV.ph)return false;let url=u;if(String(u).startsWith('data:')){const P=PHURL[i];url=P&&P.sig===phSig(u)?P.url:null}if(!url)return false;
  const k=urlKey(url);if(SV.rev&&SV.rev[k]==='ok')return false;const sc=SV.ph[k];return !!sc&&!((i===0?sc.m0:sc.ma)<.5)}
-async function gatePhoto(u,i,ok){if(!(SV&&SV.st==='ok'&&Array.isArray(SV.d)))return ok();
+async function gatePhoto(u,i,ok){if(!(SV&&(SV.st==='ok'||SV.st==='pending')&&Array.isArray(SV.d)&&!SV.waiting))return ok();
  toast(t('svBusy'));let fc;try{fc=await facesOf(u)}catch(e){console.warn('face check',e);return ok()}
  let m=9;if(fc.length)m=i===0?fdist(fc.slice().sort((a,b)=>b.w-a.w)[0].d,SV.d):Math.min(...fc.map(x=>fdist(x.d,SV.d)));
  if(m<.5)return ok();const A=netA();
@@ -3861,7 +3861,7 @@ A.net={
  putProfile:(uid,d)=>setDoc(doc(fs,'profiles',uid),d,{merge:true}),
  listProfiles:async since=>{const q=query(collection(fs,'profiles'),where('at','>',since||0),limit(500));const r=await getDocs(q);return r.docs.map(x=>({uid:x.id,...x.data()}))},
  putPhoto:async(uid,i,dataUrl)=>{const r=sref(stg,`photos/${uid}/p${i}.jpg`);await uploadString(r,dataUrl,'data_url',{contentType:'image/jpeg'});return await getDownloadURL(r)},
- myFace:async uid=>{const d=await getDoc(doc(fs,'faces',uid));return d.exists()?d.data():{}},
+ myFace:async uid=>{const [d,q]=await Promise.all([getDoc(doc(fs,'faces',uid)),getDoc(doc(fs,'selfieReq',uid)).catch(()=>null)]);const f=d.exists()?d.data():{};if(q&&q.exists()&&(q.data().at||0)>(f.at||0))return {...f,st:'pending',waiting:1};return f},
  sendSelfie:async(uid,dataUrl,act)=>{const r=sref(stg,`selfies/${uid}/s.jpg`);await uploadString(r,dataUrl,'data_url',{contentType:'image/jpeg'});const url=await getDownloadURL(r);await setDoc(doc(fs,'selfieReq',uid),{url,act:act|0,at:Date.now()})},
  sendReview:async(uid,dataUrl,m)=>{const r=sref(stg,`review/${uid}/${Date.now()}.jpg`);await uploadString(r,dataUrl,'data_url',{contentType:'image/jpeg'});const url=await getDownloadURL(r);await setDoc(doc(collection(fs,'photoReview')),{uid,url,at:Date.now(),st:'pending',m:+m||0})},
  report:(about,reason,text,mid)=>setDoc(doc(collection(fs,'reports')),{by:auth.currentUser.uid,about,reason:String(reason).slice(0,60),text:String(text||'').slice(0,600),at:Date.now(),...(mid?{mid:String(mid)}:{})}),
