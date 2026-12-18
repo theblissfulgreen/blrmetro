@@ -208,7 +208,8 @@ service cloud.firestore {
     match /selfieReq/{uid} {
       allow read: if isMe(uid) || isAdmin();
       allow create, update: if verified() && isMe(uid)
-        && request.resource.data.keys().hasOnly(['url','act','at'])
+        && request.resource.data.keys().hasOnly(['url','act','at','cons'])
+        && request.resource.data.cons == true
         && request.resource.data.url is string && request.resource.data.url.size() < 600
         && request.resource.data.act is int && request.resource.data.at is int;
     }

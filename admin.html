@@ -152,7 +152,7 @@ async function drawSelfie(){const bar=lookBar().replace('data-tab="lookup" aria-
   <div class="acts" style="margin-top:12px"><button class="ok" data-svok="${esc(f.uid)}">✅ Approve selfie</button><button class="bad" data-svno="${esc(f.uid)}">Reject – ask to retake</button></div></div></div></div>`}).join('');
  h+=`<div class="msg"><h3 style="margin-top:0">Photos sent for a manual look (${revs.length})</h3><p class="meta">The rider says it is them, but the automatic check wasn't sure. Compare with their selfie.</p></div>`;
  h+=revs.sort((a,b)=>(a.at||0)-(b.at||0)).map(r=>{const P=prof[r.uid]||{},F=face[r.uid]||{},sc=r.sc;return `<div class="msg"><div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
-  <div>${img(r.url,1)}<div class="meta">Photo sent</div></div><div>${img(F.url,1)}<div class="meta">Their selfie</div></div>
+  <div>${img(r.url,1)}<div class="meta">Photo sent</div></div><div>${F.url?img(F.url,1):img((P.photos||[])[0],1)}<div class="meta">${F.url?'Their selfie':'Their main photo (selfie already deleted)'}</div></div>
   <div style="flex:1;min-width:200px"><b>${esc(P.n||'Rider')}</b> <span class="meta">${esc(r.uid)} · ${when(r.at)}</span><p>${sc?scoreTxt({...sc,m0:sc.ma},1):'<span class="meta">score coming…</span>'}</p>
   <div class="acts"><button class="ok" data-rvok="${esc(r.id)}" data-uid="${esc(r.uid)}" data-url="${esc(r.url)}">✅ Approve photo</button><button class="bad" data-rvno="${esc(r.id)}">Reject</button></div></div></div></div>`}).join('');
  app_.innerHTML=bar+h;

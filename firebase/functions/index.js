@@ -757,13 +757,21 @@ exports.selfieCheck = onDocumentWritten({ document: 'selfieReq/{uid}', region: R
     for (const u of photos) { try { ph[urlKey(u)] = await photoScore(u, f[0].d); } catch (e) {} }
     await fref.set({ ph }, { merge: true });
   } catch (e) {}
-  if (same) await faceGate(uid);
+  if (same) {
+    await faceGate(uid);
+    try { await getStorage().bucket().deleteFiles({ prefix: `selfies/${uid}/` }); await fref.set({ url: null, photoGone: Date.now() }, { merge: true }); } catch (e) {}
+  }
 });
 
 // 2) Admin approves / rejects, or approves a photo by hand: recheck what others may see.
 exports.faceChanged = onDocumentUpdated({ document: 'faces/{uid}', region: REGION, memory: '1GiB', timeoutSeconds: 120 }, async (event) => {
   const b = event.data.before.data() || {}, a = event.data.after.data() || {};
   if (b.st === a.st && JSON.stringify(b.rev || {}) === JSON.stringify(a.rev || {})) return;
+  // keep as little as possible: once the admin has decided, the selfie photo itself is deleted (the face key stays)
+  if (b.st === 'pending' && (a.st === 'ok' || a.st === 'no')) {
+    try { await getStorage().bucket().deleteFiles({ prefix: `selfies/${event.params.uid}/` }); } catch (e) {}
+    try { await event.data.after.ref.set({ url: null, photoGone: Date.now() }, { merge: true }); } catch (e) {}
+  }
   if (a.st === 'ok' && b.st !== 'ok') { try { await pushTo(event.params.uid, 'Selfie verified ✅', 'Your Life on a Metro profile now shows the Selfie verified badge.', 'photo'); } catch (e) {} }
   if (a.st === 'no' && b.st === 'pending') { try { await pushTo(event.params.uid, 'Selfie not accepted', 'Please take your selfie again in good light, doing the action shown.', 'photo'); } catch (e) {} }
   await faceGate(event.params.uid);
@@ -775,6 +783,18 @@ exports.photoGate = onDocumentWritten({ document: 'profiles/{uid}', region: REGI
   const b = event.data.before.exists ? event.data.before.get('photos') : null, a = event.data.after.get('photos');
   if (JSON.stringify(b || []) === JSON.stringify(a || [])) return;
   await faceGate(event.params.uid);
+});
+
+// 4b) Admin rejects a photo sent for review: delete the photo file.
+exports.photoReviewDone = onDocumentUpdated({ document: 'photoReview/{id}', region: REGION }, async (event) => {
+  const b = event.data.before.data() || {}, a = event.data.after.data() || {};
+  if (b.st === a.st || a.st !== 'no') return;
+  const m = String(a.url || '').match(/^https:\/\/firebasestorage\.googleapis\.com\/v0\/b\/([^/]+)\/o\/([^?]+)/);
+  if (!m || m[1] !== BUCKET) return;
+  const path = decodeURIComponent(m[2]);
+  if (!path.startsWith(`review/${a.uid}/`)) return;
+  try { await getStorage().bucket(BUCKET).file(path).delete(); } catch (e) {}
+  await event.data.after.ref.set({ url: null, photoGone: Date.now() }, { merge: true });
 });
 
 // 4) A rider sends a photo for manual review: add its scores for the admin.
