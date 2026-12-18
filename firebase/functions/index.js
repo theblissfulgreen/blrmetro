@@ -449,9 +449,11 @@ exports.deleteAccount = onDocumentCreated({ document: 'delReq/{uid}', region: RE
   // remove the person everywhere
   for (const m of ms.docs) { try { await delColl(`matches/${m.id}/msgs`); await m.ref.delete(); } catch (e) { logger.warn('del match', e); } }
   for (const [col, f] of [['likes', 'from'], ['likes', 'to'], ['blocks', 'from'], ['shots', 'by'], ['codes', 'uid']]) { try { await delWhere(col, f, uid); } catch (e) {} }
-  for (const p of [`profiles/${uid}`, `tokens/${uid}`, `quota/${uid}`, `refs/${uid}`, `turn/${uid}`, `turnReq/${uid}`]) { try { await db().doc(p).delete(); } catch (e) {} }
+  for (const p of [`profiles/${uid}`, `tokens/${uid}`, `quota/${uid}`, `refs/${uid}`, `turn/${uid}`, `turnReq/${uid}`, `faces/${uid}`, `selfieReq/${uid}`]) { try { await db().doc(p).delete(); } catch (e) {} }
+  try { await delWhere('photoReview', 'uid', uid); } catch (e) {}
   try { await db().recursiveDelete(db().doc(`users/${uid}`)); } catch (e) {}
   try { await getStorage().bucket().deleteFiles({ prefix: `photos/${uid}/` }); } catch (e) {}
+  for (const pre of ['selfies', 'review']) { try { await getStorage().bucket().deleteFiles({ prefix: `${pre}/${uid}/` }); } catch (e) {} }
   try { await getAuth().deleteUser(uid); } catch (e) { logger.warn('auth delete', e.code || e); }
   try { await event.data.ref.delete(); } catch (e) {}
 });
@@ -650,4 +652,135 @@ exports.liveTraffic = onSchedule({ schedule: 'every 15 minutes', timeZone: 'Asia
     try { const roads = await fetchRoads(hr < 14); if (roads && roads.length) { upd.roads = roads; upd.roadsAt = Date.now(); upd.dir = hr < 14 ? 'in' : 'out'; } } catch (e) { logger.warn('roads', e.message); }
   }
   await ref.set(upd, { merge: true });
+});
+
+
+/* ---------- Selfie check + photo matching ----------
+   A rider takes a live selfie (with a random hand action). The server finds the face and stores a
+   "face key" (128 numbers). The admin approves the selfie. After that, every profile photo is compared
+   with the face key here on the server, and only matching photos are shown to other riders (profiles.phOk).
+   Rule (Option A): photo 1 must clearly be the rider (largest face matches); photos 2 and 3 must
+   include the rider somewhere (group photos are fine). Photos the admin approves by hand always count. */
+const FACE_OK = 0.5;     // same person
+const FACE_MAYBE = 0.6;  // not sure (rider can send it for review)
+const BUCKET = 'blr-metro.firebasestorage.app';
+let FACE = null;
+async function faceEngine() {
+  if (FACE) return FACE;
+  const tf = require('@tensorflow/tfjs');
+  require('@tensorflow/tfjs-backend-wasm');
+  const faceapi = require('@vladmandic/face-api/dist/face-api.node-wasm.js');
+  await tf.setBackend('wasm'); await tf.ready();
+  const M = require('path').join(__dirname, 'models');
+  await faceapi.nets.ssdMobilenetv1.loadFromDisk(M);
+  await faceapi.nets.faceLandmark68Net.loadFromDisk(M);
+  await faceapi.nets.faceRecognitionNet.loadFromDisk(M);
+  FACE = { tf, faceapi };
+  return FACE;
+}
+async function facesIn(buf) {
+  const { tf, faceapi } = await faceEngine();
+  const jpeg = require('jpeg-js');
+  const r = jpeg.decode(buf, { useTArray: true, formatAsRGBA: false, maxMemoryUsageInMB: 512 });
+  const t = tf.tensor3d(r.data, [r.height, r.width, 3], 'int32');
+  try {
+    const d = await faceapi.detectAllFaces(t, new faceapi.SsdMobilenetv1Options({ minConfidence: 0.5 })).withFaceLandmarks().withFaceDescriptors();
+    return d.map((x) => ({ d: Array.from(x.descriptor), w: x.detection.box.width }));
+  } finally { t.dispose(); }
+}
+const fdist = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) { const k = a[i] - b[i]; s += k * k; } return Math.sqrt(s); };
+const urlKey = (u) => { let h = 5381; for (let i = 0; i < u.length; i++) h = (((h << 5) + h) + u.charCodeAt(i)) >>> 0; return 'k' + h.toString(36); };
+async function fromStorage(url) {
+  const m = String(url || '').match(/^https:\/\/firebasestorage\.googleapis\.com\/v0\/b\/([^/]+)\/o\/([^?]+)/);
+  if (!m || m[1] !== BUCKET) return null;
+  const [b] = await getStorage().bucket(BUCKET).file(decodeURIComponent(m[2])).download();
+  return b;
+}
+// distances for one photo: m0 = the biggest face, ma = the closest face; n = faces found
+async function photoScore(url, key) {
+  const b = await fromStorage(url);
+  if (!b) return { n: 0, m0: 9, ma: 9 };
+  const f = await facesIn(b);
+  if (!f.length) return { n: 0, m0: 9, ma: 9 };
+  const big = f.slice().sort((x, y) => y.w - x.w)[0];
+  return { n: f.length, m0: +fdist(big.d, key).toFixed(3), ma: +Math.min(...f.map((x) => fdist(x.d, key))).toFixed(3) };
+}
+const photoOk = (i, sc) => (i === 0 ? sc.m0 : sc.ma) < FACE_OK;
+
+// Decide which of a rider's photos others may see. Caches scores in faces/{uid}.ph so each photo is checked once.
+async function faceGate(uid) {
+  const fref = db().doc(`faces/${uid}`), pref = db().doc(`profiles/${uid}`);
+  const [fs_, ps] = await Promise.all([fref.get(), pref.get()]);
+  if (!fs_.exists || !ps.exists) return;
+  const F = fs_.data(), P = ps.data();
+  if (F.st !== 'ok' || !Array.isArray(F.d)) {
+    if (P.sv || P.phOk) await pref.set({ sv: false, phOk: [] }, { merge: true });
+    return;
+  }
+  const photos = Array.isArray(P.photos) ? P.photos : [];
+  const ph = { ...(F.ph || {}) }, rev = F.rev || {};
+  let changed = false;
+  for (const u of photos) {
+    const k = urlKey(u);
+    if (ph[k] || rev[k] === 'ok') continue;
+    try { ph[k] = await photoScore(u, F.d); changed = true; } catch (e) { logger.warn('face score', e.message || e); }
+  }
+  const ok = photos.filter((u, i) => rev[urlKey(u)] === 'ok' || (ph[urlKey(u)] && photoOk(i, ph[urlKey(u)])));
+  if (changed) await fref.set({ ph }, { merge: true });
+  const same = P.sv === true && Array.isArray(P.phOk) && P.phOk.length === ok.length && P.phOk.every((u, i) => u === ok[i]);
+  if (!same) await pref.set({ sv: true, phOk: ok }, { merge: true });
+}
+
+// 1) A rider sends a selfie: find exactly one face and store its key for the admin to approve.
+exports.selfieCheck = onDocumentWritten({ document: 'selfieReq/{uid}', region: REGION, memory: '1GiB', timeoutSeconds: 120 }, async (event) => {
+  const uid = event.params.uid;
+  const after = event.data.after.exists ? event.data.after.data() : null;
+  if (!after || !after.url) return;
+  const fref = db().doc(`faces/${uid}`);
+  const cur = await fref.get();
+  if (cur.exists && (cur.get('at') || 0) >= (after.at || 0)) return; // already handled
+  let f = [];
+  try { const b = await fromStorage(after.url); f = b ? await facesIn(b) : []; } catch (e) { logger.warn('selfie', e.message || e); }
+  const prev = cur.exists ? cur.data() : {};
+  if (f.length !== 1) {
+    await fref.set({ st: 'no', why: f.length ? 'many' : 'noface', at: after.at || Date.now(), url: after.url, act: after.act ?? null, ph: {}, rev: prev.rev || {} }, { merge: false });
+    return;
+  }
+  // a new selfie replaces the old key; keep earlier approval only if this is the same face
+  const same = prev.st === 'ok' && Array.isArray(prev.d) && fdist(prev.d, f[0].d) < FACE_OK;
+  await fref.set({ st: same ? 'ok' : 'pending', d: f[0].d, at: after.at || Date.now(), url: after.url, act: after.act ?? null, why: null, ph: {}, rev: prev.rev || {}, add: prev.add || [] }, { merge: false });
+  // score current photos now, so the admin sees how they compare
+  try {
+    const ps = await db().doc(`profiles/${uid}`).get();
+    const photos = (ps.exists && ps.get('photos')) || [];
+    const ph = {};
+    for (const u of photos) { try { ph[urlKey(u)] = await photoScore(u, f[0].d); } catch (e) {} }
+    await fref.set({ ph }, { merge: true });
+  } catch (e) {}
+  if (same) await faceGate(uid);
+});
+
+// 2) Admin approves / rejects, or approves a photo by hand: recheck what others may see.
+exports.faceChanged = onDocumentUpdated({ document: 'faces/{uid}', region: REGION, memory: '1GiB', timeoutSeconds: 120 }, async (event) => {
+  const b = event.data.before.data() || {}, a = event.data.after.data() || {};
+  if (b.st === a.st && JSON.stringify(b.rev || {}) === JSON.stringify(a.rev || {})) return;
+  if (a.st === 'ok' && b.st !== 'ok') { try { await pushTo(event.params.uid, 'Selfie verified ✅', 'Your Life on a Metro profile now shows the Selfie verified badge.', 'photo'); } catch (e) {} }
+  if (a.st === 'no' && b.st === 'pending') { try { await pushTo(event.params.uid, 'Selfie not accepted', 'Please take your selfie again in good light, doing the action shown.', 'photo'); } catch (e) {} }
+  await faceGate(event.params.uid);
+});
+
+// 3) A rider changes their photos: check the new ones against the face key.
+exports.photoGate = onDocumentWritten({ document: 'profiles/{uid}', region: REGION, memory: '1GiB', timeoutSeconds: 120 }, async (event) => {
+  if (!event.data.after.exists) return;
+  const b = event.data.before.exists ? event.data.before.get('photos') : null, a = event.data.after.get('photos');
+  if (JSON.stringify(b || []) === JSON.stringify(a || [])) return;
+  await faceGate(event.params.uid);
+});
+
+// 4) A rider sends a photo for manual review: add its scores for the admin.
+exports.photoReviewIn = onDocumentCreated({ document: 'photoReview/{id}', region: REGION, memory: '1GiB', timeoutSeconds: 120 }, async (event) => {
+  const r = event.data.data() || {};
+  const f = await db().doc(`faces/${r.uid}`).get();
+  if (!f.exists || !Array.isArray(f.get('d'))) return;
+  try { await event.data.ref.set({ sc: await photoScore(r.url, f.get('d')) }, { merge: true }); } catch (e) {}
 });

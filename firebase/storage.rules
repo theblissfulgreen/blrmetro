@@ -12,6 +12,25 @@ service firebase.storage {
         && request.resource.contentType.matches('image/.*');
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
+    // Selfies (for the selfie check) and photos sent for a manual look: the owner uploads;
+    // they are opened only through the private links stored for the admin.
+    match /selfies/{uid}/{file} {
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.phone_number != null
+        && request.resource.size < 600 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+    match /review/{uid}/{file} {
+      allow read: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.phone_number != null;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.phone_number != null
+        && request.resource.size < 400 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
     match /{allPaths=**} {
       allow read, write: if false;
     }

@@ -24,9 +24,13 @@ service cloud.firestore {
     match /profiles/{uid} {
       allow read: if verified() || isAdmin();
       allow create: if verified() && isMe(uid)
-        && request.resource.data.get('hidden', false) == false;
+        && request.resource.data.get('hidden', false) == false
+        && !('sv' in request.resource.data) && !('phOk' in request.resource.data);
+      // "sv" (selfie verified) and "phOk" (photos that match the selfie) are set only by the server
       allow update: if (verified() && isMe(uid)
-          && request.resource.data.get('hidden', false) == resource.data.get('hidden', false))
+          && request.resource.data.get('hidden', false) == resource.data.get('hidden', false)
+          && request.resource.data.get('sv', false) == resource.data.get('sv', false)
+          && request.resource.data.get('phOk', []) == resource.data.get('phOk', []))
         || isAdmin();
       allow delete: if isMe(uid) || isAdmin();
     }
@@ -191,6 +195,28 @@ service cloud.firestore {
         && request.resource.data.ua is string && request.resource.data.ua.size() <= 200
         && request.resource.data.lom is string && request.resource.data.lom.size() <= 40;
       allow read, delete: if isAdmin();
+    }
+
+    // Selfie check: the rider sends a selfie; the server stores the face key in faces/{uid};
+    // only the admin approves. The rider can read their own status.
+    match /selfieReq/{uid} {
+      allow read: if isMe(uid) || isAdmin();
+      allow create, update: if verified() && isMe(uid)
+        && request.resource.data.keys().hasOnly(['url','act','at'])
+        && request.resource.data.url is string && request.resource.data.url.size() < 600
+        && request.resource.data.act is int && request.resource.data.at is int;
+    }
+    match /faces/{uid} {
+      allow read: if isMe(uid) || isAdmin();
+      allow write: if isAdmin();
+    }
+    // Photos a rider sends for a manual look because the automatic match was unsure.
+    match /photoReview/{id} {
+      allow create: if verified() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid','url','at','st','m'])
+        && request.resource.data.st == 'pending' && request.resource.data.url is string;
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update, delete: if isAdmin();
     }
 
     match /site/{d} {
