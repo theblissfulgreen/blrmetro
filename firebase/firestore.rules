@@ -49,7 +49,7 @@ service cloud.firestore {
 
     // Likes: you can like someone as yourself; you can see likes you sent and likes you received.
     match /likes/{id} {
-      allow create: if verified() && selfieOk()
+      allow create: if verified()
         && request.resource.data.from == request.auth.uid
         && request.resource.data.to is string
         && request.resource.data.to != request.auth.uid
@@ -57,7 +57,7 @@ service cloud.firestore {
       allow read: if signedIn()
         && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid);
       // liking the same person again just refreshes the time
-      allow update: if verified() && selfieOk() && resource.data.from == request.auth.uid
+      allow update: if verified() && resource.data.from == request.auth.uid
         && request.resource.data.from == resource.data.from && request.resource.data.to == resource.data.to;
       allow delete: if signedIn() && resource.data.from == request.auth.uid;
     }
@@ -75,7 +75,7 @@ service cloud.firestore {
     match /matches/{mid} {
       function members() { return get(/databases/$(database)/documents/matches/$(mid)).data.u; }
       allow read: if signedIn() && request.auth.uid in resource.data.u;
-      allow create: if verified() && selfieOk()
+      allow create: if verified()
         && request.resource.data.u is list && request.resource.data.u.size() == 2
         && request.auth.uid in request.resource.data.u
         && mid == request.resource.data.u[0] + '_' + request.resource.data.u[1]
@@ -90,7 +90,7 @@ service cloud.firestore {
 
       match /msgs/{msg} {
         allow read: if signedIn() && request.auth.uid in members();
-        allow create: if verified() && selfieOk() && request.auth.uid in members()
+        allow create: if verified() && request.auth.uid in members()
           && get(/databases/$(database)/documents/matches/$(mid)).data.get('closed', false) == false
           && request.resource.data.by == request.auth.uid
           && request.resource.data.tx is string

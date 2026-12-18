@@ -197,6 +197,12 @@ exports.hourly = onSchedule({ schedule: 'every 60 minutes', timeZone: 'Asia/Kolk
   const fs = db(), now = Date.now();
   const ist = new Date(now + 5.5 * 3600e3), hour = ist.getUTCHours(), dow = ist.getUTCDay();
 
+  // clean-up: no face keys, photo scores or checked selfie photos are kept any more
+  try {
+    const fx = await fs.collection('faces').get();
+    for (const d of fx.docs) { const F = d.data() || {}; if (F.d || F.ph || F.nm || (F.url && F.st !== 'pending')) { try { await faceGate(d.id); } catch (e) {} } }
+  } catch (e) { logger.warn('face clean-up', e.message || e); }
+
   // hops are back
   const q = await fs.collection('quota').where('lockUntil', '<=', now).where('lockUntil', '>', now - 3 * 3600e3).get();
   for (const d of q.docs) {
@@ -720,6 +726,17 @@ const photoOk = (i, sc) => (i === 0 ? sc.m0 : sc.ma) < FACE_OK;
 
 // Decide which of a rider's photos others may see. Caches scores in faces/{uid}.ph so each photo is checked once.
 async function faceGate(uid) {
+  // selfie is an optional badge now: set or clear the badge, show every photo, keep no face data
+  {
+    const fref = db().doc(`faces/${uid}`), pref = db().doc(`profiles/${uid}`);
+    const [fs_, ps] = await Promise.all([fref.get(), pref.get()]);
+    if (!fs_.exists || !ps.exists) return;
+    const F = fs_.data(), P = ps.data(), ok = F.st === 'ok';
+    if (F.url && F.st !== 'pending') { try { await getStorage().bucket().deleteFiles({ prefix: `selfies/${uid}/` }); } catch (e) {} }
+    if (F.d || F.ph || F.nm || (F.url && F.st !== 'pending')) await fref.set({ d: FieldValue.delete(), ph: FieldValue.delete(), nm: FieldValue.delete(), ...(F.url && F.st !== 'pending' ? { url: null, photoGone: Date.now() } : {}) }, { merge: true });
+    if (P.sv !== ok || P.phOk !== undefined) await pref.set({ sv: ok, phOk: FieldValue.delete() }, { merge: true });
+    return;
+  }
   const fref = db().doc(`faces/${uid}`), pref = db().doc(`profiles/${uid}`);
   const [fs_, ps] = await Promise.all([fref.get(), pref.get()]);
   if (!fs_.exists || !ps.exists) return;
@@ -772,10 +789,10 @@ exports.selfieCheck = onDocumentWritten({ document: 'selfieReq/{uid}', region: R
     return;
   }
   // a new selfie replaces the old key; keep earlier approval only if this is the same face
-  const same = prev.st === 'ok' && Array.isArray(prev.d) && fdist(prev.d, f[0].d) < FACE_OK;
-  await fref.set({ st: same ? 'ok' : 'pending', d: f[0].d, at: after.at || Date.now(), url: after.url, act: after.act ?? null, why: null, ph: {}, rev: prev.rev || {}, add: prev.add || [] }, { merge: false });
-  // score current photos now, so the admin sees how they compare
-  try {
+  // the selfie check is optional and only gives a badge: no face key is kept, photos are not matched
+  const same = false;
+  await fref.set({ st: 'pending', at: after.at || Date.now(), url: after.url, act: after.act ?? null, why: null }, { merge: false });
+  if (false) try {
     const ps = await db().doc(`profiles/${uid}`).get();
     const photos = (ps.exists && ps.get('photos')) || [];
     const ph = {};
@@ -797,13 +814,14 @@ exports.faceChanged = onDocumentUpdated({ document: 'faces/{uid}', region: REGIO
     try { await getStorage().bucket().deleteFiles({ prefix: `selfies/${event.params.uid}/` }); } catch (e) {}
     try { await event.data.after.ref.set({ url: null, photoGone: Date.now() }, { merge: true }); } catch (e) {}
   }
-  if (a.st === 'ok' && b.st !== 'ok') { try { await pushTo(event.params.uid, { en: 'Selfie verified ✅', kn: 'ಸೆಲ್ಫಿ ದೃಢೀಕೃತ ✅' }, { en: 'You can now meet riders on Life on a Metro.', kn: 'ಈಗ ನೀವು Life on a Metro ನಲ್ಲಿ ಪ್ರಯಾಣಿಕರನ್ನು ಭೇಟಿಯಾಗಬಹುದು.' }); } catch (e) {} }
+  if (a.st === 'ok' && b.st !== 'ok') { try { await pushTo(event.params.uid, { en: 'Selfie verified ✅', kn: 'ಸೆಲ್ಫಿ ದೃಢೀಕೃತ ✅' }, { en: 'Your profile now shows the ✓ Selfie verified badge.', kn: 'ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಈಗ ✓ ಸೆಲ್ಫಿ ದೃಢೀಕೃತ ಬ್ಯಾಡ್ಜ್ ಕಾಣುತ್ತದೆ.' }); } catch (e) {} }
   if (a.st === 'no' && b.st === 'pending') { try { await pushTo(event.params.uid, { en: 'Selfie not accepted', kn: 'ಸೆಲ್ಫಿ ಸ್ವೀಕರಿಸಲಾಗಿಲ್ಲ' }, { en: 'Please take your selfie again in good light, doing the action shown.', kn: 'ಸೂಚಿಸಿದ ಕ್ರಿಯೆಯನ್ನು ಮಾಡುತ್ತಾ ಒಳ್ಳೆಯ ಬೆಳಕಿನಲ್ಲಿ ಮತ್ತೆ ಸೆಲ್ಫಿ ತೆಗೆಯಿರಿ.' }); } catch (e) {} }
   await faceGate(event.params.uid);
 });
 
 // 3) A rider changes their photos: check the new ones against the face key.
-exports.photoGate = onDocumentWritten({ document: 'profiles/{uid}', region: REGION, memory: '1GiB', timeoutSeconds: 120 }, async (event) => {
+exports.photoGate = onDocumentWritten({ document: 'profiles/{uid}', region: REGION }, async (event) => {
+  return; // photos are no longer matched with the selfie
   if (!event.data.after.exists) return;
   const b = event.data.before.exists ? event.data.before.get('photos') : null, a = event.data.after.get('photos');
   if (JSON.stringify(b || []) === JSON.stringify(a || [])) return;
@@ -830,6 +848,7 @@ exports.photoReviewDone = onDocumentUpdated({ document: 'photoReview/{id}', regi
 
 // 4) A rider sends a photo for manual review: add its scores for the admin.
 exports.photoReviewIn = onDocumentCreated({ document: 'photoReview/{id}', region: REGION, memory: '1GiB', timeoutSeconds: 120 }, async (event) => {
+  return; // photo matching is switched off
   const r = event.data.data() || {};
   const f = await db().doc(`faces/${r.uid}`).get();
   if (!f.exists || !Array.isArray(f.get('d'))) return;
@@ -853,7 +872,7 @@ exports.selfieNudge = onDocumentCreated({ document: 'nudgeReq/{id}', region: REG
     const t = await db().doc(`tokens/${d.id}`).get();
     if (!t.exists || !(t.get('t') || []).length) { noPhone++; continue; }
     try {
-      await pushTo(d.id, { en: 'One last step: selfie check 🤳', kn: 'ಕೊನೆಯ ಹಂತ: ಸೆಲ್ಫಿ ಪರಿಶೀಲನೆ 🤳' }, { en: 'Life on a Metro now needs a quick selfie so every rider is real. Open the app and tap Take selfie, it takes 30 seconds.', kn: 'ಪ್ರತಿ ಪ್ರಯಾಣಿಕರೂ ನಿಜವಾದವರೆಂದು ಖಚಿತಪಡಿಸಲು Life on a Metro ಗೆ ಈಗ ಒಂದು ಸೆಲ್ಫಿ ಬೇಕು. ಆ್ಯಪ್ ತೆರೆದು ‘ಸೆಲ್ಫಿ ತೆಗೆಯಿರಿ’ ಒತ್ತಿ – 30 ಸೆಕೆಂಡ್ ಸಾಕು.' });
+      await pushTo(d.id, { en: 'Get your ✓ Selfie verified badge 🤳', kn: 'ನಿಮ್ಮ ✓ ಸೆಲ್ಫಿ ದೃಢೀಕೃತ ಬ್ಯಾಡ್ಜ್ ಪಡೆಯಿರಿ 🤳' }, { en: 'Verified profiles get more trust on Life on a Metro. Open the app → Me → Take selfie. It takes 30 seconds.', kn: 'Life on a Metro ನಲ್ಲಿ ದೃಢೀಕೃತ ಪ್ರೊಫೈಲ್‌ಗಳಿಗೆ ಹೆಚ್ಚು ನಂಬಿಕೆ. ಆ್ಯಪ್ → Me → ಸೆಲ್ಫಿ ತೆಗೆಯಿರಿ. 30 ಸೆಕೆಂಡ್ ಸಾಕು.' });
       sent++;
     } catch (e) { logger.warn('nudge', d.id, e.message || e); }
   }
