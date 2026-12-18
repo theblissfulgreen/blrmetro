@@ -15,6 +15,7 @@ service firebase.storage {
     // Selfies (for the selfie check) and photos sent for a manual look: the owner uploads;
     // they are opened only through the private links stored for the admin.
     match /selfies/{uid}/{file} {
+      allow read: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
         && request.auth.token.phone_number != null
         && request.resource.size < 600 * 1024

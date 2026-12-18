@@ -3511,14 +3511,14 @@ async function gatePhoto(u,i,ok){if(!(SV&&SV.st==='ok'&&Array.isArray(SV.d)))ret
  toast(t('svBusy'));let fc;try{fc=await facesOf(u)}catch(e){console.warn('face check',e);return ok()}
  let m=9;if(fc.length)m=i===0?fdist(fc.slice().sort((a,b)=>b.w-a.w)[0].d,SV.d):Math.min(...fc.map(x=>fdist(x.d,SV.d)));
  if(m<.5)return ok();const A=netA();
- dialog(e_(m<.6?t('phMaybe'):t('phNo')),`<p>${e_(i===0?t('phRule1'):t('phRule2'))}</p>`,[{label:t('phTry'),cls:'ghost'},...(A?[{label:t('phRev'),cls:'pri',fn:async()=>{try{await A.net.sendReview(A.user.uid,u,+m.toFixed(3));toast(t('phRevSent'))}catch(e){toast(t('phFail'))}}}]:[])])}
+ dialog(e_(m<.6?t('phMaybe'):t('phNo')),`<p>${e_(i===0?t('phRule1'):t('phRule2'))}</p>`,[{label:t('phTry'),cls:'ghost'},...(A?[{label:t('phRev'),cls:'pri',fn:async()=>{try{await A.net.sendReview(A.user.uid,u,+m.toFixed(3));toast(t('phRevSent'))}catch(e){toast(t('phFail')+' ('+String(e&&e.code||e&&e.message||e).slice(0,60)+')')}}}]:[])])}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lmsv]');if(!b)return;e.preventDefault();e.stopPropagation();if(!netA()){dialog(e_(t('svT')),`<p>${e_(t('svSignIn'))}</p>`,[{label:'OK',cls:'pri'}]);return}SVACT=Math.floor(Math.random()*4);
  dialog(e_(t('svT')),`<p>${e_(t('svDo'))}</p><p class="lm-svact">${e_(t('svActs')[SVACT])}</p><label class="lm-btn pri wide lm-camlbl">📷 ${e_(t('svCam'))}<input type="file" class="lm-selfin" accept="image/*" capture="user" hidden></label><p class="lm-qh" style="margin-top:10px">🔒 ${e_(t('svNote'))}</p>`,[{label:t('back'),cls:'ghost'}]);
  faceLib().catch(()=>{})},true);
 document.addEventListener('change',e=>{const el=e.target;if(!el||!el.classList||!el.classList.contains('lm-selfin'))return;const f=el.files&&el.files[0];closeDlg();const A=netA();if(!f||!A)return;
  toast(t('svLoad'));photoFile(f,async u=>{let fc=null;try{fc=await facesOf(u)}catch(err){console.warn('face check',err)}
   if(fc&&fc.length!==1){dialog(e_(t('svNo')),`<p>${e_(fc.length?t('svMany'):t('svNoFace'))}</p>`,[{label:t('back'),cls:'ghost'}]);return}
-  try{await A.net.sendSelfie(A.user.uid,u,SVACT);SV={st:'pending',_t:Date.now()};toast(t('svSent'));render()}catch(err){console.warn('selfie',err);toast(t('phFail'))}})});
+  try{await A.net.sendSelfie(A.user.uid,u,SVACT);SV={st:'pending',_t:Date.now()};toast(t('svSent'));render()}catch(err){console.warn('selfie',err);toast(t('phFail')+' ('+String(err&&err.code||err&&err.message||err).slice(0,60)+')')}})});
 const LMLINES=[['P','#8e2c90','Purple Line','ನೇರಳೆ ಮಾರ್ಗ'],['G','#0f9a46','Green Line','ಹಸಿರು ಮಾರ್ಗ'],['Y','#f2c500','Yellow Line','ಹಳದಿ ಮಾರ್ಗ'],['K','#e5468f','Pink Line','ಗುಲಾಬಿ ಮಾರ್ಗ']];
 const lineName=c=>{const l=LMLINES.find(x=>x[0]===c);return l?(LK()==='kn'?l[3]:l[2]).replace(/ \(.*\)$/,''):''};
 function sharedLine(v){const mine=(S.prof&&S.prof.v&&S.prof.v.lines)||[];const both=(v.lines||[]).filter(c=>mine.includes(c));return both.length?`<p class="lm-share">🚇 ${e_(t('shareL')(both.map(lineName)))}</p>`:''}
