@@ -13,8 +13,6 @@ service cloud.firestore {
         && request.auth.token.email_verified == true;
     }
     function isMe(uid) { return signedIn() && request.auth.uid == uid; }
-    // Life on a Metro requires an approved selfie before hopping on, matching or messaging
-    function selfieOk() { return get(/databases/$(database)/documents/faces/$(request.auth.uid)).data.st == 'ok'; }
 
     // Private copy of each person's own app data (profile drafts, settings). Only the owner.
     match /users/{uid}/{document=**} {
