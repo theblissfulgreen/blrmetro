@@ -16,9 +16,12 @@ async function nameOf(uid) {
 
 // Send a phone notification to this person, if they haven't switched that kind off (removes dead tokens).
 // kinds: like, match, msg, shot, ref, unlock, photo, hops, nudge, call
-async function pushTo(uid, title, body, kind) {
+async function pushTo(uid, title, body, kind, open) {
   const ref = db().doc(`tokens/${uid}`);
   const snap = await ref.get();
+  const lang = snap.exists && snap.get('lang') === 'kn' ? 'kn' : 'en';
+  const pick = (x) => (x && typeof x === 'object' ? (x[lang] || x.en) : x);
+  title = pick(title); body = pick(body);
   const tokens = (snap.exists && snap.get('t')) || [];
   if (!tokens.length) return;
   const prefs = (snap.exists && snap.get('prefs')) || {};
@@ -26,7 +29,7 @@ async function pushTo(uid, title, body, kind) {
   const res = await getMessaging().sendEachForMulticast({
     tokens,
     notification: { title, body },
-    data: { open: 'buddy' },
+    data: { open: open || 'buddy' },
     android: { priority: 'high', notification: { channelId: 'blr_default', tag: 'lom' } },
   });
   const dead = [];
@@ -55,6 +58,7 @@ const DAY = 24 * 60 * 60 * 1000;
 const hopLimit = (refs) => { const r = Math.max(0, refs | 0); return r >= 12 ? 20 : 5 + 2 * Math.min(r, 5); };
 const badgeOf = (refs) => (refs >= 50 ? 'platinum' : refs >= 30 ? 'diamond' : refs >= 20 ? 'gold' : refs >= 10 ? 'silver' : '');
 const BADGE_TXT = { silver: 'Silver 🥈', gold: 'Gold 🥇', diamond: 'Diamond 💎', platinum: 'Platinum 🏆' };
+const BADGE_KN = { silver: 'ಸಿಲ್ವರ್ 🥈', gold: 'ಗೋಲ್ಡ್ 🥇', diamond: 'ಡೈಮಂಡ್ 💎', platinum: 'ಪ್ಲಾಟಿನಂ 🏆' };
 
 // Every hop: check the limit (liking back is free), credit the friend who invited this rider on their first hop,
 // and tell the other person someone liked them.
@@ -101,18 +105,18 @@ exports.notifyLike = onDocumentCreated({ document: 'likes/{id}', region: REGION 
         tx.set(byRef, upd, { merge: true });
       });
       const n = await nameOf(l.from);
-      let extra = `you now get ${hopLimit(refs)} hops a day.`;
-      if (refs === 7) extra = 'you’ve unlocked ⏮ Missed Stop – bring back profiles you skipped.';
-      if (refs === 12) extra = 'you now get 20 hops a day!';
-      await pushTo(by, 'Your invite worked! 🎟', `${n} joined with your code – ${extra}`, 'ref');
+      let extra = `you now get ${hopLimit(refs)} hops a day.`, extraKn = `ಈಗ ನಿಮಗೆ ದಿನಕ್ಕೆ ${hopLimit(refs)} ಹಾಪ್ಸ್.`;
+      if (refs === 7) { extra = 'you’ve unlocked ⏮ Missed Stop – bring back profiles you skipped.'; extraKn = 'ನೀವು ⏮ ಮಿಸ್ಡ್ ಸ್ಟಾಪ್ ಅನ್‌ಲಾಕ್ ಮಾಡಿದ್ದೀರಿ – ಬಿಟ್ಟ ಪ್ರೊಫೈಲ್‌ಗಳನ್ನು ಮರಳಿ ತನ್ನಿ.'; }
+      if (refs === 12) { extra = 'you now get 20 hops a day!'; extraKn = 'ಈಗ ನಿಮಗೆ ದಿನಕ್ಕೆ 20 ಹಾಪ್ಸ್!'; }
+      await pushTo(by, { en: 'Your invite worked! 🎟', kn: 'ನಿಮ್ಮ ಆಹ್ವಾನ ಯಶಸ್ವಿ! 🎟' }, { en: `${n} joined with your code – ${extra}`, kn: `${n} ನಿಮ್ಮ ಕೋಡ್‌ನೊಂದಿಗೆ ಸೇರಿದರು – ${extraKn}` }, 'ref');
       const badge = badgeOf(refs);
       if (badge && badge !== badgeOf(refs - 1)) {
         await fs.doc(`profiles/${by}`).set({ badge, at: Date.now() }, { merge: true });
-        await pushTo(by, `You’re now a ${BADGE_TXT[badge]} Rider!`, `Thanks for bringing ${refs} riders to Life on a Metro. Your badge now shows on your profile.`, 'ref');
+        await pushTo(by, { en: `You’re now a ${BADGE_TXT[badge]} Rider!`, kn: `ನೀವು ಈಗ ${BADGE_KN[badge]} ರೈಡರ್!` }, { en: `Thanks for bringing ${refs} riders to Life on a Metro. Your badge now shows on your profile.`, kn: `Life on a Metro ಗೆ ${refs} ಪ್ರಯಾಣಿಕರನ್ನು ಕರೆತಂದಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದ. ನಿಮ್ಮ ಬ್ಯಾಡ್ಜ್ ಈಗ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಕಾಣುತ್ತದೆ.` }, 'ref');
       }
     }
   }
-  if (!likedBack) await pushTo(l.to, 'Someone liked you 💜', 'Open Life on a Metro to see who’s riding near you.', 'like');
+  if (!likedBack) await pushTo(l.to, { en: 'Someone liked you 💜', kn: 'ಯಾರೋ ನಿಮ್ಮನ್ನು ಇಷ್ಟಪಟ್ಟಿದ್ದಾರೆ 💜' }, { en: 'Open Life on a Metro to see who’s riding near you.', kn: 'ನಿಮ್ಮ ಹತ್ತಿರ ಯಾರು ಪ್ರಯಾಣಿಸುತ್ತಿದ್ದಾರೆ ನೋಡಲು Life on a Metro ತೆರೆಯಿರಿ.' }, 'like');
 });
 
 // Same coach (both hopped on): tell both people.
@@ -122,8 +126,8 @@ exports.notifyMatch = onDocumentCreated({ document: 'matches/{mid}', region: REG
   const [a, b] = m.u;
   const [na, nb] = await Promise.all([nameOf(a), nameOf(b)]);
   await Promise.all([
-    pushTo(a, 'Same coach! 🎉', `You and ${nb} both hopped on. Say hi!`, 'match'),
-    pushTo(b, 'Same coach! 🎉', `You and ${na} both hopped on. Say hi!`, 'match'),
+    pushTo(a, { en: 'Same coach! 🎉', kn: 'ಒಂದೇ ಕೋಚ್! 🎉' }, { en: `You and ${nb} both hopped on. Say hi!`, kn: `ನೀವು ಮತ್ತು ${nb} ಇಬ್ಬರೂ ಹಾಪ್ ಆನ್ ಮಾಡಿದ್ದೀರಿ. ಹಾಯ್ ಹೇಳಿ!` }, 'match'),
+    pushTo(b, { en: 'Same coach! 🎉', kn: 'ಒಂದೇ ಕೋಚ್! 🎉' }, { en: `You and ${na} both hopped on. Say hi!`, kn: `ನೀವು ಮತ್ತು ${na} ಇಬ್ಬರೂ ಹಾಪ್ ಆನ್ ಮಾಡಿದ್ದೀರಿ. ಹಾಯ್ ಹೇಳಿ!` }, 'match'),
   ]);
 });
 
@@ -136,10 +140,10 @@ exports.notifyMessage = onDocumentCreated({ document: 'matches/{mid}/msgs/{id}',
   const other = u.find((x) => x !== q.by);
   if (!other || m.get('closed')) return;
   const n = await nameOf(q.by);
-  if (q.sys === 'shot') return pushTo(other, '📸 Screenshot taken', `${n} took a screenshot of your chat.`, 'shot');
-  if (q.sys === 'pshot') return pushTo(other, '📸 Screenshot taken', `${n} took a screenshot of your profile photo.`, 'shot');
+  if (q.sys === 'shot') return pushTo(other, { en: '📸 Screenshot taken', kn: '📸 ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆಯಲಾಗಿದೆ' }, { en: `${n} took a screenshot of your chat.`, kn: `${n} ನಿಮ್ಮ ಚಾಟ್‌ನ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆದಿದ್ದಾರೆ.` }, 'shot');
+  if (q.sys === 'pshot') return pushTo(other, { en: '📸 Screenshot taken', kn: '📸 ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆಯಲಾಗಿದೆ' }, { en: `${n} took a screenshot of your profile photo.`, kn: `${n} ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಫೋಟೋದ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆದಿದ್ದಾರೆ.` }, 'shot');
   const text = String(q.tx || '');
-  await pushTo(other, `💬 ${n}`, q.once ? 'Sent you a message that disappears after you read it.' : (text.length > 120 ? text.slice(0, 117) + '…' : text), 'msg');
+  await pushTo(other, `💬 ${n}`, q.once ? { en: 'Sent you a message that disappears after you read it.', kn: 'ಓದಿದ ನಂತರ ಮಾಯವಾಗುವ ಸಂದೇಶ ಕಳುಹಿಸಿದ್ದಾರೆ.' } : (text.length > 120 ? text.slice(0, 117) + '…' : text), 'msg');
 });
 
 // Someone took a screenshot of your profile.
@@ -147,7 +151,7 @@ exports.notifyProfileShot = onDocumentCreated({ document: 'shots/{id}', region: 
   const s = event.data && event.data.data();
   if (!s || !s.about || !s.by) return;
   const n = await nameOf(s.by);
-  await pushTo(s.about, '📸 Screenshot taken', `${n} took a screenshot of your profile.`, 'shot');
+  await pushTo(s.about, { en: '📸 Screenshot taken', kn: '📸 ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆಯಲಾಗಿದೆ' }, { en: `${n} took a screenshot of your profile.`, kn: `${n} ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆದಿದ್ದಾರೆ.` }, 'shot');
 });
 
 // Chat unlocked (both within 25 km) and "photo shown to you".
@@ -158,15 +162,15 @@ exports.notifyMatchChange = onDocumentUpdated({ document: 'matches/{mid}', regio
   const jobs = [];
   if (a.unlocked && !b.unlocked) {
     const [n0, n1] = await Promise.all([nameOf(u[0]), nameOf(u[1])]);
-    jobs.push(pushTo(u[0], 'Your chat is open! 🔓', `You and ${n1} are within 25 km – say hi!`, 'unlock'));
-    jobs.push(pushTo(u[1], 'Your chat is open! 🔓', `You and ${n0} are within 25 km – say hi!`, 'unlock'));
+    jobs.push(pushTo(u[0], { en: 'Your chat is open! 🔓', kn: 'ನಿಮ್ಮ ಚಾಟ್ ತೆರೆದಿದೆ! 🔓' }, { en: `You and ${n1} are within 25 km – say hi!`, kn: `ನೀವು ಮತ್ತು ${n1} 25 ಕಿ.ಮೀ ಒಳಗಿದ್ದೀರಿ – ಹಾಯ್ ಹೇಳಿ!` }, 'unlock'));
+    jobs.push(pushTo(u[1], { en: 'Your chat is open! 🔓', kn: 'ನಿಮ್ಮ ಚಾಟ್ ತೆರೆದಿದೆ! 🔓' }, { en: `You and ${n0} are within 25 km – say hi!`, kn: `ನೀವು ಮತ್ತು ${n0} 25 ಕಿ.ಮೀ ಒಳಗಿದ್ದೀರಿ – ಹಾಯ್ ಹೇಳಿ!` }, 'unlock'));
   }
   const ra = a.reveal || {}, rb = b.reveal || {};
   for (const who of u) {
     if (ra[who] === true && rb[who] !== true) {
       const other = u.find((x) => x !== who);
       const n = await nameOf(who);
-      jobs.push(pushTo(other, `${n} is showing you their photo 🔓`, 'Open your chat and tap their name to see it.', 'photo'));
+      jobs.push(pushTo(other, { en: `${n} is showing you their photo 🔓`, kn: `${n} ತಮ್ಮ ಫೋಟೋ ತೋರಿಸುತ್ತಿದ್ದಾರೆ 🔓` }, { en: 'Open your chat and tap their name to see it.', kn: 'ನಿಮ್ಮ ಚಾಟ್ ತೆರೆದು ಅವರ ಹೆಸರು ಒತ್ತಿ ನೋಡಿ.' }, 'photo'));
     }
   }
   await Promise.all(jobs);
@@ -184,6 +188,11 @@ async function sendTopic(topic, title, body) {
   await getMessaging().send({ topic, notification: { title, body }, data: { open: topic },
     android: { priority: 'high', notification: { channelId: 'blr_default', tag: topic } } });
 }
+// riders who switched on a news alert (Notification settings) get it in their own language
+async function pushAllWho(kind, title, body) {
+  const q = await db().collection('tokens').where(`prefs.${kind}`, '==', true).get();
+  for (const d of q.docs) { try { await pushTo(d.id, title, body, kind, kind); } catch (e) { logger.warn('news alert', d.id, e.message || e); } }
+}
 exports.hourly = onSchedule({ schedule: 'every 60 minutes', timeZone: 'Asia/Kolkata', region: REGION }, async () => {
   const fs = db(), now = Date.now();
   const ist = new Date(now + 5.5 * 3600e3), hour = ist.getUTCHours(), dow = ist.getUTCDay();
@@ -194,7 +203,7 @@ exports.hourly = onSchedule({ schedule: 'every 60 minutes', timeZone: 'Asia/Kolk
     const lu = d.get('lockUntil');
     if (!lu || d.get('hopsNotified') === lu) continue;
     await d.ref.set({ hopsNotified: lu }, { merge: true });
-    await pushTo(d.id, 'Your hops are back 💜', `You have ${hopLimit(d.get('refs'))} hops today – see who’s riding near you.`, 'hops');
+    await pushTo(d.id, { en: 'Your hops are back 💜', kn: 'ನಿಮ್ಮ ಹಾಪ್ಸ್ ಮರಳಿ ಬಂದಿವೆ 💜' }, { en: `You have ${hopLimit(d.get('refs'))} hops today – see who’s riding near you.`, kn: `ಇಂದು ನಿಮಗೆ ${hopLimit(d.get('refs'))} ಹಾಪ್ಸ್ – ನಿಮ್ಮ ಹತ್ತಿರ ಯಾರು ಪ್ರಯಾಣಿಸುತ್ತಿದ್ದಾರೆ ನೋಡಿ.` }, 'hops');
   }
 
   // quiet chat nudge, once per match, at 7 pm
@@ -205,8 +214,8 @@ exports.hourly = onSchedule({ schedule: 'every 60 minutes', timeZone: 'Asia/Kolk
       if (x.closed || !(x.unlocked || x.opened) || x.nudgedAt || !Array.isArray(x.u)) continue;
       await d.ref.set({ nudgedAt: now }, { merge: true });
       const [n0, n1] = await Promise.all([nameOf(x.u[0]), nameOf(x.u[1])]);
-      await pushTo(x.u[0], 'Say hi again? 👋', `You and ${n1} haven’t talked in a few days.`, 'nudge');
-      await pushTo(x.u[1], 'Say hi again? 👋', `You and ${n0} haven’t talked in a few days.`, 'nudge');
+      await pushTo(x.u[0], { en: 'Say hi again? 👋', kn: 'ಮತ್ತೆ ಹಾಯ್ ಹೇಳುವಿರಾ? 👋' }, { en: `You and ${n1} haven’t talked in a few days.`, kn: `ನೀವು ಮತ್ತು ${n1} ಕೆಲವು ದಿನಗಳಿಂದ ಮಾತಾಡಿಲ್ಲ.` }, 'nudge');
+      await pushTo(x.u[1], { en: 'Say hi again? 👋', kn: 'ಮತ್ತೆ ಹಾಯ್ ಹೇಳುವಿರಾ? 👋' }, { en: `You and ${n0} haven’t talked in a few days.`, kn: `ನೀವು ಮತ್ತು ${n0} ಕೆಲವು ದಿನಗಳಿಂದ ಮಾತಾಡಿಲ್ಲ.` }, 'nudge');
     }
   }
 
@@ -217,14 +226,16 @@ exports.hourly = onSchedule({ schedule: 'every 60 minutes', timeZone: 'Asia/Kolk
     if (news && hour === 8) {
       const sec = news.sec || {};
       const n = (k) => (Array.isArray(sec[k]) ? sec[k].length : 0);
-      const metro = (news.items || []).length ? (news.items[0].en || '') : '';
-      const body = metro ? `${metro.length > 90 ? metro.slice(0, 87) + '…' : metro} · ${n('blr') + n('india') + n('world')} stories today` : `${n('blr') + n('india') + n('world')} stories today`;
-      await sendTopic('digest', '☀️ Good morning, Bengaluru', body);
+      const N = n('blr') + n('india') + n('world');
+      const cut = (x) => (x.length > 90 ? x.slice(0, 87) + '…' : x);
+      const it = (news.items || [])[0] || {};
+      const body = { en: it.en ? `${cut(it.en)} · ${N} stories today` : `${N} stories today`, kn: (it.kn || it.en) ? `${cut(it.kn || it.en)} · ಇಂದು ${N} ಸುದ್ದಿಗಳು` : `ಇಂದು ${N} ಸುದ್ದಿಗಳು` };
+      await pushAllWho('digest', { en: '☀️ Good morning, Bengaluru', kn: '☀️ ಶುಭೋದಯ, ಬೆಂಗಳೂರು' }, body);
     }
     if (news && dow === 5 && hour === 18) {
       const sat = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate() + 1) - 5.5 * 3600e3;
       const ev = (news.events || []).filter((e) => { const t = parseDay(e.date); return t != null && t >= sat && t < sat + 2 * DAY; });
-      if (ev.length) await sendTopic('events', `🎉 This weekend: ${ev.length} event${ev.length === 1 ? '' : 's'} in Bengaluru`, ev.slice(0, 2).map((e) => e.title).join(' · '));
+      if (ev.length) await pushAllWho('events', { en: `🎉 This weekend: ${ev.length} event${ev.length === 1 ? '' : 's'} in Bengaluru`, kn: `🎉 ಈ ವಾರಾಂತ್ಯ: ಬೆಂಗಳೂರಿನಲ್ಲಿ ${ev.length} ಕಾರ್ಯಕ್ರಮ${ev.length === 1 ? '' : 'ಗಳು'}` }, { en: ev.slice(0, 2).map((e) => e.title).join(' · '), kn: ev.slice(0, 2).map((e) => e.kn || e.title).join(' · ') });
     }
   }
 });
@@ -774,8 +785,8 @@ exports.faceChanged = onDocumentUpdated({ document: 'faces/{uid}', region: REGIO
     try { await getStorage().bucket().deleteFiles({ prefix: `selfies/${event.params.uid}/` }); } catch (e) {}
     try { await event.data.after.ref.set({ url: null, photoGone: Date.now() }, { merge: true }); } catch (e) {}
   }
-  if (a.st === 'ok' && b.st !== 'ok') { try { await pushTo(event.params.uid, 'Selfie verified ✅', 'Your Life on a Metro profile now shows the Selfie verified badge.', 'photo'); } catch (e) {} }
-  if (a.st === 'no' && b.st === 'pending') { try { await pushTo(event.params.uid, 'Selfie not accepted', 'Please take your selfie again in good light, doing the action shown.', 'photo'); } catch (e) {} }
+  if (a.st === 'ok' && b.st !== 'ok') { try { await pushTo(event.params.uid, { en: 'Selfie verified ✅', kn: 'ಸೆಲ್ಫಿ ದೃಢೀಕೃತ ✅' }, { en: 'You can now meet riders on Life on a Metro.', kn: 'ಈಗ ನೀವು Life on a Metro ನಲ್ಲಿ ಪ್ರಯಾಣಿಕರನ್ನು ಭೇಟಿಯಾಗಬಹುದು.' }); } catch (e) {} }
+  if (a.st === 'no' && b.st === 'pending') { try { await pushTo(event.params.uid, { en: 'Selfie not accepted', kn: 'ಸೆಲ್ಫಿ ಸ್ವೀಕರಿಸಲಾಗಿಲ್ಲ' }, { en: 'Please take your selfie again in good light, doing the action shown.', kn: 'ಸೂಚಿಸಿದ ಕ್ರಿಯೆಯನ್ನು ಮಾಡುತ್ತಾ ಒಳ್ಳೆಯ ಬೆಳಕಿನಲ್ಲಿ ಮತ್ತೆ ಸೆಲ್ಫಿ ತೆಗೆಯಿರಿ.' }); } catch (e) {} }
   await faceGate(event.params.uid);
 });
 
@@ -824,7 +835,7 @@ exports.selfieNudge = onDocumentCreated({ document: 'nudgeReq/{id}', region: REG
     const t = await db().doc(`tokens/${d.id}`).get();
     if (!t.exists || !(t.get('t') || []).length) { noPhone++; continue; }
     try {
-      await pushTo(d.id, 'One last step: selfie check 🤳', 'Life on a Metro now needs a quick selfie so every rider is real. Open the app and tap Take selfie, it takes 30 seconds.');
+      await pushTo(d.id, { en: 'One last step: selfie check 🤳', kn: 'ಕೊನೆಯ ಹಂತ: ಸೆಲ್ಫಿ ಪರಿಶೀಲನೆ 🤳' }, { en: 'Life on a Metro now needs a quick selfie so every rider is real. Open the app and tap Take selfie, it takes 30 seconds.', kn: 'ಪ್ರತಿ ಪ್ರಯಾಣಿಕರೂ ನಿಜವಾದವರೆಂದು ಖಚಿತಪಡಿಸಲು Life on a Metro ಗೆ ಈಗ ಒಂದು ಸೆಲ್ಫಿ ಬೇಕು. ಆ್ಯಪ್ ತೆರೆದು ‘ಸೆಲ್ಫಿ ತೆಗೆಯಿರಿ’ ಒತ್ತಿ – 30 ಸೆಕೆಂಡ್ ಸಾಕು.' });
       sent++;
     } catch (e) { logger.warn('nudge', d.id, e.message || e); }
   }

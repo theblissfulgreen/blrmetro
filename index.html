@@ -3341,6 +3341,8 @@ function inviteSheet(){const c=myCode(),h=hopState(),link='https://ridevibe.live
 /* ---------- Android app only: notifications, screenshot alerts, screenshot blocking ---------- */
 const CAPX=window.Capacitor,NATIVE=!!(CAPX&&CAPX.isNativePlatform&&CAPX.isNativePlatform());
 const capHas=n=>{try{return NATIVE&&CAPX.isPluginAvailable(n)}catch(e){return false}};
+(()=>{let last=null;const sync=()=>{const A=netA();if(!A||!A.net.saveLang)return;const l=document.documentElement.lang==='kn'?'kn':'en';if(l===last)return;last=l;A.net.saveLang(l).catch(()=>{last=null})};
+ try{new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}setInterval(sync,30000);setTimeout(sync,4000)})();
 let PUSH_DONE=false,SHIELD={detects:true,on:null};
 async function setupPush(){if(PUSH_DONE||!capHas('FirebaseMessaging'))return;const A=netA();if(!A)return;PUSH_DONE=true;const FM=CAPX.Plugins.FirebaseMessaging;
  try{await FM.createChannel({id:'blr_default',name:'Life on a Metro',description:'Hop-ons, same coach and messages',importance:4,visibility:0}).catch(()=>{});
@@ -3920,7 +3922,8 @@ A.net={
  ensureCode:async code=>{if(!code)return;const r=doc(fs,'codes',code);const d=await getDoc(r);if(!d.exists())await setDoc(r,{uid:auth.currentUser.uid,at:Date.now()})},
  claimRef:async code=>{code=String(code).toUpperCase();const c=await getDoc(doc(fs,'codes',code));if(!c.exists())return false;const by=c.data().uid;if(by===auth.currentUser.uid)return false;
   await setDoc(doc(fs,'refs',auth.currentUser.uid),{by,code,at:Date.now()});return true},
- saveToken:tk=>setDoc(doc(fs,'tokens',auth.currentUser.uid),{t:[tk],at:Date.now()},{merge:true}),
+ saveToken:tk=>setDoc(doc(fs,'tokens',auth.currentUser.uid),{t:[tk],at:Date.now(),lang:document.documentElement.lang==='kn'?'kn':'en'},{merge:true}),
+ saveLang:l=>setDoc(doc(fs,'tokens',auth.currentUser.uid),{lang:l==='kn'?'kn':'en'},{merge:true}),
  savePrefs:p=>setDoc(doc(fs,'tokens',auth.currentUser.uid),{prefs:p},{merge:true}),
  shot:about=>setDoc(doc(collection(fs,'shots')),{by:auth.currentUser.uid,about,at:Date.now()}),
  shotChat:(mid,kind,dur)=>setDoc(doc(collection(fs,'matches',mid,'msgs')),Object.assign({by:auth.currentUser.uid,tx:kind&&kind.startsWith('call')?'📞':'📸',sys:kind||'shot',at:Date.now()},dur!=null?{dur}:{})),
