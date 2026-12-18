@@ -143,7 +143,8 @@ async function drawSelfie(){const bar=lookBar().replace('data-tab="lookup" aria-
  for(const uid of new Set([...faces.map(f=>f.uid),...revs.map(r=>r.uid)])){try{const p=await getDoc(doc(fs,'profiles',uid));prof[uid]=p.exists()?p.data():{}}catch(e){prof[uid]={}}}
  for(const r of revs){if(!face[r.uid]){try{const f=await getDoc(doc(fs,'faces',r.uid));face[r.uid]=f.exists()?f.data():{}}catch(e){face[r.uid]={}}}}
  const img=(u,big)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" style="width:${big?150:96}px;height:${big?150:96}px;border-radius:12px;object-fit:cover;background:var(--ln)"></a>`:'';
- let h=`<div class="msg"><h3 style="margin-top:0">Selfies waiting (${faces.length})</h3><p class="meta">Check that the selfie is a real, live photo of one person doing the action asked, and that it is the same person as their profile photos. The match labels are from the automatic face check.</p></div>`;
+ let h=`<div class="msg" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="ok" id="svNudge">📣 Remind riders without a selfie</button><span class="meta" id="svNudgeOut">Sends one phone notification to every rider whose selfie isn't approved yet. Riders already waiting for you are skipped.</span></div>`;
+ h+=`<div class="msg"><h3 style="margin-top:0">Selfies waiting (${faces.length})</h3><p class="meta">Check that the selfie is a real, live photo of one person doing the action asked, and that it is the same person as their profile photos. The match labels are from the automatic face check.</p></div>`;
  h+=faces.sort((a,b)=>(a.at||0)-(b.at||0)).map(f=>{const P=prof[f.uid]||{},ph=P.photos||[];return `<div class="msg"><div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
   <div>${img(f.url,1)}<div class="meta" style="max-width:150px">Asked: <b>${esc(SV_ACTS[f.act]||'?')}</b><br>${when(f.at)}</div></div>
   <div style="flex:1;min-width:220px"><b>${esc(P.n||'Rider')}</b> <span class="meta">${esc(P.a||'')} · ${esc(f.uid)}</span>
@@ -156,6 +157,9 @@ async function drawSelfie(){const bar=lookBar().replace('data-tab="lookup" aria-
   <div class="acts"><button class="ok" data-rvok="${esc(r.id)}" data-uid="${esc(r.uid)}" data-url="${esc(r.url)}">✅ Approve photo</button><button class="bad" data-rvno="${esc(r.id)}">Reject</button></div></div></div></div>`}).join('');
  app_.innerHTML=bar+h;
  const busy=(b,f)=>async()=>{b.disabled=true;try{await f();drawSelfie()}catch(e){b.disabled=false;alertBox('Could not save: '+(e.code||e.message))}};
+ const nb=app_.querySelector('#svNudge'),no=app_.querySelector('#svNudgeOut');if(nb)nb.onclick=async()=>{if(!confirm('Send the selfie reminder to every rider without an approved selfie?'))return;nb.disabled=true;no.textContent='Sending…';
+  try{const r=doc(collection(fs,'nudgeReq'));await setDoc(r,{at:Date.now()});for(let i=0;i<40;i++){await new Promise(z=>setTimeout(z,3000));const d=await getDoc(r);if(d.exists()&&d.data().done){const x=d.data();no.textContent=`Done. Sent to ${x.sent} rider${x.sent===1?'':'s'}. Already verified: ${x.verified}. Waiting for your approval: ${x.waiting}. No phone notifications turned on: ${x.noPhone}.`;return}}no.textContent='Sent. The result will take a little longer – check back later.'}
+  catch(e){nb.disabled=false;no.textContent='Could not send: '+(e.code||e.message)}};
  app_.querySelectorAll('[data-svok]').forEach(b=>b.onclick=busy(b,()=>setDoc(doc(fs,'faces',b.dataset.svok),{st:'ok',okAt:Date.now()},{merge:true})));
  app_.querySelectorAll('[data-svno]').forEach(b=>b.onclick=busy(b,()=>setDoc(doc(fs,'faces',b.dataset.svno),{st:'no',why:'admin',noAt:Date.now()},{merge:true})));
  app_.querySelectorAll('[data-rvok]').forEach(b=>b.onclick=busy(b,async()=>{const uid=b.dataset.uid,url=b.dataset.url,fr=doc(fs,'faces',uid);const f=await getDoc(fr);const F=f.exists()?f.data():{};

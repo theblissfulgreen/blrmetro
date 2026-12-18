@@ -173,6 +173,10 @@ service cloud.firestore {
       match /chats/{c} { allow read: if isAdmin(); }
     }
     // Admin rider lookup (request and answer).
+    // Admin: remind riders without an approved selfie (one notification each).
+    match /nudgeReq/{id} {
+      allow create, read: if isAdmin();
+    }
     match /lookupReq/{id} {
       allow create, read: if isAdmin();
     }

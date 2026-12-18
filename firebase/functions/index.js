@@ -784,3 +784,27 @@ exports.photoReviewIn = onDocumentCreated({ document: 'photoReview/{id}', region
   if (!f.exists || !Array.isArray(f.get('d'))) return;
   try { await event.data.ref.set({ sc: await photoScore(r.url, f.get('d')) }, { merge: true }); } catch (e) {}
 });
+
+// 5) Admin taps "Remind riders without a selfie": one phone notification to every rider whose selfie
+//    isn't approved yet (riders already waiting for approval are skipped).
+exports.selfieNudge = onDocumentCreated({ document: 'nudgeReq/{id}', region: REGION, timeoutSeconds: 300 }, async (event) => {
+  const profs = await db().collection('profiles').get();
+  let sent = 0, waiting = 0, verified = 0, noPhone = 0, total = 0;
+  for (const d of profs.docs) {
+    const P = d.data() || {};
+    if (P.del || P.hidden) continue;
+    total++;
+    if (P.sv === true) { verified++; continue; }
+    const f = await db().doc(`faces/${d.id}`).get();
+    const st = f.exists ? f.get('st') : null;
+    if (st === 'ok') { verified++; continue; }
+    if (st === 'pending') { waiting++; continue; }
+    const t = await db().doc(`tokens/${d.id}`).get();
+    if (!t.exists || !(t.get('t') || []).length) { noPhone++; continue; }
+    try {
+      await pushTo(d.id, 'One last step: selfie check 🤳', 'Life on a Metro now needs a quick selfie so every rider is real. Open the app and tap Take selfie, it takes 30 seconds.');
+      sent++;
+    } catch (e) { logger.warn('nudge', d.id, e.message || e); }
+  }
+  await event.data.ref.set({ done: true, total, sent, waiting, verified, noPhone, at: Date.now() }, { merge: true });
+});
