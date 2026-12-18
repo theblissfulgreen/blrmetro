@@ -747,7 +747,7 @@ exports.selfieCheck = onDocumentWritten({ document: 'selfieReq/{uid}', region: R
     return;
   }
   // a new selfie replaces the old key; keep earlier approval only if this is the same face
-  const same = prev.st === 'ok' && Array.isArray(prev.d) && fdist(prev.d, f[0].d) < FACE_OK;
+  const same = prev.st === 'ok' && Array.isArray(prev.d) && fdist(prev.d, f[0].d) < FACE_MAYBE;
   await fref.set({ st: same ? 'ok' : 'pending', d: f[0].d, at: after.at || Date.now(), url: after.url, act: after.act ?? null, why: null, ph: {}, rev: prev.rev || {}, add: prev.add || [] }, { merge: false });
   // score current photos now, so the admin sees how they compare
   try {
