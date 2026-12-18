@@ -3343,7 +3343,7 @@ function vibeForm(v){if(typeof v.when==='string')v.when=[v.when];const q=t('q'),
  return `<div class="lm-q"><b>${q.scene[0]}</b><div class="lm-pair">${ch('scene','m','⛰ '+q.scene[1])}${ch('scene','b','🌊 '+q.scene[2])}</div></div>
  <div class="lm-q"><b>${q.film[0]}</b><div class="lm-pair">${ch('film','h',q.film[1])}${ch('film','b',q.film[2])}${ch('film','both',q.film[3])}</div></div>
  <div class="lm-q"><b>${q.music}</b><div class="lm-chips">${T.en.musics.map((m,i)=>mch('music',m,t('musics')[i])).join('')}</div></div>
- <div class="lm-q"><b>${q.ride[0]}</b><div class="lm-chips">${ch('ride','s','💺 '+q.ride[3])}${ch('ride','w','🪟 '+q.ride[1])}${ch('ride','d','🚪 '+q.ride[2])}${ch('ride','c','🧍 '+q.ride[4])}</div></div>
+ <div class="lm-q"><b>${q.ride[0]}</b><div class="lm-chips">${ch('ride','s','💺 '+q.ride[3])}${ch('ride','d','🚪 '+q.ride[2])}${ch('ride','c','🧍 '+q.ride[4])}</div></div>
  <div class="lm-q"><b>${q.when[0]}</b><small class="lm-qh">${q.pickAll}</small><div class="lm-chips">${mch('when','m','☀ '+q.when[1])}${mch('when','e','🌆 '+q.when[2])}${mch('when','n','☾ '+q.when[3])}${mch('when','w','🗓 '+q.when[4])}</div></div>
  <div class="lm-q"><b>${q.mood}</b><div class="lm-chips">${T.en.moods.map((m,i)=>mch('mood',m,t('moods')[i])).join('')}</div></div>
  <div class="lm-q"><b>${q.past}</b><small class="lm-qh">${q.pickUp}</small><div class="lm-chips">${T.en.pastimes.map((m,i)=>mch('pasts',m,t('pastimes')[i])).join('')}</div><input class="lm-in" id="lmPast" maxlength="60" placeholder="${e_(q.pastPh)}" value="${e_(v.past||'')}"></div>
