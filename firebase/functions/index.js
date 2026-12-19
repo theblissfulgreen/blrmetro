@@ -614,7 +614,9 @@ async function fetchHere() {
     if (!mid) continue;
     const crit = String(d.criticality || '').toLowerCase();
     if (crit === 'lowimpact' && !d.roadClosed) continue; // skip very small items
+    const sh = pts.map((q) => [Math.round(q.lat * 1e5) / 1e5, Math.round(q.lng * 1e5) / 1e5]);
     out.push({
+      _sh: sh, len: Math.round(loc.length || 0),
       id: String(d.id || d.originalId || ''),
       c: HERE_CAT(d),
       en: String((d.description && d.description.value) || (d.summary && d.summary.value) || '').slice(0, 220),
@@ -626,7 +628,81 @@ async function fetchHere() {
   }
   const rank = { critical: 0, major: 1, minor: 2, lowimpact: 3 };
   out.sort((a, b) => (rank[a.crit] ?? 2) - (rank[b.crit] ?? 2));
-  return out.slice(0, 40);
+  const top = out.slice(0, 40);
+  try { await addSpotDetails(top, key); } catch (e) { logger.warn('spots', e.message); }
+  for (const x of top) delete x._sh;
+  return top;
+}
+
+// ---- exact spot names + detours for each incident (HERE Geocoding & Routing, same key) ----
+// Each incident is looked up ONCE and remembered in site/trafficSpots, so repeat runs cost nothing.
+const GEO_CAP = 500, ROUTE_CAP = 400;
+const DETOUR_FOR = new Set(['closure', 'event', 'vip', 'diversion']);
+const mToDeg = (m) => m / 111320;
+function offsetPt(from, toward, metres) { // a point `metres` beyond `from`, moving away from `toward`
+  const [a, b] = from, [c, d] = toward, k = Math.cos(a * Math.PI / 180);
+  const dy = a - c, dx = (b - d) * k, len = Math.hypot(dx, dy) || 1e-9;
+  return [a + (dy / len) * mToDeg(metres), b + (dx / len) * mToDeg(metres) / k];
+}
+function avoidBoxes(sh) { // small boxes along the blocked stretch (HERE allows up to 20)
+  const step = Math.max(1, Math.ceil(sh.length / 18)), pad = 0.0005, boxes = [];
+  for (let i = 0; i < sh.length - 1; i += step) {
+    const p = sh[i], q = sh[Math.min(i + step, sh.length - 1)];
+    boxes.push(`bbox:${(Math.min(p[1], q[1]) - pad).toFixed(5)},${(Math.min(p[0], q[0]) - pad).toFixed(5)},${(Math.max(p[1], q[1]) + pad).toFixed(5)},${(Math.max(p[0], q[0]) + pad).toFixed(5)}`);
+  }
+  if (!boxes.length) { const p = sh[0]; boxes.push(`bbox:${(p[1] - pad).toFixed(5)},${(p[0] - pad).toFixed(5)},${(p[1] + pad).toFixed(5)},${(p[0] + pad).toFixed(5)}`); }
+  return boxes.slice(0, 20).join('|');
+}
+async function hereStreet(lat, lon, key) {
+  if (!(await takeQuota('geo', 1, GEO_CAP))) return null;
+  const r = await fetch(`https://revgeocode.search.hereapi.com/v1/revgeocode?at=${lat},${lon}&lang=en-US&limit=1&apiKey=${encodeURIComponent(key)}`);
+  if (!r.ok) { logger.warn('revgeo', r.status, (await r.text()).slice(0, 200)); return null; }
+  const a = (((await r.json()).items || [])[0] || {}).address || {};
+  return { st: String(a.street || '').slice(0, 60), ar: String(a.district || a.subdistrict || '').slice(0, 40) };
+}
+async function hereRoute(o, d, avoid, key) {
+  if (!(await takeQuota('route', 1, ROUTE_CAP))) return null;
+  let url = `https://router.hereapi.com/v8/routes?transportMode=car&origin=${o[0].toFixed(5)},${o[1].toFixed(5)}&destination=${d[0].toFixed(5)},${d[1].toFixed(5)}&return=summary,polyline&spans=names,length&apiKey=${encodeURIComponent(key)}`;
+  if (avoid) url += `&avoid[areas]=${encodeURIComponent(avoid)}`;
+  const r = await fetch(url);
+  if (!r.ok) { logger.warn('route', r.status, (await r.text()).slice(0, 200)); return null; }
+  const rt = ((await r.json()).routes || [])[0];
+  if (!rt) return null;
+  let sec = 0, m = 0; const names = new Map();
+  for (const s of rt.sections || []) {
+    sec += (s.summary && s.summary.duration) || 0; m += (s.summary && s.summary.length) || 0;
+    for (const sp of s.spans || []) { const n = ((sp.names || []).find((x) => /^en/i.test(x.language || '')) || (sp.names || [])[0] || {}).value; if (n) names.set(n, (names.get(n) || 0) + (sp.length || 0)); }
+  }
+  return { min: Math.max(1, Math.round(sec / 60)), km: Math.round(m / 100) / 10, names };
+}
+async function addSpotDetails(list, key) {
+  const ref = db().doc('site/trafficSpots');
+  const snap = await ref.get(); const old = (snap.exists && snap.get('m')) || {}; const keep = {};
+  for (const x of list) {
+    const id = x.id || `${x.lat},${x.lon}`;
+    let c = old[id];
+    if (!c) {
+      c = {};
+      try { const g = await hereStreet(x.lat, x.lon, key); if (g) { c.st = g.st; c.ar = g.ar; } } catch (e) {}
+      const sh = x._sh || [];
+      if (sh.length >= 2 && (x.closed || DETOUR_FOR.has(x.c)) && (x.len || 0) < 6000) {
+        try {
+          const o = offsetPt(sh[0], sh[1], 350), d = offsetPt(sh[sh.length - 1], sh[sh.length - 2], 350);
+          const usual = await hereRoute(o, d, null, key), alt = await hereRoute(o, d, avoidBoxes(sh), key);
+          if (alt) {
+            const skip = new Set([c.st, x.road].filter(Boolean).map((n) => n.toLowerCase()));
+            const via = [...alt.names.entries()].filter(([n, len]) => len >= 150 && !skip.has(n.toLowerCase())).slice(0, 3).map(([n]) => n);
+            c.alt = { via: via.join(' → ').slice(0, 120), min: alt.min, km: alt.km, extra: usual ? Math.max(0, alt.min - usual.min) : null };
+            c.o = o.map((v) => Math.round(v * 1e5) / 1e5); c.d = d.map((v) => Math.round(v * 1e5) / 1e5);
+          }
+        } catch (e) { logger.warn('detour', e.message); }
+      }
+      c.t = Date.now();
+    }
+    keep[id] = c;
+    if (c.st) x.st = c.st; if (c.ar) x.ar = c.ar; if (c.alt && c.alt.via) x.alt = c.alt; if (c.o) { x.o = c.o; x.d = c.d; }
+  }
+  await ref.set({ m: keep, at: Date.now() });
 }
 
 async function fetchRoads(toOffice) {
@@ -638,18 +714,23 @@ async function fetchRoads(toOffice) {
     try {
       const r = await fetch('https://routes.googleapis.com/directions/v2:computeRoutes', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'routes.duration,routes.staticDuration,routes.distanceMeters' },
+        headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'routes.duration,routes.staticDuration,routes.distanceMeters,routes.description,routes.routeLabels' },
         body: JSON.stringify({
           origin: { location: { latLng: { latitude: fp[0], longitude: fp[1] } } },
           destination: { location: { latLng: { latitude: tp[0], longitude: tp[1] } } },
-          travelMode: 'DRIVE', routingPreference: 'TRAFFIC_AWARE',
+          travelMode: 'DRIVE', routingPreference: 'TRAFFIC_AWARE', computeAlternativeRoutes: true,
         }),
       });
       if (!r.ok) { logger.warn('routes', r.status, (await r.text()).slice(0, 200)); return null; }
-      const rt = ((await r.json()).routes || [])[0];
+      const all = (await r.json()).routes || [];
+      const rt = all.find((x) => (x.routeLabels || []).includes('DEFAULT_ROUTE')) || all[0];
       if (!rt) return null;
       const sec = (v) => Math.round(parseFloat(String(v || '0').replace('s', '')) / 60);
-      return { from, to, road, now: sec(rt.duration), free: sec(rt.staticDuration), km: Math.round((rt.distanceMeters || 0) / 100) / 10 };
+      const out = { from, to, road, now: sec(rt.duration), free: sec(rt.staticDuration), km: Math.round((rt.distanceMeters || 0) / 100) / 10, fp, tp };
+      // a different way that is at least 3 minutes quicker right now
+      const best = all.filter((x) => x !== rt).map((x) => ({ via: String(x.description || '').slice(0, 80), now: sec(x.duration), km: Math.round((x.distanceMeters || 0) / 100) / 10 })).sort((a, b) => a.now - b.now)[0];
+      if (best && best.now <= out.now - 3) out.alt = best;
+      return out;
     } catch (e) { logger.warn('routes', e.message); return null; }
   };
   const res = await Promise.all(ROADS.map(one));
