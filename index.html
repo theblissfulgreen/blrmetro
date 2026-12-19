@@ -2751,7 +2751,11 @@ const xAv=(x,blur,sz)=>bdAv(x.c,blur,sz,x);
 function nsRing(p){return`<span class="nsring" style="--p:${p}"><b>${p}%</b></span>`}
 function nsChips(key,opts,multi){const p=BD.prof,cur=p[key];return`<div class="nschips">${opts.map(([v,l])=>`<button class="nschip" data-bdset="${key}" data-bdv="${esc(v)}" data-bdm="${multi?1:''}" aria-pressed="${multi?cur.includes(v):cur===v}">${esc(l)}</button>`).join('')}</div>`}
 /* ---------- main render ---------- */
-function renderBuddy(){if(window.__nmLM){window.__nmLM.render();return}const v=$('#buddyV');if(!v)return;if(BV==='setup')return nsSetup(v);if(BV==='chat'&&BCHAT&&BD.matches[BCHAT])return bdChat(v);BV='home';const p=BD.prof;
+function renderBuddy(){if(window.__nmLM){window.__nmLM.render();return}
+ /* never fall back to the old demo with sample riders: wait for Life on a Metro, or explain how to fix the phone */
+ {const v=$('#buddyV');if(v){const kn=LANG==='kn';v.innerHTML=`<div class="lmwait" style="padding:48px 20px;text-align:center;opacity:.85">${kn?'Life on a Metro ತೆರೆಯಲಾಗುತ್ತಿದೆ…':'Opening Life on a Metro…'}</div>`;
+  clearTimeout(window.__lmT);window.__lmT=setTimeout(()=>{if(location.hash!=='#buddy')return;if(window.__nmLM){window.__nmLM.render();return}
+   v.innerHTML=`<div style="padding:40px 20px;text-align:center;line-height:1.5"><p style="font-size:18px;font-weight:800;margin:0 0 10px">${kn?'Life on a Metro ಈ ಫೋನ್‌ನಲ್ಲಿ ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ':'Life on a Metro couldn’t start on this phone'}</p><p style="opacity:.85;margin:0">${kn?'Play Store ನಲ್ಲಿ “Android System WebView” ಮತ್ತು “Chrome” ಅಪ್‌ಡೇಟ್ ಮಾಡಿ, ನಂತರ BLR Metro ಮತ್ತೆ ತೆರೆಯಿರಿ.':'Please update “Android System WebView” and “Chrome” from the Play Store, then reopen BLR Metro.'}</p></div>`},6000)}return}const v=$('#buddyV');if(!v)return;if(BV==='setup')return nsSetup(v);if(BV==='chat'&&BCHAT&&BD.matches[BCHAT])return bdChat(v);BV='home';const p=BD.prof;
  const head=`<div class="nshead">${nsLogo()}<span class="nsprev">${t('bdPreview')}</span></div>`;
  if(!p.done){v.innerHTML=head+`<div class="nswelcome"><div class="nsorbit"><span>🚇</span>${BDEMO.slice(0,5).map((x,i)=>`<i style="--i:${i}">${xAv(x,!0,54)}</i>`).join('')}</div><h3>${t('nsStart')}</h3><p>${t('bdIntro')}</p><p class="nsmute">${t('nsStartSub')}</p><button class="nsbig" data-bdgo="setup">🎫 ${t('bdStart')}</button></div>`+nsSafeHtml();return}
  const nm=Object.keys(BD.matches).length;
@@ -3248,7 +3252,7 @@ async function onAuth(user){const A=(window.BLRAUTH||null);if(!user||!A||!A.db){
  try{const cloud=await A.db.getState(uid);
   if(cloud&&cloud.s){
    if(S.owner!==uid||!(S.at>cloud.at)){const photos=await A.db.getPhotos(uid,cloud.n||0);const x=joinPhotos(cloud.s,photos);
-    S=Object.assign(fresh(),x);S.owner=uid;Object.values(S.matches||{}).forEach(m=>{m.typing=0});
+    S=Object.assign(fresh(),x);S.owner=uid;const cleaned=dropSamples();Object.values(S.matches||{}).forEach(m=>{m.typing=0});if(cleaned)setTimeout(()=>{try{save()}catch(e){}},0);
     PH_SENT={};photos.forEach((p,i)=>{if(p)PH_SENT[i]=p.length+':'+p.slice(-64)});saveLocal();if(isOpen())render()}
    else{S.owner=uid;saveLocal();pushNow()}}
   else{ if(S.owner&&S.owner!==uid){S=fresh()} S.owner=uid;S.at=Date.now();saveLocal();PH_SENT={};pushNow();if(isOpen())render()}
@@ -3303,7 +3307,9 @@ function personOf(r){const pos=myPos(),q=r.lat!=null?{lat:r.lat,lng:r.lng}:(r.v&
  return {id:'u_'+r.uid,real:1,badge:r.badge||'',n:r.n||'Rider',g:r.g,a:r.a||'',v:r.v||{},photos:r.photos||[],sv:!!r.sv,blur:!!r.blur&&!shown,shown,km:Math.round(k*10)/10,m7:3,likes:0}}
 /* ---------- real likes, matches and chat ---------- */
 let RM={},LIKEDME={},BLOCKEDME={},WATCH_UID=null,MSG_MID=null,MSG_UNSUB=null,SESSION_SEEN={},CHAT_OPENED_AT=0;
-const MT=()=>{const o={...S.matches};for(const k in RM)if(!RM[k].closed&&!S.blocked[k])o[k]=RM[k];return o};
+/* old sample riders (from the early test version) must never come back, e.g. from an account's cloud copy */
+function dropSamples(){if(SHOW_SAMPLES)return false;let ch=false;for(const k of ['matches','liked','passed','dist','ack','blocked']){const o=S[k];if(o&&typeof o==='object')for(const id of Object.keys(o))if(isSample(id)){delete o[id];ch=true}}if(S.chat&&isSample(S.chat)){S.chat=null;ch=true}if(S.rewound&&isSample(S.rewound)){S.rewound=null;ch=true}return ch}
+const MT=()=>{const o={...S.matches};if(!SHOW_SAMPLES)for(const k of Object.keys(o))if(isSample(k))delete o[k];for(const k in RM)if(!RM[k].closed&&!S.blocked[k])o[k]=RM[k];return o};
 function startWatch(){const A=netA();if(!A)return;const me=A.user.uid;if(WATCH_UID===me)return;WATCH_UID=me;
  /* likes made before matching existed are sent once, so earlier likes still turn into matches */
  Object.keys(S.liked||{}).filter(k=>k.startsWith('u_')).forEach(k=>{A.net.like(k.slice(2)).then(r=>{NETST.like=r?'match':'sent';(S.likeSent=S.likeSent||{})[k]=1;save();if(isOpen())render()}).catch(e=>{NETST.like=String(e&&e.code||e);if(isOpen())render()})});
@@ -3931,6 +3937,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 },true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDlg();const pv=L$('#lmProf');if(pv){pv.classList.remove('on');pv.hidden=true}const mo=L$('#lmMatch');if(mo){mo.classList.remove('on');mo.hidden=true}}});
 window.__nmLM={render,onAuth,beforeSignOut,afterSignOut};
+try{if(dropSamples())save()}catch(e){console.warn('LM tidy',e)}
+if(location.hash==='#buddy'&&document.querySelector('#buddyV .lmwait')){try{render()}catch(e){console.warn('LM start',e)}}
 }
 </script>
 <script type="module">
