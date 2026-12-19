@@ -660,6 +660,19 @@ async function hereStreet(lat, lon, key) {
   const a = (((await r.json()).items || [])[0] || {}).address || {};
   return { st: String(a.street || '').slice(0, 60), ar: String(a.district || a.subdistrict || '').slice(0, 40) };
 }
+// The street of an incident: try the middle of the stretch, then its start and end (some points sit on unnamed lanes).
+async function findStreet(c, x, sh, key) {
+  const pts = [[x.lat, x.lon]];
+  if (sh.length >= 2) pts.push(sh[0], sh[sh.length - 1]);
+  for (const [la, lo] of pts) {
+    try {
+      const g = await hereStreet(Math.round(la * 1e5) / 1e5, Math.round(lo * 1e5) / 1e5, key);
+      if (!g) break; // daily cap reached or HERE refused: stop here
+      if (g.ar && !c.ar) c.ar = g.ar;
+      if (g.st) { c.st = g.st; return; }
+    } catch (e) { return; }
+  }
+}
 async function hereRoute(o, d, avoid, key) {
   if (!(await takeQuota('route', 1, ROUTE_CAP))) return null;
   let url = `https://router.hereapi.com/v8/routes?transportMode=car&origin=${o[0].toFixed(5)},${o[1].toFixed(5)}&destination=${d[0].toFixed(5)},${d[1].toFixed(5)}&return=summary,polyline&spans=names,length&apiKey=${encodeURIComponent(key)}`;
@@ -683,8 +696,8 @@ async function addSpotDetails(list, key) {
     let c = old[id];
     if (!c) {
       c = {};
-      try { const g = await hereStreet(x.lat, x.lon, key); if (g) { c.st = g.st; c.ar = g.ar; } } catch (e) {}
       const sh = x._sh || [];
+      await findStreet(c, x, sh, key);
       if (sh.length >= 2 && (x.closed || DETOUR_FOR.has(x.c)) && (x.len || 0) < 6000) {
         try {
           const o = offsetPt(sh[0], sh[1], 350), d = offsetPt(sh[sh.length - 1], sh[sh.length - 2], 350);
@@ -692,12 +705,21 @@ async function addSpotDetails(list, key) {
           if (alt) {
             const skip = new Set([c.st, x.road].filter(Boolean).map((n) => n.toLowerCase()));
             const via = [...alt.names.entries()].filter(([n, len]) => len >= 150 && !skip.has(n.toLowerCase())).slice(0, 3).map(([n]) => n);
+            // still no street name: the blocked road is the one the usual way uses but the other way avoids
+            if (!c.st && usual) {
+              const blocked = [...usual.names.entries()].filter(([n]) => !alt.names.has(n)).sort((a, b) => b[1] - a[1])[0];
+              if (blocked) c.st = String(blocked[0]).slice(0, 60);
+            }
             c.alt = { via: via.join(' → ').slice(0, 120), min: alt.min, km: alt.km, extra: usual ? Math.max(0, alt.min - usual.min) : null };
             c.o = o.map((v) => Math.round(v * 1e5) / 1e5); c.d = d.map((v) => Math.round(v * 1e5) / 1e5);
           }
         } catch (e) { logger.warn('detour', e.message); }
       }
-      c.t = Date.now();
+      c.t = Date.now(); c.v = 2;
+    } else if (!c.st && !c.v) {
+      // remembered before the better street search existed: look for the street once more
+      c = { ...c, v: 2 };
+      await findStreet(c, x, x._sh || [], key);
     }
     keep[id] = c;
     if (c.st) x.st = c.st; if (c.ar) x.ar = c.ar; if (c.alt && c.alt.via) x.alt = c.alt; if (c.o) { x.o = c.o; x.d = c.d; }
@@ -719,6 +741,7 @@ async function fetchRoads(toOffice) {
           origin: { location: { latLng: { latitude: fp[0], longitude: fp[1] } } },
           destination: { location: { latLng: { latitude: tp[0], longitude: tp[1] } } },
           travelMode: 'DRIVE', routingPreference: 'TRAFFIC_AWARE', computeAlternativeRoutes: true,
+          languageCode: 'en-IN', regionCode: 'in',
         }),
       });
       if (!r.ok) { logger.warn('routes', r.status, (await r.text()).slice(0, 200)); return null; }
