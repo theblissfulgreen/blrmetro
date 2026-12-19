@@ -2751,7 +2751,11 @@ const xAv=(x,blur,sz)=>bdAv(x.c,blur,sz,x);
 function nsRing(p){return`<span class="nsring" style="--p:${p}"><b>${p}%</b></span>`}
 function nsChips(key,opts,multi){const p=BD.prof,cur=p[key];return`<div class="nschips">${opts.map(([v,l])=>`<button class="nschip" data-bdset="${key}" data-bdv="${esc(v)}" data-bdm="${multi?1:''}" aria-pressed="${multi?cur.includes(v):cur===v}">${esc(l)}</button>`).join('')}</div>`}
 /* ---------- main render ---------- */
-function renderBuddy(){if(window.__nmLM){window.__nmLM.render();return}const v=$('#buddyV');if(!v)return;if(BV==='setup')return nsSetup(v);if(BV==='chat'&&BCHAT&&BD.matches[BCHAT])return bdChat(v);BV='home';const p=BD.prof;
+function renderBuddy(){if(window.__nmLM){window.__nmLM.render();return}
+ /* never fall back to the old demo with sample riders: wait for Life on a Metro, or explain how to fix the phone */
+ {const v=$('#buddyV');if(v){const kn=LANG==='kn';v.innerHTML=`<div class="lmwait" style="padding:48px 20px;text-align:center;opacity:.85">${kn?'Life on a Metro ತೆರೆಯಲಾಗುತ್ತಿದೆ…':'Opening Life on a Metro…'}</div>`;
+  clearTimeout(window.__lmT);window.__lmT=setTimeout(()=>{if(location.hash!=='#buddy')return;if(window.__nmLM){window.__nmLM.render();return}
+   v.innerHTML=`<div style="padding:40px 20px;text-align:center;line-height:1.5"><p style="font-size:18px;font-weight:800;margin:0 0 10px">${kn?'Life on a Metro ಈ ಫೋನ್‌ನಲ್ಲಿ ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ':'Life on a Metro couldn’t start on this phone'}</p><p style="opacity:.85;margin:0">${kn?'Play Store ನಲ್ಲಿ “Android System WebView” ಮತ್ತು “Chrome” ಅಪ್‌ಡೇಟ್ ಮಾಡಿ, ನಂತರ BLR Metro ಮತ್ತೆ ತೆರೆಯಿರಿ.':'Please update “Android System WebView” and “Chrome” from the Play Store, then reopen BLR Metro.'}</p></div>`},6000)}return}const v=$('#buddyV');if(!v)return;if(BV==='setup')return nsSetup(v);if(BV==='chat'&&BCHAT&&BD.matches[BCHAT])return bdChat(v);BV='home';const p=BD.prof;
  const head=`<div class="nshead">${nsLogo()}<span class="nsprev">${t('bdPreview')}</span></div>`;
  if(!p.done){v.innerHTML=head+`<div class="nswelcome"><div class="nsorbit"><span>🚇</span>${BDEMO.slice(0,5).map((x,i)=>`<i style="--i:${i}">${xAv(x,!0,54)}</i>`).join('')}</div><h3>${t('nsStart')}</h3><p>${t('bdIntro')}</p><p class="nsmute">${t('nsStartSub')}</p><button class="nsbig" data-bdgo="setup">🎫 ${t('bdStart')}</button></div>`+nsSafeHtml();return}
  const nm=Object.keys(BD.matches).length;
@@ -3931,6 +3935,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 },true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDlg();const pv=L$('#lmProf');if(pv){pv.classList.remove('on');pv.hidden=true}const mo=L$('#lmMatch');if(mo){mo.classList.remove('on');mo.hidden=true}}});
 window.__nmLM={render,onAuth,beforeSignOut,afterSignOut};
+if(location.hash==='#buddy'&&document.querySelector('#buddyV .lmwait')){try{render()}catch(e){console.warn('LM start',e)}}
 }
 </script>
 <script type="module">
