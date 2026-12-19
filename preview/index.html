@@ -1692,6 +1692,21 @@ nav.tabs a.ns:not([aria-current=page]) span[data-nav]{color:var(--mut)!important
 .lm-ph.blurred .lm-av.fill svg,.lm-ph.blurred .lm-av.fill img{filter:blur(6px) saturate(1.05)!important;transform:scale(1.08)!important}
 .lm-pvgal.bl .lm-av.fill img,.lm-pvgal.bl .lm-av.fill svg{filter:blur(6px) saturate(1.05)!important;transform:scale(1.08)!important}
 .lm-blurtag{top:62px!important;bottom:auto!important;left:14px!important;right:auto!important;transform:none!important;max-width:calc(100% - 28px)}
+
+/* route card: smaller top, time in metro, highlighted fare (19 Dec) */
+.srp{padding:12px 14px 12px!important}
+.srp-top{align-items:center!important}
+.srp-min{display:grid!important;gap:3px;line-height:1!important}
+.srp-min small,.srp-fare small{font-size:12px;font-weight:500;color:var(--mut);letter-spacing:.01em}
+.srp-min .v{display:flex;align-items:baseline;gap:5px}
+.srp-min b{font-size:32px!important;color:var(--ink)!important;-webkit-text-fill-color:currentColor;background:none!important}
+.srp-min .v span{font-size:14px!important}
+.srp-fare{display:grid;gap:3px;text-align:right;padding:7px 14px 8px;border-radius:14px;background:var(--brassbg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brass) 45%,transparent)}
+.srp-fare small{color:var(--brass)}
+.srp-fare b{font-family:var(--f-num);font-stretch:112%;font-weight:700;font-size:26px;line-height:1;color:var(--brass);font-variant-numeric:tabular-nums}
+.srp-seq{margin-top:10px!important}
+.srp-facts{margin-top:10px!important;padding-top:10px!important;align-items:baseline}
+.srp-tot{color:var(--mut)}.srp-tot b{font-family:var(--f-num);font-weight:600;color:var(--ink);font-size:14px}
 </style>
 </head>
 <body>
@@ -2163,8 +2178,9 @@ function renderTripInner(){const R=$('#result');
   const seq=[legIc(accSel,kn3?'ಮೆಟ್ರೋಗೆ':'To the metro'),...P2.out.map(badge),legIc(egSel,kn3?'ಮೆಟ್ರೋದಿಂದ':'From the metro')].filter(Boolean).join('<span class="srsep" aria-hidden="true"></span>');
   const legs=P2.out.map((g,gi)=>{const n=g.st.length;return `<div class="srl" style="--c:${M.lines[g.line].color};flex:${Math.max(1,n-1)}">${g.st.map((x,k)=>{const first=k===0,last=k===n-1;const cls=first&&gi===0?'s':last&&gi===P2.out.length-1?'e':(first||last)?'x':'';return first&&gi>0?'':`<i class="${cls}"></i>`}).join('')}</div>`}).join('');
   const lbls=[`<span>${esc(sshort(B.a))}</span>`,...P2.out.slice(1).map(g=>`<span class="m">${kn3?'ಬದಲಿಸಿ':'Change'} · ${esc(sshort(g.st[0]))}</span>`),`<span>${esc(sshort(B.b))}</span>`].join('');
-  const facts=[`${nHops} ${kn3?'ನಿಲ್ದಾಣ':(nHops===1?'stop':'stops')}`,nChg?`${nChg} ${kn3?'ಬದಲಾವಣೆ':(nChg===1?'change':'changes')}`:(kn3?'ನೇರ ರೈಲು':'Direct'),`₹${metro}`];
-  JH=`<section class="srp" aria-label="${kn3?'ನಿಮ್ಮ ಮಾರ್ಗ':'Your route'}"><div class="srp-top"><div class="srp-min"><b>${doorT}</b><span>${kn3?'ನಿಮಿಷ':'min'}</span></div><div class="srp-when"><span>${kn3?'ಹೊರಡಿ':'Leave'} <b>${hm(Math.round(startT))}</b></span><span>${kn3?'ತಲುಪಿ':'Arrive'} <b>${hm(Math.round(endD))}</b></span></div></div>
+  const facts=[`${nHops} ${kn3?'ನಿಲ್ದಾಣ':(nHops===1?'stop':'stops')}`,nChg?`${nChg} ${kn3?'ಬದಲಾವಣೆ':(nChg===1?'change':'changes')}`:(kn3?'ನೇರ ರೈಲು':'Direct'),`<span class="srp-tot">${kn3?'ಒಟ್ಟು ಸಮಯ':'Total time'} <b>${doorT} ${kn3?'ನಿಮಿಷ':'min'}</b></span>`];
+  const inM=Math.max(1,Math.round(inMetro));
+  JH=`<section class="srp" aria-label="${kn3?'ನಿಮ್ಮ ಮಾರ್ಗ':'Your route'}"><div class="srp-top"><div class="srp-min"><small>${kn3?'ಮೆಟ್ರೋದಲ್ಲಿ ಸಮಯ':'Time in metro'}</small><span class="v"><b>${inM}</b><span>${kn3?'ನಿಮಿಷ':'min'}</span></span></div><div class="srp-fare"><small>${kn3?'ಮೆಟ್ರೋ ದರ':'Metro fare'}</small><b>₹${metro}</b></div></div>
   <div class="srp-seq">${seq}</div>
   <div class="srp-map" aria-hidden="true"><div class="srp-track">${legs}</div><div class="srp-lbl">${lbls}</div></div>
   <ul class="srp-facts">${facts.map(f=>`<li>${f}</li>`).join('')}</ul></section>`}
