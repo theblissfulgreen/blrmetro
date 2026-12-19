@@ -1725,6 +1725,13 @@ window.BOOT=(()=>{let p=0,done=false;const bar=()=>document.getElementById('boot
 BOOT.set(3);
 /* in the Android app the app's files are inside the APK; live data (news) still comes from the internet */
 window.IS_APP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+/* In the app, Google Maps links must leave the app: google.com pages are kept inside the app (for sign-in),
+   where Maps cannot hand over to the Maps app ("Web page not available"). google.co.in is not kept inside,
+   so Android opens it in the Google Maps app (or the browser). */
+(function(){if(!window.IS_APP)return;const RX=/^https:\/\/(www\.|maps\.)?google\.com\/maps/i;
+ const out=u=>{try{location.href=String(u).replace(RX,'https://www.google.co.in/maps')}catch(e){}};
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||!RX.test(a.href))return;e.preventDefault();e.stopPropagation();out(a.href)},true);
+ const wo=window.open;window.open=function(u,...r){if(u&&RX.test(String(u))){out(u);return null}return wo.call(window,u,...r)};})();
 /* the newer app keeps its files inside the APK (it has the updater); older test builds still load the website */
 window.IS_LOCAL=window.IS_APP&&(()=>{try{return window.Capacitor.isPluginAvailable('CapacitorUpdater')}catch(e){return false}})();
 /* news freshness: drop news, commuter, top and traffic stories older than 3 days, whatever the file holds */
