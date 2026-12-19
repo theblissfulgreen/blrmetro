@@ -1,6 +1,14 @@
 {
- "updated": "18 Dec 2026",
+ "updated": "19 Dec 2026",
  "items": [
+  {
+   "d": "18 Dec 2026",
+   "en": "MP Tejasvi Surya asked BMRCL to form a fresh fare fixation committee to review Namma Metro fares, citing errors in cost calculations.",
+   "kn": "ನಮ್ಮ ಮೆಟ್ರೋ ದರ ಪರಿಶೀಲನೆಗೆ ಹೊಸ ದರ ನಿಗದಿ ಸಮಿತಿ ರಚಿಸುವಂತೆ ಸಂಸದ ತೇಜಸ್ವಿ ಸೂರ್ಯ ಬಿಎಂಆರ್‌ಸಿಎಲ್‌ಗೆ ಮನವಿ ಮಾಡಿದ್ದಾರೆ; ವೆಚ್ಚ ಲೆಕ್ಕಾಚಾರದಲ್ಲಿ ದೋಷವಿದೆ ಎಂದಿದ್ದಾರೆ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-mp-tejasvi-surya-urges-review-of-metro-fare-hike-flags-high-costs-4260030",
+   "areas": []
+  },
   {
    "d": "17 Dec 2026",
    "en": "BMRCL clarified that passengers can stay inside the Namma Metro network for 230 minutes; overstaying costs Rs 50 an hour, up to Rs 100.",
@@ -20,20 +28,21 @@
     "Bommanahalli",
     "Electronic City"
    ]
-  },
-  {
-   "d": "15 Dec 2026",
-   "en": "Pink Line underground trial runs extended from Shivajinagar to Pottery Town; trials towards Nagawara expected to start in January.",
-   "kn": "ಪಿಂಕ್ ಲೈನ್ ಸುರಂಗ ಮಾರ್ಗದ ಪ್ರಾಯೋಗಿಕ ಸಂಚಾರ ಶಿವಾಜಿನಗರದಿಂದ ಪಾಟರಿ ಟೌನ್‌ವರೆಗೆ ವಿಸ್ತರಣೆ; ನಾಗವಾರದತ್ತ ಪ್ರಯೋಗ ಜನವರಿಯಲ್ಲಿ ಆರಂಭ ನಿರೀಕ್ಷೆ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-pink-line-metro-trial-run-extends-from-shivajinagar-to-pottery-town-4255571",
-   "areas": [
-    "Shivajinagar",
-    "Nagawara"
-   ]
   }
  ],
  "traffic": [
+  {
+   "d": "18 Dec 2026",
+   "cat": "advisory",
+   "en": "A fire near Kogilu Cross, Yelahanka, slowed Airport Road traffic; police restricted vehicles on nearby roads during firefighting.",
+   "kn": "ಯಲಹಂಕದ ಕೋಗಿಲು ಕ್ರಾಸ್ ಬಳಿ ಬೆಂಕಿ ಅವಘಡದಿಂದ ಏರ್‌ಪೋರ್ಟ್ ರಸ್ತೆಯಲ್ಲಿ ಸಂಚಾರ ನಿಧಾನವಾಯಿತು; ಅಗ್ನಿಶಮನ ವೇಳೆ ಸುತ್ತಲಿನ ರಸ್ತೆಗಳಲ್ಲಿ ವಾಹನ ಸಂಚಾರ ನಿರ್ಬಂಧಿಸಲಾಯಿತು.",
+   "src": "Deccan Herald",
+   "url": "https://deccanherald.com/india/karnataka/bengaluru/three-commercial-establishments-gutted-in-fire-near-bengalurus-kogilu-cross-traffic-disrupted-4259163",
+   "areas": [
+    "Yelahanka",
+    "Hebbal"
+   ]
+  },
   {
    "d": "17 Dec 2026",
    "en": "Cracks found at joints on the Ragigudda double-decker flyover near HSR Layout; BMRCL repairs have half the road barricaded, slowing peak traffic.",
@@ -48,16 +57,15 @@
    ]
   },
   {
-   "d": "15 Dec 2026",
-   "en": "The stalled Varthur elevated corridor will go ahead with space left for a future metro line; work is to restart within 10 days.",
-   "kn": "ಸ್ಥಗಿತಗೊಂಡಿದ್ದ ವರ್ತೂರು ಎಲಿವೇಟೆಡ್ ಕಾರಿಡಾರ್ ಭವಿಷ್ಯದ ಮೆಟ್ರೋಗೆ ಜಾಗ ಬಿಟ್ಟು ಮುಂದುವರಿಯಲಿದೆ; 10 ದಿನಗಳಲ್ಲಿ ಕಾಮಗಾರಿ ಪುನರಾರಂಭ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengalurus-varthur-elevated-corridor-to-go-ahead-minister-krishna-byre-gowda-promises-metro-space-too-4254310",
-   "cat": "works",
+   "d": "16 Dec 2026",
+   "cat": "event",
+   "en": "Parking was banned on several roads around Chinnaswamy Stadium for the India-Sri Lanka ODI, with heavy central traffic from 10 am to 10 pm.",
+   "kn": "ಭಾರತ-ಶ್ರೀಲಂಕಾ ಏಕದಿನ ಪಂದ್ಯಕ್ಕಾಗಿ ಚಿನ್ನಸ್ವಾಮಿ ಕ್ರೀಡಾಂಗಣದ ಸುತ್ತಲಿನ ಹಲವು ರಸ್ತೆಗಳಲ್ಲಿ ಪಾರ್ಕಿಂಗ್ ನಿಷೇಧಿಸಲಾಗಿತ್ತು; ಬೆಳಿಗ್ಗೆ 10ರಿಂದ ರಾತ್ರಿ 10ರವರೆಗೆ ಕೇಂದ್ರ ಭಾಗದಲ್ಲಿ ದಟ್ಟಣೆ.",
+   "src": "The Bengaluru Live",
+   "url": "https://thebengalurulive.com/india-vs-sri-lanka-odi-chinnaswamy-stadium-bengaluru-traffic-advisory-parking/",
    "areas": [
-    "Whitefield",
-    "Sarjapur Road",
-    "Marathahalli"
+    "MG Road",
+    "Shivajinagar"
    ]
   }
  ],
@@ -101,6 +109,13 @@
   ],
   "india": [
    {
+    "d": "18 Dec 2026",
+    "en": "Sensex rose 68 points to 83,654.40 and Nifty gained 68.30 points to 25,728.55, snapping a three-day losing streak.",
+    "kn": "ಸೆನ್ಸೆಕ್ಸ್ 68 ಅಂಕ ಏರಿ 83,654.40ಕ್ಕೆ, ನಿಫ್ಟಿ 68.30 ಅಂಕ ಏರಿ 25,728.55ಕ್ಕೆ ತಲುಪಿತು; ಮೂರು ದಿನಗಳ ಕುಸಿತಕ್ಕೆ ತೆರೆ.",
+    "src": "Business Standard",
+    "url": "https://www.business-standard.com/amp/markets/news/stock-market-live-december-18-nse-bse-sensex-today-nifty50-gift-nifty-oyo-share-price-atomberg-technologies-share-126121800062_1.html"
+   },
+   {
     "d": "17 Dec 2026",
     "en": "The death toll in the Chinakuri No. 3 coal mine blast in West Bengal rose to 36 as rescue work entered a fifth day.",
     "kn": "ಪಶ್ಚಿಮ ಬಂಗಾಳದ ಚಿನಕುರಿ ನಂ.3 ಕಲ್ಲಿದ್ದಲು ಗಣಿ ಸ್ಫೋಟದ ಸಾವಿನ ಸಂಖ್ಯೆ 36ಕ್ಕೆ ಏರಿದೆ; ರಕ್ಷಣಾ ಕಾರ್ಯ ಐದನೇ ದಿನಕ್ಕೆ.",
@@ -127,13 +142,6 @@
     "kn": "ಯೋಜಿತ ವಿಮಾನಯಾನ ಉದ್ಯಮಕ್ಕಾಗಿ ಇಂಡಿಗೊ ಸಹಸಂಸ್ಥಾಪಕ ರಾಕೇಶ್ ಗಂಗ್ವಾಲ್ ಜೊತೆ ಅದಾನಿ ಸಮೂಹ ಮಾತುಕತೆ ನಡೆಸುತ್ತಿದೆ ಎಂದು ರಾಯಿಟರ್ಸ್ ವರದಿ.",
     "src": "Business Standard",
     "url": "https://business-standard.com/industry/aviation/adani-in-talks-with-indigo-co-founder-rakesh-gangwal-over-airline-venture-126121701360_1.html"
-   },
-   {
-    "d": "17 Dec 2026",
-    "en": "Sensex rose 49 points to 83,586.55 while Nifty slipped 6 points to 25,660.25 in a muted session led by IT losses.",
-    "kn": "ಮಂದ ವಹಿವಾಟಿನಲ್ಲಿ ಸೆನ್ಸೆಕ್ಸ್ 49 ಅಂಕ ಏರಿ 83,586.55ಕ್ಕೆ, ನಿಫ್ಟಿ 6 ಅಂಕ ಇಳಿದು 25,660.25ಕ್ಕೆ ಮುಕ್ತಾಯ; ಐಟಿ ಷೇರುಗಳಲ್ಲಿ ಕುಸಿತ.",
-    "src": "Business Today",
-    "url": "https://www.businesstoday.in/markets/stocks/story/closing-bell-sensex-rises-49-points-nifty-ends-at-25660-it-shares-top-losers-574074-2026-12-17"
    }
   ],
   "world": [
@@ -174,6 +182,14 @@
    }
   ],
   "page3": [
+   {
+    "d": "18 Dec 2026",
+    "sub": "hollywood",
+    "en": "Avengers: Doomsday collected Rs 41.45 crore by 3:30 pm on day two in India, taking its two-day total past Rs 166 crore.",
+    "kn": "ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ ಭಾರತದಲ್ಲಿ ಎರಡನೇ ದಿನ ಮಧ್ಯಾಹ್ನ 3:30ರ ವೇಳೆಗೆ ₹41.45 ಕೋಟಿ ಗಳಿಸಿ, ಎರಡು ದಿನಗಳ ಒಟ್ಟು ಗಳಿಕೆ ₹166 ಕೋಟಿ ದಾಟಿದೆ.",
+    "src": "Bollywood Hungama",
+    "url": "https://www.bollywoodhungama.com/news/box-office-special-features/avengers-doomsday-box-office-day-2-marvel-blockbuster-collects-rs-41-45-crores-by-330-pm-two-day-total-crosses-rs-166-crores/"
+   },
    {
     "d": "18 Dec 2026",
     "en": "Sathish Ninasam's political comedy Ayogya 2, sequel to the 2018 hit, starts streaming on ZEE5 in Kannada.",
@@ -313,28 +329,28 @@
     "url": "https://theprint.in/sport/shooting-archery-badminton-squash-wrestling-confirmed-for-2030-cwg/3128209/"
    },
    {
-    "d": "17 Dec 2026",
-    "en": "Anrich Nortje took 6-75 as England slid from 244/1 to 342/9 on day one of the first Test against South Africa.",
-    "kn": "ದಕ್ಷಿಣ ಆಫ್ರಿಕಾ ವಿರುದ್ಧ ಮೊದಲ ಟೆಸ್ಟ್‌ನ ಮೊದಲ ದಿನ ಆನ್ರಿಚ್ ನಾರ್ಟ್ಜೆ 75ಕ್ಕೆ 6 ವಿಕೆಟ್; ಇಂಗ್ಲೆಂಡ್ 244/1ರಿಂದ 342/9ಕ್ಕೆ ಕುಸಿತ.",
-    "src": "Sky Sports",
-    "url": "https://www.skysports.com/cricket/news/13624937/england-collapse-against-south-africa-in-first-test-as-anrich-nortje-stars-after-runs-for-ben-duckett-emilio-gay-and-asa-tribe",
-    "sub": "world"
-   },
-   {
-    "d": "17 Dec 2026",
-    "en": "New Zealand reached 240/4 at stumps on day one of the Adelaide Test against Australia, with Latham scoring 82.",
-    "kn": "ಅಡಿಲೇಡ್ ಟೆಸ್ಟ್‌ನ ಮೊದಲ ದಿನದಾಟದ ಅಂತ್ಯಕ್ಕೆ ಆಸ್ಟ್ರೇಲಿಯಾ ವಿರುದ್ಧ ನ್ಯೂಜಿಲೆಂಡ್ 4 ವಿಕೆಟ್‌ಗೆ 240; ಲೇಥಮ್ 82 ರನ್.",
-    "src": "ESPNcricinfo",
-    "url": "https://www.espncricinfo.com/series/new-zealand-in-australia-2026-27-1528680/australia-vs-new-zealand-2nd-test-1528712/match-report",
-    "sub": "world"
-   },
-   {
     "sub": "world",
     "d": "16 Dec 2026",
     "en": "Victor Munoz scored twice as Liverpool beat Bournemouth 4-2 to reach the Carabao Cup semi-finals.",
     "kn": "ವಿಕ್ಟರ್ ಮುನೋಜ್ ಎರಡು ಗೋಲು; ಬೋರ್ನ್‌ಮೌತ್ ವಿರುದ್ಧ 4-2 ಜಯದೊಂದಿಗೆ ಲಿವರ್‌ಪೂಲ್ ಕರಬಾವೊ ಕಪ್ ಸೆಮಿಫೈನಲ್‌ಗೆ.",
     "src": "Sky Sports",
     "url": "https://skysports.com/football/news/13624413/liverpool-4-2-bournemouth-victor-munoz-scores-two-to-send-reds-through-in-carabao-cup-quarter-final"
+   },
+   {
+    "d": "18 Dec 2026",
+    "sub": "world",
+    "en": "England bowled South Africa out for 150 in reply to 372 and reached 88/2 by stumps on day two in Johannesburg, leading by 310.",
+    "kn": "ಜೋಹಾನ್ಸ್‌ಬರ್ಗ್ ಟೆಸ್ಟ್‌ನ ಎರಡನೇ ದಿನ ಇಂಗ್ಲೆಂಡ್ 372ಕ್ಕೆ ಉತ್ತರವಾಗಿ ದಕ್ಷಿಣ ಆಫ್ರಿಕಾವನ್ನು 150ಕ್ಕೆ ಆಲೌಟ್ ಮಾಡಿ, ದಿನದಾಟದ ಅಂತ್ಯಕ್ಕೆ 88/2 ಗಳಿಸಿ 310 ರನ್ ಮುನ್ನಡೆ ಪಡೆದಿದೆ.",
+    "src": "Sky Sports",
+    "url": "https://www.skysports.com/cricket/news/13625317/england-build-massive-lead-over-south-africa-as-pace-attack-fires-on-day-two-of-first-test-in-johannesburg"
+   },
+   {
+    "d": "18 Dec 2026",
+    "sub": "world",
+    "en": "Australia reached 108/2 at stumps on day two in Adelaide, 276 behind New Zealand's 384, with Travis Head unbeaten on 65.",
+    "kn": "ಅಡಿಲೇಡ್ ಟೆಸ್ಟ್‌ನ ಎರಡನೇ ದಿನದಾಟದ ಅಂತ್ಯಕ್ಕೆ ಆಸ್ಟ್ರೇಲಿಯಾ 108/2; ನ್ಯೂಜಿಲೆಂಡ್‌ನ 384ಕ್ಕಿಂತ 276 ರನ್ ಹಿಂದೆ, ಟ್ರಾವಿಸ್ ಹೆಡ್ ಔಟಾಗದೆ 65.",
+    "src": "ABC News",
+    "url": "https://www.abc.net.au/news/2026-12-18/australia-vs-new-zealand-second-test-day-two-live-updates/107515822"
    }
   ]
  },
@@ -346,6 +362,30 @@
    "kn": "ಬೆಂಗಳೂರು ಉತ್ತರ ನಗರ ಪಾಲಿಕೆ 18 ಕಟ್ಟಡಗಳಲ್ಲಿ 641 ಕಿಲೋವ್ಯಾಟ್ ಮೇಲ್ಛಾವಣಿ ಸೌರ ಘಟಕಗಳಿಗೆ ₹4.46 ಕೋಟಿ ಯೋಜನೆಗೆ ಅನುಮೋದನೆ ನೀಡಿದೆ.",
    "src": "Deccan Herald",
    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-north-city-corporation-plans-641-kw-rooftop-solar-installations-4258684"
+  },
+  {
+   "cat": "metro",
+   "d": "18 Dec 2026",
+   "en": "MP Tejasvi Surya asked BMRCL to form a fresh fare fixation committee to review Namma Metro fares, citing errors in cost calculations.",
+   "kn": "ನಮ್ಮ ಮೆಟ್ರೋ ದರ ಪರಿಶೀಲನೆಗೆ ಹೊಸ ದರ ನಿಗದಿ ಸಮಿತಿ ರಚಿಸುವಂತೆ ಸಂಸದ ತೇಜಸ್ವಿ ಸೂರ್ಯ ಬಿಎಂಆರ್‌ಸಿಎಲ್‌ಗೆ ಮನವಿ ಮಾಡಿದ್ದಾರೆ; ವೆಚ್ಚ ಲೆಕ್ಕಾಚಾರದಲ್ಲಿ ದೋಷವಿದೆ ಎಂದಿದ್ದಾರೆ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-mp-tejasvi-surya-urges-review-of-metro-fare-hike-flags-high-costs-4260030"
+  },
+  {
+   "cat": "business",
+   "d": "18 Dec 2026",
+   "en": "Sensex rose 68 points to 83,654.40 and Nifty gained 68.30 points to 25,728.55, snapping a three-day losing streak.",
+   "kn": "ಸೆನ್ಸೆಕ್ಸ್ 68 ಅಂಕ ಏರಿ 83,654.40ಕ್ಕೆ, ನಿಫ್ಟಿ 68.30 ಅಂಕ ಏರಿ 25,728.55ಕ್ಕೆ ತಲುಪಿತು; ಮೂರು ದಿನಗಳ ಕುಸಿತಕ್ಕೆ ತೆರೆ.",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/amp/markets/news/stock-market-live-december-18-nse-bse-sensex-today-nifty50-gift-nifty-oyo-share-price-atomberg-technologies-share-126121800062_1.html"
+  },
+  {
+   "cat": "hollywood",
+   "d": "18 Dec 2026",
+   "en": "Avengers: Doomsday collected Rs 41.45 crore by 3:30 pm on day two in India, taking its two-day total past Rs 166 crore.",
+   "kn": "ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ ಭಾರತದಲ್ಲಿ ಎರಡನೇ ದಿನ ಮಧ್ಯಾಹ್ನ 3:30ರ ವೇಳೆಗೆ ₹41.45 ಕೋಟಿ ಗಳಿಸಿ, ಎರಡು ದಿನಗಳ ಒಟ್ಟು ಗಳಿಕೆ ₹166 ಕೋಟಿ ದಾಟಿದೆ.",
+   "src": "Bollywood Hungama",
+   "url": "https://www.bollywoodhungama.com/news/box-office-special-features/avengers-doomsday-box-office-day-2-marvel-blockbuster-collects-rs-41-45-crores-by-330-pm-two-day-total-crosses-rs-166-crores/"
   },
   {
    "cat": "india",
@@ -372,14 +412,6 @@
    "url": "https://www.cbsnews.com/news/epstein-bill-house-overrides-trump-veto/"
   },
   {
-   "cat": "metro",
-   "d": "17 Dec 2026",
-   "en": "BMRCL clarified that passengers can stay inside the Namma Metro network for 230 minutes; overstaying costs Rs 50 an hour, up to Rs 100.",
-   "kn": "ನಮ್ಮ ಮೆಟ್ರೋ ಜಾಲದಲ್ಲಿ ಪ್ರಯಾಣಿಕರು 230 ನಿಮಿಷ ಇರಬಹುದು ಎಂದು BMRCL ಸ್ಪಷ್ಟಪಡಿಸಿದೆ; ಹೆಚ್ಚು ಸಮಯಕ್ಕೆ ಗಂಟೆಗೆ ₹50, ಗರಿಷ್ಠ ₹100 ದಂಡ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/passengers-can-stay-in-bengaluru-metro-network-for-230-mins-bmrcl-4258501"
-  },
-  {
    "cat": "bengaluru",
    "d": "17 Dec 2026",
    "en": "The State Election Commission told the Supreme Court it needs 68 days and proposed GBA polls on February 22 or March 12, 2027.",
@@ -396,28 +428,12 @@
    "url": "https://www.deccanherald.com/india/no-construction-in-any-ganga-floodplain-zone-supreme-court-tells-11-states-4258232"
   },
   {
-   "cat": "business",
-   "d": "17 Dec 2026",
-   "en": "Sensex rose 49 points to 83,586.55 while Nifty slipped 6 points to 25,660.25 in a muted session led by IT losses.",
-   "kn": "ಮಂದ ವಹಿವಾಟಿನಲ್ಲಿ ಸೆನ್ಸೆಕ್ಸ್ 49 ಅಂಕ ಏರಿ 83,586.55ಕ್ಕೆ, ನಿಫ್ಟಿ 6 ಅಂಕ ಇಳಿದು 25,660.25ಕ್ಕೆ ಮುಕ್ತಾಯ; ಐಟಿ ಷೇರುಗಳಲ್ಲಿ ಕುಸಿತ.",
-   "src": "Business Today",
-   "url": "https://www.businesstoday.in/markets/stocks/story/closing-bell-sensex-rises-49-points-nifty-ends-at-25660-it-shares-top-losers-574074-2026-12-17"
-  },
-  {
    "cat": "bollywood",
    "d": "17 Dec 2026",
    "en": "Advance booking for Shah Rukh Khan's King opened a week before its December 24 release, with premium ticket prices.",
    "kn": "ಶಾರುಖ್ ಖಾನ್ ಅವರ 'ಕಿಂಗ್' ಡಿ. 24ರ ಬಿಡುಗಡೆಗೆ ಒಂದು ವಾರ ಮುಂಚೆ ಮುಂಗಡ ಬುಕಿಂಗ್ ಆರಂಭ; ಟಿಕೆಟ್ ದರ ದುಬಾರಿ.",
    "src": "Kalinga TV",
    "url": "https://kalingatv.com/entertainment/king-advance-booking-december/"
-  },
-  {
-   "cat": "hollywood",
-   "d": "17 Dec 2026",
-   "en": "Avengers: Doomsday opened in India with about ₹131.5 crore net on day one, close to Pushpa 2's opening record.",
-   "kn": "ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ ಭಾರತದಲ್ಲಿ ಮೊದಲ ದಿನ ಸುಮಾರು ₹131.5 ಕೋಟಿ ನಿವ್ವಳ ಗಳಿಸಿದ್ದು, ಪುಷ್ಪ 2 ದಾಖಲೆಯ ಸಮೀಪ ಬಂದಿದೆ.",
-   "src": "Sacnilk",
-   "url": "https://www.sacnilk.com/quicknews/Avengers_Doomsday_2026_Box_Office_Collection_Day_1"
   }
  ],
  "fuel": {
@@ -427,18 +443,6 @@
   "url": "https://www.goodreturns.in/petrol-price-in-bangalore.html"
  },
  "events": [
-  {
-   "title": "Sunburn Arena ft. DJ Snake",
-   "kn": "ಸನ್‌ಬರ್ನ್ ಅರೆನಾ ಫೀಟ್. ಡಿಜೆ ಸ್ನೇಕ್",
-   "cat": "music",
-   "date": "18 Dec 2026",
-   "time": "4:00 pm",
-   "venue": "NICE Grounds",
-   "area": "",
-   "price": "From Rs 2250",
-   "src": "LiveFiesta",
-   "url": "https://www.livefiesta.com/events/sunburn-arena-ft-dj-snake/bengaluru-2026"
-  },
   {
    "title": "Progressively Worse Year 2026 - Comedy Panel Show",
    "kn": "ಪ್ರೋಗ್ರೆಸಿವ್ಲಿ ವರ್ಸ್ ಇಯರ್ 2026 - ಕಾಮಿಡಿ ಪ್ಯಾನೆಲ್ ಶೋ",
@@ -610,17 +614,6 @@
    "last date": "22 Dec",
    "src": "FreeJobAlert",
    "url": "https://www.freejobalert.com/articles/iimb-head-recruitment-2026-3088474"
-  },
-  {
-   "role": "Pre-University Lecturer (778 posts)",
-   "company": "Karnataka Examinations Authority (KEA)",
-   "sector": "govt",
-   "exp": "",
-   "area": "",
-   "posted": "26 Nov",
-   "last date": "25 Dec",
-   "src": "FreeJobAlert",
-   "url": "https://www.freejobalert.com/articles/kea-lecturer-recruitment-2026-3085148"
   },
   {
    "role": "SDE Intern (2027-2028 batch)",
