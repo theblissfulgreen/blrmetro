@@ -1469,7 +1469,7 @@ body[data-view=buddy] footer{display:none}
 .lm-ph{cursor:pointer}
 .lm-ph .lm-av.fill svg,.lm-ph .lm-av.fill img{transition:filter .5s ease,transform .5s ease}
 .lm-ph.blurred .lm-av.fill svg,.lm-ph.blurred .lm-av.fill img{filter:blur(16px) saturate(1.1);transform:scale(1.15)}
-.lm-av.bl svg,.lm-av.bl img{filter:blur(6px);transform:scale(1.2)}
+.lm-av.bl svg,.lm-av.bl img{filter:blur(4px);transform:scale(1.2)}
 .lm-blurtag{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:2;background:rgb(10 5 15/.6);backdrop-filter:blur(4px);border:1px solid rgb(255 255 255/.16);color:#f4eef8;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap}
 .lm-pdots{position:absolute;top:8px;left:12px;right:12px;z-index:2;display:flex;gap:4px}
 .lm-pdots i{flex:1;height:3px;border-radius:2px;background:rgb(255 255 255/.3);transition:background .25s}
@@ -1689,8 +1689,8 @@ nav.tabs a.ns:not([aria-current=page]) span[data-nav]{color:var(--mut)!important
 .lm-deck:not(.me) .lm-card::-webkit-scrollbar{display:none}
 .lm-deck:not(.me) .lm-ph{flex:none!important;height:calc(100% - 52px)!important;min-height:300px}
 .lm-deck.me .lm-ph{height:min(60vh,460px)!important}
-.lm-ph.blurred .lm-av.fill svg,.lm-ph.blurred .lm-av.fill img{filter:blur(6px) saturate(1.05)!important;transform:scale(1.08)!important}
-.lm-pvgal.bl .lm-av.fill img,.lm-pvgal.bl .lm-av.fill svg{filter:blur(6px) saturate(1.05)!important;transform:scale(1.08)!important}
+.lm-ph.blurred .lm-av.fill svg,.lm-ph.blurred .lm-av.fill img{filter:blur(4px) saturate(1.05)!important;transform:scale(1.06)!important}
+.lm-pvgal.bl .lm-av.fill img,.lm-pvgal.bl .lm-av.fill svg{filter:blur(4px) saturate(1.05)!important;transform:scale(1.06)!important}
 .lm-blurtag{top:62px!important;bottom:auto!important;left:14px!important;right:auto!important;transform:none!important;max-width:calc(100% - 28px)}
 
 /* route card: smaller top, time in metro, highlighted fare (19 Dec) */
@@ -3311,7 +3311,7 @@ function locate(force){if(!navigator.geolocation)return;const now=Date.now();if(
  const fail2=e=>{locate.busy=0;NETST.loc='no gps ('+(e&&e.code||'?')+')'};
  navigator.geolocation.getCurrentPosition(ok,e=>{navigator.geolocation.getCurrentPosition(ok,fail2,{maximumAge:900000,timeout:20000,enableHighAccuracy:false})},{maximumAge:120000,timeout:15000,enableHighAccuracy:true})}
 const phSig=u=>u.length+':'+u.slice(-48);
-async function publish(){const A=netA();if(!A||!S.prof||!S.prof.done)return;const uid=A.user.uid,p=S.prof;
+async function publish(){const A=netA();if(!A||!S.prof||!S.prof.done)return;if(!SV&&!loadSV.busy)try{loadSV()}catch(e){}const uid=A.user.uid,p=S.prof;
  try{const urls=[];const ph=(p.photos||[]).slice(0,4);
   for(let i=0;i<ph.length;i++){const u=ph[i];if(!u)continue;if(!u.startsWith('data:')){urls.push(u);continue}const sg=phSig(u);
    try{if(!PHURL[i]||PHURL[i].sig!==sg){PHURL[i]={sig:sg,url:await A.net.putPhoto(uid,i,u)}}urls.push(PHURL[i].url);NETST.ph=''}catch(e){NETST.ph='photo '+(e&&e.code||e)}}
@@ -3468,7 +3468,7 @@ function photoSlots(arr,who){const T3=[];const ex=who==='p'?rvTiles(arr):[];cons
  if(T3.length<3&&arr.length+pend.length<MAX_PH&&!(BUSYPH&&BUSYPH.who===who)){const x=rej[rej.length-1];
   T3.push(x?`<label class="lm-slot has rej"><img src="${e_(x.url)}" alt=""><span class="lm-rvtag no">✕ ${e_(t('rvNo'))}<b>＋ ${e_(t('rvAgain'))}</b></span><input type="file" class="lm-phin" data-who="${who}" data-rvdone="${e_(x.id)}" accept="image/*" hidden></label>`:`<label class="lm-slot add"><span>+</span><input type="file" class="lm-phin" data-who="${who}" accept="image/*" hidden></label>`)}
  while(T3.length<3)T3.push('<div class="lm-slot"></div>');return `<div class="lm-slots">${T3.join('')}</div>`}
-function rvTiles(arr){const gone=S.rvGone||[],pub=(SV&&SV.pub&&SV.pub.photos)||[];return ((SV&&SV.rv)||[]).filter(x=>x&&x.url&&!arr.includes(x.url)&&!pub.includes(x.url)&&!gone.includes(x.id)&&(x.st==='pending'||x.st==='no')).sort((a,b)=>(a.at||0)-(b.at||0))}
+function rvTiles(arr){return [];const gone=S.rvGone||[],pub=(SV&&SV.pub&&SV.pub.photos)||[];return ((SV&&SV.rv)||[]).filter(x=>x&&x.url&&!arr.includes(x.url)&&!pub.includes(x.url)&&!gone.includes(x.id)&&(x.st==='pending'||x.st==='no')).sort((a,b)=>(a.at||0)-(b.at||0))}
 function blurToggle(on,who){return `<label class="lm-switch"><input type="checkbox" data-lmblur="${who}" ${on?'checked':''}><i></i><span><b>${t('blurMine')}</b><small>${on?t('blurOnH'):t('blurOffH')}</small></span></label>`}
 /* ---------- real sign-up: Google or email link, then phone OTP (Firebase) ---------- */
 const LMA={
@@ -3595,6 +3595,9 @@ async function facesOf(dataUrl){const f=await faceLib();const im=new Image();im.
 const fdist=(a,b)=>{let s=0;for(let k=0;k<a.length;k++){const z=a[k]-b[k];s+=z*z}return Math.sqrt(s)};
 const urlKey=u=>{let h=5381;for(let i=0;i<u.length;i++)h=(((h<<5)+h)+u.charCodeAt(i))>>>0;return 'k'+h.toString(36)};
 function loadSV(){const A=netA();if(!A||loadSV.busy)return;loadSV.busy=1;Promise.all([A.net.myFace(A.user.uid),A.net.myReviews(A.user.uid).catch(()=>[])]).then(([f,rv])=>{SV={...(f||{}),rv,_t:Date.now()};svKeep();
+  try{if(S.prof){const P=S.prof.photos=S.prof.photos||[];let ch=0;S.rvGone=S.rvGone||[];
+   for(const x of (rv||[]).slice().sort((a,b)=>(a.at||0)-(b.at||0))){if(!x||!x.url||S.rvGone.includes(x.id))continue;S.rvGone.push(x.id);ch=1;if(!P.includes(x.url)&&P.length<MAX_PH)P.push(x.url)}
+   if(ch){save();NET_AT=0;try{publish()}catch(e){}}}}catch(e){}
   if(S.prof&&Array.isArray(SV.add)){S.addDone=S.addDone||[];let ch=0;for(const u of SV.add){if(S.addDone.includes(u))continue;S.addDone.push(u);ch=1;if(!(S.prof.photos||[]).includes(u)&&(S.prof.photos||[]).length<MAX_PH){(S.prof.photos=S.prof.photos||[]).push(u)}}if(ch)save()}
   if(isOpen())render()}).catch(e=>console.warn('LM face',e&&e.code||e)).finally(()=>{loadSV.busy=0})}
 /* selfie check is required: until it is approved, Let's Travel and My Metro Buddy show this instead */
