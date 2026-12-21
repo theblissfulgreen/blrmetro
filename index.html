@@ -1707,6 +1707,10 @@ nav.tabs a.ns:not([aria-current=page]) span[data-nav]{color:var(--mut)!important
 .srp-seq{margin-top:10px!important}
 .srp-facts{margin-top:10px!important;padding-top:10px!important;align-items:baseline}
 .srp-tot{color:var(--mut)}.srp-tot b{font-family:var(--f-num);font-weight:600;color:var(--ink);font-size:14px}
+
+/* traffic: nearest first, distance on every alert (21 Dec) */
+.tr-km{font-weight:700;color:var(--ink)}
+.tr-order{margin:0 0 6px;padding:0 16px;font-size:12.5px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -4679,10 +4683,11 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
  const list=()=>[...liveItems(),...newsItems()];
  const safe=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:null;
  let N=null,CAT='',HERE=null,LOCST='',asked=false,timer=null;
+ function tripStation(){try{const STS=G().ST;const tr=JSON.parse(localStorage.getItem('nm_trip')||'null');for(const q of (Array.isArray(tr)?tr:[])){const s=q&&q.type==='st'&&STS&&STS[q.id];if(s&&s.lat!=null)return {lat:s.lat,lon:s.lon,name:L()==='kn'&&s.kn?s.kn:(s.n||q.id)}}}catch(e){}return null}
  function homeStation(){try{const g=G(),PR=g.PROFILE,STS=g.ST;if(!PR||!PR.st||!STS)return null;const s=STS[PR.st];if(!s||s.lat==null)return null;return {lat:s.lat,lon:s.lon,name:L()==='kn'&&s.kn?s.kn:(s.n||PR.st)}}catch(e){return null}}
  // where "near you" is: phone location first; if that's off or fails, the home station picked in the first-time questions
  function locate(){if(asked)return;asked=true;LOCST='busy';
-  const fallback=()=>{const h=homeStation();HERE=h?{lat:h.lat,lon:h.lon,via:'st',st:h.name}:null;LOCST='done';page()};
+  const fallback=()=>{const h=homeStation()||tripStation();HERE=h?{lat:h.lat,lon:h.lon,via:'st',st:h.name}:null;LOCST='done';page()};
   try{if(!navigator.geolocation)return fallback();let done=false;const to=setTimeout(()=>{if(!done){done=true;fallback()}},9000);
    navigator.geolocation.getCurrentPosition(p=>{if(done)return;done=true;clearTimeout(to);HERE={lat:p.coords.latitude,lon:p.coords.longitude,via:'gps'};LOCST='done';page()},()=>{if(done)return;done=true;clearTimeout(to);fallback()},{enableHighAccuracy:false,timeout:8000,maximumAge:600000})}catch(e){fallback()}}
  function nearSet(){const pts=areaPts();if(!HERE||!pts)return null;const d=Object.entries(pts).map(([n,[a,b]])=>[n,hv(HERE.lat,HERE.lon,a,b)]).sort((x,y)=>x[1]-y[1]);
@@ -4702,10 +4707,16 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
    detour:'ಬೇರೆ ದಾರಿ:',via:'ಮೂಲಕ',extra:m=>`ಸುಮಾರು ${m} ನಿಮಿಷ ಹೆಚ್ಚು`,noExtra:'ಸುಮಾರು ಅಷ್ಟೇ ಸಮಯ',route:'ದಾರಿ ತೋರಿಸಿ',noAlt:'ಇಲ್ಲಿ ಟ್ರಾಫಿಕ್ ಪೊಲೀಸ್ ಮಾರ್ಗ ಬದಲಾವಣೆ ಫಲಕಗಳನ್ನು ಅನುಸರಿಸಿ.',
    faster:'ಈಗ ವೇಗದ ದಾರಿ:',saves:m=>`${m} ನಿಮಿಷ ಉಳಿತಾಯ`,quickest:'ಈಗಲೂ ಇದೇ ವೇಗದ ದಾರಿ.'}};
  const w=k=>W[L()][k];
+ function spotName(x){const parts=[],has=w=>parts.some(q=>q.toLowerCase().includes(String(w).toLowerCase()));const st=String(x.road||x.st||'').trim();if(st)parts.push(st);
+  const ar=String(x.ar||'').trim();if(ar&&!has(ar))parts.push(ar);const a=x.areas&&x.areas[0];if(a&&!ar&&(!parts.length||!has(a)))parts.push(parts.length?a:w('near')(a));return parts.join(', ')}
+ const kmTxt=k=>k<1?(L()==='kn'?`${Math.max(100,Math.round(k*10)*100)} ಮೀ ದೂರ`:`${Math.max(100,Math.round(k*10)*100)} m away`):(L()==='kn'?`${k<10?k.toFixed(1):Math.round(k)} ಕಿ.ಮೀ ದೂರ`:`${k<10?k.toFixed(1):Math.round(k)} km away`);
+ const CRIT={critical:0,major:1,minor:2,lowImpact:3};
+ function gKm(g){if(!HERE)return null;let pts=g.pts&&g.pts.length?g.pts:null;if(!pts){const A=areaPts();pts=A?(g.areas||[]).map(a=>A[a]).filter(Boolean):[]}if(!pts||!pts.length)return null;return Math.min(...pts.map(([a,b])=>hv(HERE.lat,HERE.lon,a,b)))}
  const BORING=/^(closed|road closed|closure|congestion|slow traffic|queuing traffic|construction|roadworks?)\.?$/i;
  function groups(){const out=[],idx=new Map();
-  for(const x of liveItems()){const place=(x.road&&x.road.trim())||(x.st&&x.st.trim())||(x.areas[0]?w('near')(x.areas[0]):'');const key=x._c+'|'+(place||x.lat.toFixed(2)+','+x.lon.toFixed(2)).toLowerCase();
-   let g=idx.get(key);if(!g){g={live:true,_c:x._c,place,areas:[...x.areas],lat:x.lat,lon:x.lon,n:0,at:x.at,info:'',pts:[],spots:[]};idx.set(key,g);out.push(g)}
+  for(const x of liveItems()){const place=spotName(x);const key=x._c+'|'+(place||x.lat.toFixed(2)+','+x.lon.toFixed(2)).toLowerCase();
+   let g=idx.get(key);if(!g){g={live:true,_c:x._c,place,areas:[...x.areas],lat:x.lat,lon:x.lon,n:0,at:x.at,info:'',pts:[],spots:[],crit:9};idx.set(key,g);out.push(g)}
+   g.crit=Math.min(g.crit,CRIT[x.crit]??2);
    g.n++;g.pts.push([x.lat,x.lon]);g.spots.push(x);for(const a of x.areas)if(!g.areas.includes(a))g.areas.push(a);
    const d=(x.en||'').trim();if(d&&!BORING.test(d)&&d.length>g.info.length&&d.toLowerCase()!==String(x.road||'').toLowerCase())g.info=d}
   // heavy traffic from the live road board (much slower than usual)
@@ -4719,7 +4730,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   if(g.news)return `<li class="tr-row" style="--tc:${col}"><i class="tr-dot" aria-hidden="true"></i><div><p class="tr-t">${E(TITLE[L()][g._c])}</p><p class="tr-x">${E(L()==='kn'&&g.kn?g.kn:g.en)}</p><p class="tr-m">${E(g.d||'')}${u?` · <a href="${E(u)}" target="_blank" rel="noopener">${E(g.src||t('src'))} ↗</a>`:''}</p></div></li>`;
   const where=[g.place,g.n>1?w('spots')(g.n):''].filter(Boolean).join(' · ');
   const head=`<p class="tr-t">${E(TITLE[L()][g._c])}${where?` <span class="tr-w">· ${E(where)}</span>`:''}</p>${g.info?`<p class="tr-x">${E(g.info)}</p>`:''}`;
-  const meta=`<p class="tr-m"><span class="tf-live">${t('live')}</span> ${t('ago')(mins(g.at))}</p>`;
+  const meta=`<p class="tr-m">${g.km!=null?`<b class="tr-km">${kmTxt(g.km)}</b> · `:''}<span class="tf-live">${t('live')}</span> ${t('ago')(mins(g.at))}</p>`;
   if(g.board)return `<li class="tr-row" style="--tc:${col}"><i class="tr-dot" aria-hidden="true"></i><div>${head}${g.r?altHtml(g.r):''}${meta}</div></li>`;
   if(!g.spots||!g.spots.length)return `<li class="tr-row" style="--tc:${col}"><i class="tr-dot" aria-hidden="true"></i><div>${head}${meta}</div></li>`;
   return `<li class="tr-row" style="--tc:${col}"><i class="tr-dot" aria-hidden="true"></i><details class="tr-gd"><summary>${head}${meta}<span class="tr-more">${g.n>1?w('tapSpots'):w('tapSpot')} ›</span></summary><ol class="tr-spots">${g.spots.map((x,i)=>spotHtml(x,i,g)).join('')}</ol></details></li>`}
@@ -4728,9 +4739,9 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
  function tillTxt(iso){const d=new Date(iso);if(isNaN(d)||d<Date.now()||d-Date.now()>14*864e5)return '';const day=d.toDateString()===new Date().toDateString();
   const tm=d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}).toLowerCase();return w('till')(day?tm:`${d.toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'})}, ${tm}`)}
  const DET=new Set(['closure','event','vip','diversion']);
- function spotHtml(x,i,g){const where=[x.st||x.road,x.ar].filter(Boolean).join(', ')||(x.areas[0]?w('near')(x.areas[0]):w('spotN')(i+1));
+ function spotHtml(x,i,g){const where=spotName(x)||w('spotN')(i+1);
   const info=(x.en||'').trim(),showInfo=info&&!BORING.test(info)&&info.toLowerCase()!==String(x.road||'').toLowerCase()&&!(g.n===1&&info===g.info);
-  const meta=[x.len?w('len')(x.len):'',x.end?tillTxt(x.end):''].filter(Boolean);
+  const meta=[HERE?kmTxt(hv(HERE.lat,HERE.lon,x.lat,x.lon)):'',x.len?w('len')(x.len):'',x.end?tillTxt(x.end):''].filter(Boolean);
   let alt='';if(x.alt&&x.alt.via){alt=`<p class="tr-alt">↪ ${w('detour')} <b>${E(w('via'))} ${E(x.alt.via)}</b>${x.alt.extra!=null?` · ${x.alt.extra>0?w('extra')(x.alt.extra):w('noExtra')}`:''}${x.o&&x.d?` · <a href="${E(dirU(x.o,x.d))}" target="_blank" rel="noopener">${w('route')} ↗</a>`:''}</p>`}
   else if(DET.has(g._c)||x.closed)alt=`<p class="tr-alt mut">↪ ${w('noAlt')}</p>`;
   return `<li class="tr-spot"><p class="tr-sw">${g.n>1?`<b>${i+1}</b>`:'📍'} ${E(where)}</p>${showInfo?`<p class="tr-x">${E(info)}</p>`:''}<p class="tr-m">${meta.map(E).join(' · ')}${meta.length?' · ':''}<a href="${E(mapU(x.lat,x.lon))}" target="_blank" rel="noopener">${w('map')} ↗</a></p>${alt}</li>`}
@@ -4742,10 +4753,11 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   const lvl=r=>{const q=r.now/Math.max(1,r.free||r.now);return q>=1.6?'red':q>=1.25?'amb':'grn'};const slow=R.filter(r=>lvl(r)!=='grn').length;
   const nearR=r=>ns&&(ns.set.has(r.from)||ns.set.has(r.to));const rows=[...R].sort((a,b)=>(nearR(b)-nearR(a))||((b.now/(b.free||b.now))-(a.now/(a.free||a.now))));
   return `<details class="tr-sec tr-board"${open?' open':''}><summary><span class="tr-st">🚗 ${t('board')}</span><span class="tr-sum">${R.length?w('slow')(slow):''}</span></summary>${R.length?`<p class="tr-m tr-dir">${LIVE.dir==='out'?t('boardOut'):t('boardIn')} · ${t('ago')(mins(LIVE.roadsAt))}</p><ol class="tf-roads">${rows.map(r=>`<li class="tf-road ${lvl(r)}${nearR(r)?' nr':''}"><div><p class="tf-rt">${E(r.from)} → ${E(r.to)}</p><p class="tf-rr">${E(r.road)}${r.free?` · ${t('usual')(r.free)}`:''}</p>${altHtml(r)}</div><p class="tf-rn"><b>${r.now}</b> ${t('min')}</p></li>`).join('')}</ol>`:`<p class="tr-m tr-dir">${t('boardWait')}</p>`}</details>`}
- function secHtml(c,list,open){return `<details class="tr-sec" data-sec="${c}" style="--tc:${COL[c]}"${open?' open':''}><summary><span class="tr-st"><i class="tr-dot" aria-hidden="true"></i>${E(SECT[L()][c])}</span><span class="tr-n">${list.length}</span></summary><ol class="tr-list">${list.map(row).join('')}</ol></details>`}
+ function secHtml(c,list,open){return `<details class="tr-sec" data-sec="${c}" style="--tc:${COL[c]}"${open?' open':''}><summary><span class="tr-st"><i class="tr-dot" aria-hidden="true"></i>${E(SECT[L()][c])}</span><span class="tr-n">${list.length}</span></summary><p class="tr-order">${HERE?(HERE.via==='gps'?(L()==='kn'?'ನಿಮಗೆ ಹತ್ತಿರದವು ಮೊದಲು':'Nearest to you first'):(L()==='kn'?`${E(HERE.st)} ನಿಲ್ದಾಣಕ್ಕೆ ಹತ್ತಿರದವು ಮೊದಲು`:`Nearest to ${E(HERE.st)} station first`)):(L()==='kn'?'ದೊಡ್ಡ ಸಮಸ್ಯೆಗಳು ಮೊದಲು · ಹತ್ತಿರದವು ನೋಡಲು ಸ್ಥಳ ಆನ್ ಮಾಡಿ':'Biggest problems first · turn on location to see the nearest first')}</p><ol class="tr-list">${list.map(row).join('')}</ol></details>`}
  function page(){const v=document.getElementById('trafficV');if(!v)return;locate();loadLive(false);
   if(!timer)timer=setInterval(()=>{if(document.body.dataset.view==='traffic'){loadLive(true)}},5*60e3);
-  const all=groups().sort((a,b)=>ord(a)-ord(b)),ns=nearSet();
+  const all=groups();for(const g of all){g.km=gKm(g);if(g.spots&&HERE)g.spots.sort((a,b)=>hv(HERE.lat,HERE.lon,a.lat,a.lon)-hv(HERE.lat,HERE.lon,b.lat,b.lon))}
+  all.sort(HERE?(a,b)=>((a.km??9e3)-(b.km??9e3))||(ord(a)-ord(b)):(a,b)=>((a.crit??(a.board?1:2))-(b.crit??(b.board?1:2)))||((b.n||1)-(a.n||1))||(ord(a)-ord(b)));const ns=nearSet();
   const near=ns?all.filter(g=>gNear(g,ns)).slice(0,6):[];
   const by={};for(const g of all)(by[g._c]=by[g._c]||[]).push(g);
   const cats=SEV.filter(c=>by[c]&&by[c].length);

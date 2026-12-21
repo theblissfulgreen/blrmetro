@@ -658,7 +658,10 @@ async function hereStreet(lat, lon, key) {
   const r = await fetch(`https://revgeocode.search.hereapi.com/v1/revgeocode?at=${lat},${lon}&lang=en-US&limit=1&apiKey=${encodeURIComponent(key)}`);
   if (!r.ok) { logger.warn('revgeo', r.status, (await r.text()).slice(0, 200)); return null; }
   const a = (((await r.json()).items || [])[0] || {}).address || {};
-  return { st: String(a.street || '').slice(0, 60), ar: String(a.district || a.subdistrict || '').slice(0, 40) };
+  // the locality as people say it: block or sector first, then the area ("4th Block, Bommanahalli")
+  const sd = String(a.subdistrict || '').trim(), dd = String(a.district || '').trim();
+  const ar = sd && dd ? (sd.toLowerCase().includes(dd.toLowerCase()) ? sd : dd.toLowerCase().includes(sd.toLowerCase()) ? dd : `${sd}, ${dd}`) : (sd || dd);
+  return { st: String(a.street || '').slice(0, 60), ar: ar.slice(0, 60) };
 }
 // The street of an incident: try the middle of the stretch, then its start and end (some points sit on unnamed lanes).
 async function findStreet(c, x, sh, key) {
@@ -715,11 +718,12 @@ async function addSpotDetails(list, key) {
           }
         } catch (e) { logger.warn('detour', e.message); }
       }
-      c.t = Date.now(); c.v = 2;
-    } else if (!c.st && !c.v) {
-      // remembered before the better street search existed: look for the street once more
-      c = { ...c, v: 2 };
-      await findStreet(c, x, x._sh || [], key);
+      c.t = Date.now(); c.v = 3;
+    } else if (c.v !== 3) {
+      // remembered before the fuller area names existed: look the street and area up once more
+      c = { ...c, v: 3 };
+      try { const g = await hereStreet(Math.round(x.lat * 1e5) / 1e5, Math.round(x.lon * 1e5) / 1e5, key); if (g) { if (g.ar) c.ar = g.ar; if (!c.st && g.st) c.st = g.st; } } catch (e) {}
+      if (!c.st) await findStreet(c, x, x._sh || [], key);
     }
     keep[id] = c;
     if (c.st) x.st = c.st; if (c.ar) x.ar = c.ar; if (c.alt && c.alt.via) x.alt = c.alt; if (c.o) { x.o = c.o; x.d = c.d; }
