@@ -1728,6 +1728,36 @@ nav.tabs a.ns:not([aria-current=page]) span[data-nav]{color:var(--mut)!important
 .lm-shok{margin:6px 0 0;font-size:13px;color:#7fd8a6}
 .lm-shbad{display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:10px 12px;border-radius:14px;background:rgba(229,70,143,.14);border:1px solid rgba(229,70,143,.5);font-size:13.5px}
 .lm-shbad span{flex:1;min-width:0}.lm-shbad small{opacity:.75}
+
+/* Life on a Metro card, polished (22 Dec): underline tabs, info on the photo, calmer buttons */
+.lm .lm-tabs{display:flex!important;gap:22px;background:none!important;border:0!important;border-radius:0!important;padding:0 4px!important;margin-bottom:12px}
+.lm .lm-tabs button{flex:none;font-weight:700!important;background:none!important;min-height:0!important;padding:4px 0 8px!important;border-radius:0!important;border-bottom:2px solid transparent!important;font-family:"Outfit",system-ui,sans-serif!important;font-size:15px!important;color:var(--lm)!important}
+.lm .lm-tabs button[aria-selected=true]{color:#fff!important;background:none!important;border-bottom-color:#e5468f!important}
+.lm .lm-tabs .lm-tabbar{display:none!important}
+.lm-card .lm-blurtag{top:14px!important;left:auto!important;right:14px!important;font-size:12px!important;padding:6px 11px!important;color:#dcb672!important;background:rgb(15 11 18/.62)!important;border:0!important}
+.lm-shade{background:linear-gradient(180deg,transparent 38%,rgb(12 7 16/.94) 82%)!important}
+.lm-who{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;left:18px!important;right:18px!important;bottom:18px!important}
+.lm-nm{display:flex;align-items:baseline;gap:10px}
+.lm-nm b{font-family:"Outfit",system-ui,sans-serif;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.lm-nm span{margin:0!important;font-size:18px!important;font-weight:600!important;color:#d9d3e0;opacity:1!important}
+.lm-chips2{display:flex;flex-wrap:wrap;gap:6px}
+.lm-chips2:empty{display:none}
+.lm-chips2 .lm-svpill{margin:0!important;padding:5px 10px!important}
+.lm-lchip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:rgb(142 63 190/.42);font-size:12px;font-weight:700;color:#fff}
+.lm-lchip i{width:7px;height:7px;border-radius:50%}
+.lm-who .lm-lchip{font-size:12px!important;font-weight:700!important;margin:0!important;opacity:1!important;display:inline-flex!important;color:#fff!important}
+.lm-acts{align-items:flex-end!important}
+.lm-ans{margin:0;padding:12px 14px;border-radius:16px;background:rgb(255 255 255/.09);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:14.5px;line-height:1.4;color:#fff}
+.lm-ans small{display:block;font-size:11px;font-weight:700;color:#dcb672;margin-bottom:2px}
+.lm-acts{gap:22px!important}
+.lm-rb{width:48px!important;height:48px!important;background:#1c1222!important;border:1px solid #3a2445!important}
+.lm-rb.rw{color:#dcb672!important}
+.lm-rb.no{width:58px!important;height:58px!important;background:#f1eef5!important;border:0!important;color:#130b18!important}
+.lm-rb.yes{width:58px!important;height:58px!important;background:#e5468f!important;border:0!important;box-shadow:0 6px 20px rgb(229 70 143/.45)!important}
+.lm-rb.yes svg{width:28px;height:28px}
+.lm-rb.rep{color:#a9a1b5!important}
+.lm-actc span{font-size:11.5px!important;font-weight:600!important;color:#a9a1b5!important}
+.lm-actc:has(.yes) span,.lm-actc:has(.no) span{color:#f1eef5!important;font-weight:700!important}
 </style>
 </head>
 <body>
@@ -3697,6 +3727,8 @@ document.addEventListener('click',async e=>{const l=e.target.closest&&e.target.c
  e.preventDefault();e.stopPropagation();if(await openSelfieCam())return;CAM_FALLBACK=true;toast(t('svCamApp'))},true);
 const LMLINES=[['P','#8e2c90','Purple Line','ನೇರಳೆ ಮಾರ್ಗ'],['G','#0f9a46','Green Line','ಹಸಿರು ಮಾರ್ಗ'],['Y','#f2c500','Yellow Line','ಹಳದಿ ಮಾರ್ಗ'],['K','#e5468f','Pink Line','ಗುಲಾಬಿ ಮಾರ್ಗ']];
 const lineName=c=>{const l=LMLINES.find(x=>x[0]===c);return l?(LK()==='kn'?l[3]:l[2]).replace(/ \(.*\)$/,''):''};
+function lineChip(v,self){const mine=(S.prof&&S.prof.v&&S.prof.v.lines)||[];const ls=v.lines||[];if(!ls.length)return '';const both=self?[]:ls.filter(c=>mine.includes(c));const c=(both[0]||ls[0]);const l=LMLINES.find(x=>x[0]===c);if(!l)return '';
+ return `<span class="lm-lchip"><i style="background:${l[1]}"></i>${e_(lineName(c))}${both.length?(LK()==='kn'?', ನಿಮ್ಮಂತೆ':', like you'):''}</span>`}
 function sharedLine(v){const mine=(S.prof&&S.prof.v&&S.prof.v.lines)||[];const both=(v.lines||[]).filter(c=>mine.includes(c));return both.length?`<p class="lm-share">🚇 ${e_(t('shareL')(both.map(lineName)))}</p>`:''}
 const pctProf=()=>S.prof&&S.prof.done?S.prof:S.draft;
 function pctHtml(p,v){p=p||{};v=v||{};const L=t('q'),it=[[p.name,t('name')],[p.gender,t('gender')],[p.age,t('age')],[p.see,t('see')],[(p.photos||[]).filter(Boolean).length||p.photo,t('phWord')],[v.scene,L.scene[0]],[v.film,L.film[0]],[(v.music||[]).length,L.music],[v.ride,L.ride[0]],[[].concat(v.when||[]).length,L.when[0]],[(v.mood||[]).length,L.mood],[(v.pasts||[]).length||v.past,L.past],[v.about,L.about],[(v.lines||[]).length,L.lines],[v.near,L.station]];
@@ -3711,8 +3743,8 @@ function vibeChips(vv,max=6){const out=[];if(vv.scene)out.push(vv.scene==='m'?'�
 const PIX={};const nPh=x=>x.photos&&x.photos.length?x.photos.length:(x.np||1);
 function card(x,top){const v=x.v||{};const bdg=x.self?(netA()?badgeOf(hopState().refs):''):x.badge;return `<div class="lm-card ${top?'top':'back'}" ${top?`id="lmCard" data-id="${x.id}"`:''}>${badgeHtml(bdg)}
  <div class="lm-led"><i></i><span>${x.self?e_(t('preview')):(isSample(x.id)?e_(t('sampleTag'))+' · ':'')+e_(t('away')(bandTxt(km(x.id))))}</span></div>
- <div class="lm-ph ${(x.self?S.prof.blur:x.blur)?'blurred':''}" data-pid="${x.id||'me'}">${avatar(x,0,'fill',PIX[x.id||'me']||0)}${nPh(x)>1?`<div class="lm-pdots">${Array.from({length:nPh(x)},(_,k)=>`<i class="${k===(PIX[x.id||'me']||0)?'on':''}"></i>`).join('')}</div>`:''}${(x.self?S.prof.blur:x.blur)?`<span class="lm-blurtag">🔒 ${x.self?t('yourBlur'):e_(t('blurredBy')(x.n))}</span>`:''}<div class="lm-shade"></div><div class="lm-who"><b>${e_(x.n)}</b><span>${e_(x.a)}</span>${(x.self?SV&&SV.st==='ok':x.sv)?`<em class="lm-svpill">✓ ${e_(t('svBadge'))}</em>`:''}</div>${top?`<span class="lm-stamp yes">${t('like')}</span><span class="lm-stamp no">${t('pass')}</span>`:''}</div>
- <div class="lm-cb">${x.self?'':sharedLine(v)}${v.about?`<p class="lm-past lm-ab"><small>${t('aboutLbl')}</small>${e_(v.about)}</p>`:''}${pastTxt(v)?`<p class="lm-past"><small>${t('pastLbl')}</small>${e_(pastTxt(v))}</p>`:''}<div class="lm-tags">${vibeChips(v)}</div>${v.near?`<p class="lm-guess"><small>🤔 ${e_(t('guess'))}</small><b>${e_(v.near)}</b></p>`:''}</div>
+ <div class="lm-ph ${(x.self?S.prof.blur:x.blur)?'blurred':''}" data-pid="${x.id||'me'}">${avatar(x,0,'fill',PIX[x.id||'me']||0)}${nPh(x)>1?`<div class="lm-pdots">${Array.from({length:nPh(x)},(_,k)=>`<i class="${k===(PIX[x.id||'me']||0)?'on':''}"></i>`).join('')}</div>`:''}${(x.self?S.prof.blur:x.blur)?`<span class="lm-blurtag">${LK()==='kn'?'ಫೋಟೋಗಳು ಮಸುಕು':'Photos blurred'}</span>`:''}<div class="lm-shade"></div><div class="lm-who"><div class="lm-nm"><b>${e_(x.n)}</b><span>${e_(x.a)}</span></div><div class="lm-chips2">${(x.self?SV&&SV.st==='ok':x.sv)?`<em class="lm-svpill">✓ ${e_(t('svBadge'))}</em>`:''}${lineChip(v,x.self)}</div>${v.near?`<p class="lm-ans"><small>${e_(t('guess'))}</small>${e_(v.near)}</p>`:''}</div>${top?`<span class="lm-stamp yes">${t('like')}</span><span class="lm-stamp no">${t('pass')}</span>`:''}</div>
+ <div class="lm-cb">${v.about?`<p class="lm-past lm-ab"><small>${t('aboutLbl')}</small>${e_(v.about)}</p>`:''}${pastTxt(v)?`<p class="lm-past"><small>${t('pastLbl')}</small>${e_(pastTxt(v))}</p>`:''}<div class="lm-tags">${vibeChips(v)}</div></div>
  ${top?'<i class="lm-door l"></i><i class="lm-door r"></i>':''}</div>`}
 const ICO_SKIP='<svg viewBox="0 0 40 28" width="34" height="24" aria-hidden="true"><path d="M3 20h34" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".45"/><circle cx="14" cy="20" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 8h18m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ICO_HOP='<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="6" y="3" width="20" height="22" rx="6" fill="currentColor"/><rect x="9.5" y="7" width="13" height="8" rx="2" fill="#b03a8e"/><path d="M16 13.6c-1.9-1.3-2.8-2.2-2.8-3.1a1.4 1.4 0 0 1 2.8-.6 1.4 1.4 0 0 1 2.8.6c0 .9-.9 1.8-2.8 3.1z" fill="#ffd84a"/><circle cx="11" cy="20" r="1.6" fill="#b03a8e"/><circle cx="21" cy="20" r="1.6" fill="#b03a8e"/><path d="M10 29l3-4m9 4-3-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
@@ -3721,7 +3753,7 @@ function netStatus(){if(!TEST_INFO&&!/^\/preview/.test(location.pathname))return
 function discover(){const p=pool();const cb=S.case?`<button class="lm-casebar" data-lmcase="1">⚖ ${S.case.status==='appealed'?t('caseApp'):e_(t('caseRow')(t('reasons')[S.case.reason],fmtD(S.case.until)))}</button>`:'';if(S.paused)return `<div class="lm-empty"><h3>${t('paused')}</h3><button class="lm-btn" data-lmpause="0">${t('unpause')}</button></div>`;
  if(!p.length)return netStatus()+`<div class="lm-empty"><div class="lm-rails" aria-hidden="true"><i></i><i></i></div><h3>${t('emptyT')}</h3><p>${t('emptyS')}</p>${(S.passOrder||[]).some(id=>S.passed[id])?`<button class="lm-btn ${netA()&&hopState().refs>=REWIND_AT?'pri':'ghost'}" data-lmrewind="1">⏮ ${t('rwT')}</button>`:''}</div>`;
  return netStatus()+hopBar()+cb+`<div class="lm-deck">${p[1]?card(p[1],0):''}${card(p[0],1)}</div>
- <div class="lm-acts"><div class="lm-actc"><button class="lm-rb rw ${netA()&&hopState().refs>=REWIND_AT?'':'locked'}" data-lmrewind="1" aria-label="${e_(t('rwT'))}">⏮</button><span>${t('rwT')}</span></div><div class="lm-actc"><button class="lm-rb no" data-lmpass="${p[0].id}" aria-label="${t('pass')}">${ICO_SKIP}</button><span>${t('pass')}</span></div><div class="lm-actc"><button class="lm-rb rep" data-lmrep="${p[0].id}" aria-label="${t('report')}"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 21V4h11l-2 4 2 4H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><span>${t('report')}</span></div><div class="lm-actc"><button class="lm-rb yes" data-lmlike="${p[0].id}" aria-label="${t('like')}">${ICO_HOP}</button><span>${t('like')}</span></div></div>`}
+ <div class="lm-acts"><div class="lm-actc"><button class="lm-rb rw ${netA()&&hopState().refs>=REWIND_AT?'':'locked'}" data-lmrewind="1" aria-label="${e_(t('rwT'))}">⏮</button><span>${t('rwT')}</span></div><div class="lm-actc"><button class="lm-rb no" data-lmpass="${p[0].id}" aria-label="${t('pass')}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><span>${t('pass')}</span></div><div class="lm-actc"><button class="lm-rb yes" data-lmlike="${p[0].id}" aria-label="${t('like')}">${ICO_HOP}</button><span>${t('like')}</span></div><div class="lm-actc"><button class="lm-rb rep" data-lmrep="${p[0].id}" aria-label="${t('report')}"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 21V4h11l-2 4 2 4H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><span>${t('report')}</span></div></div>`}
 function matchesHtml(){return netStatus()+matchesHtml0()}
 function matchesHtml0(){const MM=MT(),ids=Object.keys(MM).filter(id=>!S.blocked[id]);
  if(!ids.length)return `<div class="lm-empty"><div class="lm-rails" aria-hidden="true"><i></i><i></i></div><h3>${t('noMatches')}</h3><p>${t('noMatchesS')}</p></div>`;
