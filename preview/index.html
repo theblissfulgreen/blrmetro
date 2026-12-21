@@ -1723,6 +1723,11 @@ nav.tabs a.ns:not([aria-current=page]) span[data-nav]{color:var(--mut)!important
 .lm-pvdots i.on{background:#fff;width:20px;border-radius:99px}
 .lm-pvwrap .lm-pvlock{bottom:32px}
 .lm-pvgal{scrollbar-width:none}.lm-pvgal::-webkit-scrollbar{display:none}
+
+/* photos shared check on the Me tab (22 Dec) */
+.lm-shok{margin:6px 0 0;font-size:13px;color:#7fd8a6}
+.lm-shbad{display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:10px 12px;border-radius:14px;background:rgba(229,70,143,.14);border:1px solid rgba(229,70,143,.5);font-size:13.5px}
+.lm-shbad span{flex:1;min-width:0}.lm-shbad small{opacity:.75}
 </style>
 </head>
 <body>
@@ -3327,14 +3332,17 @@ function locate(force){if(!navigator.geolocation)return;const now=Date.now();if(
  const fail2=e=>{locate.busy=0;NETST.loc='no gps ('+(e&&e.code||'?')+')'};
  navigator.geolocation.getCurrentPosition(ok,e=>{navigator.geolocation.getCurrentPosition(ok,fail2,{maximumAge:900000,timeout:20000,enableHighAccuracy:false})},{maximumAge:120000,timeout:15000,enableHighAccuracy:true})}
 const phSig=u=>u.length+':'+u.slice(-48);
+const PHERR={};
+window.__lmShareAgain=()=>{for(const k of Object.keys(PHURL))delete PHURL[k];PUB_SIG='';NET_AT=0;try{toast(LK()==='kn'?'ಫೋಟೋಗಳನ್ನು ಮತ್ತೆ ಹಂಚಲಾಗುತ್ತಿದೆ…':'Sharing your photos again…')}catch(e){}publish().then(()=>{SV=null;loadSV()}).catch(()=>{})};
+function shrinkData(u){return new Promise(res=>{try{const im=new Image();im.onload=()=>{try{const M=640,sc=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);let q=.82,o=c.toDataURL('image/jpeg',q);while(o.length>380000&&q>.4){q-=.12;o=c.toDataURL('image/jpeg',q)}res(o)}catch(e){res(u)}};im.onerror=()=>res(u);im.src=u}catch(e){res(u)}})}
 async function publish(){const A=netA();if(!A||!S.prof||!S.prof.done)return;if(!SV&&!loadSV.busy)try{loadSV()}catch(e){}const uid=A.user.uid,p=S.prof;
  try{const urls=[];const ph=(p.photos||[]).slice(0,4);
   for(let i=0;i<ph.length;i++){const u=ph[i];if(!u)continue;if(!u.startsWith('data:')){urls.push(u);continue}const sg=phSig(u);
-   try{if(!PHURL[i]||PHURL[i].sig!==sg){PHURL[i]={sig:sg,url:await A.net.putPhoto(uid,i,u)}}urls.push(PHURL[i].url);NETST.ph=''}catch(e){NETST.ph='photo '+(e&&e.code||e)}}
+   try{if(!PHURL[i]||PHURL[i].sig!==sg){const up=u.length>380000?await shrinkData(u):u;PHURL[i]={sig:sg,url:await A.net.putPhoto(uid,i,up)}}urls.push(PHURL[i].url);NETST.ph='';PHERR[i]=''}catch(e){NETST.ph='photo '+(e&&e.code||e);PHERR[i]=String(e&&e.code||e)}}
   const pos=myPos();
   const d={n:String(p.name||'').slice(0,20),g:p.gender||'',a:p.age||'',see:p.see||'all',v:p.v||{},blur:!!p.blur,photos:urls,paused:!!S.paused,
    lat:pos?pos.lat:null,lng:pos?pos.lng:null,del:false};
-  const sig=JSON.stringify(d);if(sig===PUB_SIG){NETST.pub='ok';return}d.at=Date.now();await A.net.putProfile(uid,d);PUB_SIG=sig;NETST.pub='ok'}
+  const sig=JSON.stringify(d);if(sig===PUB_SIG){NETST.pub='ok';return}d.at=Date.now();await A.net.putProfile(uid,d);PUB_SIG=sig;NETST.pub='ok';if(SV)SV.pub={...(SV.pub||{}),photos:d.photos};if(isOpen())render()}
  catch(e){NETST.pub=String(e&&e.code||e);console.warn('LM publish',e&&e.code||e)}}
 async function pullNet(){const A=netA();if(!A||NET_BUSY)return;NET_BUSY=true;
  try{const rows=await A.net.listProfiles(NET.since||0);let mx=NET.since||0;
@@ -3477,13 +3485,17 @@ function vibeForm(v){if(typeof v.when==='string')v.when=[v.when];const q=t('q'),
  <div class="lm-q"><b>${q.lines}</b><small class="lm-qh">${q.pickAll}</small><div class="lm-chips">${LMLINES.map(l=>mch('lines',l[0],`<i class="lm-ldot" style="background:${l[1]}"></i>${LK()==='kn'?l[3]:l[2]}`)).join('')}</div></div>
  <div class="lm-q"><b>${q.station}</b><small class="lm-qh">${q.nearH}</small><textarea class="lm-in lm-about" id="lmNear" maxlength="120" rows="3" placeholder="${e_(q.nearPh)}">${e_(v.near||'')}</textarea></div>
  <div id="lmPct">${pctHtml(pctProf(),v)}</div>`}
+function sharedHtml(arr){if(!arr||!arr.length||!SV||!SV.pub)return '';const n=Math.min(arr.length,3),got=(SV.pub.photos||[]).length;const kn=LK()==='kn';
+ if(got>=n)return `<p class="lm-shok">✓ ${kn?`ಎಲ್ಲಾ ${n} ಫೋಟೋಗಳು ಇತರರಿಗೆ ಕಾಣುತ್ತವೆ`:`All ${n} photos are visible to other riders`}</p>`;
+ const why=Object.values(PHERR).filter(Boolean)[0]||NETST.pub&&NETST.pub!=='ok'&&NETST.pub||'';
+ return `<div class="lm-shbad"><span>⚠ ${kn?`${n} ರಲ್ಲಿ ${got} ಫೋಟೋ ಮಾತ್ರ ಇತರರಿಗೆ ಕಾಣುತ್ತಿದೆ`:`Only ${got} of ${n} photos are visible to other riders`}${why?` <small>(${e_(why)})</small>`:''}</span><button class="lm-btn pri" data-lmshretry="1">${kn?'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ':'Share again'}</button></div>`}
 function photoSlots(arr,who){const T3=[];const ex=who==='p'?rvTiles(arr):[];const pend=ex.filter(x=>x.st==='pending'),rej=ex.filter(x=>x.st==='no');
  arr.forEach((u,i)=>{if(i<3)T3.push(`<div class="lm-slot has"><img src="${u}" alt=""><button class="lm-slx" data-lmphdel="${who}:${i}" aria-label="${t('remove')}">✕</button>${i===0?'<em>1</em>':''}${who==='p'?(st=>st==='wait'?`<span class="lm-rvtag wait">⏳ ${e_(t('rvWait'))}</span>`:st==='bad'||st==='rej'?`<button class="lm-phbad" data-lmphm="${i}">${st==='rej'?'✕ '+e_(t('rvNo')):'⚠ '+e_(t('phmTag'))}<b>${e_(t('phmTap'))}</b></button>`:'')(phState(i,u)):''}</div>`)});
  pend.forEach(x=>{if(T3.length<3)T3.push(`<div class="lm-slot has rv"><img src="${e_(x.url)}" alt=""><span class="lm-rvtag wait">⏳ ${e_(t('rvWait'))}</span></div>`)});
  if(BUSYPH&&BUSYPH.who===who&&T3.length<3)T3.push(`<div class="lm-slot has busy"><img src="${BUSYPH.u}" alt=""><span class="lm-rvtag busy"><i class="lm-spin"></i>${e_(BUSYPH.msg)}</span></div>`);
  if(T3.length<3&&arr.length+pend.length<MAX_PH&&!(BUSYPH&&BUSYPH.who===who)){const x=rej[rej.length-1];
   T3.push(x?`<label class="lm-slot has rej"><img src="${e_(x.url)}" alt=""><span class="lm-rvtag no">✕ ${e_(t('rvNo'))}<b>＋ ${e_(t('rvAgain'))}</b></span><input type="file" class="lm-phin" data-who="${who}" data-rvdone="${e_(x.id)}" accept="image/*" hidden></label>`:`<label class="lm-slot add"><span>+</span><input type="file" class="lm-phin" data-who="${who}" accept="image/*" hidden></label>`)}
- while(T3.length<3)T3.push('<div class="lm-slot"></div>');return `<div class="lm-slots">${T3.join('')}</div>`}
+ while(T3.length<3)T3.push('<div class="lm-slot"></div>');return `<div class="lm-slots">${T3.join('')}</div>${who==='p'&&S.prof&&S.prof.done?sharedHtml(arr):''}`}
 function rvTiles(arr){return [];const gone=S.rvGone||[],pub=(SV&&SV.pub&&SV.pub.photos)||[];return ((SV&&SV.rv)||[]).filter(x=>x&&x.url&&!arr.includes(x.url)&&!pub.includes(x.url)&&!gone.includes(x.id)&&(x.st==='pending'||x.st==='no')).sort((a,b)=>(a.at||0)-(b.at||0))}
 function blurToggle(on,who){return `<label class="lm-switch"><input type="checkbox" data-lmblur="${who}" ${on?'checked':''}><i></i><span><b>${t('blurMine')}</b><small>${on?t('blurOnH'):t('blurOffH')}</small></span></label>`}
 /* ---------- real sign-up: Google or email link, then phone OTP (Firebase) ---------- */
@@ -4823,5 +4835,9 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
  const l=w.querySelector('.lm-pvarr.l'),r=w.querySelector('.lm-pvarr.r');if(l)l.hidden=i===0;if(r)r.hidden=i>=n-1};
  document.addEventListener('scroll',e=>{const g=e.target;if(g&&g.classList&&g.classList.contains('lm-pvgal'))sync(g)},true);
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-pvarr]');if(!a)return;e.preventDefault();e.stopPropagation();const g=a.closest('.lm-pvwrap').querySelector('.lm-pvgal');if(g)g.scrollBy({left:(+a.dataset.pvarr)*g.clientWidth,behavior:'smooth'})},true);})();
+</script>
+<script>
+/* "Share again": upload every photo again and refresh the shared copy */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lmshretry]');if(!b)return;e.preventDefault();try{window.__lmShareAgain&&window.__lmShareAgain()}catch(_){}},true);
 </script></body>
 </html>
