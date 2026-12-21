@@ -1711,6 +1711,18 @@ nav.tabs a.ns:not([aria-current=page]) span[data-nav]{color:var(--mut)!important
 /* traffic: nearest first, distance on every alert (21 Dec) */
 .tr-km{font-weight:700;color:var(--ink)}
 .tr-order{margin:0 0 6px;padding:0 16px;font-size:12.5px;color:var(--mut)}
+
+/* full profile: every photo is easy to find (22 Dec) */
+.lm-pvwrap{position:relative}
+.lm-pvnum{position:absolute;top:14px;right:62px;z-index:3;padding:4px 10px;border-radius:99px;background:rgb(0 0 0/.6);color:#fff;font-size:12.5px;font-weight:700;pointer-events:none}
+.lm-pvnum b{font-weight:800}
+.lm-pvarr{position:absolute;top:50%;z-index:3;width:40px;height:40px;margin-top:-20px;border-radius:50%;border:0;background:rgb(0 0 0/.5);color:#fff;font-size:28px;line-height:36px;cursor:pointer}
+.lm-pvarr.l{left:10px}.lm-pvarr.r{right:10px}.lm-pvarr[hidden]{display:none}
+.lm-pvdots{position:absolute;left:0;right:0;bottom:12px;z-index:3;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.lm-pvdots i{width:8px;height:8px;border-radius:50%;background:rgb(255 255 255/.5);box-shadow:0 0 3px rgb(0 0 0/.5)}
+.lm-pvdots i.on{background:#fff;width:20px;border-radius:99px}
+.lm-pvwrap .lm-pvlock{bottom:32px}
+.lm-pvgal{scrollbar-width:none}.lm-pvgal::-webkit-scrollbar{display:none}
 </style>
 </head>
 <body>
@@ -3951,7 +3963,7 @@ document.addEventListener('click',e=>{const d=L$('#lmDlg');if(d&&!d.hidden){cons
 function profView(x){const v=x.v||{},ph=(x.photos||[]).filter(Boolean),n=Math.max(ph.length,1),bl=x.blur;
  const pics=Array.from({length:n},(_,i)=>`<div class="lm-pvimg">${avatar(x,0,'fill',i)}${x.sv?`<span class="lm-svcorner">✓ ${e_(t('svBadge'))}</span>`:''}</div>`).join('');
  return `<div class="lm-pv2" role="dialog" aria-modal="true"><button class="lm-pvx" data-lmprofx="1" aria-label="${t('back')}">✕</button>
- ${badgeHtml(x.badge)}<div class="lm-pvgal ${bl?'bl':''}">${pics}${bl?`<span class="lm-pvlock">🔒 ${e_(t('phLocked')(x.n))}</span>`:''}${n>1?`<span class="lm-pvcount">${n} ${t('phCount')}</span>`:''}</div>
+ ${badgeHtml(x.badge)}<div class="lm-pvwrap"><div class="lm-pvgal ${bl?'bl':''}">${pics}</div>${bl?`<span class="lm-pvlock">🔒 ${e_(t('phLocked')(x.n))}</span>`:''}${n>1?`<span class="lm-pvnum"><b>1</b> / ${n}</span><button class="lm-pvarr l" data-pvarr="-1" aria-label="Previous photo" hidden>‹</button><button class="lm-pvarr r" data-pvarr="1" aria-label="Next photo">›</button><div class="lm-pvdots" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>`:''}</div>
  <div class="lm-pvb"><h2>${e_(x.n)} <small>${e_(x.a||'')}</small></h2>
  <p class="lm-pvmeta">📍 ${e_(t('away')(bandTxt(km(x.id))))}</p>${x.sv?`<p class="lm-svb">🤳 ${e_(t('svBadge'))}</p>`:''}${sharedLine(v)}${v.near?`<div class="lm-pvsec"><small>${e_(t('nearLbl'))}</small><p>${e_(v.near)}</p><p class="lm-qh" style="margin-top:4px">${e_(t('guess'))}</p></div>`:''}
  ${v.about?`<div class="lm-pvsec"><small>${t('aboutLbl')}</small><p style="white-space:pre-line">${e_(v.about)}</p></div>`:''}${pastTxt(v)?`<div class="lm-pvsec"><small>${t('pastLbl')}</small><p>${e_(pastTxt(v))}</p></div>`:''}
@@ -4803,5 +4815,13 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
    b.addEventListener('click',()=>{t.click();back(t)});li.appendChild(b);last.after(li)},0)},false);
 })();
 </script>
-</body>
+
+<script>
+/* full profile view: arrows, dots and "1 / 3" so every photo can be found */
+(function(){const sync=g=>{const w=g.closest('.lm-pvwrap');if(!w)return;const n=g.children.length,i=Math.max(0,Math.min(n-1,Math.round(g.scrollLeft/Math.max(1,g.clientWidth))));
+ const b=w.querySelector('.lm-pvnum b');if(b)b.textContent=i+1;w.querySelectorAll('.lm-pvdots i').forEach((d,k)=>d.classList.toggle('on',k===i));
+ const l=w.querySelector('.lm-pvarr.l'),r=w.querySelector('.lm-pvarr.r');if(l)l.hidden=i===0;if(r)r.hidden=i>=n-1};
+ document.addEventListener('scroll',e=>{const g=e.target;if(g&&g.classList&&g.classList.contains('lm-pvgal'))sync(g)},true);
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-pvarr]');if(!a)return;e.preventDefault();e.stopPropagation();const g=a.closest('.lm-pvwrap').querySelector('.lm-pvgal');if(g)g.scrollBy({left:(+a.dataset.pvarr)*g.clientWidth,behavior:'smooth'})},true);})();
+</script></body>
 </html>
