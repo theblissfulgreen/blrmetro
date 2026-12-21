@@ -1,5 +1,5 @@
 {
- "updated": "20 Dec 2026",
+ "updated": "21 Dec 2026",
  "items": [
   {
    "d": "20 Dec 2026",
@@ -8,6 +8,17 @@
    "src": "Deccan Herald",
    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengalurus-new-years-night-whats-allowed-whats-banned-and-how-to-get-home-4260996",
    "areas": []
+  },
+  {
+   "d": "20 Dec 2026",
+   "en": "KSRTC has added 18 extra peak-hour trips on the Kolar-Bengaluru route, used by about 15,000 daily commuters.",
+   "kn": "ದಿನಕ್ಕೆ ಸುಮಾರು 15,000 ಪ್ರಯಾಣಿಕರು ಬಳಸುವ ಕೋಲಾರ-ಬೆಂಗಳೂರು ಮಾರ್ಗದಲ್ಲಿ ಕೆಎಸ್‌ಆರ್‌ಟಿಸಿ ದಟ್ಟಣೆ ಸಮಯದಲ್ಲಿ 18 ಹೆಚ್ಚುವರಿ ಟ್ರಿಪ್‌ಗಳನ್ನು ಸೇರಿಸಿದೆ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/kolar-bengaluru-journey-turns-into-a-daily-ordeal-4261653",
+   "areas": [
+    "KR Puram",
+    "Hoskote"
+   ]
   },
   {
    "d": "19 Dec 2026",
@@ -45,26 +56,6 @@
    "src": "Deccan Herald",
    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-mp-tejasvi-surya-urges-review-of-metro-fare-hike-flags-high-costs-4260030",
    "areas": []
-  },
-  {
-   "d": "17 Dec 2026",
-   "en": "BMRCL clarified that passengers can stay inside the Namma Metro network for 230 minutes; overstaying costs Rs 50 an hour, up to Rs 100.",
-   "kn": "ನಮ್ಮ ಮೆಟ್ರೋ ಜಾಲದಲ್ಲಿ ಪ್ರಯಾಣಿಕರು 230 ನಿಮಿಷ ಇರಬಹುದು ಎಂದು BMRCL ಸ್ಪಷ್ಟಪಡಿಸಿದೆ; ಹೆಚ್ಚು ಸಮಯಕ್ಕೆ ಗಂಟೆಗೆ ₹50, ಗರಿಷ್ಠ ₹100 ದಂಡ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/passengers-can-stay-in-bengaluru-metro-network-for-230-mins-bmrcl-4258501",
-   "areas": []
-  },
-  {
-   "d": "17 Dec 2026",
-   "en": "The Yellow Line averaged 83,979 daily riders in November, well below the 2.4 lakh projected, with weak last-mile links cited.",
-   "kn": "ಹಳದಿ ಮಾರ್ಗದಲ್ಲಿ ನವೆಂಬರ್‌ನಲ್ಲಿ ದಿನಕ್ಕೆ ಸರಾಸರಿ 83,979 ಪ್ರಯಾಣಿಕರು; ಅಂದಾಜಿಸಿದ 2.4 ಲಕ್ಷಕ್ಕಿಂತ ಬಹಳ ಕಡಿಮೆ, ಕೊನೆಯ ಹಂತದ ಸಂಪರ್ಕ ಕೊರತೆ ಕಾರಣ.",
-   "src": "Metro Rail News",
-   "url": "https://metrorailnews.in/bengaluru-metro-yellow-line-ridership-below-dpr/",
-   "areas": [
-    "Silk Board",
-    "Bommanahalli",
-    "Electronic City"
-   ]
   }
  ],
  "traffic": [
@@ -131,19 +122,6 @@
     "Yelahanka",
     "Hebbal"
    ]
-  },
-  {
-   "d": "17 Dec 2026",
-   "en": "Cracks found at joints on the Ragigudda double-decker flyover near HSR Layout; BMRCL repairs have half the road barricaded, slowing peak traffic.",
-   "kn": "ಎಚ್‌ಎಸ್‌ಆರ್ ಲೇಔಟ್ ಬಳಿ ರಾಗಿಗುಡ್ಡ ಡಬಲ್ ಡೆಕ್ಕರ್ ಮೇಲ್ಸೇತುವೆ ಜೋಡಣೆಗಳಲ್ಲಿ ಬಿರುಕು; BMRCL ದುರಸ್ತಿಗಾಗಿ ಅರ್ಧ ರಸ್ತೆ ಬಂದ್, ದಟ್ಟಣೆ ಹೆಚ್ಚಳ.",
-   "src": "Asianet Newsable",
-   "url": "https://newsable.asianetnews.com/karnataka-news/bengaluru-ragigudda-double-decker-flyover-develops-cracks-8-months-after-opening-articleshow-nx63u89",
-   "cat": "metro",
-   "areas": [
-    "HSR Layout",
-    "BTM Layout",
-    "Silk Board"
-   ]
   }
  ],
  "sec": {
@@ -154,6 +132,13 @@
     "kn": "ಹೊಸ ವರ್ಷದ ರಾತ್ರಿ ಪೊಲೀಸ್ ಭದ್ರತೆ ಬೆಳಗಿನ ಜಾವ 4 ಗಂಟೆಯವರೆಗೆ ಮುಂದುವರಿಯಲಿದೆ; ಜನದಟ್ಟಣೆ ಮತ್ತು ಮಹಿಳೆಯರಿಗೆ ಕಿರುಕುಳದ ವಿರುದ್ಧ ಎಚ್ಚರಿಕೆ ನೀಡಿದ್ದಾರೆ ಎಂದು ಪೊಲೀಸ್ ಮುಖ್ಯಸ್ಥ ಆರ್ ಹಿತೇಂದ್ರ ಹೇಳಿದ್ದಾರೆ.",
     "src": "Deccan Herald",
     "url": "https://www.deccanherald.com/india/karnataka/bengaluru/planning-to-party-in-bengaluru-on-new-years-eve-police-have-a-warning-4261001"
+   },
+   {
+    "d": "20 Dec 2026",
+    "en": "Rooftop and terrace celebrations are banned in Bengaluru on New Year's night, with extra surveillance in Whitefield, Marathahalli and Mahadevapura.",
+    "kn": "ಹೊಸ ವರ್ಷದ ರಾತ್ರಿ ಬೆಂಗಳೂರಿನಲ್ಲಿ ಮೇಲ್ಛಾವಣಿ ಮತ್ತು ಟೆರೇಸ್ ಆಚರಣೆಗಳಿಗೆ ನಿಷೇಧ; ವೈಟ್‌ಫೀಲ್ಡ್, ಮಾರತ್‌ಹಳ್ಳಿ, ಮಹದೇವಪುರದಲ್ಲಿ ಹೆಚ್ಚಿನ ಕಣ್ಗಾವಲು.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengalurus-new-years-night-whats-allowed-whats-banned-and-how-to-get-home-4260996"
    },
    {
     "d": "19 Dec 2026",
@@ -175,29 +160,22 @@
     "kn": "ಗ್ರೇಟರ್ ಬೆಂಗಳೂರು ಪ್ರಾಧಿಕಾರವು ಶನಿವಾರ ಐದು ನಗರ ಪಾಲಿಕೆಗಳ ಎಲ್ಲಾ 64 ಸಹಾಯಕ ಕಂದಾಯ ಅಧಿಕಾರಿ ಕಚೇರಿಗಳಲ್ಲಿ ಇ-ಖಾತಾ ಮೇಳ ನಡೆಸಿತು.",
     "src": "Deccan Herald",
     "url": "https://www.deccanherald.com/india/karnataka/bengaluru/gba-to-hold-e-khata-mela-at-64-locations-across-bengaluru-4260034"
-   },
-   {
-    "d": "18 Dec 2026",
-    "en": "Bengaluru North City Corporation approved a Rs 4.46 crore plan for 641 kW of rooftop solar on 18 civic buildings.",
-    "kn": "ಬೆಂಗಳೂರು ಉತ್ತರ ನಗರ ಪಾಲಿಕೆ 18 ಕಟ್ಟಡಗಳಲ್ಲಿ 641 ಕಿಲೋವ್ಯಾಟ್ ಮೇಲ್ಛಾವಣಿ ಸೌರ ಘಟಕಗಳಿಗೆ ₹4.46 ಕೋಟಿ ಯೋಜನೆಗೆ ಅನುಮೋದನೆ ನೀಡಿದೆ.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-north-city-corporation-plans-641-kw-rooftop-solar-installations-4258684"
    }
   ],
   "india": [
+   {
+    "d": "20 Dec 2026",
+    "en": "At an all-party meeting before the Winter Session, 51 leaders from 31 parties attended; Kiren Rijiju said the government is open to discussing all issues.",
+    "kn": "ಚಳಿಗಾಲದ ಅಧಿವೇಶನಕ್ಕೂ ಮುನ್ನ ನಡೆದ ಸರ್ವಪಕ್ಷ ಸಭೆಯಲ್ಲಿ 31 ಪಕ್ಷಗಳ 51 ನಾಯಕರು ಭಾಗವಹಿಸಿದರು; ಎಲ್ಲ ವಿಷಯಗಳ ಚರ್ಚೆಗೆ ಸರ್ಕಾರ ಸಿದ್ಧ ಎಂದು ಕಿರಣ್ ರಿಜಿಜು ಹೇಳಿದರು.",
+    "src": "ANI",
+    "url": "https://www.aninews.in/news/national/general-news/51-leaders-from-31-parties-attended-all-party-meeting-kiren-rijiju-urges-smooth-proceedings-during-winter-session16020261220124256/"
+   },
    {
     "d": "19 Dec 2026",
     "en": "Delhi Police registered an FIR against Sonia Gandhi after a court order over her alleged 1980 voter list entry; Congress and BJP traded charges.",
     "kn": "1980ರ ಮತದಾರರ ಪಟ್ಟಿಯಲ್ಲಿ ಹೆಸರು ಸೇರ್ಪಡೆ ಆರೋಪದ ಪ್ರಕರಣದಲ್ಲಿ ನ್ಯಾಯಾಲಯದ ಆದೇಶದ ಬಳಿಕ ದೆಹಲಿ ಪೊಲೀಸರು ಸೋನಿಯಾ ಗಾಂಧಿ ವಿರುದ್ಧ ಎಫ್‌ಐಆರ್ ದಾಖಲಿಸಿದ್ದಾರೆ; ಕಾಂಗ್ರೆಸ್-ಬಿಜೆಪಿ ಪರಸ್ಪರ ಆರೋಪ.",
     "src": "Deccan Herald",
     "url": "https://www.deccanherald.com/india/delhi-police-registers-fir-against-sonia-gandhi-after-court-order-over-illegal-voter-list-enrolment-4260676"
-   },
-   {
-    "d": "19 Dec 2026",
-    "en": "Delhi Police issued new rules for Ramlila Maidan protests: one day per organisation, 10 am to 5 pm, with ten days' prior notice.",
-    "kn": "ರಾಮಲೀಲಾ ಮೈದಾನದ ಪ್ರತಿಭಟನೆಗಳಿಗೆ ದೆಹಲಿ ಪೊಲೀಸರ ಹೊಸ ನಿಯಮ: ಒಂದು ಸಂಘಟನೆಗೆ ಒಂದೇ ದಿನ, ಬೆಳಿಗ್ಗೆ 10ರಿಂದ ಸಂಜೆ 5, ಹತ್ತು ದಿನ ಮುಂಚಿತ ಸೂಚನೆ ಕಡ್ಡಾಯ.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/one-day-limit-10-day-notice-delhi-police-frames-new-sops-for-ramlila-maidan-protests-4260886"
    },
    {
     "d": "18 Dec 2026",
@@ -223,6 +201,20 @@
   ],
   "world": [
    {
+    "d": "20 Dec 2026",
+    "en": "The Saudi-led coalition said a Houthi drone struck a gas company in Jeddah after the coalition hit Houthi targets at Yemen's Ras Isa port.",
+    "kn": "ಯೆಮೆನ್‌ನ ರಾಸ್ ಇಸಾ ಬಂದರಿನಲ್ಲಿ ಹೌತಿ ಗುರಿಗಳ ಮೇಲೆ ದಾಳಿಯ ನಂತರ ಹೌತಿ ಡ್ರೋನ್ ಜೆಡ್ಡಾದ ಅನಿಲ ಕಂಪನಿಗೆ ಅಪ್ಪಳಿಸಿತು ಎಂದು ಸೌದಿ ನೇತೃತ್ವದ ಒಕ್ಕೂಟ ಹೇಳಿದೆ.",
+    "src": "CNBC",
+    "url": "https://cnbc.com/2026/12/20/houthis-strike-saudi-gas-company.html"
+   },
+   {
+    "d": "20 Dec 2026",
+    "en": "Bangladesh deployed border guards in vulnerable areas after at least seven people died in clashes between security forces and Sheikh Hasina's supporters.",
+    "kn": "ಭದ್ರತಾ ಪಡೆಗಳು ಮತ್ತು ಶೇಖ್ ಹಸೀನಾ ಬೆಂಬಲಿಗರ ನಡುವಿನ ಘರ್ಷಣೆಯಲ್ಲಿ ಕನಿಷ್ಠ ಏಳು ಜನ ಸಾವನ್ನಪ್ಪಿದ ನಂತರ ಬಾಂಗ್ಲಾದೇಶ ಸೂಕ್ಷ್ಮ ಪ್ರದೇಶಗಳಲ್ಲಿ ಗಡಿ ಕಾವಲು ಪಡೆಯನ್ನು ನಿಯೋಜಿಸಿದೆ.",
+    "src": "Free Malaysia Today (AFP)",
+    "url": "https://www.freemalaysiatoday.com/category/world/2026/12/20/bangladesh-deploys-security-personnel-after-protest-deaths"
+   },
+   {
     "d": "19 Dec 2026",
     "en": "Russian shelling killed two people in separate incidents in Ukraine's Zaporizhzhia city on Saturday, the regional governor said.",
     "kn": "ಉಕ್ರೇನ್‌ನ ಜಪೋರಿಜಿಯಾ ನಗರದಲ್ಲಿ ಶನಿವಾರ ರಷ್ಯಾದ ಶೆಲ್ ದಾಳಿಯ ಎರಡು ಪ್ರತ್ಯೇಕ ಘಟನೆಗಳಲ್ಲಿ ಇಬ್ಬರು ಮೃತಪಟ್ಟಿದ್ದಾರೆ ಎಂದು ಪ್ರಾದೇಶಿಕ ರಾಜ್ಯಪಾಲರು ತಿಳಿಸಿದ್ದಾರೆ.",
@@ -238,24 +230,10 @@
    },
    {
     "d": "19 Dec 2026",
-    "en": "Balloons carrying smuggled cigarettes, which Lithuanian officials said came from Belarus, struck a parked Ryanair plane at Kaunas airport.",
-    "kn": "ಕಳ್ಳಸಾಗಣೆ ಸಿಗರೇಟ್ ಹೊತ್ತ ಬಲೂನ್‌ಗಳು ಲಿಥುವೇನಿಯಾದ ಕೌನಾಸ್ ವಿಮಾನ ನಿಲ್ದಾಣದಲ್ಲಿ ನಿಲ್ಲಿಸಿದ್ದ ರಯಾನ್‌ಏರ್ ವಿಮಾನಕ್ಕೆ ಡಿಕ್ಕಿ ಹೊಡೆದಿವೆ; ಇವು ಬೆಲಾರಸ್‌ನಿಂದ ಬಂದವು ಎಂದು ಅಧಿಕಾರಿಗಳು ಹೇಳಿದ್ದಾರೆ.",
-    "src": "Deccan Herald (Reuters)",
-    "url": "https://deccanherald.com/world/rest-of-world/cigarette-smuggling-balloons-strike-parked-ryanair-jet-in-lithuania-4260683"
-   },
-   {
-    "d": "19 Dec 2026",
     "en": "Answering questions on chip export curbs, US President Donald Trump called China the global centre of chipmaking before meeting South Korea's president.",
     "kn": "ದಕ್ಷಿಣ ಕೊರಿಯಾ ಅಧ್ಯಕ್ಷರ ಭೇಟಿಗೂ ಮುನ್ನ ಚಿಪ್ ರಫ್ತು ನಿರ್ಬಂಧಗಳ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿದ ಅಮೆರಿಕ ಅಧ್ಯಕ್ಷ ಡೊನಾಲ್ಡ್ ಟ್ರಂಪ್, ಚೀನಾವನ್ನು ಜಾಗತಿಕ ಚಿಪ್ ತಯಾರಿಕಾ ಕೇಂದ್ರ ಎಂದು ಕರೆದರು.",
     "src": "Business Standard",
     "url": "https://www.business-standard.com/world-news/trump-calls-china-global-centre-of-chipmaking-in-slight-to-taiwan-126121900119_1.html"
-   },
-   {
-    "d": "17 Dec 2026",
-    "en": "The US House and Senate overrode President Trump's veto of the Epstein files bill, the first override of his second term.",
-    "kn": "ಎಪ್‌ಸ್ಟೀನ್ ಕಡತಗಳ ಮಸೂದೆಗೆ ಅಧ್ಯಕ್ಷ ಟ್ರಂಪ್ ನೀಡಿದ್ದ ವೀಟೋವನ್ನು ಅಮೆರಿಕ ಸಂಸತ್ತಿನ ಎರಡೂ ಸದನಗಳು ತಳ್ಳಿಹಾಕಿವೆ; ಅವರ ಎರಡನೇ ಅವಧಿಯಲ್ಲಿ ಇದೇ ಮೊದಲು.",
-    "src": "CBS News",
-    "url": "https://www.cbsnews.com/news/epstein-bill-house-overrides-trump-veto/"
    }
   ],
   "page3": [
@@ -266,6 +244,14 @@
     "kn": "ಪ್ರಿಯದರ್ಶಿ ಅಭಿನಯದ ತೆಲುಗು ಚಿತ್ರ 'ಇದುಪು ಕಾಯಿತಂ' ಒಂಬತ್ತನೇ ದಿನ ₹2.6 ಕೋಟಿ ನೆಟ್ ಗಳಿಸಿದ್ದು, ವಿಶ್ವದಾದ್ಯಂತ ಒಟ್ಟು ಗಳಿಕೆ ₹32 ಕೋಟಿ ದಾಟಿದೆ.",
     "src": "Sacnilk",
     "url": "https://www.sacnilk.com/quicknews/Idupu_Kayitham_2026_Box_Office_Collection_Day_10"
+   },
+   {
+    "sub": "hollywood",
+    "d": "20 Dec 2026",
+    "en": "Avengers: Doomsday opened to an estimated $365 million in North America, the biggest domestic opening weekend ever.",
+    "kn": "ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ ಉತ್ತರ ಅಮೆರಿಕದಲ್ಲಿ ಅಂದಾಜು 365 ಮಿಲಿಯನ್ ಡಾಲರ್ ಗಳಿಸಿ, ಇತಿಹಾಸದ ಅತಿದೊಡ್ಡ ಮೊದಲ ವಾರಾಂತ್ಯ ದಾಖಲಿಸಿದೆ.",
+    "src": "The Hollywood Reporter",
+    "url": "https://www.hollywoodreporter.com/movies/movie-news/avengers-doomsday-box-office-record-opening-spider-man-dune-1236780889/"
    },
    {
     "d": "19 Dec 2026",
@@ -292,14 +278,6 @@
     "url": "https://variety.com/2026/film/box-office/box-office-avengers-doomsday-breaks-opening-day-record-1236979886/"
    },
    {
-    "d": "19 Dec 2026",
-    "sub": "hollywood",
-    "en": "Deadline projects Avengers: Doomsday will open above $370 million domestically, beating Spider-Man: Brand New Day's $360 million record.",
-    "kn": "'ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ' ಅಮೆರಿಕದಲ್ಲಿ 37 ಕೋಟಿ ಡಾಲರ್‌ಗೂ ಹೆಚ್ಚು ಆರಂಭಿಕ ಗಳಿಕೆ ಕಂಡು, 'ಸ್ಪೈಡರ್-ಮ್ಯಾನ್: ಬ್ರ್ಯಾಂಡ್ ನ್ಯೂ ಡೇ' ದಾಖಲೆ ಮುರಿಯುವ ನಿರೀಕ್ಷೆ ಇದೆ ಎಂದು ಡೆಡ್‌ಲೈನ್ ಅಂದಾಜಿಸಿದೆ.",
-    "src": "Deadline",
-    "url": "https://deadline.com/2026/12/box-office-avengers-doomsday-dune-3-1237254065/"
-   },
-   {
     "d": "18 Dec 2026",
     "sub": "sandalwood",
     "en": "Kannada horror-comedy Hubballi Hunters has collected about ₹3.72 crore India net in its first eight days, per Sacnilk.",
@@ -314,14 +292,6 @@
     "src": "Public TV",
     "url": "https://publictv.in/ayogya-2-streaming-on-ott-sathish-ninasam/",
     "sub": "sandalwood"
-   },
-   {
-    "d": "17 Dec 2026",
-    "en": "Vishwak Sen's ENE Repeat, the Ee Nagaraniki Emaindi sequel by Tharun Bhascker, is now streaming on Netflix in five languages.",
-    "kn": "ವಿಶ್ವಕ್ ಸೇನ್ ಅಭಿನಯದ, ತರುಣ್ ಭಾಸ್ಕರ್ ನಿರ್ದೇಶನದ 'ENE ರಿಪೀಟ್' ಈಗ ನೆಟ್‌ಫ್ಲಿಕ್ಸ್‌ನಲ್ಲಿ ಐದು ಭಾಷೆಗಳಲ್ಲಿ ಲಭ್ಯ.",
-    "src": "The Hans India",
-    "url": "https://www.thehansindia.com/cinema/vishwak-sens-ene-repeat-and-dhanush-om-ott-streaming-dates-are-out-1152184",
-    "sub": "tollywood"
    }
   ],
   "sports": [
@@ -342,14 +312,6 @@
     "sub": "blr"
    },
    {
-    "d": "17 Dec 2026",
-    "en": "Bengaluru FC came back from 3-1 down to draw 3-3 with East Bengal at Kanteerava, with Mihailo Perović scoring twice.",
-    "kn": "ಕಂಠೀರವದಲ್ಲಿ 1-3ರಿಂದ ಹಿನ್ನಡೆಯಲ್ಲಿದ್ದ ಬೆಂಗಳೂರು ಎಫ್‌ಸಿ ಈಸ್ಟ್ ಬೆಂಗಾಲ್ ವಿರುದ್ಧ 3-3 ಡ್ರಾ ಸಾಧಿಸಿತು; ಮಿಹೈಲೊ ಪೆರೊವಿಚ್ ಎರಡು ಗೋಲು.",
-    "src": "Khel Now",
-    "url": "https://khelnow.com/football/indian-football-isl-2026-27-bengaluru-fc-vs-east-bengal-fc-match-report",
-    "sub": "blr"
-   },
-   {
     "d": "19 Dec 2026",
     "sub": "india",
     "en": "Unbeaten centuries from Shubman Gill (172) and Virat Kohli (107) gave India a nine-wicket win over Sri Lanka and a 2-1 ODI series victory.",
@@ -358,12 +320,12 @@
     "url": "https://www.cricinfo.com/series/sri-lanka-in-india-2026-27-1529220/india-vs-sri-lanka-3rd-odi-1529237/match-report"
    },
    {
-    "d": "17 Dec 2026",
-    "en": "PR Sreejesh said he was disappointed that hockey missed the IOC's first sports list for Brisbane 2032; it goes to a second review.",
-    "kn": "ಬ್ರಿಸ್ಬೇನ್ 2032ರ ಐಒಸಿ ಮೊದಲ ಪಟ್ಟಿಯಲ್ಲಿ ಹಾಕಿ ಇಲ್ಲದಿರುವುದಕ್ಕೆ ಪಿ.ಆರ್. ಶ್ರೀಜೇಶ್ ನಿರಾಶೆ ವ್ಯಕ್ತಪಡಿಸಿದ್ದಾರೆ; ಎರಡನೇ ಸುತ್ತಿನ ಪರಿಶೀಲನೆ ಬಾಕಿ.",
-    "src": "India.com",
-    "url": "https://www.india.com/sports/hockey/pr-sreejesh-disappointed-as-hockey-misses-iocs-first-list-for-brisbane-2032-olympics-8554243/",
-    "sub": "india"
+    "sub": "world",
+    "d": "20 Dec 2026",
+    "en": "England beat South Africa by 218 runs in the first Test at the Wanderers; Marques Ackerman made 124 as South Africa fell for 332.",
+    "kn": "ವಾಂಡರರ್ಸ್‌ನಲ್ಲಿ ನಡೆದ ಮೊದಲ ಟೆಸ್ಟ್‌ನಲ್ಲಿ ಇಂಗ್ಲೆಂಡ್ ದಕ್ಷಿಣ ಆಫ್ರಿಕಾವನ್ನು 218 ರನ್‌ಗಳಿಂದ ಸೋಲಿಸಿತು; ಮಾರ್ಕ್ವೆಸ್ ಅಕರ್ಮನ್ 124 ರನ್ ಗಳಿಸಿದರೂ ದಕ್ಷಿಣ ಆಫ್ರಿಕಾ 332ಕ್ಕೆ ಆಲೌಟ್ ಆಯಿತು.",
+    "src": "ESPNcricinfo",
+    "url": "https://africa.espn.com/cricket/series/19430/report/1525671/day/4/south-africa-vs-england-1st-test-19430"
    },
    {
     "d": "19 Dec 2026",
@@ -380,18 +342,34 @@
     "kn": "ಬ್ರೆಂಟ್‌ಫೋರ್ಡ್ ಗೋಲ್‌ಕೀಪರ್ ಕೆಲ್ಲೆಹರ್ ಕೆಂಪು ಕಾರ್ಡ್ ಪಡೆದ ಬಳಿಕ, ನ್ಯೂಕ್ಯಾಸಲ್ 4-1ರಿಂದ ಗೆದ್ದಿತು; ಹಾರ್ವಿ ಬಾರ್ನ್ಸ್ ಎರಡು ಗೋಲು ಗಳಿಸಿದರು.",
     "src": "ESPN",
     "url": "https://www.espn.com/soccer/report/_/gameId/401879203"
-   },
-   {
-    "d": "18 Dec 2026",
-    "sub": "world",
-    "en": "England bowled South Africa out for 150 in reply to 372 and reached 88/2 by stumps on day two in Johannesburg, leading by 310.",
-    "kn": "ಜೋಹಾನ್ಸ್‌ಬರ್ಗ್ ಟೆಸ್ಟ್‌ನ ಎರಡನೇ ದಿನ ಇಂಗ್ಲೆಂಡ್ 372ಕ್ಕೆ ಉತ್ತರವಾಗಿ ದಕ್ಷಿಣ ಆಫ್ರಿಕಾವನ್ನು 150ಕ್ಕೆ ಆಲೌಟ್ ಮಾಡಿ, ದಿನದಾಟದ ಅಂತ್ಯಕ್ಕೆ 88/2 ಗಳಿಸಿ 310 ರನ್ ಮುನ್ನಡೆ ಪಡೆದಿದೆ.",
-    "src": "Sky Sports",
-    "url": "https://www.skysports.com/cricket/news/13625317/england-build-massive-lead-over-south-africa-as-pace-attack-fires-on-day-two-of-first-test-in-johannesburg"
    }
   ]
  },
  "top": [
+  {
+   "cat": "india",
+   "d": "20 Dec 2026",
+   "en": "At an all-party meeting before the Winter Session, 51 leaders from 31 parties attended; Kiren Rijiju said the government is open to discussing all issues.",
+   "kn": "ಚಳಿಗಾಲದ ಅಧಿವೇಶನಕ್ಕೂ ಮುನ್ನ ನಡೆದ ಸರ್ವಪಕ್ಷ ಸಭೆಯಲ್ಲಿ 31 ಪಕ್ಷಗಳ 51 ನಾಯಕರು ಭಾಗವಹಿಸಿದರು; ಎಲ್ಲ ವಿಷಯಗಳ ಚರ್ಚೆಗೆ ಸರ್ಕಾರ ಸಿದ್ಧ ಎಂದು ಕಿರಣ್ ರಿಜಿಜು ಹೇಳಿದರು.",
+   "src": "ANI",
+   "url": "https://www.aninews.in/news/national/general-news/51-leaders-from-31-parties-attended-all-party-meeting-kiren-rijiju-urges-smooth-proceedings-during-winter-session16020261220124256/"
+  },
+  {
+   "cat": "world",
+   "d": "20 Dec 2026",
+   "en": "The Saudi-led coalition said a Houthi drone struck a gas company in Jeddah after the coalition hit Houthi targets at Yemen's Ras Isa port.",
+   "kn": "ಯೆಮೆನ್‌ನ ರಾಸ್ ಇಸಾ ಬಂದರಿನಲ್ಲಿ ಹೌತಿ ಗುರಿಗಳ ಮೇಲೆ ದಾಳಿಯ ನಂತರ ಹೌತಿ ಡ್ರೋನ್ ಜೆಡ್ಡಾದ ಅನಿಲ ಕಂಪನಿಗೆ ಅಪ್ಪಳಿಸಿತು ಎಂದು ಸೌದಿ ನೇತೃತ್ವದ ಒಕ್ಕೂಟ ಹೇಳಿದೆ.",
+   "src": "CNBC",
+   "url": "https://cnbc.com/2026/12/20/houthis-strike-saudi-gas-company.html"
+  },
+  {
+   "cat": "world",
+   "d": "20 Dec 2026",
+   "en": "Bangladesh deployed border guards in vulnerable areas after at least seven people died in clashes between security forces and Sheikh Hasina's supporters.",
+   "kn": "ಭದ್ರತಾ ಪಡೆಗಳು ಮತ್ತು ಶೇಖ್ ಹಸೀನಾ ಬೆಂಬಲಿಗರ ನಡುವಿನ ಘರ್ಷಣೆಯಲ್ಲಿ ಕನಿಷ್ಠ ಏಳು ಜನ ಸಾವನ್ನಪ್ಪಿದ ನಂತರ ಬಾಂಗ್ಲಾದೇಶ ಸೂಕ್ಷ್ಮ ಪ್ರದೇಶಗಳಲ್ಲಿ ಗಡಿ ಕಾವಲು ಪಡೆಯನ್ನು ನಿಯೋಜಿಸಿದೆ.",
+   "src": "Free Malaysia Today (AFP)",
+   "url": "https://www.freemalaysiatoday.com/category/world/2026/12/20/bangladesh-deploys-security-personnel-after-protest-deaths"
+  },
   {
    "cat": "bengaluru",
    "d": "20 Dec 2026",
@@ -402,11 +380,19 @@
   },
   {
    "cat": "bengaluru",
-   "d": "19 Dec 2026",
-   "en": "A special voter list revision drive runs on 19-20 December across Bengaluru's 28 constituencies; claims and objections close 31 December.",
-   "kn": "ಬೆಂಗಳೂರಿನ 28 ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರಗಳಲ್ಲಿ ಡಿ.19 ಮತ್ತು 20ರಂದು ಮತದಾರರ ಪಟ್ಟಿ ವಿಶೇಷ ಪರಿಷ್ಕರಣೆ ಅಭಿಯಾನ; ಹಕ್ಕು-ಆಕ್ಷೇಪಣೆಗೆ ಡಿ.31 ಕೊನೆಯ ದಿನ.",
+   "d": "20 Dec 2026",
+   "en": "Rooftop and terrace celebrations are banned in Bengaluru on New Year's night, with extra surveillance in Whitefield, Marathahalli and Mahadevapura.",
+   "kn": "ಹೊಸ ವರ್ಷದ ರಾತ್ರಿ ಬೆಂಗಳೂರಿನಲ್ಲಿ ಮೇಲ್ಛಾವಣಿ ಮತ್ತು ಟೆರೇಸ್ ಆಚರಣೆಗಳಿಗೆ ನಿಷೇಧ; ವೈಟ್‌ಫೀಲ್ಡ್, ಮಾರತ್‌ಹಳ್ಳಿ, ಮಹದೇವಪುರದಲ್ಲಿ ಹೆಚ್ಚಿನ ಕಣ್ಗಾವಲು.",
    "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-to-hold-special-voter-list-revision-drive-this-weekend-2-4260036"
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengalurus-new-years-night-whats-allowed-whats-banned-and-how-to-get-home-4260996"
+  },
+  {
+   "cat": "hollywood",
+   "d": "20 Dec 2026",
+   "en": "Avengers: Doomsday opened to an estimated $365 million in North America, the biggest domestic opening weekend ever.",
+   "kn": "ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ ಉತ್ತರ ಅಮೆರಿಕದಲ್ಲಿ ಅಂದಾಜು 365 ಮಿಲಿಯನ್ ಡಾಲರ್ ಗಳಿಸಿ, ಇತಿಹಾಸದ ಅತಿದೊಡ್ಡ ಮೊದಲ ವಾರಾಂತ್ಯ ದಾಖಲಿಸಿದೆ.",
+   "src": "The Hollywood Reporter",
+   "url": "https://www.hollywoodreporter.com/movies/movie-news/avengers-doomsday-box-office-record-opening-spider-man-dune-1236780889/"
   },
   {
    "cat": "india",
@@ -417,44 +403,12 @@
    "url": "https://www.deccanherald.com/india/delhi-police-registers-fir-against-sonia-gandhi-after-court-order-over-illegal-voter-list-enrolment-4260676"
   },
   {
-   "cat": "world",
-   "d": "19 Dec 2026",
-   "en": "Iran's Revolutionary Guards said four tankers caught fire after explosions in the Strait of Hormuz; Reuters could not independently verify the report.",
-   "kn": "ಹಾರ್ಮುಜ್ ಜಲಸಂಧಿಯಲ್ಲಿ ಸ್ಫೋಟಗಳ ಬಳಿಕ ನಾಲ್ಕು ತೈಲ ಟ್ಯಾಂಕರ್‌ಗಳಿಗೆ ಬೆಂಕಿ ಹೊತ್ತಿದೆ ಎಂದು ಇರಾನ್‌ನ ರೆವಲ್ಯೂಷನರಿ ಗಾರ್ಡ್ಸ್ ಹೇಳಿದೆ; ರಾಯಿಟರ್ಸ್ ಇದನ್ನು ಸ್ವತಂತ್ರವಾಗಿ ದೃಢಪಡಿಸಿಲ್ಲ.",
-   "src": "Deccan Herald (Reuters)",
-   "url": "https://www.deccanherald.com/world/west-asia/four-tankers-on-fire-in-strait-of-hormuz-after-explosions-report-4260891"
-  },
-  {
-   "cat": "world",
-   "d": "19 Dec 2026",
-   "en": "Russian shelling killed two people in separate incidents in Ukraine's Zaporizhzhia city on Saturday, the regional governor said.",
-   "kn": "ಉಕ್ರೇನ್‌ನ ಜಪೋರಿಜಿಯಾ ನಗರದಲ್ಲಿ ಶನಿವಾರ ರಷ್ಯಾದ ಶೆಲ್ ದಾಳಿಯ ಎರಡು ಪ್ರತ್ಯೇಕ ಘಟನೆಗಳಲ್ಲಿ ಇಬ್ಬರು ಮೃತಪಟ್ಟಿದ್ದಾರೆ ಎಂದು ಪ್ರಾದೇಶಿಕ ರಾಜ್ಯಪಾಲರು ತಿಳಿಸಿದ್ದಾರೆ.",
-   "src": "Deccan Herald (Reuters)",
-   "url": "https://www.deccanherald.com/world/russia/russian-shelling-kills-two-in-ukraines-zaporizhzhia-governor-says-4261079"
-  },
-  {
    "cat": "bollywood",
    "d": "19 Dec 2026",
    "en": "Shah Rukh Khan's King sold over 77,000 opening-day tickets in national chains by Saturday morning, ahead of its December 24 release.",
    "kn": "ಡಿಸೆಂಬರ್ 24ರಂದು ಬಿಡುಗಡೆಯಾಗಲಿರುವ ಶಾರುಖ್ ಖಾನ್ ಅವರ 'ಕಿಂಗ್' ಚಿತ್ರದ ಮೊದಲ ದಿನದ 77 ಸಾವಿರಕ್ಕೂ ಹೆಚ್ಚು ಟಿಕೆಟ್‌ಗಳು ರಾಷ್ಟ್ರೀಯ ಸರಣಿ ಚಿತ್ರಮಂದಿರಗಳಲ್ಲಿ ಮಾರಾಟವಾಗಿವೆ.",
    "src": "Sacnilk",
    "url": "https://www.sacnilk.com/news/shah-rukh-khans-king-advance-booking-gains-momentum-with-75k-national-chain-tickets-on-first-day-of-sales"
-  },
-  {
-   "cat": "hollywood",
-   "d": "19 Dec 2026",
-   "en": "Avengers: Doomsday set an all-time North American opening-day record of about $180 million, including $75 million from Thursday previews.",
-   "kn": "'ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ' ಉತ್ತರ ಅಮೆರಿಕದಲ್ಲಿ ಮೊದಲ ದಿನವೇ ಸುಮಾರು 18 ಕೋಟಿ ಡಾಲರ್ ಗಳಿಸಿ ದಾಖಲೆ ಬರೆದಿದೆ; ಇದರಲ್ಲಿ ಗುರುವಾರದ ಪ್ರೀವ್ಯೂ ಗಳಿಕೆ 7.5 ಕೋಟಿ ಡಾಲರ್.",
-   "src": "Variety",
-   "url": "https://variety.com/2026/film/box-office/box-office-avengers-doomsday-breaks-opening-day-record-1236979886/"
-  },
-  {
-   "cat": "india",
-   "d": "18 Dec 2026",
-   "en": "The death toll in the Chinakuri coal mine blast in West Bengal's Paschim Bardhaman rose to 42 as rescuers located six more bodies.",
-   "kn": "ಪಶ್ಚಿಮ ಬಂಗಾಳದ ಪಶ್ಚಿಮ ಬರ್ಧಮಾನ್‌ನ ಚಿನಾಕುರಿ ಕಲ್ಲಿದ್ದಲು ಗಣಿ ಸ್ಫೋಟದಲ್ಲಿ ಇನ್ನೂ ಆರು ಶವಗಳು ಪತ್ತೆಯಾಗಿ ಸಾವಿನ ಸಂಖ್ಯೆ 42ಕ್ಕೆ ಏರಿದೆ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/west-bengal/asansol-mine-blast-toll-rises-to-42-6-more-bodies-found-in-blast-hit-coal-mine-in-west-bengal-4258958"
   },
   {
    "cat": "metro",
@@ -475,9 +429,9 @@
  ],
  "fuel": {
   "petrol": 111.68,
-  "d": "19 Dec 2026",
-  "src": "Goodreturns",
-  "url": "https://www.goodreturns.in/petrol-price-in-bangalore.html"
+  "d": "20 Dec 2026",
+  "src": "CarDekho",
+  "url": "https://www.cardekho.com/petrol-price-in-bangalore-city"
  },
  "events": [
   {
