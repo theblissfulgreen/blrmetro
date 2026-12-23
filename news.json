@@ -1,6 +1,16 @@
 {
- "updated": "22 Dec 2026",
+ "updated": "23 Dec 2026",
  "items": [
+  {
+   "d": "22 Dec 2026",
+   "areas": [
+    "Shivajinagar"
+   ],
+   "en": "A Christmas special train to Kollam leaves Bengaluru Cantonment at 8:45 pm on Dec 23; another special runs on Dec 25.",
+   "kn": "ಬೆಂಗಳೂರು ಕಂಟೋನ್ಮೆಂಟ್‌ನಿಂದ ಕೊಲ್ಲಂಗೆ ಕ್ರಿಸ್‌ಮಸ್ ವಿಶೇಷ ರೈಲು ಡಿ.23ರಂದು ರಾತ್ರಿ 8:45ಕ್ಕೆ ಹೊರಡಲಿದೆ; ಡಿ.25ರಂದು ಮತ್ತೊಂದು ರೈಲು.",
+   "src": "The Bengaluru Live",
+   "url": "https://thebengalurulive.com/bengaluru-cantonment-kollam-christmas-special-trains-06561-06569-timings-stops/"
+  },
   {
    "d": "21 Dec 2026",
    "en": "Pink Line underground trial runs now reach Dairy Circle from Pottery Town; passenger opening is targeted for May 2027.",
@@ -31,30 +41,32 @@
     "KR Puram",
     "Hoskote"
    ]
-  },
-  {
-   "d": "19 Dec 2026",
-   "en": "KSRTC will run about 1,000 extra buses from Majestic, Mysuru Road and Shanthinagar on Dec 24, 30 and 31 for the holidays.",
-   "kn": "ರಜೆಗಾಗಿ ಡಿ.24, 30 ಮತ್ತು 31ರಂದು ಮೆಜೆಸ್ಟಿಕ್, ಮೈಸೂರು ರಸ್ತೆ ಮತ್ತು ಶಾಂತಿನಗರದಿಂದ ಕೆಎಸ್‌ಆರ್‌ಟಿಸಿ ಸುಮಾರು 1,000 ಹೆಚ್ಚುವರಿ ಬಸ್‌ಗಳನ್ನು ಓಡಿಸಲಿದೆ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/ksrtc-to-roll-out-1000-special-buses-for-christmas-and-new-year-holidays-across-karnataka-4260039",
-   "areas": [
-    "Majestic",
-    "Mysuru Road"
-   ]
-  },
-  {
-   "d": "19 Dec 2026",
-   "en": "Private transport associations held a broom protest at Freedom Park, seeking a statewide bike-taxi ban and limits on new electric cab fleets.",
-   "kn": "ಖಾಸಗಿ ಸಾರಿಗೆ ಸಂಘಟನೆಗಳು ಫ್ರೀಡಂ ಪಾರ್ಕ್‌ನಲ್ಲಿ ಪೊರಕೆ ಪ್ರತಿಭಟನೆ ನಡೆಸಿ, ರಾಜ್ಯವ್ಯಾಪಿ ಬೈಕ್ ಟ್ಯಾಕ್ಸಿ ನಿಷೇಧ ಮತ್ತು ಹೊಸ ಎಲೆಕ್ಟ್ರಿಕ್ ಕ್ಯಾಬ್‌ಗಳಿಗೆ ಮಿತಿ ಕೋರಿದವು.",
-   "src": "Social News XYZ (IANS)",
-   "url": "https://www.socialnews.xyz/2026/12/19/bengaluru-transport-operators-stage-broom-protest-gallery/",
-   "areas": [
-    "Majestic"
-   ]
   }
  ],
  "traffic": [
+  {
+   "d": "22 Dec 2026",
+   "cat": "vip",
+   "areas": [
+    "Hebbal",
+    "Malleshwaram"
+   ],
+   "en": "The Vice President will attend a summit at Palace Grounds at 2 pm on Dec 25.",
+   "kn": "ಡಿ.25ರಂದು ಮಧ್ಯಾಹ್ನ 2 ಗಂಟೆಗೆ ಅರಮನೆ ಮೈದಾನದ ಶೃಂಗಸಭೆಯಲ್ಲಿ ಉಪರಾಷ್ಟ್ರಪತಿ ಭಾಗವಹಿಸಲಿದ್ದಾರೆ.",
+   "src": "The Bengaluru Live",
+   "url": "https://thebengalurulive.com/vice-president-bengaluru-december-25-global-accelerator-vision-summit-palace-grounds-2-pm/"
+  },
+  {
+   "d": "21 Dec 2026",
+   "cat": "works",
+   "areas": [
+    "Koramangala"
+   ],
+   "en": "Ejipura flyover, begun in 2017, is still unfinished and slowing Koramangala traffic; the main carriageway is about 82 per cent done.",
+   "kn": "2017ರಲ್ಲಿ ಆರಂಭವಾದ ಈಜಿಪುರ ಮೇಲ್ಸೇತುವೆ ಇನ್ನೂ ಅಪೂರ್ಣ; ಕೋರಮಂಗಲದಲ್ಲಿ ಸಂಚಾರ ನಿಧಾನ. ಮುಖ್ಯ ಮಾರ್ಗ ಶೇ 82ರಷ್ಟು ಪೂರ್ಣ.",
+   "src": "The Federal",
+   "url": "https://thefederal.com/category/states/south/karnataka/ejipura-flyover-bengaluru-delay-missed-deadlines-december-266954"
+  },
   {
    "d": "21 Dec 2026",
    "cat": "works",
@@ -104,25 +116,24 @@
     "Indiranagar",
     "Whitefield"
    ]
-  },
-  {
-   "d": "19 Dec 2026",
-   "cat": "event",
-   "en": "Bengaluru South will finish New Year barricading in Koramangala, Jayanagar, JP Nagar, Bannerghatta Road and Electronic City by Dec 29 evening.",
-   "kn": "ಕೋರಮಂಗಲ, ಜಯನಗರ, ಜೆ.ಪಿ.ನಗರ, ಬನ್ನೇರುಘಟ್ಟ ರಸ್ತೆ ಮತ್ತು ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿಯಲ್ಲಿ ಹೊಸ ವರ್ಷದ ಬ್ಯಾರಿಕೇಡ್ ಕೆಲಸ ಡಿ.29ರ ಸಂಜೆಯೊಳಗೆ ಪೂರ್ಣಗೊಳ್ಳಲಿದೆ.",
-   "src": "The Bengaluru Live",
-   "url": "https://thebengalurulive.com/bengaluru-south-new-year-2027-safety-barricading-december-29-bmtc-buses-3-am/",
-   "areas": [
-    "Koramangala",
-    "Jayanagar",
-    "JP Nagar",
-    "Bannerghatta Road",
-    "Electronic City"
-   ]
   }
  ],
  "sec": {
   "blr": [
+   {
+    "d": "22 Dec 2026",
+    "en": "Chief Minister D K Shivakumar said Karnataka will build the Mekedatu dam while ensuring Tamil Nadu gets its share of Cauvery water.",
+    "kn": "ತಮಿಳುನಾಡಿನ ಕಾವೇರಿ ನೀರಿನ ಪಾಲು ಕಾಪಾಡಿಕೊಂಡೇ ಮೇಕೆದಾಟು ಅಣೆಕಟ್ಟು ನಿರ್ಮಿಸುತ್ತೇವೆ ಎಂದು ಸಿಎಂ ಡಿ.ಕೆ. ಶಿವಕುಮಾರ್ ಹೇಳಿದರು.",
+    "src": "The Hawk (IANS)",
+    "url": "https://www.thehawk.in/news/states-and-uts/karnataka/will-build-mekedatu-dam-while-ensuring-tns-water-share-cm-shivakumar"
+   },
+   {
+    "d": "22 Dec 2026",
+    "en": "Karnataka will set up three elephant habitats to reduce human-elephant conflict, Chief Minister D K Shivakumar announced.",
+    "kn": "ಮಾನವ-ಆನೆ ಸಂಘರ್ಷ ತಗ್ಗಿಸಲು ರಾಜ್ಯದಲ್ಲಿ ಮೂರು ಆನೆ ಆವಾಸ ತಾಣಗಳನ್ನು ಸ್ಥಾಪಿಸುವುದಾಗಿ ಸಿಎಂ ಡಿ.ಕೆ. ಶಿವಕುಮಾರ್ ಪ್ರಕಟಿಸಿದರು.",
+    "src": "The Hans India",
+    "url": "https://www.thehansindia.com/news/cities/bengaluru/three-elephant-habitats-to-be-set-up-to-curb-human-elephant-conflict-cm-1154678"
+   },
    {
     "d": "22 Dec 2026",
     "en": "A preliminary IISc report flags possible structural damage at Sankey Tank, citing seepage and tree roots, and recommends immediate inspections and strengthening the bund.",
@@ -143,23 +154,30 @@
     "kn": "ಬೆಂಗಳೂರು ಪಾಲಿಕೆ ಚುನಾವಣೆಗೆ ವಾರದೊಳಗೆ ಪ್ರಚಾರ ಮತ್ತು ಪ್ರಣಾಳಿಕೆ ಸಮಿತಿ ರಚಿಸಲಿದೆ ಬಿಜೆಪಿ: ವಿಪಕ್ಷ ನಾಯಕ ಆರ್. ಅಶೋಕ.",
     "src": "IANS / Social News XYZ",
     "url": "https://www.socialnews.xyz/2026/12/21/ktaka-bjp-begins-preparations-for-bengaluru-civic-polls/"
-   },
-   {
-    "d": "20 Dec 2026",
-    "en": "Police chief R Hithendra said New Year's Eve police deployment will run until 4 am, warning against overcrowding and harassment of women.",
-    "kn": "ಹೊಸ ವರ್ಷದ ರಾತ್ರಿ ಪೊಲೀಸ್ ಭದ್ರತೆ ಬೆಳಗಿನ ಜಾವ 4 ಗಂಟೆಯವರೆಗೆ ಮುಂದುವರಿಯಲಿದೆ; ಜನದಟ್ಟಣೆ ಮತ್ತು ಮಹಿಳೆಯರಿಗೆ ಕಿರುಕುಳದ ವಿರುದ್ಧ ಎಚ್ಚರಿಕೆ ನೀಡಿದ್ದಾರೆ ಎಂದು ಪೊಲೀಸ್ ಮುಖ್ಯಸ್ಥ ಆರ್ ಹಿತೇಂದ್ರ ಹೇಳಿದ್ದಾರೆ.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/planning-to-party-in-bengaluru-on-new-years-eve-police-have-a-warning-4261001"
-   },
-   {
-    "d": "20 Dec 2026",
-    "en": "Rooftop and terrace celebrations are banned in Bengaluru on New Year's night, with extra surveillance in Whitefield, Marathahalli and Mahadevapura.",
-    "kn": "ಹೊಸ ವರ್ಷದ ರಾತ್ರಿ ಬೆಂಗಳೂರಿನಲ್ಲಿ ಮೇಲ್ಛಾವಣಿ ಮತ್ತು ಟೆರೇಸ್ ಆಚರಣೆಗಳಿಗೆ ನಿಷೇಧ; ವೈಟ್‌ಫೀಲ್ಡ್, ಮಾರತ್‌ಹಳ್ಳಿ, ಮಹದೇವಪುರದಲ್ಲಿ ಹೆಚ್ಚಿನ ಕಣ್ಗಾವಲು.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengalurus-new-years-night-whats-allowed-whats-banned-and-how-to-get-home-4260996"
    }
   ],
   "india": [
+   {
+    "d": "22 Dec 2026",
+    "en": "The Rajya Sabha passed a bill extending protection from demolition and sealing for unauthorised developments in Delhi until 31 December 2030.",
+    "kn": "ದೆಹಲಿಯ ಅನಧಿಕೃತ ನಿರ್ಮಾಣಗಳಿಗೆ ನೆಲಸಮ ಮತ್ತು ಸೀಲಿಂಗ್‌ನಿಂದ 2030ರ ಡಿ.31ರವರೆಗೆ ರಕ್ಷಣೆ ನೀಡುವ ಮಸೂದೆಗೆ ರಾಜ್ಯಸಭೆ ಅಂಗೀಕಾರ.",
+    "src": "ThePrint",
+    "url": "https://theprint.in/india/rajya-sabha-passes-bill-to-protect-unauthorised-developments-in-delhi-from-punitive-action/3133668/"
+   },
+   {
+    "d": "22 Dec 2026",
+    "en": "Search work continues at the Asansol coal mine; Eastern Coalfields reported 183 rescue team deployments and said pump installation is at an advanced stage.",
+    "kn": "ಅಸನ್ಸೋಲ್ ಕಲ್ಲಿದ್ದಲು ಗಣಿಯಲ್ಲಿ ಶೋಧ ಮುಂದುವರಿದಿದೆ; 183 ಬಾರಿ ರಕ್ಷಣಾ ತಂಡಗಳ ನಿಯೋಜನೆ, ಪಂಪ್ ಅಳವಡಿಕೆ ಮುಂದುವರಿದ ಹಂತದಲ್ಲಿ.",
+    "src": "ANI",
+    "url": "https://www.aninews.in/news/national/general-news/183-mine-rescue-team-deployments-undertaken-at-asansol-site-pump-installation-at-advanced-stage-ecl20261223034931/"
+   },
+   {
+    "d": "22 Dec 2026",
+    "en": "Sensex fell 446.26 points to 82,831.56 and Nifty lost 97.35 to 25,465.20 on Tuesday, a second straight day of losses.",
+    "kn": "ಮಂಗಳವಾರ ಸೆನ್ಸೆಕ್ಸ್ 446.26 ಅಂಶ ಕುಸಿದು 82,831.56ಕ್ಕೆ, ನಿಫ್ಟಿ 97.35 ಅಂಶ ಇಳಿದು 25,465.20ಕ್ಕೆ; ಸತತ ಎರಡನೇ ದಿನ ನಷ್ಟ.",
+    "src": "Business Standard",
+    "url": "https://www.business-standard.com/markets/news/stock-market-live-december-22-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-olectra-greentech-share-price-ipo-today-126122200077_1.html"
+   },
    {
     "d": "21 Dec 2026",
     "en": "Parliament's Winter Session opened with opposition protests; the Lok Sabha adjourned for the day after the government introduced three GST amendment bills.",
@@ -173,74 +191,69 @@
     "kn": "ದಕ್ಷಿಣ ದೆಹಲಿಯ ಸಂಗಮ್ ವಿಹಾರದಲ್ಲಿ ನಿಯಂತ್ರಣ ತಪ್ಪಿದ ಬಸ್ ಹಲವು ವಾಹನಗಳಿಗೆ ಡಿಕ್ಕಿ; ಕನಿಷ್ಠ ಏಳು ಸಾವು, 30ಕ್ಕೂ ಹೆಚ್ಚು ಮಂದಿಗೆ ಗಾಯ.",
     "src": "ANI",
     "url": "https://aninews.in/news/national/general-news/deeply-saddening-and-distressing-rahul-gandhi-expresses-grief-over-the-deadly-sangam-vihar-bus-crash-in-delhi20261221213344"
-   },
-   {
-    "d": "21 Dec 2026",
-    "en": "Sensex fell 376.58 points to 83,277.82 and Nifty lost 166 to 25,562.55 on Monday, dragged by PSU bank, pharma and metal stocks.",
-    "kn": "ಸೋಮವಾರ ಸೆನ್ಸೆಕ್ಸ್ 376.58 ಅಂಶ ಕುಸಿದು 83,277.82ಕ್ಕೆ, ನಿಫ್ಟಿ 166 ಅಂಶ ಇಳಿದು 25,562.55ಕ್ಕೆ ಅಂತ್ಯ.",
-    "src": "The Hawk",
-    "url": "https://www.thehawk.in/share-market-today/2026-12-21"
-   },
-   {
-    "d": "20 Dec 2026",
-    "en": "Before the Winter Session, 51 leaders from 31 parties attended an all-party meeting; Kiren Rijiju said the government is open to discuss all issues.",
-    "kn": "ಚಳಿಗಾಲದ ಅಧಿವೇಶನಕ್ಕೂ ಮುನ್ನ ನಡೆದ ಸರ್ವಪಕ್ಷ ಸಭೆಯಲ್ಲಿ 31 ಪಕ್ಷಗಳ 51 ನಾಯಕರು ಭಾಗವಹಿಸಿದರು; ಎಲ್ಲ ವಿಷಯಗಳ ಚರ್ಚೆಗೆ ಸರ್ಕಾರ ಸಿದ್ಧ ಎಂದು ಕಿರಣ್ ರಿಜಿಜು ಹೇಳಿದರು.",
-    "src": "ANI",
-    "url": "https://www.aninews.in/news/national/general-news/51-leaders-from-31-parties-attended-all-party-meeting-kiren-rijiju-urges-smooth-proceedings-during-winter-session16020261220124256/"
-   },
-   {
-    "d": "19 Dec 2026",
-    "en": "Delhi Police registered an FIR against Sonia Gandhi after a court order over her alleged 1980 voter list entry; Congress and BJP traded charges.",
-    "kn": "1980ರ ಮತದಾರರ ಪಟ್ಟಿಯಲ್ಲಿ ಹೆಸರು ಸೇರ್ಪಡೆ ಆರೋಪದ ಪ್ರಕರಣದಲ್ಲಿ ನ್ಯಾಯಾಲಯದ ಆದೇಶದ ಬಳಿಕ ದೆಹಲಿ ಪೊಲೀಸರು ಸೋನಿಯಾ ಗಾಂಧಿ ವಿರುದ್ಧ ಎಫ್‌ಐಆರ್ ದಾಖಲಿಸಿದ್ದಾರೆ; ಕಾಂಗ್ರೆಸ್-ಬಿಜೆಪಿ ಪರಸ್ಪರ ಆರೋಪ.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/delhi-police-registers-fir-against-sonia-gandhi-after-court-order-over-illegal-voter-list-enrolment-4260676"
    }
   ],
   "world": [
+   {
+    "d": "22 Dec 2026",
+    "en": "After meeting Israeli Prime Minister Gadi Eisenkot at Mar-a-Lago, US President Trump said he had \"no immediate plan\" on Iran.",
+    "kn": "ಮಾರ್-ಎ-ಲಾಗೋದಲ್ಲಿ ಇಸ್ರೇಲ್ ಪ್ರಧಾನಿ ಗಾಡಿ ಐಸೆನ್‌ಕೋಟ್ ಭೇಟಿ ಬಳಿಕ, ಇರಾನ್ ಕುರಿತು \"ತಕ್ಷಣದ ಯೋಜನೆ ಇಲ್ಲ\" ಎಂದು ಅಮೆರಿಕ ಅಧ್ಯಕ್ಷ ಟ್ರಂಪ್ ಹೇಳಿದರು.",
+    "src": "Al Jazeera",
+    "url": "https://www.aljazeera.com/news/liveblog/2026/12/22/live-israels-eisenkot-to-meet-trump-marking-first-foreign-trip-as-pm"
+   },
+   {
+    "d": "22 Dec 2026",
+    "en": "A landslide in southern Peru's Puno region swept vehicles into a river, killing at least 23 people.",
+    "kn": "ದಕ್ಷಿಣ ಪೆರುವಿನ ಪುನೊ ಪ್ರದೇಶದಲ್ಲಿ ಭೂಕುಸಿತದಿಂದ ವಾಹನಗಳು ನದಿಗೆ ಕೊಚ್ಚಿಹೋಗಿ ಕನಿಷ್ಠ 23 ಮಂದಿ ಸಾವು.",
+    "src": "The Korea Times",
+    "url": "https://www.koreatimes.co.kr/world/20261223/latest-landslide-in-southern-peru-kills-at-least-23-people"
+   },
+   {
+    "d": "22 Dec 2026",
+    "en": "Iran blamed the United States for a drone strike in Iraq that killed three Iranians and an Iraqi.",
+    "kn": "ಇರಾಕ್‌ನಲ್ಲಿ ಮೂವರು ಇರಾನಿಯನ್ನರು ಮತ್ತು ಒಬ್ಬ ಇರಾಕಿ ಮೃತಪಟ್ಟ ಡ್ರೋನ್ ದಾಳಿಗೆ ಅಮೆರಿಕವೇ ಕಾರಣ ಎಂದು ಇರಾನ್ ಆರೋಪಿಸಿದೆ.",
+    "src": "The Washington Post",
+    "url": "https://www.washingtonpost.com/world/2026/12/22/iran-iraq-us-drone-strike-hezbollah-militia/c322dd50-fdeb-11f1-80de-af242cb53285_story.html"
+   },
+   {
+    "d": "22 Dec 2026",
+    "en": "The death toll from the 12 December explosives factory blasts in Serbia rose to 20, the interior minister said.",
+    "kn": "ಸರ್ಬಿಯಾದ ಸ್ಫೋಟಕ ಕಾರ್ಖಾನೆಯಲ್ಲಿ ಡಿ.12ರಂದು ಸಂಭವಿಸಿದ ಸ್ಫೋಟಗಳಲ್ಲಿ ಮೃತರ ಸಂಖ್ಯೆ 20ಕ್ಕೆ ಏರಿದೆ ಎಂದು ಆಂತರಿಕ ಸಚಿವರು ತಿಳಿಸಿದರು.",
+    "src": "US News",
+    "url": "https://www.usnews.com/news/business/articles/2026-12-22/death-toll-from-serbias-explosives-factory-blasts-climbs-to-20"
+   },
    {
     "d": "21 Dec 2026",
     "en": "The US House voted 331-0 to pass a bill tightening exports of advanced AI chips to China, sending it to President Trump.",
     "kn": "ಚೀನಾಕ್ಕೆ ಸುಧಾರಿತ ಎಐ ಚಿಪ್ ರಫ್ತು ಬಿಗಿಗೊಳಿಸುವ ಮಸೂದೆಗೆ ಅಮೆರಿಕ ಪ್ರತಿನಿಧಿ ಸಭೆ 331-0 ಮತಗಳಿಂದ ಅಂಗೀಕಾರ; ಟ್ರಂಪ್ ಸಹಿಗೆ ರವಾನೆ.",
     "src": "ABC News",
     "url": "https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252"
-   },
-   {
-    "d": "21 Dec 2026",
-    "en": "Israeli Prime Minister Gadi Eisenkot headed to Florida for his first meeting with US President Trump on Tuesday, with Iran high on the agenda.",
-    "kn": "ಇಸ್ರೇಲ್ ಪ್ರಧಾನಿ ಗಾಡಿ ಐಸೆನ್‌ಕೋಟ್ ಮಂಗಳವಾರ ಫ್ಲೋರಿಡಾದಲ್ಲಿ ಟ್ರಂಪ್ ಜೊತೆ ಮೊದಲ ಭೇಟಿ; ಇರಾನ್ ಪ್ರಮುಖ ವಿಷಯ.",
-    "src": "JTA",
-    "url": "https://www.jta.org/2026/12/21/israel/eisenkot-heads-to-mar-a-lago-for-first-meeting-with-trump-with-iran-topping-a-crowded-agenda"
-   },
-   {
-    "d": "21 Dec 2026",
-    "en": "Train traffic across the Kerch Bridge to Crimea stayed suspended on Monday, a day after a Ukrainian strike hit its railway section.",
-    "kn": "ಉಕ್ರೇನ್ ದಾಳಿಯ ಮರುದಿನವೂ ಕ್ರಿಮಿಯಾ ಸಂಪರ್ಕಿಸುವ ಕೆರ್ಚ್ ಸೇತುವೆಯಲ್ಲಿ ರೈಲು ಸಂಚಾರ ಸ್ಥಗಿತ.",
-    "src": "Ukrinform",
-    "url": "https://www.ukrinform.net/rubric-ato/4197383-train-traffic-across-kerch-bridge-remains-suspended-after-strike.html"
-   },
-   {
-    "d": "21 Dec 2026",
-    "en": "WHO chief Tedros told AP that violence in eastern Congo means the Ebola outbreak could last at least until a vaccine is ready.",
-    "kn": "ಪೂರ್ವ ಕಾಂಗೋದ ಹಿಂಸಾಚಾರದಿಂದ ಲಸಿಕೆ ಸಿದ್ಧವಾಗುವವರೆಗೂ ಎಬೋಲಾ ಮುಂದುವರಿಯಬಹುದು: ಡಬ್ಲ್ಯೂಎಚ್‌ಒ ಮುಖ್ಯಸ್ಥ ಟೆಡ್ರೋಸ್.",
-    "src": "AP / Washington Times",
-    "url": "https://www.washingtontimes.com/news/2026/dec/21/who-chief-tells-ap-violence-means-ebola-outbreak-congo-could-last/"
-   },
-   {
-    "d": "20 Dec 2026",
-    "en": "The Saudi-led coalition said a Houthi drone struck a gas company in Jeddah after the coalition hit Houthi targets at Yemen's Ras Isa port.",
-    "kn": "ಯೆಮೆನ್‌ನ ರಾಸ್ ಇಸಾ ಬಂದರಿನಲ್ಲಿ ಹೌತಿ ಗುರಿಗಳ ಮೇಲೆ ದಾಳಿಯ ನಂತರ ಹೌತಿ ಡ್ರೋನ್ ಜೆಡ್ಡಾದ ಅನಿಲ ಕಂಪನಿಗೆ ಅಪ್ಪಳಿಸಿತು ಎಂದು ಸೌದಿ ನೇತೃತ್ವದ ಒಕ್ಕೂಟ ಹೇಳಿದೆ.",
-    "src": "CNBC",
-    "url": "https://cnbc.com/2026/12/20/houthis-strike-saudi-gas-company.html"
    }
   ],
   "page3": [
    {
-    "d": "21 Dec 2026",
-    "en": "Shah Rukh Khan's King crossed 3 lakh advance tickets on BookMyShow, three days before its 24 December release, per Sacnilk.",
-    "kn": "ಶಾರುಖ್ ಖಾನ್ ಅವರ 'ಕಿಂಗ್' ಬಿಡುಗಡೆಗೆ ಮೂರು ದಿನ ಮುನ್ನ ಬುಕ್‌ಮೈಶೋನಲ್ಲಿ 3 ಲಕ್ಷ ಮುಂಗಡ ಟಿಕೆಟ್ ದಾಟಿದೆ.",
-    "src": "Sacnilk",
-    "url": "https://www.sacnilk.com/news/king-advance-booking-crosses-3-lakh-bms-tickets-nears-animals-three-day-benchmark",
-    "sub": "bollywood"
+    "d": "22 Dec 2026",
+    "sub": "bollywood",
+    "en": "Shah Rukh Khan's King entered Bollywood's top four opening-day advance sales of 2026, passing Border 2 two days before release, per Koimoi.",
+    "kn": "ಶಾರುಖ್ ಖಾನ್ ಅವರ 'ಕಿಂಗ್' ಬಿಡುಗಡೆಗೆ ಎರಡು ದಿನ ಮೊದಲೇ 2026ರ ಬಾಲಿವುಡ್ ಮೊದಲ ದಿನದ ಮುಂಗಡ ಬುಕಿಂಗ್‌ನ ಅಗ್ರ ನಾಲ್ಕರಲ್ಲಿ ಸ್ಥಾನ ಪಡೆದಿದೆ.",
+    "src": "Koimoi",
+    "url": "https://www.koimoi.com/box-office/king-box-office-day-1-advance-booking-2-days-to-go-enters-bollywoods-top-4-opening-day-pre-sales-of-2026-beats-border-2/"
+   },
+   {
+    "d": "22 Dec 2026",
+    "sub": "hollywood",
+    "en": "The first trailer for the live-action The Legend of Zelda film was released, with Uli Latukefu as Ganondorf; it opens 30 April 2027.",
+    "kn": "'ದಿ ಲೆಜೆಂಡ್ ಆಫ್ ಜೆಲ್ಡಾ' ಚಿತ್ರದ ಮೊದಲ ಟ್ರೇಲರ್ ಬಿಡುಗಡೆ; ಗ್ಯಾನನ್‌ಡಾರ್ಫ್ ಪಾತ್ರದಲ್ಲಿ ಉಲಿ ಲಾಟುಕೆಫು. ಚಿತ್ರ 2027ರ ಏ.30ಕ್ಕೆ ತೆರೆಗೆ.",
+    "src": "Nintendo",
+    "url": "https://www.nintendo.co.jp/corporate/release/en/2026/261222.html"
+   },
+   {
+    "d": "22 Dec 2026",
+    "sub": "tollywood",
+    "en": "Balakrishna's Telugu film Dada reached about ₹4.84 crore in worldwide opening-day advance bookings, per an early tracker estimate.",
+    "kn": "ಬಾಲಕೃಷ್ಣ ಅವರ ತೆಲುಗು ಚಿತ್ರ 'ದಾದಾ' ವಿಶ್ವದಾದ್ಯಂತ ಮೊದಲ ದಿನದ ಮುಂಗಡ ಬುಕಿಂಗ್‌ನಲ್ಲಿ ಸುಮಾರು ₹4.84 ಕೋಟಿ ಗಳಿಸಿದೆ ಎಂದು ಆರಂಭಿಕ ಅಂದಾಜು.",
+    "src": "FilmiBeat",
+    "url": "https://www.filmibeat.com/telugu/news/2026/dada-advance-booking-nandamuri-balakrishna-film-nears-5-crore-worldwide-in-pre-sales-541987.html"
    },
    {
     "d": "21 Dec 2026",
@@ -268,38 +281,38 @@
    },
    {
     "d": "20 Dec 2026",
-    "sub": "hollywood",
-    "en": "Dune: Part Three opened to about $181 million worldwide on the same weekend as Avengers: Doomsday.",
-    "kn": "'ಡ್ಯೂನ್: ಪಾರ್ಟ್ ತ್ರೀ' ವಿಶ್ವದಾದ್ಯಂತ ಸುಮಾರು $181 ಮಿಲಿಯನ್ ಆರಂಭಿಕ ಗಳಿಕೆ.",
-    "src": "Screen Daily",
-    "url": "https://www.screendaily.com/news/avengers-doomsday-delivers-second-biggest-ever-global-opening-with-975m-dune-part-three-debuts-on-181m/5223584.article"
-   },
-   {
-    "d": "20 Dec 2026",
     "sub": "tollywood",
     "en": "Priyadarshi's Telugu film Idupu Kayitham earned ₹2.6 crore net on day nine, pushing its worldwide gross past ₹32 crore, per Sacnilk.",
     "kn": "ಪ್ರಿಯದರ್ಶಿ ಅಭಿನಯದ ತೆಲುಗು ಚಿತ್ರ 'ಇದುಪು ಕಾಯಿತಂ' ಒಂಬತ್ತನೇ ದಿನ ₹2.6 ಕೋಟಿ ನೆಟ್ ಗಳಿಸಿದ್ದು, ವಿಶ್ವದಾದ್ಯಂತ ಒಟ್ಟು ಗಳಿಕೆ ₹32 ಕೋಟಿ ದಾಟಿದೆ.",
     "src": "Sacnilk",
     "url": "https://www.sacnilk.com/quicknews/Idupu_Kayitham_2026_Box_Office_Collection_Day_10"
-   },
-   {
-    "d": "19 Dec 2026",
-    "sub": "sandalwood",
-    "en": "Kannada horror-comedy Hubballi Hunters earned ₹57 lakh on day nine, taking its India net total to ₹4.29 crore, per Sacnilk.",
-    "kn": "'ಹುಬ್ಬಳ್ಳಿ ಹಂಟರ್ಸ್' ಒಂಬತ್ತನೇ ದಿನ ₹57 ಲಕ್ಷ ಗಳಿಸಿ, ಒಟ್ಟು ₹4.29 ಕೋಟಿ ತಲುಪಿದೆ.",
-    "src": "Sacnilk",
-    "url": "https://www.sacnilk.com/movie/Hubballi_Hunters_2026"
-   },
-   {
-    "d": "19 Dec 2026",
-    "sub": "bollywood",
-    "en": "During an AskSRK session, Shah Rukh Khan said Abhishek Bachchan's character in King is the more dangerous one.",
-    "kn": "AskSRK ಸಂವಾದದಲ್ಲಿ, 'ಕಿಂಗ್' ಚಿತ್ರದಲ್ಲಿ ಅಭಿಷೇಕ್ ಬಚ್ಚನ್ ಪಾತ್ರವೇ ಹೆಚ್ಚು ಅಪಾಯಕಾರಿ ಎಂದು ಶಾರುಖ್ ಖಾನ್ ಹೇಳಿದರು.",
-    "src": "Bollywood Hungama",
-    "url": "https://bollywoodhungama.com/news/features/shah-rukh-khan-calls-abhishek-bachchan-mad-in-king-says-he-is-too-good-during-asksrk-session"
    }
   ],
   "sports": [
+   {
+    "d": "22 Dec 2026",
+    "sub": "blr",
+    "en": "League leaders Bengaluru FC were held to a 0-0 draw by Punjab FC at the Kanteerava Stadium in the Indian Super League.",
+    "kn": "ಐಎಸ್‌ಎಲ್‌ನಲ್ಲಿ ಅಗ್ರಸ್ಥಾನಿ ಬೆಂಗಳೂರು ಎಫ್‌ಸಿ ಕಂಠೀರವ ಕ್ರೀಡಾಂಗಣದಲ್ಲಿ ಪಂಜಾಬ್ ಎಫ್‌ಸಿ ವಿರುದ್ಧ 0-0 ಡ್ರಾ ಸಾಧಿಸಿತು.",
+    "src": "Khel Now",
+    "url": "https://khelnow.com/football/indian-football-isl-2026-27-bengaluru-fc-vs-punjab-fc-match-report"
+   },
+   {
+    "d": "22 Dec 2026",
+    "sub": "india",
+    "en": "India beat Sri Lanka by five wickets in the first T20I at Rajkot; Axar Patel took 4/26 and Abhishek Sharma made 48.",
+    "kn": "ರಾಜ್‌ಕೋಟ್‌ನ ಮೊದಲ ಟಿ20ಯಲ್ಲಿ ಶ್ರೀಲಂಕಾ ವಿರುದ್ಧ ಭಾರತಕ್ಕೆ 5 ವಿಕೆಟ್ ಜಯ; ಅಕ್ಷರ್ ಪಟೇಲ್ 4/26, ಅಭಿಷೇಕ್ ಶರ್ಮಾ 48.",
+    "src": "India.com",
+    "url": "https://www.india.com/sports/cricket/ind-vs-sl-1st-t20i-axar-patels-4-wicket-haul-abhishek-sharmas-48-power-india-to-5-wicket-win-8555884/"
+   },
+   {
+    "d": "21 Dec 2026",
+    "sub": "world",
+    "en": "Alysson scored twice as ten-man Aston Villa won 2-0 at Chelsea in the Premier League.",
+    "kn": "ಪ್ರೀಮಿಯರ್ ಲೀಗ್‌ನಲ್ಲಿ ಅಲಿಸನ್ ಎರಡು ಗೋಲು; ಹತ್ತು ಆಟಗಾರರ ಆಸ್ಟನ್ ವಿಲ್ಲಾ ಚೆಲ್ಸಿ ವಿರುದ್ಧ 2-0 ಜಯ ಸಾಧಿಸಿತು.",
+    "src": "Premier League",
+    "url": "https://www.premierleague.com/en/news/4803232/chelsea-0-2-aston-villa"
+   },
    {
     "d": "21 Dec 2026",
     "sub": "blr",
@@ -307,14 +320,6 @@
     "kn": "ವಿಜಯ್ ಹಜಾರೆ ಟ್ರೋಫಿಯಲ್ಲಿ ಕೇರಳ ವಿರುದ್ಧ ಕರ್ನಾಟಕಕ್ಕೆ ಆರು ವಿಕೆಟ್ ಜಯ; ನಿಕಿನ್ ಜೋಸ್ 101, ಸತತ ನಾಲ್ಕನೇ ಗೆಲುವು.",
     "src": "India.com",
     "url": "https://www.india.com/sports/cricket/anvay-dravid-makes-list-a-debut-as-karnataka-beat-kerala-to-extend-winning-run-in-vijay-hazare-trophy-8555470/"
-   },
-   {
-    "d": "21 Dec 2026",
-    "sub": "india",
-    "en": "India's three-match T20I series against Sri Lanka starts in Rajkot on Tuesday, 22 December, with Shreyas Iyer as captain.",
-    "kn": "ಶ್ರೀಲಂಕಾ ವಿರುದ್ಧ ಮೂರು ಪಂದ್ಯಗಳ ಟಿ20 ಸರಣಿ ಮಂಗಳವಾರ ರಾಜ್‌ಕೋಟ್‌ನಲ್ಲಿ ಆರಂಭ; ಶ್ರೇಯಸ್ ಅಯ್ಯರ್ ನಾಯಕ.",
-    "src": "India.com",
-    "url": "https://www.india.com/sports/cricket/ind-vs-sl-2026-t20-vaibhav-sooryavanshi-set-to-make-home-debut-full-schedule-venues-squads-8555351/"
    },
    {
     "d": "20 Dec 2026",
@@ -331,34 +336,50 @@
     "kn": "ವಾಂಡರರ್ಸ್‌ನಲ್ಲಿ ನಡೆದ ಮೊದಲ ಟೆಸ್ಟ್‌ನಲ್ಲಿ ಇಂಗ್ಲೆಂಡ್ ದಕ್ಷಿಣ ಆಫ್ರಿಕಾವನ್ನು 218 ರನ್‌ಗಳಿಂದ ಸೋಲಿಸಿತು; ಮಾರ್ಕ್ವೆಸ್ ಅಕರ್ಮನ್ 124 ರನ್ ಗಳಿಸಿದರೂ ದಕ್ಷಿಣ ಆಫ್ರಿಕಾ 332ಕ್ಕೆ ಆಲೌಟ್ ಆಯಿತು.",
     "src": "ESPNcricinfo",
     "url": "https://africa.espn.com/cricket/series/19430/report/1525671/day/4/south-africa-vs-england-1st-test-19430"
-   },
-   {
-    "d": "19 Dec 2026",
-    "sub": "blr",
-    "en": "Karnataka beat Assam by eight wickets in the Vijay Hazare Trophy as openers Nikin Jose (150) and Mayank Agarwal (124) hit centuries.",
-    "kn": "ವಿಜಯ್ ಹಜಾರೆ ಟ್ರೋಫಿಯಲ್ಲಿ ಕರ್ನಾಟಕ ತಂಡ ಅಸ್ಸಾಂ ವಿರುದ್ಧ 8 ವಿಕೆಟ್‌ಗಳ ಜಯ ಸಾಧಿಸಿತು; ಆರಂಭಿಕರಾದ ನಿಕಿನ್ ಜೋಸ್ (150) ಮತ್ತು ಮಯಂಕ್ ಅಗರ್‌ವಾಲ್ (124) ಶತಕ ಬಾರಿಸಿದರು.",
-    "src": "PTI",
-    "url": "https://theprint.in/sport/karnataka-pummel-assam-by-8-wickets-easy-wins-for-bengal-up-keralam/3131360/"
-   },
-   {
-    "d": "19 Dec 2026",
-    "sub": "india",
-    "en": "Unbeaten centuries from Shubman Gill (172) and Virat Kohli (107) gave India a nine-wicket win over Sri Lanka and a 2-1 ODI series victory.",
-    "kn": "ಶುಭ್‌ಮನ್ ಗಿಲ್ (ಔಟಾಗದೆ 172) ಮತ್ತು ವಿರಾಟ್ ಕೊಹ್ಲಿ (ಔಟಾಗದೆ 107) ಶತಕಗಳಿಂದ ಭಾರತ ಶ್ರೀಲಂಕಾ ವಿರುದ್ಧ 9 ವಿಕೆಟ್ ಜಯ ಗಳಿಸಿ, ಏಕದಿನ ಸರಣಿಯನ್ನು 2-1ರಿಂದ ಗೆದ್ದಿತು.",
-    "src": "ESPNcricinfo",
-    "url": "https://www.cricinfo.com/series/sri-lanka-in-india-2026-27-1529220/india-vs-sri-lanka-3rd-odi-1529237/match-report"
-   },
-   {
-    "d": "19 Dec 2026",
-    "sub": "world",
-    "en": "Cody Gakpo scored twice as Liverpool beat Tottenham 2-1 at Anfield in the Premier League.",
-    "kn": "ಕೋಡಿ ಗ್ಯಾಕ್ಪೊ ಎರಡು ಗೋಲು ಬಾರಿಸಿದ ನೆರವಿನಿಂದ ಪ್ರೀಮಿಯರ್ ಲೀಗ್‌ನಲ್ಲಿ ಲಿವರ್‌ಪೂಲ್ ತಂಡ ಟೊಟೆನ್‌ಹ್ಯಾಮ್ ವಿರುದ್ಧ 2-1 ಜಯ ಸಾಧಿಸಿತು.",
-    "src": "ESPN",
-    "url": "https://www.espn.com.au/football/match/_/gameId/401879200"
    }
   ]
  },
  "top": [
+  {
+   "cat": "india",
+   "d": "22 Dec 2026",
+   "en": "The Rajya Sabha passed a bill extending protection from demolition and sealing for unauthorised developments in Delhi until 31 December 2030.",
+   "kn": "ದೆಹಲಿಯ ಅನಧಿಕೃತ ನಿರ್ಮಾಣಗಳಿಗೆ ನೆಲಸಮ ಮತ್ತು ಸೀಲಿಂಗ್‌ನಿಂದ 2030ರ ಡಿ.31ರವರೆಗೆ ರಕ್ಷಣೆ ನೀಡುವ ಮಸೂದೆಗೆ ರಾಜ್ಯಸಭೆ ಅಂಗೀಕಾರ.",
+   "src": "ThePrint",
+   "url": "https://theprint.in/india/rajya-sabha-passes-bill-to-protect-unauthorised-developments-in-delhi-from-punitive-action/3133668/"
+  },
+  {
+   "cat": "world",
+   "d": "22 Dec 2026",
+   "en": "After meeting Israeli Prime Minister Gadi Eisenkot at Mar-a-Lago, US President Trump said he had \"no immediate plan\" on Iran.",
+   "kn": "ಮಾರ್-ಎ-ಲಾಗೋದಲ್ಲಿ ಇಸ್ರೇಲ್ ಪ್ರಧಾನಿ ಗಾಡಿ ಐಸೆನ್‌ಕೋಟ್ ಭೇಟಿ ಬಳಿಕ, ಇರಾನ್ ಕುರಿತು \"ತಕ್ಷಣದ ಯೋಜನೆ ಇಲ್ಲ\" ಎಂದು ಅಮೆರಿಕ ಅಧ್ಯಕ್ಷ ಟ್ರಂಪ್ ಹೇಳಿದರು.",
+   "src": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/22/live-israels-eisenkot-to-meet-trump-marking-first-foreign-trip-as-pm"
+  },
+  {
+   "cat": "bengaluru",
+   "d": "22 Dec 2026",
+   "en": "Chief Minister D K Shivakumar said Karnataka will build the Mekedatu dam while ensuring Tamil Nadu gets its share of Cauvery water.",
+   "kn": "ತಮಿಳುನಾಡಿನ ಕಾವೇರಿ ನೀರಿನ ಪಾಲು ಕಾಪಾಡಿಕೊಂಡೇ ಮೇಕೆದಾಟು ಅಣೆಕಟ್ಟು ನಿರ್ಮಿಸುತ್ತೇವೆ ಎಂದು ಸಿಎಂ ಡಿ.ಕೆ. ಶಿವಕುಮಾರ್ ಹೇಳಿದರು.",
+   "src": "The Hawk (IANS)",
+   "url": "https://www.thehawk.in/news/states-and-uts/karnataka/will-build-mekedatu-dam-while-ensuring-tns-water-share-cm-shivakumar"
+  },
+  {
+   "cat": "world",
+   "d": "22 Dec 2026",
+   "en": "A landslide in southern Peru's Puno region swept vehicles into a river, killing at least 23 people.",
+   "kn": "ದಕ್ಷಿಣ ಪೆರುವಿನ ಪುನೊ ಪ್ರದೇಶದಲ್ಲಿ ಭೂಕುಸಿತದಿಂದ ವಾಹನಗಳು ನದಿಗೆ ಕೊಚ್ಚಿಹೋಗಿ ಕನಿಷ್ಠ 23 ಮಂದಿ ಸಾವು.",
+   "src": "The Korea Times",
+   "url": "https://www.koreatimes.co.kr/world/20261223/latest-landslide-in-southern-peru-kills-at-least-23-people"
+  },
+  {
+   "cat": "india",
+   "d": "22 Dec 2026",
+   "en": "Search work continues at the Asansol coal mine; Eastern Coalfields reported 183 rescue team deployments and said pump installation is at an advanced stage.",
+   "kn": "ಅಸನ್ಸೋಲ್ ಕಲ್ಲಿದ್ದಲು ಗಣಿಯಲ್ಲಿ ಶೋಧ ಮುಂದುವರಿದಿದೆ; 183 ಬಾರಿ ರಕ್ಷಣಾ ತಂಡಗಳ ನಿಯೋಜನೆ, ಪಂಪ್ ಅಳವಡಿಕೆ ಮುಂದುವರಿದ ಹಂತದಲ್ಲಿ.",
+   "src": "ANI",
+   "url": "https://www.aninews.in/news/national/general-news/183-mine-rescue-team-deployments-undertaken-at-asansol-site-pump-installation-at-advanced-stage-ecl20261223034931/"
+  },
   {
    "cat": "bengaluru",
    "d": "22 Dec 2026",
@@ -368,36 +389,28 @@
    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-iisc-report-flags-seepage-tree-root-damage-at-sankey-tank-4262942"
   },
   {
-   "cat": "india",
-   "d": "21 Dec 2026",
-   "en": "Parliament's Winter Session opened with opposition protests; the Lok Sabha adjourned for the day after the government introduced three GST amendment bills.",
-   "kn": "ಸಂಸತ್ ಚಳಿಗಾಲದ ಅಧಿವೇಶನದ ಮೊದಲ ದಿನ ವಿಪಕ್ಷಗಳ ಪ್ರತಿಭಟನೆ; ಮೂರು ಜಿಎಸ್‌ಟಿ ತಿದ್ದುಪಡಿ ಮಸೂದೆ ಮಂಡನೆ ಬಳಿಕ ಲೋಕಸಭೆ ಮುಂದೂಡಿಕೆ.",
-   "src": "NewsGram",
-   "url": "https://www.newsgram.com/parliament/2026/12/21/parliament-winter-session-live-2026"
+   "cat": "business",
+   "d": "22 Dec 2026",
+   "en": "Sensex fell 446.26 points to 82,831.56 and Nifty lost 97.35 to 25,465.20 on Tuesday, a second straight day of losses.",
+   "kn": "ಮಂಗಳವಾರ ಸೆನ್ಸೆಕ್ಸ್ 446.26 ಅಂಶ ಕುಸಿದು 82,831.56ಕ್ಕೆ, ನಿಫ್ಟಿ 97.35 ಅಂಶ ಇಳಿದು 25,465.20ಕ್ಕೆ; ಸತತ ಎರಡನೇ ದಿನ ನಷ್ಟ.",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/markets/news/stock-market-live-december-22-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-olectra-greentech-share-price-ipo-today-126122200077_1.html"
   },
   {
-   "cat": "india",
-   "d": "21 Dec 2026",
-   "en": "A bus went out of control and hit several vehicles in south Delhi's Sangam Vihar, killing at least seven people and injuring over 30.",
-   "kn": "ದಕ್ಷಿಣ ದೆಹಲಿಯ ಸಂಗಮ್ ವಿಹಾರದಲ್ಲಿ ನಿಯಂತ್ರಣ ತಪ್ಪಿದ ಬಸ್ ಹಲವು ವಾಹನಗಳಿಗೆ ಡಿಕ್ಕಿ; ಕನಿಷ್ಠ ಏಳು ಸಾವು, 30ಕ್ಕೂ ಹೆಚ್ಚು ಮಂದಿಗೆ ಗಾಯ.",
-   "src": "ANI",
-   "url": "https://aninews.in/news/national/general-news/deeply-saddening-and-distressing-rahul-gandhi-expresses-grief-over-the-deadly-sangam-vihar-bus-crash-in-delhi20261221213344"
+   "cat": "bollywood",
+   "d": "22 Dec 2026",
+   "en": "Shah Rukh Khan's King entered Bollywood's top four opening-day advance sales of 2026, passing Border 2 two days before release, per Koimoi.",
+   "kn": "ಶಾರುಖ್ ಖಾನ್ ಅವರ 'ಕಿಂಗ್' ಬಿಡುಗಡೆಗೆ ಎರಡು ದಿನ ಮೊದಲೇ 2026ರ ಬಾಲಿವುಡ್ ಮೊದಲ ದಿನದ ಮುಂಗಡ ಬುಕಿಂಗ್‌ನ ಅಗ್ರ ನಾಲ್ಕರಲ್ಲಿ ಸ್ಥಾನ ಪಡೆದಿದೆ.",
+   "src": "Koimoi",
+   "url": "https://www.koimoi.com/box-office/king-box-office-day-1-advance-booking-2-days-to-go-enters-bollywoods-top-4-opening-day-pre-sales-of-2026-beats-border-2/"
   },
   {
-   "cat": "world",
-   "d": "21 Dec 2026",
-   "en": "The US House voted 331-0 to pass a bill tightening exports of advanced AI chips to China, sending it to President Trump.",
-   "kn": "ಚೀನಾಕ್ಕೆ ಸುಧಾರಿತ ಎಐ ಚಿಪ್ ರಫ್ತು ಬಿಗಿಗೊಳಿಸುವ ಮಸೂದೆಗೆ ಅಮೆರಿಕ ಪ್ರತಿನಿಧಿ ಸಭೆ 331-0 ಮತಗಳಿಂದ ಅಂಗೀಕಾರ; ಟ್ರಂಪ್ ಸಹಿಗೆ ರವಾನೆ.",
-   "src": "ABC News",
-   "url": "https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252"
-  },
-  {
-   "cat": "world",
-   "d": "21 Dec 2026",
-   "en": "Israeli Prime Minister Gadi Eisenkot headed to Florida for his first meeting with US President Trump on Tuesday, with Iran high on the agenda.",
-   "kn": "ಇಸ್ರೇಲ್ ಪ್ರಧಾನಿ ಗಾಡಿ ಐಸೆನ್‌ಕೋಟ್ ಮಂಗಳವಾರ ಫ್ಲೋರಿಡಾದಲ್ಲಿ ಟ್ರಂಪ್ ಜೊತೆ ಮೊದಲ ಭೇಟಿ; ಇರಾನ್ ಪ್ರಮುಖ ವಿಷಯ.",
-   "src": "JTA",
-   "url": "https://www.jta.org/2026/12/21/israel/eisenkot-heads-to-mar-a-lago-for-first-meeting-with-trump-with-iran-topping-a-crowded-agenda"
+   "cat": "hollywood",
+   "d": "22 Dec 2026",
+   "en": "The first trailer for the live-action The Legend of Zelda film was released, with Uli Latukefu as Ganondorf; it opens 30 April 2027.",
+   "kn": "'ದಿ ಲೆಜೆಂಡ್ ಆಫ್ ಜೆಲ್ಡಾ' ಚಿತ್ರದ ಮೊದಲ ಟ್ರೇಲರ್ ಬಿಡುಗಡೆ; ಗ್ಯಾನನ್‌ಡಾರ್ಫ್ ಪಾತ್ರದಲ್ಲಿ ಉಲಿ ಲಾಟುಕೆಫು. ಚಿತ್ರ 2027ರ ಏ.30ಕ್ಕೆ ತೆರೆಗೆ.",
+   "src": "Nintendo",
+   "url": "https://www.nintendo.co.jp/corporate/release/en/2026/261222.html"
   },
   {
    "cat": "metro",
@@ -406,45 +419,13 @@
    "kn": "ಗುಲಾಬಿ ಮಾರ್ಗದ ಸುರಂಗ ಪ್ರಾಯೋಗಿಕ ಸಂಚಾರ ಪಾಟರಿ ಟೌನ್‌ನಿಂದ ಡೇರಿ ಸರ್ಕಲ್‌ವರೆಗೆ ವಿಸ್ತರಣೆ; 2027ರ ಮೇನಲ್ಲಿ ಪ್ರಯಾಣಿಕರಿಗೆ ತೆರೆಯುವ ಗುರಿ.",
    "src": "Metro Rail News",
    "url": "https://metrorailnews.in/bengaluru-metro-pink-line-trial-dairy-circle-15km/"
-  },
-  {
-   "cat": "bengaluru",
-   "d": "21 Dec 2026",
-   "en": "Traffic police checked 54,785 vehicles from 14 to 20 December and booked 947 drunk-driving cases; checks will be stricter ahead of New Year.",
-   "kn": "ಡಿ.14ರಿಂದ 20ರವರೆಗೆ ಸಂಚಾರ ಪೊಲೀಸರು 54,785 ವಾಹನ ತಪಾಸಣೆ ನಡೆಸಿ, ಮದ್ಯಪಾನ ಚಾಲನೆಯ 947 ಪ್ರಕರಣ ದಾಖಲಿಸಿದ್ದಾರೆ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-traffic-police-crackdown-on-violators-register-131-firs-in-a-week-4262628"
-  },
-  {
-   "cat": "business",
-   "d": "21 Dec 2026",
-   "en": "Sensex fell 376.58 points to 83,277.82 and Nifty lost 166 to 25,562.55 on Monday, dragged by PSU bank, pharma and metal stocks.",
-   "kn": "ಸೋಮವಾರ ಸೆನ್ಸೆಕ್ಸ್ 376.58 ಅಂಶ ಕುಸಿದು 83,277.82ಕ್ಕೆ, ನಿಫ್ಟಿ 166 ಅಂಶ ಇಳಿದು 25,562.55ಕ್ಕೆ ಅಂತ್ಯ.",
-   "src": "The Hawk",
-   "url": "https://www.thehawk.in/share-market-today/2026-12-21"
-  },
-  {
-   "cat": "bollywood",
-   "d": "21 Dec 2026",
-   "en": "Shah Rukh Khan's King crossed 3 lakh advance tickets on BookMyShow, three days before its 24 December release, per Sacnilk.",
-   "kn": "ಶಾರುಖ್ ಖಾನ್ ಅವರ 'ಕಿಂಗ್' ಬಿಡುಗಡೆಗೆ ಮೂರು ದಿನ ಮುನ್ನ ಬುಕ್‌ಮೈಶೋನಲ್ಲಿ 3 ಲಕ್ಷ ಮುಂಗಡ ಟಿಕೆಟ್ ದಾಟಿದೆ.",
-   "src": "Sacnilk",
-   "url": "https://www.sacnilk.com/news/king-advance-booking-crosses-3-lakh-bms-tickets-nears-animals-three-day-benchmark"
-  },
-  {
-   "cat": "hollywood",
-   "d": "20 Dec 2026",
-   "en": "Avengers: Doomsday opened to an estimated $975 million worldwide, the second-biggest global opening ever after Avengers: Endgame.",
-   "kn": "'ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ' ವಿಶ್ವದಾದ್ಯಂತ ಅಂದಾಜು $975 ಮಿಲಿಯನ್ ಗಳಿಕೆ; 'ಎಂಡ್‌ಗೇಮ್' ನಂತರ ಎರಡನೇ ಅತಿದೊಡ್ಡ ಆರಂಭ.",
-   "src": "TheWrap",
-   "url": "https://www.thewrap.com/culture-lifestyle/culture/avengers-doomsday-975-million-global-opening/"
   }
  ],
  "fuel": {
   "petrol": 111.68,
-  "d": "21 Dec 2026",
-  "src": "Dynamite News",
-  "url": "https://dynamitenews.com/business/petrol-diesel-price-today-city-wise-rates-2"
+  "d": "22 Dec 2026",
+  "src": "Goodreturns",
+  "url": "https://www.goodreturns.in/petrol-price-in-bangalore.html"
  },
  "events": [
   {
@@ -479,9 +460,33 @@
    "time": "11:00 am",
    "venue": "The Comedy Theatre",
    "area": "Indiranagar",
-   "price": "Rs 699",
+   "price": "",
    "src": "bengaluru2go.in",
    "url": "https://bengaluru2go.in/events/comedy"
+  },
+  {
+   "title": "The Boibhob Show by Vaibhav Sethia",
+   "kn": "ವೈಭವ್ ಸೇಥಿಯಾ ಅವರ 'ದಿ ಬೊಯ್‌ಭೋಬ್ ಶೋ'",
+   "cat": "comedy",
+   "date": "26 Dec 2026",
+   "time": "5:00 pm",
+   "venue": "The Comedy Theatre",
+   "area": "Indiranagar",
+   "price": "Rs 699",
+   "src": "district.in",
+   "url": "https://www.district.in/activities/comedy-shows-in-bengaluru"
+  },
+  {
+   "title": "Raghu Dixit at the Christmas Market",
+   "kn": "ಕ್ರಿಸ್‌ಮಸ್ ಮಾರ್ಕೆಟ್‌ನಲ್ಲಿ ರಘು ದೀಕ್ಷಿತ್",
+   "cat": "music",
+   "date": "27 Dec 2026",
+   "time": "6:30 pm",
+   "venue": "The Ranch, Big Banyan Vineyard",
+   "area": "",
+   "price": "",
+   "src": "allevents.in",
+   "url": "https://allevents.in/bangalore/christmas"
   },
   {
    "title": "Euphoria 2027 – Open Air New Year Eve Party",
@@ -508,18 +513,6 @@
    "url": "https://www.legacybrewingco.in/blog/new-year-party-bangalore"
   },
   {
-   "title": "Rupali Tyagi Live",
-   "kn": "ರೂಪಾಲಿ ತ್ಯಾಗಿ ಲೈವ್",
-   "cat": "comedy",
-   "date": "9 Jan 2027",
-   "time": "6:00 pm",
-   "venue": "The Laugh Junction",
-   "area": "HSR Layout",
-   "price": "From Rs 499",
-   "src": "oazis.app",
-   "url": "https://oazis.app/en/event/rupali-tyagi-live-bengaluru"
-  },
-  {
    "title": "Pratyush Chaubey Live",
    "kn": "ಪ್ರತ್ಯೂಷ್ ಚೌಬೆ ಲೈವ್",
    "cat": "comedy",
@@ -530,18 +523,6 @@
    "price": "From Rs 499",
    "src": "oazis.app",
    "url": "https://oazis.app/en/event/pratyush-chaubey-live-bengaluru-bengaluru"
-  },
-  {
-   "title": "Mamooli Mota by Karunesh Talwar",
-   "kn": "ಕರುಣೇಶ್ ತಲ್ವಾರ್ – ಮಾಮೂಲಿ ಮೋಟಾ",
-   "cat": "comedy",
-   "date": "10 Jan 2027",
-   "time": "8:00 pm",
-   "venue": "Samarthanam Auditorium (TheatreNama)",
-   "area": "HSR Layout",
-   "price": "",
-   "src": "outgoing.world",
-   "url": "https://www.outgoing.world/activity/samarthanam-auditorium-managed-by-theatrenama-d0f702ed7706"
   },
   {
    "title": "Yohani Live in Concert",
@@ -570,6 +551,36 @@
  ],
  "jobs": [
   {
+   "role": "Software Engineer II (hybrid)",
+   "company": "Microsoft",
+   "sector": "tech",
+   "exp": "5-8 yrs",
+   "area": "",
+   "posted": "22 Dec",
+   "src": "jobfound.org",
+   "url": "https://jobfound.org/job/microsoft-is-hiring-for-software-engineer-ii-bangalore-karnataka-india-hybrid-india-22-december-2026"
+  },
+  {
+   "role": "Associate Software Engineer II",
+   "company": "FM",
+   "sector": "tech",
+   "exp": "Fresher",
+   "area": "",
+   "posted": "22 Dec",
+   "src": "jobfound.org",
+   "url": "https://jobfound.org/job/fm-is-hiring-for-associate-software-engineer-ii-bengaluru-karnataka-india-22-december-2026"
+  },
+  {
+   "role": "SDE 1 - Java",
+   "company": "M2P Fintech",
+   "sector": "finance",
+   "exp": "1-3 yrs",
+   "area": "",
+   "posted": "22 Dec",
+   "src": "jobfound.org",
+   "url": "https://jobfound.org/job/m2p-fintech-is-hiring-for-sde-1-java-bengaluru-karnataka-india-22-december-2026"
+  },
+  {
    "role": "Software Engineer - Mobile App (Flutter, hybrid)",
    "company": "YouTrip",
    "sector": "tech",
@@ -580,26 +591,6 @@
    "url": "https://jobfound.org/job/youtrip-is-hiring-for-software-engineer-mobile-app-development-bengaluru-karnataka-hybrid-india-21-december-2026"
   },
   {
-   "role": "Software Development Engineer II (Android)",
-   "company": "JioHotstar",
-   "sector": "tech",
-   "exp": "2-4 yrs",
-   "area": "",
-   "posted": "16 Dec",
-   "src": "jobfound.org",
-   "url": "https://jobfound.org/job/jiohotstar-is-hiring-for-software-development-engineer-ii-android-bengaluru-karnataka-india-india-16-december-2026"
-  },
-  {
-   "role": "Senior Engineer (hybrid)",
-   "company": "Sage",
-   "sector": "tech",
-   "exp": "5-8 yrs",
-   "area": "",
-   "posted": "19 Dec",
-   "src": "jobfound.org",
-   "url": "https://jobfound.org/job/sage-is-hiring-for-senior-engineer-bengaluru-hybrid-india-19-december-2026"
-  },
-  {
    "role": "Software Engineer",
    "company": "Capgemini",
    "sector": "tech",
@@ -608,16 +599,6 @@
    "posted": "19 Dec",
    "src": "jobfound.org",
    "url": "https://jobfound.org/job/capgemini-is-hiring-for-software-engineer-bengaluru-india-19-december-2026"
-  },
-  {
-   "role": "Software Engineer",
-   "company": "Fidelity Investments",
-   "sector": "finance",
-   "exp": "2+ yrs",
-   "area": "",
-   "posted": "14 Dec",
-   "src": "jobfound.org",
-   "url": "https://jobfound.org/job/fidelity-investments-is-hiring-for-software-engineer-bengaluru-east-karnataka-india-india-14-december-2026"
   },
   {
    "role": "Software Engineer - Backend",
