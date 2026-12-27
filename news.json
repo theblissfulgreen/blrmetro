@@ -1,6 +1,28 @@
 {
- "updated": "26 Dec 2026",
+ "updated": "27 Dec 2026",
  "items": [
+  {
+   "d": "26 Dec 2026",
+   "areas": [
+    "Majestic"
+   ],
+   "en": "Over 100 drivers protested at Freedom Park on Saturday, seeking a bike taxi ban and withdrawal of permission for electric cab operator Green SM.",
+   "kn": "ಬೈಕ್ ಟ್ಯಾಕ್ಸಿ ನಿಷೇಧ ಮತ್ತು ಗ್ರೀನ್ ಎಸ್‌ಎಂ ಇ-ಕ್ಯಾಬ್ ಅನುಮತಿ ರದ್ದತಿಗೆ ಆಗ್ರಹಿಸಿ ಫ್ರೀಡಂ ಪಾರ್ಕ್‌ನಲ್ಲಿ ಶನಿವಾರ 100ಕ್ಕೂ ಹೆಚ್ಚು ಚಾಲಕರ ಪ್ರತಿಭಟನೆ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/drivers-protest-against-bike-taxis-green-sm-cab-operations-in-bengaluru-4268701"
+  },
+  {
+   "d": "25 Dec 2026",
+   "areas": [
+    "Indiranagar",
+    "KR Puram",
+    "Whitefield"
+   ],
+   "en": "Baiyappanahalli yard work will affect 288 Bengaluru trains from January 27 to March 28, with 100 cancelled and 59 diverted.",
+   "kn": "ಬೈಯಪ್ಪನಹಳ್ಳಿ ಯಾರ್ಡ್ ಕಾಮಗಾರಿಯಿಂದ ಜ. 27ರಿಂದ ಮಾ. 28ರವರೆಗೆ ಬೆಂಗಳೂರಿನ 288 ರೈಲುಗಳಿಗೆ ತೊಂದರೆ; 100 ರದ್ದು, 59 ಮಾರ್ಗ ಬದಲಾವಣೆ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/travelling-from-bengaluru-100-trains-face-cancellation-59-diversions-from-january-4267812"
+  },
   {
    "d": "25 Dec 2026",
    "areas": [
@@ -34,37 +56,30 @@
    "kn": "ತಾವರೆಕೆರೆವರೆಗಿನ ಮಾರ್ಗ ಸೇರಿ ಮೆಟ್ರೊ ಜಾಲವನ್ನು 500 ಕಿ.ಮೀ.ಗೆ ವಿಸ್ತರಿಸಲು ಸರ್ಕಾರ ಸಿದ್ಧತೆ ನಡೆಸಿದೆ ಎಂದು ಸಿಎಂ ಡಿ.ಕೆ. ಶಿವಕುಮಾರ್ ಹೇಳಿದರು.",
    "src": "The Bengaluru Live",
    "url": "https://thebengalurulive.com/shivakumar-369-wards-leaders-tunnel-road-tender-metro-500-km-padmanabhanagar/"
-  },
-  {
-   "d": "23 Dec 2026",
-   "en": "Karnataka's bike taxi policy has missed its 15-day deadline amid opposition from auto and cab unions; fares and charges are still not finalised.",
-   "kn": "ಆಟೊ, ಕ್ಯಾಬ್ ಸಂಘಗಳ ವಿರೋಧದ ನಡುವೆ ಬೈಕ್ ಟ್ಯಾಕ್ಸಿ ನೀತಿ 15 ದಿನಗಳ ಗಡುವು ಮೀರಿದೆ; ಶುಲ್ಕ ಇನ್ನೂ ಅಂತಿಮವಾಗಿಲ್ಲ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/auto-cab-unions-put-brakes-on-karnatakas-bike-taxi-policy-4264379",
-   "areas": []
-  },
-  {
-   "d": "23 Dec 2026",
-   "areas": [],
-   "en": "BMTC penalised 2,008 passengers for travelling without tickets in November and booked 1,063 conductors for dereliction of duty.",
-   "kn": "ನವೆಂಬರ್‌ನಲ್ಲಿ ಟಿಕೆಟ್ ಇಲ್ಲದೆ ಪ್ರಯಾಣಿಸಿದ 2,008 ಮಂದಿಗೆ ಬಿಎಂಟಿಸಿ ದಂಡ; ಕರ್ತವ್ಯಲೋಪಕ್ಕೆ 1,063 ನಿರ್ವಾಹಕರ ವಿರುದ್ಧ ಪ್ರಕರಣ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bmtc-penalises-over-2-000-passengers-for-ticketless-travel-4265747"
-  },
-  {
-   "d": "23 Dec 2026",
-   "en": "Bangarapet-KSR Bengaluru MEMU trains 66582 and 16522 are cancelled on Dec 24, 26 and 27 for track work between Tyakal and Malur.",
-   "kn": "ಟೇಕಲ್-ಮಾಲೂರು ಹಳಿ ಕಾಮಗಾರಿಯಿಂದ ಬಂಗಾರಪೇಟೆ-ಬೆಂಗಳೂರು ಮೆಮು ರೈಲುಗಳು (66582, 16522) ಡಿ. 24, 26, 27ರಂದು ರದ್ದು.",
-   "src": "The Bengaluru Live",
-   "url": "https://thebengalurulive.com/bangarapet-ksr-bengaluru-memu-cancelled-december-24-26-27-tyakal-malur-goa-express-regulation/",
-   "areas": [
-    "Majestic",
-    "KR Puram",
-    "Whitefield"
-   ]
   }
  ],
  "traffic": [
+  {
+   "d": "26 Dec 2026",
+   "cat": "event",
+   "areas": [
+    "MG Road",
+    "Indiranagar"
+   ],
+   "en": "Barricades go up from December 27 to 29 on MG Road, Brigade Road, Residency Road, Trinity Circle and Indiranagar’s 100 Feet Road for New Year.",
+   "kn": "ಹೊಸ ವರ್ಷಕ್ಕಾಗಿ ಎಂ.ಜಿ. ರಸ್ತೆ, ಬ್ರಿಗೇಡ್ ರಸ್ತೆ, ರೆಸಿಡೆನ್ಸಿ ರಸ್ತೆ, ಟ್ರಿನಿಟಿ ವೃತ್ತ, ಇಂದಿರಾನಗರ 100 ಅಡಿ ರಸ್ತೆಯಲ್ಲಿ ಡಿ. 27ರಿಂದ 29ರವರೆಗೆ ಬ್ಯಾರಿಕೇಡ್ ಅಳವಡಿಕೆ.",
+   "src": "The Bengaluru Live",
+   "url": "https://thebengalurulive.com/new-year-2027-bengaluru-central-corporation-barricades-cctv-women-help-desks-december-29/"
+  },
+  {
+   "d": "26 Dec 2026",
+   "cat": "advisory",
+   "areas": [],
+   "en": "Traffic police checked over 9,502 vehicles on December 25 and booked 198 drunk-driving cases; the special drive will continue.",
+   "kn": "ಡಿ. 25ರಂದು 9,502ಕ್ಕೂ ಹೆಚ್ಚು ವಾಹನಗಳ ತಪಾಸಣೆ; ಕುಡಿದು ವಾಹನ ಚಾಲನೆಯ 198 ಪ್ರಕರಣ ದಾಖಲು. ವಿಶೇಷ ಕಾರ್ಯಾಚರಣೆ ಮುಂದುವರಿಯಲಿದೆ.",
+   "src": "The Bengaluru Live",
+   "url": "https://thebengalurulive.com/bengaluru-drunk-driving-drive-198-cases-9502-vehicles-checked/"
+  },
   {
    "d": "26 Dec 2026",
    "cat": "advisory",
@@ -105,48 +120,30 @@
    "kn": "ಬೆಂಗಳೂರಿನ ಇನ್ನೂ 84 ರಸ್ತೆಗಳ (130.33 ಕಿ.ಮೀ.) ವೈಟ್-ಟಾಪಿಂಗ್ ಟೆಂಡರ್ ಹಂತದಲ್ಲಿದೆ; ವೆಚ್ಚ ಸುಮಾರು ₹2,321 ಕೋಟಿ.",
    "src": "The Bengaluru Live",
    "url": "https://thebengalurulive.com/bengaluru-500-next-phase-84-roads-white-topping-13-elevated-corridors-tunnel-roads/"
-  },
-  {
-   "d": "23 Dec 2026",
-   "cat": "metro",
-   "en": "City-bound traffic near the airport's trumpet flyover is diverted from 10 pm to 5 am until March 21 for airport metro construction.",
-   "kn": "ವಿಮಾನ ನಿಲ್ದಾಣ ಮೆಟ್ರೊ ಕಾಮಗಾರಿಗಾಗಿ ಟ್ರಂಪೆಟ್ ಮೇಲ್ಸೇತುವೆ ಬಳಿ ನಗರದತ್ತ ಬರುವ ವಾಹನಗಳಿಗೆ ಮಾರ್ಚ್ 21ರವರೆಗೆ ರಾತ್ರಿ 10ರಿಂದ ಬೆಳಿಗ್ಗೆ 5ರವರೆಗೆ ಮಾರ್ಗ ಬದಲಾವಣೆ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/metro-work-night-time-traffic-diversions-on-bengaluru-airport-road-till-march-21-4265645",
-   "areas": [
-    "Yelahanka",
-    "Hebbal"
-   ]
-  },
-  {
-   "d": "23 Dec 2026",
-   "cat": "works",
-   "areas": [
-    "Rajajinagar",
-    "Malleshwaram",
-    "RR Nagar"
-   ],
-   "en": "Bengaluru West City Corporation will redevelop 24 junctions by the end of March under the Suraksha75 road-safety project.",
-   "kn": "ಸುರಕ್ಷಾ75 ಯೋಜನೆಯಡಿ ಬೆಂಗಳೂರು ಪಶ್ಚಿಮದ 24 ಜಂಕ್ಷನ್‌ಗಳನ್ನು ಮಾರ್ಚ್ ಅಂತ್ಯದೊಳಗೆ ಮರುಅಭಿವೃದ್ಧಿ ಮಾಡಲಾಗುವುದು.",
-   "src": "The Bengaluru Live",
-   "url": "https://thebengalurulive.com/bengaluru-west-suraksha75-24-junctions-march-deadline-new-year-safety/"
   }
  ],
  "sec": {
   "blr": [
+   {
+    "d": "27 Dec 2026",
+    "en": "Police arrested 57 people and seized 40 vehicles in an early-morning crackdown on wheelies on highways near Hoskote on December 25.",
+    "kn": "ಹೊಸಕೋಟೆ ಬಳಿಯ ಹೆದ್ದಾರಿಗಳಲ್ಲಿ ವೀಲಿ ಮಾಡುವವರ ವಿರುದ್ಧ ಡಿ. 25ರ ನಸುಕಿನಲ್ಲಿ ಕಾರ್ಯಾಚರಣೆ; 57 ಮಂದಿ ಬಂಧನ, 40 ವಾಹನ ವಶ.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-57-arrested-40-vehicles-seized-in-crackdown-on-wheelies-4268702"
+   },
+   {
+    "d": "25 Dec 2026",
+    "en": "Two students died and four people were injured when a car hit a median on Old Madras Road near Avalahalli on Friday.",
+    "kn": "ಆವಲಹಳ್ಳಿ ಬಳಿ ಹಳೆ ಮದ್ರಾಸ್ ರಸ್ತೆಯಲ್ಲಿ ಶುಕ್ರವಾರ ಕಾರು ಮೀಡಿಯನ್‌ಗೆ ಡಿಕ್ಕಿ; ಇಬ್ಬರು ವಿದ್ಯಾರ್ಥಿಗಳ ಸಾವು, ನಾಲ್ವರಿಗೆ ಗಾಯ.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-two-students-killed-four-injured-as-car-hits-median-on-old-madras-road-4267885"
+   },
    {
     "d": "25 Dec 2026",
     "en": "About 20,300 police personnel will be deployed for New Year celebrations in Bengaluru, with 152 women’s safety points across the city.",
     "kn": "ಹೊಸ ವರ್ಷಾಚರಣೆಗೆ ಬೆಂಗಳೂರಿನಲ್ಲಿ ಸುಮಾರು 20,300 ಪೊಲೀಸ್ ಸಿಬ್ಬಂದಿ ನಿಯೋಜನೆ; ನಗರದಾದ್ಯಂತ 152 ಮಹಿಳಾ ಸುರಕ್ಷತಾ ಕೇಂದ್ರಗಳು.",
     "src": "ThePrint",
     "url": "https://theprint.in/india/bengaluru-to-deploy-over-20000-personnel-set-up-152-womens-safety-islands-for-new-year/3136372/"
-   },
-   {
-    "d": "25 Dec 2026",
-    "en": "Vice-President C P Radhakrishnan urged young people to become entrepreneurs rather than job seekers, at a three-day summit in Bengaluru.",
-    "kn": "ಯುವಕರು ಉದ್ಯೋಗ ಹುಡುಕುವ ಬದಲು ಉದ್ಯಮಿಗಳಾಗಬೇಕು ಎಂದು ಬೆಂಗಳೂರಿನ ಶೃಂಗಸಭೆಯಲ್ಲಿ ಉಪರಾಷ್ಟ್ರಪತಿ ಸಿ.ಪಿ. ರಾಧಾಕೃಷ್ಣನ್ ಕರೆ.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/become-entrepreneurs-not-job-seekers-vp-radhakrishnan-tells-youth-4267871"
    },
    {
     "d": "25 Dec 2026",
@@ -161,29 +158,36 @@
     "kn": "‘ಬೆಂಗಳೂರು 500’ ಅಡಿ 2,970 ಕಿ.ಮೀ. ರಸ್ತೆಗಳ ₹6,070 ಕೋಟಿ ಯೋಜನೆಗಳಿಗೆ ಸಿಎಂ ಡಿ.ಕೆ. ಶಿವಕುಮಾರ್ ಚಾಲನೆ ನೀಡಿದರು.",
     "src": "Deccan Herald",
     "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-gets-rs-6070-crore-infrastructure-push-covering-2970-km-of-roads-4267018"
-   },
-   {
-    "d": "24 Dec 2026",
-    "en": "Seven lakes on Bengaluru’s outskirts, including Hesaraghatta and Hoskote, will be developed at an estimated Rs 1,000-1,200 crore.",
-    "kn": "ಹೆಸರಘಟ್ಟ, ಹೊಸಕೋಟೆ ಸೇರಿ ನಗರದ ಹೊರವಲಯದ ಏಳು ಕೆರೆಗಳನ್ನು ₹1,000-1,200 ಕೋಟಿ ವೆಚ್ಚದಲ್ಲಿ ಅಭಿವೃದ್ಧಿಪಡಿಸಲಾಗುವುದು.",
-    "src": "ETV Bharat",
-    "url": "https://www.etvbharat.com/en/state/bengaluru-announces-tight-new-year-security-to-clamp-down-on-parking-and-unveils-rs-1200-crore-lake-plan-enn26122406939"
    }
   ],
   "india": [
    {
-    "d": "25 Dec 2026",
-    "en": "The Centre announced a ‘one pensioner, one portal’ initiative that will bring pension services together with a single sign-on.",
-    "kn": "ಪಿಂಚಣಿ ಸೇವೆಗಳನ್ನು ಒಂದೇ ಲಾಗಿನ್‌ನಲ್ಲಿ ಒಗ್ಗೂಡಿಸುವ ‘ಒಬ್ಬ ಪಿಂಚಣಿದಾರ, ಒಂದು ಪೋರ್ಟಲ್’ ಯೋಜನೆ ಪ್ರಕಟಿಸಿದ ಕೇಂದ್ರ.",
-    "src": "ThePrint",
-    "url": "https://theprint.in/india/centre-unveils-one-pensioner-one-portal-initiative-to-integrate-pension-related-services/3136577/"
+    "d": "26 Dec 2026",
+    "en": "BJP won 17 of 35 wards in the Chandigarh civic polls and ally SAD one; Congress took 12.",
+    "kn": "ಚಂಡೀಗಢ ಪಾಲಿಕೆ ಚುನಾವಣೆ: 35 ವಾರ್ಡ್‌ಗಳಲ್ಲಿ ಬಿಜೆಪಿಗೆ 17, ಮಿತ್ರಪಕ್ಷ ಎಸ್‌ಎಡಿಗೆ 1, ಕಾಂಗ್ರೆಸ್‌ಗೆ 12 ಸ್ಥಾನ.",
+    "src": "India TV",
+    "url": "https://www.indiatvnews.com/news/india/chandigarh-municipal-corporation-election-result-live-updates-latest-vote-counting-news-mayoral-polls-bjp-congress-aap-akali-dal-december-26-2026-12-26-1062894"
+   },
+   {
+    "d": "26 Dec 2026",
+    "en": "A blast at an illegal Meghalaya coal mine killed eight workers from Assam; Rahul Gandhi criticised the government over the deaths.",
+    "kn": "ಮೇಘಾಲಯದ ಅಕ್ರಮ ಕಲ್ಲಿದ್ದಲು ಗಣಿಯಲ್ಲಿ ಸ್ಫೋಟ; ಅಸ್ಸಾಂನ ಎಂಟು ಕಾರ್ಮಿಕರ ಸಾವು. ಸರ್ಕಾರವನ್ನು ಟೀಕಿಸಿದ ರಾಹುಲ್ ಗಾಂಧಿ.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/how-many-more-before-govt-wakes-up-asks-rahul-gandhi-after-meghalaya-mine-blast-4268065"
+   },
+   {
+    "d": "26 Dec 2026",
+    "en": "Finance Minister Nirmala Sitharaman said public spending should be judged by its outcomes, such as income opportunities and productivity.",
+    "kn": "ಸಾರ್ವಜನಿಕ ವೆಚ್ಚವನ್ನು ಆದಾಯ ಅವಕಾಶ, ಉತ್ಪಾದಕತೆಯಂತಹ ಫಲಿತಾಂಶಗಳಿಂದ ಅಳೆಯಬೇಕು ಎಂದ ಹಣಕಾಸು ಸಚಿವೆ ನಿರ್ಮಲಾ ಸೀತಾರಾಮನ್.",
+    "src": "Business Standard",
+    "url": "https://www.business-standard.com/amp/economy/news/fm-sitharaman-calls-for-outcome-based-assessment-of-public-expenditure-126122600546_1.html"
    },
    {
     "d": "25 Dec 2026",
-    "en": "Home Minister Amit Shah renamed the CRPF centre in Neemuch, Madhya Pradesh, after Ahom commander Lachit Borphukan and unveiled his statue.",
-    "kn": "ಮಧ್ಯಪ್ರದೇಶದ ನೀಮಚ್ ಸಿಆರ್‌ಪಿಎಫ್ ಕೇಂದ್ರಕ್ಕೆ ಅಹೋಂ ಸೇನಾಪತಿ ಲಚಿತ್ ಬೊರ್ಫುಕನ್ ಹೆಸರಿಟ್ಟ ಗೃಹ ಸಚಿವ ಅಮಿತ್ ಶಾ; ಪ್ರತಿಮೆ ಅನಾವರಣ.",
-    "src": "The Statesman",
-    "url": "https://www.thestatesman.com/india/shah-renames-crpf-group-centre-in-neemuch-after-lachit-barphukan-1503678619.html"
+    "en": "Prime Minister Narendra Modi is to chair the sixth national conference of chief secretaries in Delhi on December 26 and 27.",
+    "kn": "ಡಿ. 26 ಮತ್ತು 27ರಂದು ದೆಹಲಿಯಲ್ಲಿ ಮುಖ್ಯ ಕಾರ್ಯದರ್ಶಿಗಳ ಆರನೇ ರಾಷ್ಟ್ರೀಯ ಸಮ್ಮೇಳನ; ಪ್ರಧಾನಿ ನರೇಂದ್ರ ಮೋದಿ ಅಧ್ಯಕ್ಷತೆ.",
+    "src": "ThePrint",
+    "url": "https://theprint.in/india/pm-to-chair-national-conference-of-chief-secretaries-on-dec-26-27/3136236/"
    },
    {
     "d": "25 Dec 2026",
@@ -191,29 +195,36 @@
     "kn": "ಡಿ. 18ಕ್ಕೆ ಕೊನೆಗೊಂಡ ವಾರದಲ್ಲಿ ಭಾರತದ ವಿದೇಶಿ ವಿನಿಮಯ ಮೀಸಲು 1.17 ಶತಕೋಟಿ ಡಾಲರ್ ಇಳಿದು 700.87 ಶತಕೋಟಿ ಡಾಲರ್‌ಗೆ: ಆರ್‌ಬಿಐ.",
     "src": "The Hans India",
     "url": "https://www.thehansindia.com/business/forex-reserves-down-117-billion-in-a-week-1155887"
-   },
-   {
-    "d": "24 Dec 2026",
-    "en": "The Lok Sabha passed three GST amendment bills that remove tax officers' arrest powers and raise the prosecution threshold to Rs 5 crore.",
-    "kn": "ತೆರಿಗೆ ಅಧಿಕಾರಿಗಳ ಬಂಧನ ಅಧಿಕಾರ ತೆಗೆದು, ವಿಚಾರಣೆ ಮಿತಿಯನ್ನು ₹5 ಕೋಟಿಗೆ ಏರಿಸುವ ಮೂರು ಜಿಎಸ್‌ಟಿ ತಿದ್ದುಪಡಿ ಮಸೂದೆಗಳಿಗೆ ಲೋಕಸಭೆ ಅಂಗೀಕಾರ.",
-    "src": "Business Standard",
-    "url": "https://www.business-standard.com/finance/news/lok-sabha-passes-3-gst-bills-to-remove-arrest-powers-raise-prosecution-bar-126122401150_1.html"
-   },
-   {
-    "d": "24 Dec 2026",
-    "en": "Sensex fell 786.13 points to 82,179.20 and Nifty lost 245.60 to 25,280.40 on Thursday, with IT and FMCG shares among the biggest losers.",
-    "kn": "ಗುರುವಾರ ಸೆನ್ಸೆಕ್ಸ್ 786.13 ಅಂಕ ಕುಸಿದು 82,179.20ಕ್ಕೆ, ನಿಫ್ಟಿ 245.60 ಅಂಕ ಇಳಿದು 25,280.40ಕ್ಕೆ ಮುಕ್ತಾಯ.",
-    "src": "Kotak Neo",
-    "url": "https://www.kotakneo.com/news/market-news/closing-bell-24-december-2026-sensex-and-nifty-50-tumble-ahead-of-christmas-close-in-negative-territory/"
    }
   ],
   "world": [
    {
-    "d": "25 Dec 2026",
-    "en": "The 48-hour Christmas truce between Russia and Ukraine ended on Friday without an extension, despite requests from Kyiv and European leaders.",
-    "kn": "ಉಕ್ರೇನ್ ಮತ್ತು ಯುರೋಪ್ ನಾಯಕರ ಮನವಿಯ ನಡುವೆಯೂ ರಷ್ಯಾ-ಉಕ್ರೇನ್ 48 ಗಂಟೆಗಳ ಕ್ರಿಸ್‌ಮಸ್ ಕದನ ವಿರಾಮ ವಿಸ್ತರಣೆಯಿಲ್ಲದೆ ಅಂತ್ಯ.",
-    "src": "NBC News",
-    "url": "https://www.nbcnews.com/world/ukraine/ukraine-russia-christmas-truce-holds-no-sign-extension-rcna616385"
+    "d": "26 Dec 2026",
+    "en": "Russian strikes on Kyiv killed one person and wounded 13 shortly after the 48-hour Christmas ceasefire ended.",
+    "kn": "48 ಗಂಟೆಗಳ ಕ್ರಿಸ್‌ಮಸ್ ಕದನ ವಿರಾಮ ಮುಗಿದ ಬೆನ್ನಲ್ಲೇ ಕೀವ್ ಮೇಲೆ ರಷ್ಯಾ ದಾಳಿ; ಒಬ್ಬರ ಸಾವು, 13 ಮಂದಿಗೆ ಗಾಯ.",
+    "src": "France 24",
+    "url": "https://www.france24.com/en/europe/20261226-russian-strikes-on-kyiv-kill-1-wound-13-after-christmas-ceasefire-ends"
+   },
+   {
+    "d": "26 Dec 2026",
+    "en": "Bangladesh’s ousted leader Sheikh Hasina plans to return home on Monday through a land border, her party says, as tensions rise.",
+    "kn": "ಪದಚ್ಯುತ ನಾಯಕಿ ಶೇಖ್ ಹಸೀನಾ ಸೋಮವಾರ ಭೂಗಡಿ ಮೂಲಕ ಬಾಂಗ್ಲಾದೇಶಕ್ಕೆ ಮರಳುವ ಯೋಜನೆ: ಪಕ್ಷದ ಹೇಳಿಕೆ; ಉದ್ವಿಗ್ನತೆ ಹೆಚ್ಚಳ.",
+    "src": "WTOP",
+    "url": "https://wtop.com/world/2026/12/bangladeshs-ousted-leader-hasina-to-return-home-monday-as-tensions-rise-in-the-country/"
+   },
+   {
+    "d": "26 Dec 2026",
+    "en": "A Boko Haram attack in Chad killed 56 soldiers and wounded 145, the army said.",
+    "kn": "ಚಾಡ್‌ನಲ್ಲಿ ಬೊಕೊ ಹರಾಮ್ ದಾಳಿಗೆ 56 ಯೋಧರು ಬಲಿ, 145 ಮಂದಿಗೆ ಗಾಯ: ಸೇನೆ.",
+    "src": "Gulf News",
+    "url": "https://gulfnews.com/world/africa/56-chadian-soldiers-killed-in-boko-haram-attack-1.500796507"
+   },
+   {
+    "d": "26 Dec 2026",
+    "en": "At least 20 people died in a crowd crush at a Christmas gift distribution in Nigeria’s Bauchi state, the governor said.",
+    "kn": "ನೈಜೀರಿಯಾದ ಬೌಚಿ ರಾಜ್ಯದಲ್ಲಿ ಕ್ರಿಸ್‌ಮಸ್ ಉಡುಗೊರೆ ವಿತರಣೆ ವೇಳೆ ಕಾಲ್ತುಳಿತ; ಕನಿಷ್ಠ 20 ಮಂದಿ ಸಾವು.",
+    "src": "Al Jazeera",
+    "url": "https://www.aljazeera.com/news/2026/12/26/at-least-20-dead-as-nigeria-suffers-second-christmas-crush-in-two-days"
    },
    {
     "d": "25 Dec 2026",
@@ -221,45 +232,48 @@
     "kn": "ಡಿಆರ್ ಕಾಂಗೋ ರಾಜಧಾನಿ ಕಿನ್ಶಾಸಾದಲ್ಲಿ ಹಲವು ದಿನಗಳ ಪ್ರವಾಹಕ್ಕೆ ಕನಿಷ್ಠ 115 ಮಂದಿ ಬಲಿ; 12 ಮಂದಿ ನಾಪತ್ತೆ.",
     "src": "France 24",
     "url": "https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa"
-   },
-   {
-    "d": "25 Dec 2026",
-    "en": "Iran said two more oil tankers caught fire after hitting mines near the Strait of Hormuz; the US disputes Iran’s tanker claims.",
-    "kn": "ಹೋರ್ಮುಜ್ ಜಲಸಂಧಿ ಬಳಿ ಮೈನ್‌ಗೆ ತಗುಲಿ ಮತ್ತೆರಡು ತೈಲ ಹಡಗುಗಳಿಗೆ ಬೆಂಕಿ ಎಂದ ಇರಾನ್; ಇರಾನ್ ಹೇಳಿಕೆಗಳನ್ನು ಅಮೆರಿಕ ತಳ್ಳಿಹಾಕಿದೆ.",
-    "src": "Al Jazeera",
-    "url": "https://www.aljazeera.com/news/liveblog/2026/12/25/iran-war-live-us-says-iran-lying-about-tankers-hitting-mines-in-hormuz"
-   },
-   {
-    "d": "25 Dec 2026",
-    "en": "In his Christmas message, Pope Leo XIV lamented the suffering of children in Ukraine, Gaza and Sudan.",
-    "kn": "ಕ್ರಿಸ್‌ಮಸ್ ಸಂದೇಶದಲ್ಲಿ ಉಕ್ರೇನ್, ಗಾಜಾ ಮತ್ತು ಸುಡಾನ್ ಮಕ್ಕಳ ಸಂಕಷ್ಟಕ್ಕೆ ಪೋಪ್ ಲಿಯೋ XIV ವಿಷಾದ.",
-    "src": "NPR",
-    "url": "https://www.npr.org/2026/12/25/g-s1-161114/pope-leo-christmas-message"
-   },
-   {
-    "d": "24 Dec 2026",
-    "en": "A suicide bomber killed at least 27 people at a funeral in northwestern Pakistan.",
-    "kn": "ವಾಯವ್ಯ ಪಾಕಿಸ್ತಾನದಲ್ಲಿ ಅಂತ್ಯಕ್ರಿಯೆ ವೇಳೆ ಆತ್ಮಾಹುತಿ ದಾಳಿ; ಕನಿಷ್ಠ 27 ಮಂದಿ ಬಲಿ.",
-    "src": "Al Jazeera",
-    "url": "https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan"
    }
   ],
   "page3": [
    {
-    "d": "25 Dec 2026",
+    "d": "26 Dec 2026",
     "sub": "bollywood",
-    "en": "Shah Rukh Khan’s King crossed Rs 100 crore in worldwide box office collections by its second day, according to India TV.",
-    "kn": "ಶಾರುಖ್ ಖಾನ್ ಅಭಿನಯದ ‘ಕಿಂಗ್’ ಎರಡನೇ ದಿನಕ್ಕೆ ವಿಶ್ವದಾದ್ಯಂತ ₹100 ಕೋಟಿ ಗಳಿಕೆ ದಾಟಿದೆ: ಇಂಡಿಯಾ ಟಿವಿ.",
-    "src": "India TV",
-    "url": "https://www.indiatvnews.com/entertainment/news/king-box-office-collection-day-2-shah-rukh-khan-and-suhana-khan-s-film-crosses-rs-100-crore-worldwide-2026-12-25-1062871"
+    "en": "Shah Rukh Khan’s King crossed Rs 100 crore in India on its third day and Rs 200 crore worldwide, DNA reported.",
+    "kn": "ಶಾರುಖ್ ಖಾನ್ ಅಭಿನಯದ ‘ಕಿಂಗ್’ ಮೂರನೇ ದಿನ ಭಾರತದಲ್ಲಿ ₹100 ಕೋಟಿ, ವಿಶ್ವದಾದ್ಯಂತ ₹200 ಕೋಟಿ ದಾಟಿದೆ: ಡಿಎನ್‌ಎ ವರದಿ.",
+    "src": "DNA India",
+    "url": "https://www.dnaindia.com/bollywood/report-king-box-office-collection-day-3-shah-rukh-khan-film-crosses-rs-100-crore-in-india-mints-rs-200-crore-worldwide-3226019"
    },
    {
-    "d": "25 Dec 2026",
+    "d": "26 Dec 2026",
     "sub": "hollywood",
-    "en": "Avengers: Doomsday led the North American Christmas Eve box office with $24.2 million; Jumanji: Open World took $5.6 million in previews.",
-    "kn": "ಉತ್ತರ ಅಮೆರಿಕದಲ್ಲಿ ಕ್ರಿಸ್‌ಮಸ್ ಮುನ್ನಾದಿನ ‘ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ’ 24.2 ದಶಲಕ್ಷ ಡಾಲರ್ ಗಳಿಸಿ ಮುಂಚೂಣಿಯಲ್ಲಿ; ‘ಜುಮಾಂಜಿ’ಗೆ 5.6 ದಶಲಕ್ಷ ಡಾಲರ್.",
-    "src": "Variety",
-    "url": "https://variety.com/2026/film/box-office/avengers-doomsday-christmas-eve-box-office-jumanji-3-previews-1236984418/"
+    "en": "Avengers: Doomsday is leading the Christmas box office in North America, heading for a $122 million second weekend.",
+    "kn": "ಉತ್ತರ ಅಮೆರಿಕದ ಕ್ರಿಸ್‌ಮಸ್ ಬಾಕ್ಸ್ ಆಫೀಸ್‌ನಲ್ಲಿ ‘ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ’ ಮುಂಚೂಣಿ; ಎರಡನೇ ವಾರಾಂತ್ಯಕ್ಕೆ 122 ದಶಲಕ್ಷ ಡಾಲರ್ ನಿರೀಕ್ಷೆ.",
+    "src": "TheWrap",
+    "url": "https://www.thewrap.com/creative-content/movies/avengers-doomsday-saturday-christmas-box-office/"
+   },
+   {
+    "d": "26 Dec 2026",
+    "sub": "bollywood",
+    "en": "Makers of Salman Khan’s film with Vamshi Paidipally, tentatively SVC63, will unveil its title glimpse on his birthday, December 27.",
+    "kn": "ವಂಶಿ ಪೈಡಿಪಲ್ಲಿ ನಿರ್ದೇಶನದ ಸಲ್ಮಾನ್ ಖಾನ್ ಚಿತ್ರದ (ಎಸ್‌ವಿಸಿ63) ಶೀರ್ಷಿಕೆ ಝಲಕ್ ಡಿ. 27ರ ಅವರ ಜನ್ಮದಿನದಂದು ಬಿಡುಗಡೆ.",
+    "src": "OTV",
+    "url": "https://odishatv.in/entertainment/salman-khans-61st-birthday-surprise-svc63-makers-confirm-special-title-announcement-glimpse-urge-fans-to-avoid-speculation-12940512"
+   },
+   {
+    "d": "26 Dec 2026",
+    "sub": "hollywood",
+    "en": "Jumanji: Open World set a Christmas Day box office record on its opening in North America, The Numbers reported.",
+    "kn": "‘ಜುಮಾಂಜಿ: ಓಪನ್ ವರ್ಲ್ಡ್’ ಉತ್ತರ ಅಮೆರಿಕದಲ್ಲಿ ಕ್ರಿಸ್‌ಮಸ್ ದಿನದ ಬಾಕ್ಸ್ ಆಫೀಸ್ ದಾಖಲೆ ಬರೆದಿದೆ: ದಿ ನಂಬರ್ಸ್.",
+    "src": "The Numbers",
+    "url": "https://www.the-numbers.com/news/262000830-Saturday-update-Jumanji-Open-World-sets-a-Christmas-Day-record-Avengers-Doomsday-heads-for-125-million"
+   },
+   {
+    "d": "26 Dec 2026",
+    "sub": "tollywood",
+    "en": "Adivi Sesh and Emraan Hashmi’s spy thriller G2, the sequel to Goodachari, will be released on March 25, 2027.",
+    "kn": "ಅಡಿವಿ ಶೇಷ್, ಇಮ್ರಾನ್ ಹಶ್ಮಿ ಅಭಿನಯದ ‘ಗೂಢಚಾರಿ’ ಮುಂದುವರಿದ ಭಾಗ ‘ಜಿ2’ 2027ರ ಮಾರ್ಚ್ 25ರಂದು ಬಿಡುಗಡೆ.",
+    "src": "ANI",
+    "url": "https://www.aninews.in/news/entertainment/out-of-box/adivi-sesh-emraan-hashmis-g2-to-be-released-on-march-25-202720261226211145/"
    },
    {
     "d": "25 Dec 2026",
@@ -284,40 +298,40 @@
     "kn": "ಮಂಡ್ಯದ ಬೇರುಗಳಿಗೆ ಮರಳುವ ಗ್ಯಾಂಗ್‌ಸ್ಟರ್ ಕಥೆಯ ಧನಂಜಯ ಅಭಿನಯದ ‘ಅಣ್ಣ ಫ್ರಮ್ ಮೆಕ್ಸಿಕೊ’ ಡಿ. 24ರಂದು ತೆರೆಕಂಡಿದೆ.",
     "src": "Deccan Herald",
     "url": "https://www.deccanherald.com/entertainment/anna-from-mexico-movie-review-caught-between-political-posturing-and-mass-hero-tropes-4266441"
-   },
-   {
-    "d": "23 Dec 2026",
-    "sub": "bollywood",
-    "en": "Govinda is the first ally named for season 2 of Prime Video's reality series Alliance, premiering on 14 January 2027.",
-    "kn": "ಪ್ರೈಮ್ ವಿಡಿಯೊದ 'ಅಲಯನ್ಸ್' ಸೀಸನ್ 2ರ ಮೊದಲ 'ಅಲೈ' ಆಗಿ ಗೋವಿಂದ; 2027ರ ಜ. 14ರಂದು ಪ್ರಸಾರ ಆರಂಭ.",
-    "src": "Bollywood Hungama",
-    "url": "https://bollywoodhungama.com/news/bollywood/confirmed-govinda-joins-prime-videos-alliance-season-2-as-first-ally"
-   },
-   {
-    "d": "23 Dec 2026",
-    "sub": "hollywood",
-    "en": "The US and Canada box office passed $10 billion for 2026 on December 22, the first time since 2019.",
-    "kn": "ಅಮೆರಿಕ-ಕೆನಡಾ ಚಿತ್ರಮಂದಿರಗಳ ಗಳಿಕೆ 2026ರಲ್ಲಿ 1,000 ಕೋಟಿ ಡಾಲರ್ ದಾಟಿದೆ; 2019ರ ನಂತರ ಇದೇ ಮೊದಲು.",
-    "src": "Business Standard",
-    "url": "https://www.business-standard.com/world-news/hollywood-box-office-crosses-10-billion-for-first-time-since-2019-126122300103_1.html"
-   },
-   {
-    "d": "23 Dec 2026",
-    "sub": "tollywood",
-    "en": "Puri Jagannadh's Slum Dog: 33 Temple Road, starring Vijay Sethupathi, released its first single, The Rise; the film opens March 5, 2027.",
-    "kn": "ಪುರಿ ಜಗನ್ನಾಥ್-ವಿಜಯ್ ಸೇತುಪತಿ ಅವರ ‘ಸ್ಲಮ್ ಡಾಗ್: 33 ಟೆಂಪಲ್ ರೋಡ್’ ಮೊದಲ ಹಾಡು ಬಿಡುಗಡೆ; ಚಿತ್ರ 2027ರ ಮಾರ್ಚ್ 5ಕ್ಕೆ ತೆರೆಗೆ.",
-    "src": "IANS",
-    "url": "https://ianslive.in/vijay-sethupathis-slumdog-33-temple-road-makers-release-first-single-rise-from-film--20261223131431"
    }
   ],
   "sports": [
    {
     "d": "26 Dec 2026",
+    "sub": "india",
+    "en": "India Women beat South Africa by five wickets in the first T20I at Benoni; Shafali Verma made an unbeaten 61.",
+    "kn": "ಬೆನೋನಿಯಲ್ಲಿ ಮೊದಲ ಟಿ20: ದಕ್ಷಿಣ ಆಫ್ರಿಕಾ ವಿರುದ್ಧ ಭಾರತ ಮಹಿಳೆಯರಿಗೆ 5 ವಿಕೆಟ್ ಜಯ; ಶೆಫಾಲಿ ವರ್ಮಾ ಅಜೇಯ 61.",
+    "src": "Deccan Chronicle",
+    "url": "https://www.deccanchronicle.com/sports/shafalis-unbeaten-61-anchors-indias-five-wicket-win-over-south-africa-in-first-womens-t20i-2017737"
+   },
+   {
+    "d": "26 Dec 2026",
     "sub": "world",
-    "en": "New Zealand captain Tom Latham won the toss and chose to bowl against Australia in the Boxing Day Test at the MCG.",
-    "kn": "ಎಂಸಿಜಿಯಲ್ಲಿ ಆಸ್ಟ್ರೇಲಿಯಾ ವಿರುದ್ಧದ ಬಾಕ್ಸಿಂಗ್ ಡೇ ಟೆಸ್ಟ್‌ನಲ್ಲಿ ಟಾಸ್ ಗೆದ್ದ ನ್ಯೂಜಿಲೆಂಡ್ ನಾಯಕ ಟಾಮ್ ಲೇಥಮ್ ಬೌಲಿಂಗ್ ಆಯ್ಕೆ.",
+    "en": "Australia were 81 for 3 against New Zealand at stumps on a rain-hit first day of the Boxing Day Test in Melbourne.",
+    "kn": "ಮೆಲ್ಬರ್ನ್ ಬಾಕ್ಸಿಂಗ್ ಡೇ ಟೆಸ್ಟ್: ಮಳೆ ಬಾಧಿತ ಮೊದಲ ದಿನದಾಟದ ಅಂತ್ಯಕ್ಕೆ ನ್ಯೂಜಿಲೆಂಡ್ ವಿರುದ್ಧ ಆಸ್ಟ್ರೇಲಿಯಾ 3 ವಿಕೆಟ್‌ಗೆ 81.",
     "src": "ABC News (Australia)",
     "url": "https://www.abc.net.au/news/2026-12-26/australia-vs-new-zealand-boxing-day-test-live-updates-day-one/107534586"
+   },
+   {
+    "d": "26 Dec 2026",
+    "sub": "world",
+    "en": "Hull held Liverpool 1-1, while Brighton won 4-0 at Fulham in the Premier League on Boxing Day.",
+    "kn": "ಪ್ರೀಮಿಯರ್ ಲೀಗ್ ಬಾಕ್ಸಿಂಗ್ ಡೇ: ಲಿವರ್‌ಪೂಲ್-ಹಲ್ ಪಂದ್ಯ 1-1 ಡ್ರಾ; ಫುಲ್‌ಹ್ಯಾಮ್ ವಿರುದ್ಧ ಬ್ರೈಟನ್‌ಗೆ 4-0 ಜಯ.",
+    "src": "ESPN",
+    "url": "https://www.espn.com/soccer/scoreboard/_/league/eng.1"
+   },
+   {
+    "d": "25 Dec 2026",
+    "sub": "blr",
+    "en": "RCB became the first franchise to win the WPL and IPL titles in the same year, a 2026 year-end review noted.",
+    "kn": "ಒಂದೇ ವರ್ಷ ಡಬ್ಲ್ಯುಪಿಎಲ್ ಮತ್ತು ಐಪಿಎಲ್ ಪ್ರಶಸ್ತಿ ಗೆದ್ದ ಮೊದಲ ಫ್ರಾಂಚೈಸಿ ಆರ್‌ಸಿಬಿ: 2026ರ ಹಿನ್ನೋಟ.",
+    "src": "SportsTiger",
+    "url": "https://www.sportstiger.com/cricket/rcb-create-history-in-2026-royal-challengers-bengaluru-become-first-franchise-to-win-wpl-and-ipl-titles-in-the-same-year/"
    },
    {
     "d": "25 Dec 2026",
@@ -326,14 +340,6 @@
     "kn": "ಎನ್‌ಬಿಎ ಕ್ರಿಸ್‌ಮಸ್ ಪಂದ್ಯದಲ್ಲಿ ನ್ಯೂಯಾರ್ಕ್ ನಿಕ್ಸ್ ವಿರುದ್ಧ ಸ್ಯಾನ್ ಆಂಟೋನಿಯೊ ಸ್ಪರ್ಸ್‌ಗೆ 93-91 ಜಯ; ವೆಂಬನ್ಯಾಮಾ 41 ಅಂಕ.",
     "src": "NBA.com",
     "url": "https://www.nba.com/game/sas-vs-nyk-0022600010"
-   },
-   {
-    "d": "25 Dec 2026",
-    "sub": "india",
-    "en": "Sahaja Yamalapalli beat Shrivalli Bhamidipaty to reach the semifinals of a women’s ITF tennis event in Pune.",
-    "kn": "ಪುಣೆಯ ಮಹಿಳಾ ಐಟಿಎಫ್ ಟೆನಿಸ್ ಟೂರ್ನಿಯಲ್ಲಿ ಶ್ರೀವಲ್ಲಿ ಭಮಿಡಿಪಾಟಿ ವಿರುದ್ಧ ಗೆದ್ದ ಸಹಜಾ ಯಮಲಪಲ್ಲಿ ಸೆಮಿಫೈನಲ್‌ಗೆ.",
-    "src": "Kiosk News",
-    "url": "https://kiosknews.app/article/f8d67c72cf77d824"
    },
    {
     "d": "24 Dec 2026",
@@ -350,14 +356,6 @@
     "kn": "ವಿಜಯ್ ಹಜಾರೆ ಟ್ರೋಫಿ: ಪುದುಚೇರಿ ವಿರುದ್ಧ ಕರ್ನಾಟಕಕ್ಕೆ 55 ರನ್ ಜಯ, ಸತತ ಐದನೇ ಗೆಲುವು; ನಿಕಿನ್ ಜೋಸ್ ಶತಕ, 4 ವಿಕೆಟ್.",
     "src": "ThePrint",
     "url": "https://theprint.in/sport/nikins-all-round-heroics-power-karnataka-to-fifth-straight-win-rizvi-creates-vht-history/3135614/"
-   },
-   {
-    "d": "23 Dec 2026",
-    "sub": "world",
-    "en": "Denver Nuggets beat the Los Angeles Lakers 132-110 in the NBA; Luka Doncic left the game with a thigh injury.",
-    "kn": "ಎನ್‌ಬಿಎ: ಲೇಕರ್ಸ್ ವಿರುದ್ಧ ಡೆನ್ವರ್ ನಗೆಟ್ಸ್‌ಗೆ 132-110 ಜಯ; ತೊಡೆ ಗಾಯದಿಂದ ಲೂಕಾ ಡಾನ್ಸಿಕ್ ಹೊರನಡೆದರು.",
-    "src": "ESPN",
-    "url": "https://www.espn.com/nba/story/_/id/50871337/lakers-luka-doncic-injures-right-quad-nuggets"
    }
   ]
  },
@@ -372,80 +370,80 @@
   },
   {
    "cat": "india",
-   "d": "25 Dec 2026",
-   "en": "The Centre announced a ‘one pensioner, one portal’ initiative that will bring pension services together with a single sign-on.",
-   "kn": "ಪಿಂಚಣಿ ಸೇವೆಗಳನ್ನು ಒಂದೇ ಲಾಗಿನ್‌ನಲ್ಲಿ ಒಗ್ಗೂಡಿಸುವ ‘ಒಬ್ಬ ಪಿಂಚಣಿದಾರ, ಒಂದು ಪೋರ್ಟಲ್’ ಯೋಜನೆ ಪ್ರಕಟಿಸಿದ ಕೇಂದ್ರ.",
-   "src": "ThePrint",
-   "url": "https://theprint.in/india/centre-unveils-one-pensioner-one-portal-initiative-to-integrate-pension-related-services/3136577/"
+   "d": "26 Dec 2026",
+   "en": "BJP won 17 of 35 wards in the Chandigarh civic polls and ally SAD one; Congress took 12.",
+   "kn": "ಚಂಡೀಗಢ ಪಾಲಿಕೆ ಚುನಾವಣೆ: 35 ವಾರ್ಡ್‌ಗಳಲ್ಲಿ ಬಿಜೆಪಿಗೆ 17, ಮಿತ್ರಪಕ್ಷ ಎಸ್‌ಎಡಿಗೆ 1, ಕಾಂಗ್ರೆಸ್‌ಗೆ 12 ಸ್ಥಾನ.",
+   "src": "India TV",
+   "url": "https://www.indiatvnews.com/news/india/chandigarh-municipal-corporation-election-result-live-updates-latest-vote-counting-news-mayoral-polls-bjp-congress-aap-akali-dal-december-26-2026-12-26-1062894"
   },
   {
    "cat": "world",
-   "d": "25 Dec 2026",
-   "en": "The 48-hour Christmas truce between Russia and Ukraine ended on Friday without an extension, despite requests from Kyiv and European leaders.",
-   "kn": "ಉಕ್ರೇನ್ ಮತ್ತು ಯುರೋಪ್ ನಾಯಕರ ಮನವಿಯ ನಡುವೆಯೂ ರಷ್ಯಾ-ಉಕ್ರೇನ್ 48 ಗಂಟೆಗಳ ಕ್ರಿಸ್‌ಮಸ್ ಕದನ ವಿರಾಮ ವಿಸ್ತರಣೆಯಿಲ್ಲದೆ ಅಂತ್ಯ.",
-   "src": "NBC News",
-   "url": "https://www.nbcnews.com/world/ukraine/ukraine-russia-christmas-truce-holds-no-sign-extension-rcna616385"
+   "d": "26 Dec 2026",
+   "en": "Russian strikes on Kyiv killed one person and wounded 13 shortly after the 48-hour Christmas ceasefire ended.",
+   "kn": "48 ಗಂಟೆಗಳ ಕ್ರಿಸ್‌ಮಸ್ ಕದನ ವಿರಾಮ ಮುಗಿದ ಬೆನ್ನಲ್ಲೇ ಕೀವ್ ಮೇಲೆ ರಷ್ಯಾ ದಾಳಿ; ಒಬ್ಬರ ಸಾವು, 13 ಮಂದಿಗೆ ಗಾಯ.",
+   "src": "France 24",
+   "url": "https://www.france24.com/en/europe/20261226-russian-strikes-on-kyiv-kill-1-wound-13-after-christmas-ceasefire-ends"
   },
   {
    "cat": "bengaluru",
    "d": "26 Dec 2026",
-   "en": "Holiday rush caused heavy congestion on roads leaving Bengaluru; Friday’s snarls were severe at the NICE Road junction on Mysuru Road.",
-   "kn": "ರಜೆಯ ದಟ್ಟಣೆಯಿಂದ ಬೆಂಗಳೂರಿನ ಹೊರಹೋಗುವ ರಸ್ತೆಗಳಲ್ಲಿ ಭಾರಿ ಸಂಚಾರ ದಟ್ಟಣೆ; ಮೈಸೂರು ರಸ್ತೆಯ ನೈಸ್ ರಸ್ತೆ ಜಂಕ್ಷನ್‌ನಲ್ಲಿ ತೀವ್ರ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/holiday-rush-chokes-bengalurus-exit-routes-vehicles-queue-up-for-kilometres-4267877"
+   "en": "Barricades go up from December 27 to 29 on MG Road, Brigade Road, Residency Road, Trinity Circle and Indiranagar’s 100 Feet Road for New Year.",
+   "kn": "ಹೊಸ ವರ್ಷಕ್ಕಾಗಿ ಎಂ.ಜಿ. ರಸ್ತೆ, ಬ್ರಿಗೇಡ್ ರಸ್ತೆ, ರೆಸಿಡೆನ್ಸಿ ರಸ್ತೆ, ಟ್ರಿನಿಟಿ ವೃತ್ತ, ಇಂದಿರಾನಗರ 100 ಅಡಿ ರಸ್ತೆಯಲ್ಲಿ ಡಿ. 27ರಿಂದ 29ರವರೆಗೆ ಬ್ಯಾರಿಕೇಡ್ ಅಳವಡಿಕೆ.",
+   "src": "The Bengaluru Live",
+   "url": "https://thebengalurulive.com/new-year-2027-bengaluru-central-corporation-barricades-cctv-women-help-desks-december-29/"
   },
   {
    "cat": "bengaluru",
-   "d": "25 Dec 2026",
-   "en": "About 20,300 police personnel will be deployed for New Year celebrations in Bengaluru, with 152 women’s safety points across the city.",
-   "kn": "ಹೊಸ ವರ್ಷಾಚರಣೆಗೆ ಬೆಂಗಳೂರಿನಲ್ಲಿ ಸುಮಾರು 20,300 ಪೊಲೀಸ್ ಸಿಬ್ಬಂದಿ ನಿಯೋಜನೆ; ನಗರದಾದ್ಯಂತ 152 ಮಹಿಳಾ ಸುರಕ್ಷತಾ ಕೇಂದ್ರಗಳು.",
-   "src": "ThePrint",
-   "url": "https://theprint.in/india/bengaluru-to-deploy-over-20000-personnel-set-up-152-womens-safety-islands-for-new-year/3136372/"
+   "d": "27 Dec 2026",
+   "en": "Police arrested 57 people and seized 40 vehicles in an early-morning crackdown on wheelies on highways near Hoskote on December 25.",
+   "kn": "ಹೊಸಕೋಟೆ ಬಳಿಯ ಹೆದ್ದಾರಿಗಳಲ್ಲಿ ವೀಲಿ ಮಾಡುವವರ ವಿರುದ್ಧ ಡಿ. 25ರ ನಸುಕಿನಲ್ಲಿ ಕಾರ್ಯಾಚರಣೆ; 57 ಮಂದಿ ಬಂಧನ, 40 ವಾಹನ ವಶ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-57-arrested-40-vehicles-seized-in-crackdown-on-wheelies-4268702"
   },
   {
    "cat": "business",
-   "d": "25 Dec 2026",
-   "en": "India’s foreign exchange reserves fell by $1.17 billion to $700.87 billion in the week ended December 18, RBI data showed.",
-   "kn": "ಡಿ. 18ಕ್ಕೆ ಕೊನೆಗೊಂಡ ವಾರದಲ್ಲಿ ಭಾರತದ ವಿದೇಶಿ ವಿನಿಮಯ ಮೀಸಲು 1.17 ಶತಕೋಟಿ ಡಾಲರ್ ಇಳಿದು 700.87 ಶತಕೋಟಿ ಡಾಲರ್‌ಗೆ: ಆರ್‌ಬಿಐ.",
-   "src": "The Hans India",
-   "url": "https://www.thehansindia.com/business/forex-reserves-down-117-billion-in-a-week-1155887"
+   "d": "26 Dec 2026",
+   "en": "Finance Minister Nirmala Sitharaman said public spending should be judged by its outcomes, such as income opportunities and productivity.",
+   "kn": "ಸಾರ್ವಜನಿಕ ವೆಚ್ಚವನ್ನು ಆದಾಯ ಅವಕಾಶ, ಉತ್ಪಾದಕತೆಯಂತಹ ಫಲಿತಾಂಶಗಳಿಂದ ಅಳೆಯಬೇಕು ಎಂದ ಹಣಕಾಸು ಸಚಿವೆ ನಿರ್ಮಲಾ ಸೀತಾರಾಮನ್.",
+   "src": "Business Standard",
+   "url": "https://www.business-standard.com/amp/economy/news/fm-sitharaman-calls-for-outcome-based-assessment-of-public-expenditure-126122600546_1.html"
   },
   {
    "cat": "bollywood",
-   "d": "25 Dec 2026",
-   "en": "Shah Rukh Khan’s King crossed Rs 100 crore in worldwide box office collections by its second day, according to India TV.",
-   "kn": "ಶಾರುಖ್ ಖಾನ್ ಅಭಿನಯದ ‘ಕಿಂಗ್’ ಎರಡನೇ ದಿನಕ್ಕೆ ವಿಶ್ವದಾದ್ಯಂತ ₹100 ಕೋಟಿ ಗಳಿಕೆ ದಾಟಿದೆ: ಇಂಡಿಯಾ ಟಿವಿ.",
-   "src": "India TV",
-   "url": "https://www.indiatvnews.com/entertainment/news/king-box-office-collection-day-2-shah-rukh-khan-and-suhana-khan-s-film-crosses-rs-100-crore-worldwide-2026-12-25-1062871"
+   "d": "26 Dec 2026",
+   "en": "Shah Rukh Khan’s King crossed Rs 100 crore in India on its third day and Rs 200 crore worldwide, DNA reported.",
+   "kn": "ಶಾರುಖ್ ಖಾನ್ ಅಭಿನಯದ ‘ಕಿಂಗ್’ ಮೂರನೇ ದಿನ ಭಾರತದಲ್ಲಿ ₹100 ಕೋಟಿ, ವಿಶ್ವದಾದ್ಯಂತ ₹200 ಕೋಟಿ ದಾಟಿದೆ: ಡಿಎನ್‌ಎ ವರದಿ.",
+   "src": "DNA India",
+   "url": "https://www.dnaindia.com/bollywood/report-king-box-office-collection-day-3-shah-rukh-khan-film-crosses-rs-100-crore-in-india-mints-rs-200-crore-worldwide-3226019"
   },
   {
    "cat": "hollywood",
-   "d": "25 Dec 2026",
-   "en": "Avengers: Doomsday led the North American Christmas Eve box office with $24.2 million; Jumanji: Open World took $5.6 million in previews.",
-   "kn": "ಉತ್ತರ ಅಮೆರಿಕದಲ್ಲಿ ಕ್ರಿಸ್‌ಮಸ್ ಮುನ್ನಾದಿನ ‘ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ’ 24.2 ದಶಲಕ್ಷ ಡಾಲರ್ ಗಳಿಸಿ ಮುಂಚೂಣಿಯಲ್ಲಿ; ‘ಜುಮಾಂಜಿ’ಗೆ 5.6 ದಶಲಕ್ಷ ಡಾಲರ್.",
-   "src": "Variety",
-   "url": "https://variety.com/2026/film/box-office/avengers-doomsday-christmas-eve-box-office-jumanji-3-previews-1236984418/"
+   "d": "26 Dec 2026",
+   "en": "Avengers: Doomsday is leading the Christmas box office in North America, heading for a $122 million second weekend.",
+   "kn": "ಉತ್ತರ ಅಮೆರಿಕದ ಕ್ರಿಸ್‌ಮಸ್ ಬಾಕ್ಸ್ ಆಫೀಸ್‌ನಲ್ಲಿ ‘ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ’ ಮುಂಚೂಣಿ; ಎರಡನೇ ವಾರಾಂತ್ಯಕ್ಕೆ 122 ದಶಲಕ್ಷ ಡಾಲರ್ ನಿರೀಕ್ಷೆ.",
+   "src": "TheWrap",
+   "url": "https://www.thewrap.com/creative-content/movies/avengers-doomsday-saturday-christmas-box-office/"
   },
   {
    "cat": "india",
-   "d": "25 Dec 2026",
-   "en": "Home Minister Amit Shah renamed the CRPF centre in Neemuch, Madhya Pradesh, after Ahom commander Lachit Borphukan and unveiled his statue.",
-   "kn": "ಮಧ್ಯಪ್ರದೇಶದ ನೀಮಚ್ ಸಿಆರ್‌ಪಿಎಫ್ ಕೇಂದ್ರಕ್ಕೆ ಅಹೋಂ ಸೇನಾಪತಿ ಲಚಿತ್ ಬೊರ್ಫುಕನ್ ಹೆಸರಿಟ್ಟ ಗೃಹ ಸಚಿವ ಅಮಿತ್ ಶಾ; ಪ್ರತಿಮೆ ಅನಾವರಣ.",
-   "src": "The Statesman",
-   "url": "https://www.thestatesman.com/india/shah-renames-crpf-group-centre-in-neemuch-after-lachit-barphukan-1503678619.html"
+   "d": "26 Dec 2026",
+   "en": "A blast at an illegal Meghalaya coal mine killed eight workers from Assam; Rahul Gandhi criticised the government over the deaths.",
+   "kn": "ಮೇಘಾಲಯದ ಅಕ್ರಮ ಕಲ್ಲಿದ್ದಲು ಗಣಿಯಲ್ಲಿ ಸ್ಫೋಟ; ಅಸ್ಸಾಂನ ಎಂಟು ಕಾರ್ಮಿಕರ ಸಾವು. ಸರ್ಕಾರವನ್ನು ಟೀಕಿಸಿದ ರಾಹುಲ್ ಗಾಂಧಿ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/how-many-more-before-govt-wakes-up-asks-rahul-gandhi-after-meghalaya-mine-blast-4268065"
   },
   {
    "cat": "world",
-   "d": "25 Dec 2026",
-   "en": "Days of flooding in Kinshasa, capital of DR Congo, have killed at least 115 people, and 12 others are missing.",
-   "kn": "ಡಿಆರ್ ಕಾಂಗೋ ರಾಜಧಾನಿ ಕಿನ್ಶಾಸಾದಲ್ಲಿ ಹಲವು ದಿನಗಳ ಪ್ರವಾಹಕ್ಕೆ ಕನಿಷ್ಠ 115 ಮಂದಿ ಬಲಿ; 12 ಮಂದಿ ನಾಪತ್ತೆ.",
-   "src": "France 24",
-   "url": "https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa"
+   "d": "26 Dec 2026",
+   "en": "Bangladesh’s ousted leader Sheikh Hasina plans to return home on Monday through a land border, her party says, as tensions rise.",
+   "kn": "ಪದಚ್ಯುತ ನಾಯಕಿ ಶೇಖ್ ಹಸೀನಾ ಸೋಮವಾರ ಭೂಗಡಿ ಮೂಲಕ ಬಾಂಗ್ಲಾದೇಶಕ್ಕೆ ಮರಳುವ ಯೋಜನೆ: ಪಕ್ಷದ ಹೇಳಿಕೆ; ಉದ್ವಿಗ್ನತೆ ಹೆಚ್ಚಳ.",
+   "src": "WTOP",
+   "url": "https://wtop.com/world/2026/12/bangladeshs-ousted-leader-hasina-to-return-home-monday-as-tensions-rise-in-the-country/"
   }
  ],
  "fuel": {
   "petrol": 111.68,
-  "d": "25 Dec 2026",
+  "d": "26 Dec 2026",
   "src": "Goodreturns",
   "url": "https://www.goodreturns.in/petrol-price-in-bangalore.html"
  },
@@ -461,18 +459,6 @@
    "price": "",
    "src": "bengalurucakeshow.in",
    "url": "https://bengalurucakeshow.in/"
-  },
-  {
-   "title": "The Boibhob Show by Vaibhav Sethia",
-   "kn": "ವೈಭವ್ ಸೇಥಿಯಾ ಅವರ 'ದಿ ಬೊಯ್‌ಭೋಬ್ ಶೋ'",
-   "cat": "comedy",
-   "date": "26 Dec 2026",
-   "time": "5:00 pm",
-   "venue": "The Comedy Theatre",
-   "area": "Indiranagar",
-   "price": "Rs 699",
-   "src": "district.in",
-   "url": "https://www.district.in/activities/comedy-shows-in-bengaluru"
   },
   {
    "title": "Raghu Dixit at the Christmas Market",
@@ -535,18 +521,6 @@
    "url": "https://rasafestival.com/booking"
   },
   {
-   "title": "Pratyush Chaubey Live",
-   "kn": "ಪ್ರತ್ಯೂಷ್ ಚೌಬೆ ಲೈವ್",
-   "cat": "comedy",
-   "date": "9 Jan 2027",
-   "time": "8:00 pm",
-   "venue": "The Underground Comedy Club",
-   "area": "Koramangala",
-   "price": "From Rs 499",
-   "src": "oazis.app",
-   "url": "https://oazis.app/en/event/pratyush-chaubey-live-bengaluru-bengaluru"
-  },
-  {
    "title": "Yohani Live in Concert",
    "kn": "ಯೋಹಾನಿ ಲೈವ್ ಕಾನ್ಸರ್ಟ್",
    "cat": "music",
@@ -569,9 +543,63 @@
    "price": "",
    "src": "filmibeat.com",
    "url": "https://www.filmibeat.com/bollywood/news/2026/aditya-gadhvi-india-tour-2027-concert-dates-cities-venues-where-to-buy-tickets-online-all-you-n-539307.html"
+  },
+  {
+   "title": "BLR Hubba 2027",
+   "kn": "ಬಿಎಲ್‌ಆರ್ ಹಬ್ಬ 2027",
+   "cat": "festival",
+   "date": "15-24 Jan 2027",
+   "time": "",
+   "venue": "Multiple venues across the city",
+   "area": "",
+   "price": "",
+   "src": "blrhubba.in",
+   "url": "https://blrhubba.in/"
+  },
+  {
+   "title": "Gorillaz – The Mountain Tour",
+   "kn": "ಗೊರಿಲ್ಲಾಝ್ ಸಂಗೀತ ಕಾರ್ಯಕ್ರಮ",
+   "cat": "music",
+   "date": "23 Jan 2027",
+   "time": "",
+   "venue": "District Arena @ Terraform",
+   "area": "Yelahanka",
+   "price": "",
+   "src": "Time Out",
+   "url": "https://www.timeout.com/india/news/its-official-gorillaz-india-tour-2027-heres-how-to-get-tickets-040926"
   }
  ],
  "jobs": [
+  {
+   "role": "System Software Engineer – Performance Verification Infrastructure",
+   "company": "NVIDIA",
+   "sector": "tech",
+   "exp": "3-5 yrs",
+   "area": "",
+   "posted": "26 Dec",
+   "src": "jobfound.org",
+   "url": "https://jobfound.org/job/nvidia-is-hiring-for-system-software-engineer-performance-verification-infrastructure-bengaluru-karnataka-india-26-december-2026"
+  },
+  {
+   "role": "SDET / QA Engineer",
+   "company": "CUBE",
+   "sector": "tech",
+   "exp": "1-3 yrs",
+   "area": "",
+   "posted": "26 Dec",
+   "src": "jobfound.org",
+   "url": "https://jobfound.org/job/cube-is-hiring-for-sdet-qa-engineer-bangalore-india-26-december-2026"
+  },
+  {
+   "role": ".NET Core & Angular Developer (hybrid)",
+   "company": "ITC Infotech",
+   "sector": "tech",
+   "exp": "3-5 yrs",
+   "area": "Rajajinagar",
+   "posted": "26 Dec",
+   "src": "jobfound.org",
+   "url": "https://jobfound.org/job/itc-infotech-is-hiring-for-dot-net-core-angular-developer-bengaluru-karnataka-india-26-december-2026"
+  },
   {
    "role": "Fullstack Developer",
    "company": "Fractal",
@@ -583,16 +611,6 @@
    "url": "https://jobfound.org/job/fractal-is-hiring-for-fullstack-developer-bengaluru-karnataka-india-25-december-2026"
   },
   {
-   "role": "Engineer - Software Development",
-   "company": "Evolute Group",
-   "sector": "tech",
-   "exp": "1-3 yrs",
-   "area": "",
-   "posted": "25 Dec",
-   "src": "jobfound.org",
-   "url": "https://jobfound.org/job/evolute-group-is-hiring-for-engineer-software-development-bengaluru-karnataka-india-25-december-2026"
-  },
-  {
    "role": "Software Engineer (on-site)",
    "company": "21K School",
    "sector": "startup",
@@ -601,16 +619,6 @@
    "posted": "24 Dec",
    "src": "jobfound.org",
    "url": "https://jobfound.org/job/21k-school-is-hiring-for-software-engineer-bengaluru-india-24-december-2026"
-  },
-  {
-   "role": "SDE I - Frontend (React, hybrid)",
-   "company": "Flexiple (for a client)",
-   "sector": "startup",
-   "exp": "1-4 yrs",
-   "area": "",
-   "posted": "24 Dec",
-   "src": "jobfound.org",
-   "url": "https://jobfound.org/job/flexiple-is-hiring-for-sde-i-frontend-react-bengaluru-karnataka-india-india-24-december-2026"
   },
   {
    "role": "Software Engineering Practitioner (apply by 29 Dec)",
@@ -641,16 +649,6 @@
    "posted": "22 Dec",
    "src": "jobfound.org",
    "url": "https://jobfound.org/job/m2p-fintech-is-hiring-for-sde-1-java-bengaluru-karnataka-india-22-december-2026"
-  },
-  {
-   "role": "Software Engineer",
-   "company": "Capgemini",
-   "sector": "tech",
-   "exp": "Fresher",
-   "area": "",
-   "posted": "19 Dec",
-   "src": "jobfound.org",
-   "url": "https://jobfound.org/job/capgemini-is-hiring-for-software-engineer-bengaluru-india-19-december-2026"
   },
   {
    "role": "Software Engineer - Backend",
