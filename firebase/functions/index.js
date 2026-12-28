@@ -306,11 +306,11 @@ const BLR_BOX = { low: { latitude: 12.70, longitude: 77.30 }, high: { latitude: 
 const ORIGINS = ['https://ridevibe.live', 'https://www.ridevibe.live', 'http://localhost', 'https://localhost'];
 async function underCap(kind) {
   const day = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10); // India date
-  const ref = db().doc(`usage/places-${day}`);
+  const ref = db().doc(`usage/places-${day}`), mref = db().doc(`usage/places-month-${day.slice(0, 7)}`);
   return db().runTransaction(async (tx) => {
-    const s = await tx.get(ref); const n = (s.exists && s.get(kind)) || 0;
-    if (n >= PLACES_DAILY_CAP) return false;
-    tx.set(ref, { [kind]: FieldValue.increment(1), day }, { merge: true }); return true;
+    const s = await tx.get(ref), m = await tx.get(mref); const n = (s.exists && s.get(kind)) || 0, mn = (m.exists && m.get(kind)) || 0;
+    if (n >= PLACES_DAILY_CAP || mn >= 4500) return false; // Google's free allowance is per month (5,000 for Pro): stop at 4,500
+    tx.set(ref, { [kind]: FieldValue.increment(1), day }, { merge: true }); tx.set(mref, { [kind]: FieldValue.increment(1), month: day.slice(0, 7) }, { merge: true }); return true;
   });
 }
 exports.places = onRequest({ region: REGION, invoker: 'public', maxInstances: 3, timeoutSeconds: 15 }, async (req, res) => {
@@ -546,7 +546,7 @@ exports.riderLookup = onDocumentCreated({ document: 'lookupReq/{id}', region: RE
 //   with "Routes API" enabled). Home -> office before 2 pm, office -> home after.
 // Hard daily caps stop any surprise bill: HERE 120 calls/day, Google 900 calls/day. (keys added 16 Dec 2026)
 // ====================================================================================
-const HERE_CAP = 120, ROUTES_CAP = 900;
+const HERE_CAP = 120, ROUTES_CAP = 140; // Google: 20 roads x 7 peak-hour runs = 140 a day (under 4,500 a month)
 const BLR_BBOX = '77.45,12.82,77.80,13.15'; // west,south,east,north
 const ROADS = [
   // [home area, [lat,lon], office area, [lat,lon], road]
@@ -573,14 +573,22 @@ const ROADS = [
 ];
 const istNow = () => new Date(Date.now() + 5.5 * 3600e3); // use getUTC* on this for India time
 
+// Every paid map service has a FREE MONTHLY allowance (HERE: 5,000 per service; Google Routes Pro: 5,000).
+// So besides the daily cap, each kind of call also stops at 4,500 a month, leaving a safety margin.
+const MONTH_CAP = 4500;
+// December 2026: the Google road board already used its free 5,000 before this limit existed, and HERE's
+// traffic-aware routing had used 3,764. Count those as used so nothing more is spent this month.
+const MONTH_SEED = { '2026-12': { routes: MONTH_CAP } };
 async function takeQuota(kind, n, cap) {
-  const day = istNow().toISOString().slice(0, 10);
-  const ref = db().doc(`usage/traffic-${day}`);
+  const iso = istNow().toISOString(), day = iso.slice(0, 10), mon = iso.slice(0, 7);
+  const ref = db().doc(`usage/traffic-${day}`), mref = db().doc(`usage/traffic-month-${mon}`);
   return db().runTransaction(async (tx) => {
-    const s = await tx.get(ref);
-    const used = (s.exists && s.get(kind)) || 0;
-    if (used + n > cap) return false;
+    const s = await tx.get(ref), m = await tx.get(mref);
+    const used = (s.exists && s.get(kind)) || 0, mon0 = (m.exists && m.get(kind)) || 0;
+    const monUsed = mon0 + (((MONTH_SEED[mon] || {})[kind]) || 0);
+    if (used + n > cap || monUsed + n > MONTH_CAP) return false;
     tx.set(ref, { [kind]: used + n, day }, { merge: true });
+    tx.set(mref, { [kind]: mon0 + n, mon }, { merge: true });
     return true;
   });
 }
@@ -636,7 +644,9 @@ async function fetchHere() {
 
 // ---- exact spot names + detours for each incident (HERE Geocoding & Routing, same key) ----
 // Each incident is looked up ONCE and remembered in site/trafficSpots, so repeat runs cost nothing.
-const GEO_CAP = 500, ROUTE_CAP = 400;
+// HERE free allowance is per MONTH (5,000 for traffic-aware routing). departureTime=any makes each
+// detour a plain car route (no live traffic), and 150 a day keeps a 31-day month under 5,000.
+const GEO_CAP = 150, ROUTE_CAP = 150;
 const DETOUR_FOR = new Set(['closure', 'event', 'vip', 'diversion']);
 const mToDeg = (m) => m / 111320;
 function offsetPt(from, toward, metres) { // a point `metres` beyond `from`, moving away from `toward`
@@ -678,7 +688,7 @@ async function findStreet(c, x, sh, key) {
 }
 async function hereRoute(o, d, avoid, key) {
   if (!(await takeQuota('route', 1, ROUTE_CAP))) return null;
-  let url = `https://router.hereapi.com/v8/routes?transportMode=car&origin=${o[0].toFixed(5)},${o[1].toFixed(5)}&destination=${d[0].toFixed(5)},${d[1].toFixed(5)}&return=summary,polyline&spans=names,length&apiKey=${encodeURIComponent(key)}`;
+  let url = `https://router.hereapi.com/v8/routes?transportMode=car&origin=${o[0].toFixed(5)},${o[1].toFixed(5)}&destination=${d[0].toFixed(5)},${d[1].toFixed(5)}&departureTime=any&return=summary,polyline&spans=names,length&apiKey=${encodeURIComponent(key)}`;
   if (avoid) url += `&avoid[areas]=${encodeURIComponent(avoid)}`;
   const r = await fetch(url);
   if (!r.ok) { logger.warn('route', r.status, (await r.text()).slice(0, 200)); return null; }
@@ -734,7 +744,7 @@ async function addSpotDetails(list, key) {
 async function fetchRoads(toOffice) {
   const key = process.env.PLACES_KEY;
   if (!key) return null;
-  if (!(await takeQuota('routes', ROADS.length, ROUTES_CAP))) return null;
+  if (!(await takeQuota('routes', ROADS.length, ROUTES_CAP))) return 'cap';
   const one = async ([home, h, office, o, road]) => {
     const [from, fp, to, tp] = toOffice ? [home, h, office, o] : [office, o, home, h];
     try {
@@ -771,10 +781,10 @@ exports.liveTraffic = onSchedule({ schedule: 'every 15 minutes', timeZone: 'Asia
   const ref = db().doc('site/traffic');
   const upd = { at: Date.now() };
   try { const inc = await fetchHere(); if (inc) { upd.inc = inc; upd.incAt = Date.now(); } } catch (e) { logger.warn('here', e.message); }
-  // road board: twice an hour (on the :00 and :30 runs), not at night
-  const boardRun = !night && (min < 15 || (min >= 30 && min < 45));
+  // road board: once an hour at peak times only (8, 9, 10 am to office; 5, 6, 7, 8 pm home), to stay free
+  const boardRun = min < 15 && [8, 9, 10, 17, 18, 19, 20].includes(hr);
   if (boardRun) {
-    try { const roads = await fetchRoads(hr < 14); if (roads && roads.length) { upd.roads = roads; upd.roadsAt = Date.now(); upd.dir = hr < 14 ? 'in' : 'out'; } } catch (e) { logger.warn('roads', e.message); }
+    try { const roads = await fetchRoads(hr < 14); if (roads === 'cap') { upd.roads = []; } else if (roads && roads.length) { upd.roads = roads; upd.roadsAt = Date.now(); upd.dir = hr < 14 ? 'in' : 'out'; } } catch (e) { logger.warn('roads', e.message); }
   }
   await ref.set(upd, { merge: true });
 });
