@@ -482,6 +482,7 @@ exports.purgeOld = onSchedule({ schedule: 'every day 03:17', timeZone: 'Asia/Kol
   for (const d of s.docs) await db().recursiveDelete(d.ref);
   const r = await db().collection('reports').where('at', '<', now - KEEP_DAYS * DAY).get();
   for (const d of r.docs) await db().recursiveDelete(d.ref);
+  try { const rr = await db().collection('ridersRes').where('at', '<', now - DAY).get(); for (const d of rr.docs) { const ps = await d.ref.collection('parts').get(); for (const x of ps.docs) await x.ref.delete(); await d.ref.delete(); } } catch (e) { logger.warn('ridersRes cleanup', e.message); }
   const l = await db().collection('lookupRes').where('at', '<', now - 7 * DAY).get();
   for (const d of l.docs) await db().recursiveDelete(d.ref);
   // safety copy: delete each message 180 days after it was sent
@@ -493,6 +494,34 @@ exports.purgeOld = onSchedule({ schedule: 'every day 03:17', timeZone: 'Asia/Kol
     const rest = await db().collection(`vault/${v.id}/msgs`).orderBy('at', 'asc').limit(1).get();
     if (rest.empty) await v.ref.delete(); else await v.ref.set({ first: rest.docs[0].get('at') || now }, { merge: true });
   }
+});
+
+// Admin riders list: the admin page writes ridersReq/{id}; every account (sign-in details + Life on a Metro
+// profile) is written to ridersRes/{id}/parts/{n} in chunks. The admin page deletes the result after reading it.
+exports.ridersList = onDocumentCreated({ document: 'ridersReq/{id}', region: REGION, timeoutSeconds: 300, memory: '512MiB' }, async (event) => {
+  const id = event.params.id, base = db().doc(`ridersRes/${id}`);
+  try {
+    const users = []; let tok;
+    do { const r = await getAuth().listUsers(1000, tok); users.push(...r.users); tok = r.pageToken; } while (tok);
+    const profs = new Map(); (await db().collection('profiles').get()).docs.forEach((d) => profs.set(d.id, d.data()));
+    const ids = new Set([...users.map((u) => u.uid), ...profs.keys()]);
+    const byUid = new Map(users.map((u) => [u.uid, u]));
+    const ans = (v) => { const o = {}; for (const [k, x] of Object.entries(v || {})) { if (k === 'st') continue; o[k] = Array.isArray(x) ? x.join(', ') : (x && typeof x === 'object' ? JSON.stringify(x) : String(x ?? '')); } return o; };
+    const rows = [...ids].map((uid) => {
+      const u = byUid.get(uid), p = profs.get(uid);
+      return {
+        uid, name: (p && p.n) || (u && u.displayName) || '', email: (u && u.email) || '', phone: (u && u.phoneNumber) || '',
+        via: u ? (u.providerData || []).map((x) => x.providerId.replace('.com', '')).join(', ') : '',
+        joined: u ? u.metadata.creationTime || '' : '', lastIn: u ? u.metadata.lastSignInTime || '' : '', disabled: !!(u && u.disabled), noAccount: !u,
+        lm: !!p, g: (p && p.g) || '', a: (p && p.a) || '', see: (p && p.see) || '', photos: p ? (p.photos || []).filter(Boolean).length : 0,
+        selfie: !!(p && p.v && p.v.st === 'ok'), hidden: !!(p && p.hidden), del: !!(p && p.del), paused: !!(p && p.paused),
+        upd: (p && p.at) || 0, ans: p ? ans(p.v) : {},
+      };
+    }).sort((x, y) => String(y.joined).localeCompare(String(x.joined)) || (y.upd - x.upd));
+    const PART = 300, parts = Math.ceil(rows.length / PART);
+    for (let i = 0; i < parts; i++) await base.collection('parts').doc(String(i)).set(JSON.parse(JSON.stringify({ rows: rows.slice(i * PART, (i + 1) * PART) })));
+    await base.set({ at: Date.now(), count: rows.length, parts });
+  } catch (e) { await base.set({ at: Date.now(), error: String(e && e.message || e).slice(0, 200) }); }
 });
 
 // Admin rider lookup: the admin page writes lookupReq/{id} {q}; the answer appears in lookupRes/{id}.

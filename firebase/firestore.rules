@@ -175,6 +175,13 @@ service cloud.firestore {
     match /nudgeReq/{id} {
       allow create, read: if isAdmin();
     }
+    match /ridersReq/{id} {
+      allow create, read: if isAdmin();
+    }
+    match /ridersRes/{id} {
+      allow read, delete: if isAdmin();
+      match /parts/{p} { allow read, delete: if isAdmin(); }
+    }
     match /lookupReq/{id} {
       allow create, read: if isAdmin();
     }

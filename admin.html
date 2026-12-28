@@ -31,10 +31,27 @@ button.ok{color:var(--ok)}
 .msg{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px}
 .pzl{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}.pzl li,.pzc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--ln);border-radius:12px}.pzl li div{display:grid}.pzc{display:block}.pzc.off{opacity:.6}.pzch{display:flex;justify-content:space-between;align-items:center;gap:10px}.pzb{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.pzb button{padding:3px 10px}.del{color:var(--bad)}.pzadd{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.pzadd input{flex:1 1 180px}.pzform{margin:10px 0;padding:10px 12px;border:1px dashed var(--ln);border-radius:12px}.pzform summary{cursor:pointer;font-weight:600}.pzform label{display:block;margin:8px 0}.pzform input:not([type=date]),.pzform textarea{width:100%}.pzsave{margin-top:16px}.usage{margin-top:10px;background:var(--card);color:var(--ink);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;max-width:520px}.usage small{opacity:.7}.ub{margin-top:8px}.ub span{display:block;font-size:14px}.ub i{display:block;height:8px;border-radius:99px;background:var(--ln);overflow:hidden;margin-top:4px}.ub em{display:block;height:100%}#uref{margin-top:8px;font:inherit;padding:4px 12px;border-radius:99px;border:1px solid var(--ln);background:none;color:inherit;cursor:pointer}
 details.ev{margin-top:8px}details.ev summary{cursor:pointer;font-weight:600}.evl{display:grid;gap:6px;margin-top:6px;max-height:420px;overflow:auto}.evm{padding:8px 10px;border-radius:10px;background:rgba(127,127,127,.12)}.evm.them{border-left:3px solid #d33}.evm.rep{border-left:3px solid #3a7}.evm b{color:#b8860b}table.lk{border-collapse:collapse;margin:10px 0}table.lk td{padding:4px 12px 4px 0;vertical-align:top}
+header{position:sticky;top:0;z-index:20;padding:12px 16px}
+#nav{margin:10px 0 0;gap:6px}#nav button{padding:7px 12px;background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+#nav button[aria-pressed=true]{background:#fff;color:#4e1756}
+#app .bar.tabs [data-tab],#app .bar.tabs #so{display:none}
+body.rep #app .bar.tabs [data-tab=open],body.rep #app .bar.tabs [data-tab=hidden],body.rep #app .bar.tabs [data-tab=all]{display:inline-block}
+#app .bar.tabs:not(:has(> :not(span):not([data-tab]):not(#so))){display:none}
+body.rep #app .bar.tabs{display:flex!important}
+body.wide main{max-width:1280px}
+.rsum{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}.rsum div{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;min-width:120px}.rsum b{display:block;font-size:1.4rem}
+.rtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.rtools input{font:inherit;padding:8px 12px;border:1px solid var(--ln);border-radius:10px;flex:1;min-width:200px}
+.rwrap{overflow-x:auto;background:var(--card);border:1px solid var(--ln);border-radius:12px}
+table.rt{border-collapse:collapse;width:100%;font-size:.86rem}.rt th,.rt td{padding:8px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top;white-space:nowrap}
+.rt th{position:sticky;top:0;background:var(--card);font-size:.78rem;text-transform:none;color:#555}
+.rt tr.rr{cursor:pointer}.rt tr.rr:hover{background:rgba(78,23,86,.05)}.rt td.ans{white-space:normal;background:rgba(78,23,86,.04)}
+.rt .tag{display:inline-block;padding:1px 7px;border-radius:99px;font-size:.75rem;font-weight:700;background:#eee;margin-right:4px}.rt .tag.g{background:#dff5e7;color:#14532d}.rt .tag.r{background:#fde2e2;color:#991b1b}
+.rt code{font-size:.78rem}
+.ansl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}.ansl dt{font-weight:700}.ansl dd{margin:0}
 </style>
 </head>
 <body>
-<header><h1>BLR Metro admin</h1><p>Life on a Metro reports · only theblissfulgreen@gmail.com can open this</p><div id="usage"></div></header>
+<header><h1>BLR Metro admin</h1><p>Life on a Metro reports · only theblissfulgreen@gmail.com can open this</p><nav id="nav" class="bar tabs" hidden><button data-nav="monitor">Monitor</button><button data-nav="riders">Riders</button><button data-nav="open">Reports</button><button data-nav="lookup">Rider lookup</button><button data-nav="selfie">Selfie checks</button><button data-nav="feedback">Feedback</button><button data-nav="prize">Prize Junction</button><button data-nav="tools">Test tools</button><span style="flex:1"></span><button id="nso">Sign out</button></nav></header>
 <main id="app"><div class="msg">Loading…</div></main>
 <script type="module">
 import {initializeApp,getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut,
@@ -54,7 +71,7 @@ async function loadUsage(){const u=$('#usage');if(!u)return;try{const day=new Da
  let tr={};try{const ts=await getDoc(doc(fs,'usage','traffic-'+day));tr=ts.exists()?ts.data():{}}catch(_){}let tm={},pm={};const mon=day.slice(0,7);try{const a1=await getDoc(doc(fs,'usage','traffic-month-'+mon));tm=a1.exists()?a1.data():{}}catch(_){}try{const a2=await getDoc(doc(fs,'usage','places-month-'+mon));pm=a2.exists()?a2.data():{}}catch(_){}
  const bar2=(n,cap,l,note)=>{const pc=Math.min(100,Math.round(100*n/cap));const col=pc>=100?'var(--bad)':pc>=80?'#d68a00':'#17a85b';return `<div class="ub"><span>${l}: <b>${n} / ${cap}</b>${pc>=100?' – paused till midnight':''} <small>${note}</small></span><i><em style="width:${pc}%;background:${col}"></em></i></div>`};
  u.innerHTML=`<div class="usage"><b>Address searches today</b> <small>(resets at midnight India time)</small>${bar(d.ac||0,'Suggestions')}${bar(d.det||0,'Picked addresses')}<br><b>Live traffic today</b> <small>(server checks, same for any number of riders)</small>${bar2(tr.here||0,120,'HERE live alerts','normal ≈ 78 a day')}${bar2(tr.route||0,150,'HERE other-way routes','limit 150 a day')}${bar2(tr.geo||0,150,'HERE street names','limit 150 a day')}${bar2(tr.routes||0,140,'Google road board','20 roads × 7 peak hours')}<br><b>This month</b> <small>(each service is free up to 5,000 a month; the server stops at 4,500)</small>${bar2(tm.here||0,4500,'HERE live alerts','')}${bar2(tm.route||0,4500,'HERE other-way routes','')}${bar2(tm.geo||0,4500,'HERE street names','')}${bar2(tm.routes||0,4500,'Google road board',mon==='2026-12'?'paused for the rest of December':'')}${bar2(pm.ac||0,4500,'Address suggestions','')}${bar2(pm.det||0,4500,'Picked addresses','')}<small>Monthly counts started on 28 Dec 2026.</small><br><button id="uref">Refresh</button></div>`;$('#uref').onclick=loadUsage}catch(e){u.innerHTML=`<div class="usage">Address search count unavailable (${esc(e.code||e.message)})</div>`}}
-async function load(){loadUsage();app_.innerHTML='<div class="msg">Loading reports…</div>';
+async function load(){app_.innerHTML='<div class="msg">Loading reports…</div>';
  try{const r=await getDocs(collection(fs,'reports'));const by={};
   r.docs.forEach(d=>{const x={id:d.id,...d.data()};(by[x.about]=by[x.about]||[]).push(x)});
   const people=[];for(const uid of Object.keys(by)){let p=null;try{const s=await getDoc(doc(fs,'profiles',uid));p=s.exists()?s.data():null}catch(e){}
@@ -194,7 +211,44 @@ document.addEventListener('click',async e=>{if(e.target.id!=='lkDl'||!LOOK)retur
   if(full.sealed&&full.sealed.chats)for(const c of full.sealed.chats)c.messages=await loadChat(`sealed/${LOOK.uid}/chats`,c.mid);
   for(const r of [...(full.reportsAbout||[]),...(full.reportsBy||[])])if(r.evidenceCount!=null)r.evidence=await loadChat(`reports/${r.id}/ev`,'chat')}catch(er){}
  e.target.disabled=false;e.target.textContent='Download this record';delete full._id;const blob=new Blob([JSON.stringify(full,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`BLR Metro rider record ${(LOOK.account&&LOOK.account.phone)||LOOK.uid} ${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove()});
-function draw(){if(TAB==='selfie')return drawSelfie();if(TAB==='feedback')return drawFeedback();if(TAB==='tools')return drawTools();if(TAB==='prize')return drawPrize();if(TAB==='lookup')return drawLookup();const list=DATA.filter(x=>TAB==='hidden'?x.p&&x.p.hidden:TAB==='open'?!(x.p&&x.p.hidden):true);
+function drawMonitor(){app_.innerHTML='<div id="usage"></div>';loadUsage()}
+let RIDERS=null,RQ='',ROPEN='';
+const ANS_LBL={lines:'Metro line(s)',near:'Best thing near favourite station',about:'About me',ride:'Usual ride',when:'Usual time',mood:'Metro mood',music:'Music',film:'Film',lang:'Languages',scene:'Scene',past:'Past',pasts:'Pasts'};
+const LNM={P:'Purple',G:'Green',Y:'Yellow',K:'Pink',B:'Blue'},lns=v=>String(v||'').split(/,\s*/).filter(Boolean).map(c=>LNM[c]||c).join(', ');
+const fmtD=t=>{if(!t)return '';const d=new Date(t);return isNaN(d)?String(t):d.toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})};
+async function fetchRiders(){const o=$('#rout');if(o)o.innerHTML='<div class="msg">Collecting every account… (up to a minute)</div>';
+ const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ try{await setDoc(doc(fs,'ridersReq',id),{at:Date.now()})}catch(e){if(o)o.innerHTML=`<div class="msg">Could not start: ${esc(e.code||e.message)}</div>`;return}
+ for(let i=0;i<60;i++){await new Promise(r=>setTimeout(r,1500));let h;try{h=await getDoc(doc(fs,'ridersRes',id))}catch(e){continue}
+  if(!h.exists())continue;const m=h.data();if(m.error){if(o)o.innerHTML=`<div class="msg">Server error: ${esc(m.error)}</div>`;return}
+  const rows=[];for(let k=0;k<m.parts;k++){const pd=await getDoc(doc(fs,'ridersRes',id,'parts',String(k)));if(pd.exists())rows.push(...(pd.data().rows||[]));try{await deleteDoc(doc(fs,'ridersRes',id,'parts',String(k)))}catch(_){}}
+  try{await deleteDoc(doc(fs,'ridersRes',id))}catch(_){}
+  RIDERS={at:m.at,rows};if(TAB==='riders')drawRiders();return}
+ if(o)o.innerHTML='<div class="msg">The server did not answer in time. It may still be deploying; try Reload in a minute.</div>'}
+function riderRows(){const q=RQ.trim().toLowerCase();return (RIDERS?RIDERS.rows:[]).filter(r=>!q||[r.name,r.email,r.phone,r.uid,r.a,r.g,(r.ans||{}).lines].join(' ').toLowerCase().includes(q))}
+function drawRiders(){const R=RIDERS?RIDERS.rows:[];const n=f=>R.filter(f).length;
+ const top=`<div class="rtools"><input id="rq" type="search" placeholder="Search name, email, phone, ID…" value="${esc(RQ)}"><button id="rre">Reload</button><button class="pri" id="rdl"${R.length?'':' disabled'}>Download CSV</button></div>`;
+ if(!RIDERS){app_.innerHTML=`<h3 style="margin:0 0 10px">Riders</h3>${top}<div id="rout"></div>`;wireRiders();fetchRiders();return}
+ const list=riderRows();
+ app_.innerHTML=`<h3 style="margin:0 0 4px">Riders</h3><p class="meta" style="margin:0 0 10px">Every account that signed in, newest first · collected ${esc(fmtD(RIDERS.at))} · tap a row for all answers. This is private data: keep downloads safe and delete them when done.</p>
+ <div class="rsum"><div><b>${R.length}</b>accounts</div><div><b>${n(r=>r.lm&&!r.del)}</b>Life on a Metro profiles</div><div><b>${n(r=>r.photos>0)}</b>with photos</div><div><b>${n(r=>r.selfie)}</b>selfie verified</div><div><b>${n(r=>r.phone)}</b>with phone</div></div>
+ ${top}<div id="rout"><div class="rwrap"><table class="rt"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Last sign-in</th><th>Life on a Metro</th><th>Gender</th><th>Age group</th><th>Line(s)</th><th>Photos</th><th>Selfie</th><th>Account ID</th></tr></thead><tbody>
+ ${list.map(r=>`<tr class="rr" data-ruid="${esc(r.uid)}"><td><b>${esc(r.name||'—')}</b></td><td>${esc(r.email)}</td><td>${esc(r.phone)}</td><td>${esc(fmtD(r.joined))}</td><td>${esc(fmtD(r.lastIn))}</td><td>${r.lm?(r.del?'<span class="tag r">deleted</span>':r.hidden?'<span class="tag r">hidden</span>':'<span class="tag g">yes</span>')+(r.paused?'<span class="tag">paused</span>':''):'<span class="tag">no</span>'}${r.noAccount?'<span class="tag r">no sign-in</span>':''}${r.disabled?'<span class="tag r">disabled</span>':''}</td><td>${esc(r.g==='f'?'Woman':r.g==='m'?'Man':r.g)}</td><td>${esc(r.a)}</td><td>${esc(lns((r.ans||{}).lines))}</td><td>${r.photos}</td><td>${r.selfie?'<span class="tag g">✓</span>':''}</td><td><code>${esc(r.uid)}</code></td></tr>${ROPEN===r.uid?`<tr><td class="ans" colspan="12"><dl class="ansl"><dt>Signed in with</dt><dd>${esc(r.via||'—')}</dd><dt>Who can see them</dt><dd>${esc(r.see||'—')}</dd><dt>Profile last updated</dt><dd>${esc(fmtD(r.upd))}</dd>${Object.entries(r.ans||{}).map(([k,v])=>`<dt>${esc(ANS_LBL[k]||k)}</dt><dd>${esc(k==='lines'?lns(v):v)}</dd>`).join('')}</dl></td></tr>`:''}`).join('')||'<tr><td colspan="12">No riders match.</td></tr>'}
+ </tbody></table></div></div>`;wireRiders()}
+function wireRiders(){const q=$('#rq');if(q){q.oninput=()=>{RQ=q.value;const pos=q.selectionStart;drawRiders();const q2=$('#rq');q2.focus();try{q2.setSelectionRange(pos,pos)}catch(_){}}}
+ const re=$('#rre');if(re)re.onclick=()=>{RIDERS=null;drawRiders()};const dl=$('#rdl');if(dl)dl.onclick=downloadRiders;
+ app_.querySelectorAll('tr.rr').forEach(tr=>tr.onclick=()=>{ROPEN=ROPEN===tr.dataset.ruid?'':tr.dataset.ruid;drawRiders()})}
+function downloadRiders(){const rows=riderRows();const ak=[...new Set(rows.flatMap(r=>Object.keys(r.ans||{})))];
+ const head=['Account ID','Name','Email','Phone','Signed in with','Joined','Last sign-in','Account disabled','Life on a Metro profile','Profile status','Gender','Age group','Who can see them','Photos','Selfie verified','Profile last updated',...ak.map(k=>ANS_LBL[k]||k)];
+ const cell=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return /[",\n\r]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};
+ const lines=[head,...rows.map(r=>[r.uid,r.name,r.email,(r.phone||'').replace(/^\+(\d{2})(\d{5})(\d{5})$/,'$1 $2 $3').replace(/^\+/,''),r.via,fmtD(r.joined),fmtD(r.lastIn),r.disabled?'yes':'',r.lm?'yes':'no',r.del?'deleted':r.hidden?'hidden':r.paused?'paused':r.lm?'active':'',r.g==='f'?'Woman':r.g==='m'?'Man':r.g,r.a,r.see,r.photos,r.selfie?'yes':'',fmtD(r.upd),...ak.map(k=>k==='lines'?lns((r.ans||{})[k]):(r.ans||{})[k]||'')])].map(l=>l.map(cell).join(','));
+ const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='BLR Metro riders '+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+function navSync(){document.body.classList.toggle('rep',['open','hidden','all'].includes(TAB));document.body.classList.toggle('wide',TAB==='riders');
+ document.querySelectorAll('#nav [data-nav]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.nav===TAB||(b.dataset.nav==='open'&&['hidden','all'].includes(TAB)))))}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='nso'){signOut(auth);return}
+ if(b.dataset.nav){TAB=b.dataset.nav;navSync();if(['open','hidden','all'].includes(TAB)&&!DATA)load();else draw()}});
+function draw(){navSync();if(TAB==='monitor')return drawMonitor();if(TAB==='riders')return drawRiders();if(TAB==='selfie')return drawSelfie();if(TAB==='feedback')return drawFeedback();if(TAB==='tools')return drawTools();if(TAB==='prize')return drawPrize();if(TAB==='lookup')return drawLookup();const list=DATA.filter(x=>TAB==='hidden'?x.p&&x.p.hidden:TAB==='open'?!(x.p&&x.p.hidden):true);
  app_.innerHTML=`<div class="bar tabs"><button data-tab="open" aria-pressed="${TAB==='open'}">Reported, still visible</button><button data-tab="hidden" aria-pressed="${TAB==='hidden'}">Hidden</button><button data-tab="all" aria-pressed="${TAB==='all'}">All</button><button data-tab="tools" aria-pressed="${TAB==='tools'}">Test tools</button><button data-tab="prize" aria-pressed="${TAB==='prize'}">Prize Junction</button><button data-tab="lookup" aria-pressed="${TAB==='lookup'}">Rider lookup</button><button data-tab="feedback"${TAB==='feedback'?' aria-pressed="true"':''}>Feedback</button><button data-tab="selfie"${TAB==='selfie'?' aria-pressed="true"':''}>Selfie checks</button><span style="flex:1"></span><button id="re">Refresh</button><button id="so">Sign out</button></div>`+
  (list.length?list.map(x=>{const p=x.p||{},ph=(p.photos||[])[0],people=new Set(x.reps.map(r=>r.by)).size;
   return `<div class="card">${ph?`<img src="${esc(ph)}" alt="">`:'<div class="ph"></div>'}<div><h3>${esc(p.n||'(profile deleted)')} ${p.hidden?'<span class="pill">HIDDEN</span>':''}</h3>
@@ -211,7 +265,7 @@ app_.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b
   try{const r=await getDocs(query(collection(fs,'reports'),where('about','==',uid)));for(const d of r.docs)await deleteDoc(d.ref);load()}catch(err){alertBox('Could not dismiss: '+(err.code||err.message))}}});
 function alertBox(m){const d=document.createElement('div');d.className='msg';d.style.marginBottom='12px';d.textContent=m;app_.prepend(d)}
 function confirmBox(b){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent='Tap again to dismiss';return false}
-onAuthStateChanged(auth,u=>{if(!u)return signInView();if(u.email!==ADMIN)return signInView(`Signed in as ${u.email}. This page is only for ${ADMIN}.`);load()});
+onAuthStateChanged(auth,u=>{$('#nav').hidden=!(u&&u.email===ADMIN);if(!u){RIDERS=null;return signInView()}if(u.email!==ADMIN)return signInView(`Signed in as ${u.email}. This page is only for ${ADMIN}.`);TAB='monitor';navSync();drawMonitor()});
 </script>
 </body>
 </html>
