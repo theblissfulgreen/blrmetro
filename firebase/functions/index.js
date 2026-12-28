@@ -504,6 +504,7 @@ exports.ridersList = onDocumentCreated({ document: 'ridersReq/{id}', region: REG
     const users = []; let tok;
     do { const r = await getAuth().listUsers(1000, tok); users.push(...r.users); tok = r.pageToken; } while (tok);
     const profs = new Map(); (await db().collection('profiles').get()).docs.forEach((d) => profs.set(d.id, d.data()));
+    const faces = new Map(); (await db().collection('faces').get()).docs.forEach((d) => faces.set(d.id, d.get('st') || ''));
     const ids = new Set([...users.map((u) => u.uid), ...profs.keys()]);
     const byUid = new Map(users.map((u) => [u.uid, u]));
     const ans = (v) => { const o = {}; for (const [k, x] of Object.entries(v || {})) { if (k === 'st') continue; o[k] = Array.isArray(x) ? x.join(', ') : (x && typeof x === 'object' ? JSON.stringify(x) : String(x ?? '')); } return o; };
@@ -514,7 +515,7 @@ exports.ridersList = onDocumentCreated({ document: 'ridersReq/{id}', region: REG
         via: u ? (u.providerData || []).map((x) => x.providerId.replace('.com', '')).join(', ') : '',
         joined: u ? u.metadata.creationTime || '' : '', lastIn: u ? u.metadata.lastSignInTime || '' : '', disabled: !!(u && u.disabled), noAccount: !u,
         lm: !!p, g: (p && p.g) || '', a: (p && p.a) || '', see: (p && p.see) || '', photos: p ? (p.photos || []).filter(Boolean).length : 0,
-        selfie: !!(p && p.v && p.v.st === 'ok'), hidden: !!(p && p.hidden), del: !!(p && p.del), paused: !!(p && p.paused),
+        selfie: !!(p && p.sv === true) || faces.get(uid) === 'ok', selfieSt: faces.get(uid) || '', hidden: !!(p && p.hidden), del: !!(p && p.del), paused: !!(p && p.paused),
         upd: (p && p.at) || 0, ans: p ? ans(p.v) : {},
       };
     }).sort((x, y) => String(y.joined).localeCompare(String(x.joined)) || (y.upd - x.upd));
