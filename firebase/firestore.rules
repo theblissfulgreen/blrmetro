@@ -175,6 +175,10 @@ service cloud.firestore {
     match /nudgeReq/{id} {
       allow create, read: if isAdmin();
     }
+    // Admin-only notes such as the tester list (emails/phones): never public.
+    match /adminData/{d} {
+      allow read, write: if isAdmin();
+    }
     match /ridersReq/{id} {
       allow create, read: if isAdmin();
     }

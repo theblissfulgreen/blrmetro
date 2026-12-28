@@ -504,6 +504,7 @@ exports.ridersList = onDocumentCreated({ document: 'ridersReq/{id}', region: REG
     const users = []; let tok;
     do { const r = await getAuth().listUsers(1000, tok); users.push(...r.users); tok = r.pageToken; } while (tok);
     const profs = new Map(); (await db().collection('profiles').get()).docs.forEach((d) => profs.set(d.id, d.data()));
+    const apps = new Map(); (await db().collection('tokens').get()).docs.forEach((d) => { const a = d.get('app'); if (a) apps.set(d.id, a); });
     const faces = new Map(); (await db().collection('faces').get()).docs.forEach((d) => faces.set(d.id, d.get('st') || ''));
     const ids = new Set([...users.map((u) => u.uid), ...profs.keys()]);
     const byUid = new Map(users.map((u) => [u.uid, u]));
@@ -513,9 +514,9 @@ exports.ridersList = onDocumentCreated({ document: 'ridersReq/{id}', region: REG
       return {
         uid, name: (p && p.n) || (u && u.displayName) || '', email: (u && u.email) || '', phone: (u && u.phoneNumber) || '',
         via: u ? (u.providerData || []).map((x) => x.providerId.replace('.com', '')).join(', ') : '',
-        joined: u ? u.metadata.creationTime || '' : '', lastIn: u ? u.metadata.lastSignInTime || '' : '', disabled: !!(u && u.disabled), noAccount: !u,
+        joined: u ? u.metadata.creationTime || '' : '', lastIn: u ? u.metadata.lastSignInTime || '' : '', lastAct: u ? (u.metadata.lastRefreshTime || u.metadata.lastSignInTime || '') : '', disabled: !!(u && u.disabled), noAccount: !u,
         lm: !!p, g: (p && p.g) || '', a: (p && p.a) || '', see: (p && p.see) || '', photos: p ? (p.photos || []).filter(Boolean).length : 0,
-        selfie: !!(p && p.sv === true) || faces.get(uid) === 'ok', selfieSt: faces.get(uid) || '', hidden: !!(p && p.hidden), del: !!(p && p.del), paused: !!(p && p.paused),
+        selfie: !!(p && p.sv === true) || faces.get(uid) === 'ok', selfieSt: faces.get(uid) || '', plat: (apps.get(uid) || {}).plat || '', build: (apps.get(uid) || {}).build || '', hidden: !!(p && p.hidden), del: !!(p && p.del), paused: !!(p && p.paused),
         upd: (p && p.at) || 0, ans: p ? ans(p.v) : {},
       };
     }).sort((x, y) => String(y.joined).localeCompare(String(x.joined)) || (y.upd - x.upd));

@@ -4185,7 +4185,11 @@ A.changeNum=()=>{conf=null;clearInterval(cdT);A.cool=0;resetV();set({otpTo:'',ms
 A.signOut=async()=>{conf=null;resetV();try{await window.__nmLM?.beforeSignOut()}catch(e){}try{await signOut(auth)}catch(e){}try{window.__nmLM?.afterSignOut()}catch(e){}set({otpTo:'',msg:null})};
 A.del=async()=>{const u=auth&&auth.currentUser;if(!u)return;/* the server removes the account everywhere and keeps the legal 180-day record */let asked=false;try{await setDoc(doc(fs,'delReq',u.uid),{at:Date.now()});asked=true}catch(e){}if(!asked){try{await A.net.wipe(u.uid)}catch(e){}}try{await A.db.wipe(u.uid)}catch(e){}try{await signOut(auth)}catch(e){}};
 if(auth){
- onAuthStateChanged(auth,u=>{set({ready:true,user:u});try{window.__nmLM?.onAuth(u)}catch(e){}});
+ const saveApp=async u=>{try{const C=window.Capacitor,isApp=!!(C&&C.isNativePlatform&&C.isNativePlatform());let build='',ver='';
+   if(isApp&&C.Plugins&&C.Plugins.App&&C.Plugins.App.getInfo){const i=await C.Plugins.App.getInfo();build=String(i.build||'');ver=String(i.version||'')}
+   const sig=u.uid+'|'+(isApp?'app':'web')+'|'+build;if(st.get('blr_appsig')===sig)return;
+   await setDoc(doc(fs,'tokens',u.uid),{app:{plat:isApp?'app':'web',build,ver,at:Date.now()}},{merge:true});st.set('blr_appsig',sig)}catch(e){console.warn('app info',e&&e.code||e)}};
+ onAuthStateChanged(auth,u=>{set({ready:true,user:u});if(u)saveApp(u);try{window.__nmLM?.onAuth(u)}catch(e){}});
  getRedirectResult(auth).catch(fail);
  const takeLink=u=>{if(!u||!isSignInWithEmailLink(auth,u)||st.get('blr_used_link')===u)return;st.set('blr_used_link',u);
   const email=st.get('blr_email_for_link');A.pendingLink=u;
