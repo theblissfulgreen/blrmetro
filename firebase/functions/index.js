@@ -1141,7 +1141,15 @@ function gzWeek(ms) {
 }
 const gzDay = (ms) => new Date((ms || Date.now()) + 5.5 * 3600e3).toISOString().slice(0, 10);
 // gaming names are unique: 'Shibli', 'SHIBLI' and 'shib li' are the same name
-const gzNameKey = (v) => String(v || '').normalize('NFKC').toLowerCase().replace(/[\s_.\-]+/g, '').slice(0, 40);
+// Two names count as the same if they differ only in capitals, spaces, dots, dashes, symbols, emoji, hidden characters,
+// accents, or look-alike letters (1/l/I/|, 0/O, Cyrillic а/е/о/р/с/х/у/і).
+const GZ_LOOK = { 'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'х': 'x', 'у': 'y', 'і': 'i', 'ј': 'j', 'ѕ': 's', 'к': 'k', 'м': 'm', 'т': 't', 'в': 'b', 'н': 'h', 'ο': 'o', 'α': 'a', 'ι': 'i', 'ν': 'v', 'κ': 'k', 'ρ': 'p', 'τ': 't', 'υ': 'u', '0': 'o', '1': 'i', 'l': 'i', '|': 'i', '$': 's', '@': 'a' };
+const gzNameKey = (v) => {
+  let s = String(v || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').normalize('NFKC').toLowerCase();
+  s = Array.from(s, (ch) => GZ_LOOK[ch] || ch).join('');
+  return s.replace(/[^\p{L}\p{N}]+/gu, '').slice(0, 40);
+};
+const gzOldKey = (v) => String(v || '').normalize('NFKC').toLowerCase().replace(/[\s_.\-]+/g, '').slice(0, 40);
 const gzName = (v) => { v = String(v || '').replace(/\s+/g, ' ').trim(); return v.length >= 2 && v.length <= 18 && /^[\p{L}\p{N} _.\-]+$/u.test(v) ? v : ''; };
 // contest rank key: score first, then whoever reached it earlier
 const gzKey = (score, at, start) => score > 0 ? score * 1e9 + (1e9 - 1 - Math.max(0, Math.min(1e9 - 1, Math.floor((at - start) / 1000)))) : 0;
@@ -1175,6 +1183,7 @@ async function gzTop(field, lo, hi, n) {
 }
 async function gzBoard() {
   if (GZC.board && Date.now() - GZC.boardAt < 60e3) return GZC.board;
+  if (!GZC.mig) { GZC.mig = 1; gzNameMig(db()).then(() => { GZC.boardAt = 0; }).catch((e) => logger.warn('gz name mig', e.message || e)); }
   const w = gzWeek(), fs = db(), now = Date.now(), prev = gzWeek(now - 7 * 864e5);
   const safe = (pr, d) => pr.catch((e) => { logger.warn('gz board part', e.message || e); return d; });
   const [top, players, last, prize, cons] = await Promise.all([
@@ -1293,6 +1302,7 @@ exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, tim
         return { ok, why, gain, pts: p.pts, wkpts: p.wkpts, cres, nameTaken };
       });
       if (a === 'name' && out.nameTaken) { res.json({ err: 'taken' }); return; }
+      if (a === 'name') GZC.boardAt = 0;
       let rank = 0;
       if (out.wkpts > 0) { try { const c = await db().collection('gzp').where('wkpts', '>', out.wkpts).where('wkpts', '<', (w.idx + 1) * 1e7).count().get(); rank = c.data().count + 1; } catch (e) {} }
       const contests = [];
@@ -1357,7 +1367,30 @@ async function gzNotify(uid, title) {
   try { await pushTo(uid, { en: `🏆 You won ${title}!`, kn: `🏆 ನೀವು ${title} ಗೆದ್ದಿದ್ದೀರಿ!` }, { en: 'Open BLR Metro to claim your prize within 7 days.', kn: '7 ದಿನಗಳಲ್ಲಿ ಬಹುಮಾನ ಪಡೆಯಲು BLR Metro ತೆರೆಯಿರಿ.' }, 'prize', 'zone'); } catch (e) {}
 }
 // Called from the hourly job: pick last week's No. 1 and each finished contest's winners; pass unclaimed prizes on after 7 days.
+// One-time clean-up: names chosen before names became unique. Each name keeps one owner (whoever reserved it, otherwise the
+// earliest player); anyone else with the same name becomes "Player 1234" on the boards and is asked in the app to choose a new name.
+async function gzNameMig(fs) {
+  const flag = fs.doc('site/gzNameMig2'); if ((await flag.get()).exists) return;
+  const all = await fs.collection('gzp').get(), groups = {};
+  for (const d of all.docs) { const nm = d.get('name'); const k = gzNameKey(nm); if (!k || nm === 'Player') continue; (groups[k] = groups[k] || []).push(d); }
+  for (const [k, docs] of Object.entries(groups)) {
+    const res = await fs.doc(`gzn/${k}`).get();
+    docs.sort((a, b) => (a.get('at') || 0) - (b.get('at') || 0));
+    let owner = res.exists ? res.get('pid') : null;
+    if (!owner) for (const d of docs) { const o = await fs.doc(`gzn/${gzOldKey(d.get('name'))}`).get(); if (o.exists && o.get('pid') === d.id) { owner = d.id; break; } }
+    if (!owner) owner = docs[0].id;
+    if (!res.exists) await fs.doc(`gzn/${k}`).set({ pid: owner, name: (docs.find((d) => d.id === owner) || docs[0]).get('name'), at: Date.now() });
+    for (const d of docs) {
+      if (d.id === owner) { if (d.get('nk') !== k) await d.ref.update({ nk: k }); continue; }
+      const tmp = `Player ${d.id.slice(0, 4)}`;
+      await d.ref.update({ name: tmp, nk: '', renamed: true });
+      try { const c = fs.doc(`gzc/${d.id}`); if ((await c.get()).exists) await c.update({ name: tmp }); } catch (e) {}
+    }
+  }
+  await flag.set({ at: Date.now() });
+}
 async function gzWeekly(fs, now) {
+  try { await gzNameMig(fs); } catch (e) { logger.warn('gz name mig', e.message || e); }
   const prev = gzWeek(now - 7 * 864e5), ref = fs.doc(`gzwin/${prev.key}`);
   let prize = '';
   try { const sp = await fs.doc('site/prize').get(); const g = sp.exists && sp.get('gz'); if (g && g.on !== false) prize = String(g.prize || '').slice(0, 80); } catch (e) {}
