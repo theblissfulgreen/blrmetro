@@ -368,7 +368,7 @@ body.gaming .rbar{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 .shake{animation:shake .35s}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .gover{text-align:center;padding:30px 0}
-.gbig{font-size:72px;font-weight:900;line-height:1;background:linear-gradient(135deg,#8e2c90,#e5468f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gbig{font-size:72px;font-weight:900;line-height:1;color:#ffd166;text-shadow:0 2px 12px rgb(255 209 102/.25)}
 .gover>p{margin:4px 0}.nbest{color:#c99a00;font-weight:900;font-size:20px}
 .cvw{position:relative;height:min(300px,46vh);border-radius:20px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .cvw canvas{width:100%;height:100%;display:block}
@@ -933,7 +933,7 @@ main{padding:14px 16px!important}
 .hhero::after{display:none!important}
 .hbadge{animation:none!important}
 .hinvite{background:#0b7a3a!important;border-radius:var(--r)!important}
-.btn.pri,.gbig,.blike{background:#7b2382!important;box-shadow:none!important}
+.btn.pri,.blike{background:#7b2382!important;box-shadow:none!important}
 .a-next{background:#0b7a3a!important}.a-stop{background:#3b0f45!important}.a-word{background:#d9a900!important}.a-kan{background:#8e2c90!important}.a-news{background:#1f5fbf!important}
 .hdoor,.hsteps div,.hwhat div{border-radius:var(--r)!important}
 .nswelcome{background:var(--card)!important}
@@ -1055,12 +1055,15 @@ nav.tabs a.ns[aria-current=page] .nsb::after{animation:none}
 .gz-who small{display:block;font-size:12px;opacity:.8;font-weight:600}
 .gz-who b{display:block;font-size:18px;line-height:1.2;overflow-wrap:anywhere}
 .gz-edit{margin-top:4px;border:1px solid rgb(255 255 255/.35);background:rgb(255 255 255/.12);color:#fff;border-radius:999px;font:inherit;font-size:12.5px;font-weight:700;padding:3px 10px;cursor:pointer;min-height:28px}
+.gz-me .gz-edit{margin-top:0;font-size:14px;padding:6px 16px;min-height:36px}
 .gz-pts{text-align:right}
 .gz-pts b{display:block;font-size:28px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
 .gz-pts small{font-size:12px;opacity:.85}
 .gz-left{margin:-8px 2px 0;font-size:13px;color:var(--mut);font-weight:600}
 .gz-sub{font-size:12.5px;color:var(--mut);font-weight:600}
 .gz-lb{background:var(--card);box-shadow:var(--sh);border-radius:var(--r);overflow:hidden}
+.gz-th{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:8px 14px;font-size:12px;font-weight:700;opacity:.7}
+.gz-th span:first-child{text-align:center}
 .gz-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--ln)}
 .gz-row:first-child{border-top:0}
 .gz-row .rk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;background:var(--sf);color:var(--mut)}
@@ -3225,7 +3228,7 @@ if(/gzdebug/.test(location.search))setInterval(()=>{let d=document.getElementByI
 const GZURL='https://asia-south1-blr-metro.cloudfunctions.net/gz';
 const RULES=location.pathname.startsWith('/preview')?'/preview/contest-rules.html':'https://ridevibe.live/contest-rules.html';
 const ZX={
- en:{hdr:'This week’s leaderboard',ends:(d,h)=>d>0?`Ends in ${d}d ${h}h`:`Ends in ${h}h`,prizeDef:'Weekly prize for the No. 1 player',rules:'Contest rules',
+ en:{thRank:'Rank',thName:'Name',thPts:'Points',hdr:'This week’s leaderboard',ends:(d,h)=>d>0?`Ends in ${d}d ${h}h`:`Ends in ${h}h`,prizeDef:'Weekly prize for the No. 1 player',rules:'Contest rules',
   off:'The leaderboard can’t be reached right now. Your points are saved on this phone and count when you’re back online.',
   gap:n=>`${n.toLocaleString('en-IN')} points more to reach the top 10`,players:n=>`${n.toLocaleString('en-IN')} players this week`,
   last:'Last week’s champion',lastOpen:'prize waiting to be claimed',lastDone:'prize claimed',
@@ -3245,7 +3248,7 @@ const ZX={
   wkRule:'Only your best round in each game counts this week. Namma Wordle: each day’s word counts once.',
   cRule:(g,a,b,w,m)=>m?`Only ${g} count, from ${a} to ${b}. Your best single game in each is added together: play again to beat any of them.`:w?`Only ${g} counts, from ${a} to ${b}. Each day’s word adds to your total.`:`Only ${g} counts, from ${a} to ${b}. Your best single round is your score: play again to beat it.`,
   wonC:(t,p)=>`You won ${['1st','2nd','3rd'][p-1]||''} place in ${t}!`,strC:(t,g)=>`${t}: play ${g} to win`,strCLead:(n,p)=>`${n} leads with ${p.toLocaleString('en-IN')}`},
- kn:{hdr:'ಈ ವಾರದ ಲೀಡರ್‌ಬೋರ್ಡ್',ends:(d,h)=>d>0?`${d} ದಿನ ${h} ಗಂಟೆಯಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ`:`${h} ಗಂಟೆಯಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ`,prizeDef:'ನಂ. 1 ಆಟಗಾರರಿಗೆ ವಾರದ ಬಹುಮಾನ',rules:'ಸ್ಪರ್ಧೆಯ ನಿಯಮಗಳು',
+ kn:{thRank:'ಸ್ಥಾನ',thName:'ಹೆಸರು',thPts:'ಅಂಕಗಳು',hdr:'ಈ ವಾರದ ಲೀಡರ್‌ಬೋರ್ಡ್',ends:(d,h)=>d>0?`${d} ದಿನ ${h} ಗಂಟೆಯಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ`:`${h} ಗಂಟೆಯಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ`,prizeDef:'ನಂ. 1 ಆಟಗಾರರಿಗೆ ವಾರದ ಬಹುಮಾನ',rules:'ಸ್ಪರ್ಧೆಯ ನಿಯಮಗಳು',
   off:'ಈಗ ಲೀಡರ್‌ಬೋರ್ಡ್ ಸಿಗುತ್ತಿಲ್ಲ. ನಿಮ್ಮ ಅಂಕಗಳು ಈ ಫೋನ್‌ನಲ್ಲಿ ಉಳಿದಿವೆ.',
   gap:n=>`ಟಾಪ್ 10 ತಲುಪಲು ಇನ್ನೂ ${n.toLocaleString('en-IN')} ಅಂಕ`,players:n=>`ಈ ವಾರ ${n.toLocaleString('en-IN')} ಆಟಗಾರರು`,
   last:'ಕಳೆದ ವಾರದ ಚಾಂಪಿಯನ್',lastOpen:'ಬಹುಮಾನ ಪಡೆಯಬೇಕಿದೆ',lastDone:'ಬಹುಮಾನ ಪಡೆದಿದ್ದಾರೆ',
@@ -3310,21 +3313,22 @@ function winHtml(){const M=MINE;if(!M||!M.st)return'';if(M.st==='sent'&&!sentLiv
  return''}
 /* your own row always shows the name you just chose, without waiting for the server */
 const rowH=(r,i)=>`<div class="gz-row${r.h===MYH?' me':''}${i<3?' p'+(i+1):''}"><span class="rk">${i+1}</span><b>${zesc(r.h===MYH&&gname()?gname():r.n)}${r.h===MYH?` <small>(${zt('you')})</small>`:''}</b><span class="pt">${(+r.p||0).toLocaleString('en-IN')}</span></div>`;
+const thH=()=>`<div class="gz-th"><span>${zx('thRank')}</span><span>${zx('thName')}</span><span>${zx('thPts')}</span></div>`;
 function staleNote(){return BOARD&&Date.now()-(BOARD._got||0)>10*60e3?`<p class="gz-gap">⏳ ${zx('stale')}</p>`:''}
 function lbHtml(){const me=gname(),R=myRank(),rs=rows();
  if(!BOARD&&BST==='loading')return `<div class="gz-lb"><p class="gz-note">${zt('loading')}</p></div>`;
  if(!BOARD)return `<div class="gz-lb"><p class="gz-note">${zx('off')}</p></div>`;
- let h=rs.length?rs.map(rowH).join(''):`<p class="gz-empty">${zt('empty')}</p>`;
- if(me&&R&&R.pts>0&&!rs.some(r=>r.h===MYH)){h+=`<div class="gz-row me"><span class="rk">${R.rank||'–'}</span><b>${zesc(me)} <small>(${zt('you')})</small></b><span class="pt">${(+R.pts).toLocaleString('en-IN')}</span></div>`;
+ let h=rs.length?thH()+rs.slice(0,10).map(rowH).join(''):`<p class="gz-empty">${zt('empty')}</p>`;
+ if(me&&R&&R.pts>0&&!rs.some(r=>r.h===MYH)){h+=`<div class="gz-row me"><span class="rk">–</span><b>${zesc(me)} <small>(${zt('you')})</small></b><span class="pt">${(+R.pts).toLocaleString('en-IN')}</span></div>`;
   if(rs.length>=10)h+=`<p class="gz-gap">${zx('gap')(Math.max(1,(+rs[rs.length-1].p||0)-R.pts+1))}</p>`}
  if(BOARD.players>rs.length)h+=`<p class="gz-cnt">${zx('players')(BOARD.players)}</p>`;
  return `<div class="gz-lb">${staleNote()}${h}</div>`}
 function cBoardHtml(c){const me=gname(),R=(ls.get('nm_gzcr')||{})[c.id],rs=c.rows||[];
  if(cSoon(c))return `<div class="gz-lb"><p class="gz-empty">${zx('cSoonB')(fmtWhen(c.start))}</p></div>`;
  if(cDone(c)&&c.winners&&c.winners.length)return `<div class="gz-lb">${c.winners.map((w,i)=>`<div class="gz-row p${Math.min(3,w.pl||i+1)}${w.h===MYH?' me':''}"><span class="rk">${w.pl||i+1}</span><b>${zesc(w.h===MYH&&gname()?gname():w.n)}${w.h===MYH?` <small>(${zt('you')})</small>`:''}</b><span class="pt">🏆 ${(+w.p||0).toLocaleString('en-IN')}</span></div>`).join('')}<p class="gz-cnt">${zx('cWinners')}</p></div>`;
- let h=rs.length?rs.map(rowH).join(''):`<p class="gz-empty">${zx('cEmpty')(gList(c))}</p>`;
+ let h=rs.length?thH()+rs.slice(0,10).map(rowH).join(''):`<p class="gz-empty">${zx('cEmpty')(gList(c))}</p>`;
  if(cDone(c))h=`<p class="gz-gap">⏳ ${zx('picking')}</p>`+h;
- if(me&&R&&R.best>0&&!rs.some(r=>r.h===MYH))h+=`<div class="gz-row me"><span class="rk">${R.rank||'–'}</span><b>${zesc(me)} <small>(${zt('you')})</small></b><span class="pt">${(+R.best).toLocaleString('en-IN')}</span></div>`;
+ if(me&&R&&R.best>0&&!rs.some(r=>r.h===MYH))h+=`<div class="gz-row me"><span class="rk">–</span><b>${zesc(me)} <small>(${zt('you')})</small></b><span class="pt">${(+R.best).toLocaleString('en-IN')}</span></div>`;
  if(c.players>rs.length)h+=`<p class="gz-cnt">${zx('cPlayers')(c.players)}</p>`;
  return `<div class="gz-lb">${h}</div>`}
 let LBT=null;
@@ -3350,7 +3354,7 @@ function renderZone(){const v=Z$('#zoneV');if(!v)return;loadBoard();checkMine();
  ${winHtml()}
  ${n&&ls.get('nm_gztaken')?`<div class="gz-win soft"><span class="gz-wi" aria-hidden="true">⚠️</span><div><b>${zx('takenT')}</b><small>${zx('takenS')}</small></div><button class="gz-wbtn" data-gzname="1">${zx('takenB')}</button></div>`:''}
  <section class="gz-top">${boardSection()}</section>
- <div class="gz-me"><div class="gz-av" aria-hidden="true">${n?zesc(n.trim()[0].toUpperCase()):'?'}</div><div class="gz-who"><small>${n?zt('me'):''}</small><b>${n?zesc(n):zt('noName')}</b><button class="gz-edit" data-gzname="1">${n?zt('edit'):zt('setName')}</button></div><div class="gz-pts"><b>${wk.toLocaleString('en-IN')}</b><small>${zt('wk')}</small></div></div>
+ <div class="gz-me"><div class="gz-av" aria-hidden="true">${n?zesc(n.trim()[0].toUpperCase()):'?'}</div><div class="gz-who"><small>${n?zt('me'):''}</small><b>${n?zesc(n):zt('noName')}</b></div><button class="gz-edit" data-gzname="1">${n?zt('edit'):zt('setName')}</button></div>
  <section><div class="hm-h"><h3>${zt('games')}</h3></div><div class="gz-games">${list.map(g=>gameCard(g,L,b)).join('')}</div></section>
  <a class="gz-ride" href="#play"><svg aria-hidden="true"><use href="#i-bell"/></svg><span><b>${zt('ride')}</b><small>${zt('rideD')}</small></span><i>›</i></a>
  </div>`}
