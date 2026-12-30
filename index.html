@@ -4269,7 +4269,7 @@ if(!window.IS_LOCAL&&'serviceWorker' in navigator&&(location.protocol==='https:'
    - Found when the app comes back after 5+ minutes away: switch to it straight away.
    - Otherwise (short switch away, or a slow download): download quietly and switch the next time.
    If a new version ever fails to start, the updater goes back to the previous working one by itself. */
-window.APP_VERSION='__APP_VERSION__';window.APP_AT='__APP_AT__';
+/* delivery test 30 Dec 2026 */window.APP_VERSION='__APP_VERSION__';window.APP_AT='__APP_AT__';
 (async()=>{if(!window.IS_LOCAL)return;const C=window.Capacitor,U=C.Plugins&&C.Plugins.CapacitorUpdater,H=C.Plugins&&C.Plugins.CapacitorHttp,AP=C.Plugins&&C.Plugins.App;
  const log=(step,err)=>{try{localStorage.setItem('blr_upd',JSON.stringify({at:Date.now(),step,err:err?String(err&&err.message||err).slice(0,160):''}))}catch(e){}};
  if(!U){log('no updater');return}
