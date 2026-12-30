@@ -1225,7 +1225,7 @@ exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, tim
       const cref = db().doc(`gzc/${b.pid}`);
       const out = await db().runTransaction(async (tx) => {
         const s = await tx.get(P.ref), p = s.exists ? s.data() : { kh: sha(b.key), at: now, all: 0, pts: 0, wk: w.key, wkpts: 0 };
-        const cs = cons.length ? await tx.get(cref) : null;
+        const cs = cons.length || a === 'name' ? await tx.get(cref) : null;
         if (name) p.name = name;
         if (!p.name) p.name = 'Player';
         if (p.wk !== w.key) { p.wk = w.key; p.pts = 0; p.wkpts = 0; p.wb = {}; p.ww = {}; }
@@ -1268,6 +1268,7 @@ exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, tim
             }
           }
         }
+        if (a === 'name' && name && cs && cs.exists && cs.get('name') !== name) tx.set(cref, { name }, { merge: true });
         p.wkpts = p.pts > 0 && !p.ban ? w.idx * 1e7 + p.pts : 0;
         p.seen = now;
         tx.set(P.ref, p);

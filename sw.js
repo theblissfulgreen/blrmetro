@@ -63,6 +63,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (u.origin === location.origin) {
+    // a page address without a final slash (like /preview) is redirected by the website: leave it to the browser
+    if (req.mode === 'navigate' && u.pathname !== '/' && !u.pathname.endsWith('/') && !/\.[a-z0-9]+$/i.test(u.pathname)) return;
     const key = keyOf(req);
     // ?live=1: the app asking for today's news in the background — always from the network, saved for next time.
     if (u.pathname === '/news.json' && u.searchParams.has('live')) {
