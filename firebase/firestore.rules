@@ -183,6 +183,13 @@ service cloud.firestore {
     }
 
     // "Delete my data": the person asks; the server removes them and keeps a sealed 180-day record.
+    // Returning-rider check (180-day rule): the app asks, the server answers privately.
+    match /idReq/{uid} {
+      allow create, update: if signedIn() && isMe(uid);
+    }
+    match /idRes/{uid} {
+      allow read: if signedIn() && isMe(uid);
+    }
     match /delReq/{uid} {
       allow create: if signedIn() && isMe(uid);
     }

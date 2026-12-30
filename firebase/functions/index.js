@@ -482,6 +482,48 @@ exports.hideList = onDocumentWritten({ document: 'hide/{uid}', region: REGION },
   try { await applyHide(event.params.uid); } catch (e) { logger.warn('hideList', e.message || e); }
 });
 
+// Coming back within 180 days of deleting an account: the same email AND the same phone number must be used,
+// together; the name and gender stay as before, and the age group can be changed only if a change was left.
+// Accounts removed after safety reports can't rejoin until their sealed record expires.
+// The admin can let someone start fresh (e.g. lost SIM) by adding their email/phone to adminData/rejoin.
+async function idStatus(uid) {
+  const u = await getAuth().getUser(uid), em = String(u.email || '').toLowerCase(), ph = u.phoneNumber || '', now = Date.now();
+  try { const rj = await db().doc('adminData/rejoin').get(); const L = ((rj.exists && rj.get('list')) || []).map((x) => String(x).toLowerCase()); if ((em && L.includes(em)) || (ph && L.includes(ph.toLowerCase()))) return { st: 'new' }; } catch (e) {}
+  const live = (q) => q.docs.filter((d) => (d.get('purgeAt') || 0) > now && d.id !== uid);
+  const byE = em ? live(await db().collection('sealed').where('email', '==', em).get()) : [];
+  const byP = ph ? live(await db().collection('sealed').where('phone', '==', ph).get()) : [];
+  if (!byE.length && !byP.length) return { st: 'new' };
+  const rec = byE.find((d) => byP.some((x) => x.id === d.id));
+  if (!rec) return { st: 'mismatch' };
+  const P = rec.get('profile') || {}, until = rec.get('purgeAt') || 0;
+  if (rec.get('removed') || P.hidden) return { st: 'blocked', until };
+  return { st: 'back', n: P.n || '', g: P.g || '', a: P.a || '', ageEdits: P.ageEdits == null ? 1 : +P.ageEdits, until };
+}
+exports.idCheck = onDocumentWritten({ document: 'idReq/{uid}', region: REGION }, async (event) => {
+  if (!event.data.after.exists) return;
+  const uid = event.params.uid;
+  let r = { st: 'new' };
+  try { r = await idStatus(uid); } catch (e) { logger.warn('idCheck', e.message || e); }
+  await db().doc(`idRes/${uid}`).set({ ...r, at: Date.now() });
+  if (r.st === 'new') { try { await db().doc(`idLock/${uid}`).delete(); } catch (e) {} } else await db().doc(`idLock/${uid}`).set({ ...r, at: Date.now() });
+});
+// The server also enforces it whenever a profile is saved (even if the app's check was skipped)
+exports.idGate = onDocumentWritten({ document: 'profiles/{uid}', region: REGION }, async (event) => {
+  if (!event.data.after.exists) return;
+  const uid = event.params.uid, P = event.data.after.data() || {};
+  let L = await db().doc(`idLock/${uid}`).get();
+  if (!L.exists && !event.data.before.exists) { try { const r = await idStatus(uid); if (r.st !== 'new') { await db().doc(`idLock/${uid}`).set({ ...r, at: Date.now() }); L = await db().doc(`idLock/${uid}`).get(); } } catch (e) {} }
+  if (!L.exists) return;
+  const r = L.data();
+  if (r.st === 'mismatch' || r.st === 'blocked') { if (!P.hidden) await event.data.after.ref.set({ hidden: true, idBlock: r.st }, { merge: true }); return; }
+  if (r.st === 'back') {
+    const fix = {};
+    if (r.n && P.n !== r.n) fix.n = r.n;
+    if (r.g && P.g !== r.g) fix.g = r.g;
+    if (Object.keys(fix).length) await event.data.after.ref.set(fix, { merge: true });
+  }
+});
+
 // "Delete my data": the app writes delReq/{uid}; the server does the rest.
 exports.deleteAccount = onDocumentCreated({ document: 'delReq/{uid}', region: REGION, timeoutSeconds: 300 }, async (event) => {
   const uid = event.params.uid;
@@ -496,14 +538,17 @@ exports.deleteAccount = onDocumentCreated({ document: 'delReq/{uid}', region: RE
   const reported = new Set([...reportsAbout, ...reportsBy].map((r) => r.mid).filter(Boolean));
   const chats = [];
   for (const m of ms.docs) if (reported.has(m.id)) chats.push({ mid: m.id, u: m.get('u'), n: (await saveChat(`sealed/${uid}/chats`, m.id, await allMsgs(m.id), { mid: m.id, u: m.get('u') })) });
+  let ageEdits = null;
+  try { const st = await db().doc(`users/${uid}`).get(); const j = st.exists ? JSON.parse(st.get('s') || '{}') : {}; const pr = (j && j.prof) || {}; if (pr.ageEdits != null) ageEdits = +pr.ageEdits || 0; } catch (e) {}
   await db().doc(`sealed/${uid}`).set({
-    ...who, profile: { n: P.n || '', g: P.g || '', a: P.a || '' }, deletedAt: now, purgeAt: now + KEEP_DAYS * DAY,
+    ...who, email: String(who.email || '').toLowerCase(),
+    profile: { n: P.n || '', g: P.g || '', a: P.a || '', hidden: !!P.hidden, ageEdits }, removed: !!P.hidden, deletedAt: now, purgeAt: now + KEEP_DAYS * DAY,
     reportsAbout, reportsBy, chats,
   });
   // remove the person everywhere
   for (const m of ms.docs) { try { await delColl(`matches/${m.id}/msgs`); await m.ref.delete(); } catch (e) { logger.warn('del match', e); } }
   for (const [col, f] of [['likes', 'from'], ['likes', 'to'], ['blocks', 'from'], ['blocks', 'to'], ['shots', 'by'], ['codes', 'uid']]) { try { await delWhere(col, f, uid); } catch (e) {} }
-  for (const p of [`hide/${uid}`, `hideRes/${uid}`, `profiles/${uid}`, `tokens/${uid}`, `quota/${uid}`, `refs/${uid}`, `turn/${uid}`, `turnReq/${uid}`, `faces/${uid}`, `selfieReq/${uid}`]) { try { await db().doc(p).delete(); } catch (e) {} }
+  for (const p of [`idReq/${uid}`, `idRes/${uid}`, `idLock/${uid}`, `hide/${uid}`, `hideRes/${uid}`, `profiles/${uid}`, `tokens/${uid}`, `quota/${uid}`, `refs/${uid}`, `turn/${uid}`, `turnReq/${uid}`, `faces/${uid}`, `selfieReq/${uid}`]) { try { await db().doc(p).delete(); } catch (e) {} }
   try { await delWhere('photoReview', 'uid', uid); } catch (e) {}
   try { await db().recursiveDelete(db().doc(`users/${uid}`)); } catch (e) {}
   try { await getStorage().bucket().deleteFiles({ prefix: `photos/${uid}/` }); } catch (e) {}
