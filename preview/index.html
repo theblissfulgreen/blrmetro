@@ -1103,6 +1103,39 @@ nav.tabs a.ns[aria-current=page] .nsb::after{animation:none}
 .gz-ride small{display:block;font-size:13px;color:var(--mut)}
 .gz-ride i{font-style:normal;color:var(--acc);font-size:22px}
 /* gaming name sheet */
+.gz-win{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:linear-gradient(135deg,#ffd84a,#f2b21b);color:#3b0f45;border-radius:var(--r);padding:14px;box-shadow:var(--sh)}
+.gz-win.soft{background:var(--card);color:var(--ink)}
+.gz-wi{font-size:30px;line-height:1}
+.gz-win b{display:block;font-size:17px}
+.gz-win small{display:block;font-size:13.5px;opacity:.85;margin-top:2px}
+.gz-win .gz-wbtn{grid-column:1/-1}
+.gz-wbtn{border:0;border-radius:12px;background:#3b0f45;color:#ffd84a;font:inherit;font-weight:800;font-size:15px;min-height:44px;padding:0 16px;cursor:pointer}
+.gz-wbtn.ghost{background:transparent;color:#3b0f45;border:1.5px solid #3b0f45}
+.gz-code{display:block;margin:8px 0;padding:10px;border-radius:10px;background:rgb(255 255 255/.6);font-size:17px;font-weight:800;letter-spacing:.06em;overflow-wrap:anywhere;color:#3b0f45}
+.gz-cact{display:flex;gap:8px}
+.gz-prize{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 0 8px;padding:9px 12px;border-radius:12px;background:var(--tint);font-size:13.5px;font-weight:700}
+.gz-prize a{color:var(--acc);white-space:nowrap;font-weight:700}
+.gz-cnt{margin:0;padding:8px 14px;border-top:1px solid var(--ln);font-size:12.5px;color:var(--mut);text-align:center}
+.gz-gap{margin:0;padding:8px 14px;font-size:13px;font-weight:700}
+.gz-last{margin:8px 2px 0;font-size:13.5px;color:var(--mut)}
+.gz-last b{color:var(--ink)}
+.gz-strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin:0 0 12px;padding:11px 14px;border-radius:var(--r);background:var(--card);box-shadow:var(--sh);color:inherit;text-decoration:none;border-left:4px solid #ffd84a}
+.gz-strip b{display:block;font-size:14.5px;line-height:1.3}
+.gz-strip small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.gz-strip i{font-style:normal;font-weight:800;color:var(--acc);font-size:13.5px;white-space:nowrap}
+.gz-strip.won{background:linear-gradient(135deg,#ffd84a,#f2b21b);color:#3b0f45}
+.gz-strip.won i{color:#3b0f45}
+.gz-si{font-size:22px}
+.gz-step{margin:4px 0 10px;font-size:14.5px;font-weight:700}
+.gz-gbtn{display:flex;gap:10px;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:14px;border:1px solid var(--ln);background:#fff;color:#1f1f1f;font:inherit;font-weight:700;font-size:16px;cursor:pointer;margin-bottom:14px}
+.gz-kinds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.gz-kind{min-height:48px;border-radius:12px;border:1.5px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;font-weight:800;font-size:15.5px;cursor:pointer}
+.gz-kind[aria-checked="true"]{border-color:#ffd84a;background:var(--tint);box-shadow:inset 0 0 0 1px #ffd84a}
+.gz-lbl{display:grid;gap:6px;font-size:13.5px;font-weight:700;color:var(--mut);margin-bottom:12px}
+.gz-lbl input{min-height:46px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;font-size:16px;padding:0 12px}
+.gz-agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:14px}
+.gz-agree input{width:20px;height:20px;margin-top:1px;flex:none}
+.gz-agree a{color:var(--acc)}
 .gz-sheet{position:fixed;inset:0;z-index:80;background:rgb(10 5 15/.55);display:flex;align-items:flex-end;justify-content:center}
 .gz-sheet[hidden]{display:none}
 .gz-card{width:100%;max-width:560px;background:var(--card);color:var(--ink);border-radius:22px 22px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom,0px))}
@@ -1905,6 +1938,7 @@ window.NEWS_URL=q=>(window.IS_LOCAL?'https://raw.githubusercontent.com/theblissf
 <section id="v-city" hidden><div id="cityV"></div></section>
 
 <section id="v-trip" hidden>
+<div id="gzStrip"></div>
 <div class="factc" id="homeFact" style="margin:0 0 12px"></div>
 <div class="card">
 <div class="trip"><div class="stk">
@@ -2479,7 +2513,7 @@ Object.assign(W.kn,{tabPlay:'ಆಟ',playT:'ಮೆಟ್ರೋದಲ್ಲಿ �
 Object.assign(W.en,{tabGuide:'Route',chooseBoth:'Pick start and end',estNote:'Road prices are approximate.',dataNote:'Unofficial app · not affiliated with BMRCL · Times may vary a few minutes.',safe:'Stop alert',buyT:'Ticket',share:'Share',am9:'9 AM',pm6:'6 PM',allWays:'All ways, side by side',savings:'Money you save',retTrip:'Daily return trip',assume:'Petrol ₹111/litre (Bengaluru, Nov 2026). Parking at your destination not included.',playSub:'Games for your ride',g_nextD:'Guess the next stop',g_lineD:'Pick the line colour',g_stopD:'Stop at the board',g_wordD:'Guess the word',g_kanD:'Easy Kannada words',rideOff:'Plan a trip, then tap Start. We alert you before your stop.',keepOpen:'Keep the screen on for alerts.',rideOn:'Alert on. Enjoy the ride!',rideNone:'Plan a trip first.',lastAlert:'Last train:',firstLast:'This trip',noParkSt:'No parking here',busNone:'No direct bus. Take an auto or walk.',noTrain:'No trains now. Showing tomorrow’s first train.',inside:'Same ticket. Stay inside.',wdHint:'Green = right spot · Yellow = wrong spot'});Object.assign(W.kn,{tabGuide:'ದಾರಿ',chooseBoth:'ಎಲ್ಲಿಂದ, ಎಲ್ಲಿಗೆ ಆರಿಸಿ',estNote:'ರಸ್ತೆ ದರ ಅಂದಾಜು.',dataNote:'ಅನಧಿಕೃತ ಆ್ಯಪ್ · BMRCL ಜೊತೆ ಸಂಬಂಧವಿಲ್ಲ · ಸಮಯ ಸ್ವಲ್ಪ ಬದಲಾಗಬಹುದು.',safe:'ನಿಲ್ದಾಣ ಎಚ್ಚರಿಕೆ',buyT:'ಟಿಕೆಟ್',share:'ಹಂಚಿ',am9:'ಬೆಳಿಗ್ಗೆ 9',pm6:'ಸಂಜೆ 6',allWays:'ಎಲ್ಲಾ ದಾರಿಗಳ ಹೋಲಿಕೆ',savings:'ನಿಮ್ಮ ಉಳಿತಾಯ',retTrip:'ದಿನವೂ ಹೋಗಿ-ಬರುವುದು',assume:'ಪೆಟ್ರೋಲ್ ₹111/ಲೀ (ಬೆಂಗಳೂರು, ನವೆಂಬರ್ 2026). ತಲುಪುವ ಸ್ಥಳದ ನಿಲುಗಡೆ ಸೇರಿಲ್ಲ.',playSub:'ಪ್ರಯಾಣದಲ್ಲಿ ಆಟ',g_nextD:'ಮುಂದಿನ ನಿಲ್ದಾಣ ಊಹಿಸಿ',g_lineD:'ಮಾರ್ಗದ ಬಣ್ಣ ಆರಿಸಿ',g_stopD:'ಫಲಕದ ಬಳಿ ನಿಲ್ಲಿಸಿ',g_wordD:'ಪದ ಊಹಿಸಿ',g_kanD:'ಸುಲಭ ಕನ್ನಡ ಪದಗಳು',rideOff:'ಪ್ರಯಾಣ ಆರಿಸಿ, ಶುರು ಒತ್ತಿ. ನಿಲ್ದಾಣಕ್ಕೆ ಮೊದಲೇ ಎಚ್ಚರಿಸುತ್ತೇವೆ.',keepOpen:'ಎಚ್ಚರಿಕೆಗೆ ಸ್ಕ್ರೀನ್ ಆನ್ ಇಡಿ.',rideOn:'ಎಚ್ಚರಿಕೆ ಆನ್. ಶುಭ ಪ್ರಯಾಣ!',rideNone:'ಮೊದಲು ಪ್ರಯಾಣ ಆರಿಸಿ.',lastAlert:'ಕೊನೆಯ ರೈಲು:',firstLast:'ಈ ಪ್ರಯಾಣ',noParkSt:'ಇಲ್ಲಿ ನಿಲುಗಡೆ ಇಲ್ಲ',busNone:'ನೇರ ಬಸ್ ಇಲ್ಲ. ಆಟೋ ಅಥವಾ ನಡಿಗೆ.',noTrain:'ಈಗ ರೈಲು ಇಲ್ಲ. ನಾಳೆಯ ಮೊದಲ ರೈಲು ತೋರಿಸಲಾಗಿದೆ.',inside:'ಅದೇ ಟಿಕೆಟ್. ಒಳಗೇ ಇರಿ.',wdHint:'ಹಸಿರು = ಸರಿ ಸ್ಥಾನ · ಹಳದಿ = ಬೇರೆ ಸ್ಥಾನ'});
 const PGAMES=['next','line','stop','word','kan'];
 const pBest=()=>store.get('nm_best')||{},pPts=()=>+(store.get('nm_pts')||0);
-function pSave(g,sc){const b=pBest(),nb=sc>(b[g]||0);if(nb){b[g]=sc;store.set('nm_best',b)}store.set('nm_pts',pPts()+Math.max(0,sc));const w=wkPts();store.set('nm_wk',{k:wkKey(),pts:w+Math.max(0,sc)});return nb}
+function pSave(g,sc){try{window.__gzPost&&window.__gzPost(g,sc,Date.now()-((G&&G.t0)||Date.now()),!!(G&&G.practice))}catch(e){}const b=pBest(),nb=sc>(b[g]||0);if(nb){b[g]=sc;store.set('nm_best',b)}store.set('nm_pts',pPts()+Math.max(0,sc));const w=wkPts();store.set('nm_wk',{k:wkKey(),pts:w+Math.max(0,sc)});return nb}
 function wkKey(){const n=istNow(),d=new Date(Date.UTC(+n.year,+n.month-1,+n.day)),wd=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-wd);return d.toISOString().slice(0,10)}
 function wkPts(){const w=store.get('nm_wk');return w&&w.k===wkKey()?+w.pts||0:0}
 function wkLeft(){const n=istNow(),d=new Date(Date.UTC(+n.year,+n.month-1,+n.day));return 7-((d.getUTCDay()+6)%7)}
@@ -2580,7 +2614,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 /* ---------- game shell ---------- */
 let G=null,PAUSE=false;
-function openGame(g){unlockAudio();$('#gmo').hidden=false;document.body.classList.add('gaming');G={g};({next:gNext,line:gLine,stop:gStop,word:gWord,kan:gKan})[g]()}
+function openGame(g){unlockAudio();$('#gmo').hidden=false;document.body.classList.add('gaming');G={g,t0:Date.now()};({next:gNext,line:gLine,stop:gStop,word:gWord,kan:gKan})[g]()}
 function closeGame(){if(G&&G.stopLoop)G.stopLoop();clearInterval(G&&G.tm);G=null;$('#gmo').hidden=true;document.body.classList.remove('gaming');if(location.hash==='#play')renderPlay()}
 function shell(title,stats,body){$('#gmo').innerHTML=`<div class="gtop"><button class="gback" data-qact="close" aria-label="${t('back')}">‹</button><b>${title}</b><span class="gstat" id="gStat">${stats}</span></div><div class="gbody" id="gBody">${body}</div>`}
 function gameOver(g,sc,extra=''){const nb=pSave(g,sc);clearInterval(G.tm);G.over=true;$('#gBody').innerHTML=`<div class="gover"><div class="gbig">${sc}</div><p>${t('score')}</p>${nb&&sc>0?`<p class="nbest">★ ${t('newBest')}</p>`:`<p class="note">${t('yourBest')}: ${pBest()[g]||0}</p>`}${extra}<div class="row2"><button class="btn sec" data-qact="close">${t('back')}</button><button class="btn pri" data-qgame="${g}">${t('again')}</button></div></div>`}
@@ -3029,7 +3063,7 @@ function renderHome(){const v=H$('#homeV');if(!v)return;const L=HL(),t=hT;
  v.innerHTML=h+`</div>`}
 document.addEventListener('click',e=>{const l=e.target.closest('.dtime');if(!l)return;const i=l.querySelector('input');try{i&&i.showPicker&&i.showPicker()}catch(_){}});
 window.__nmView=function(v){if(v==='hub'){location.replace('#zone');return}document.body.dataset.view=v;const L=HL();const vt=H$('#vTitle');if(vt)vt.textContent=(HT[L].vt[v]||'');
- document.querySelectorAll('[data-nav]').forEach(e=>{e.textContent=hT(e.dataset.nav)});if(v==='home')renderHome();const Z=window.__nmZone;if(Z&&v==='zone')Z.renderZone();if(Z&&v==='city')Z.renderCity()};
+ document.querySelectorAll('[data-nav]').forEach(e=>{e.textContent=hT(e.dataset.nav)});if(v==='home')renderHome();const Z=window.__nmZone;if(Z&&v==='zone')Z.renderZone();if(Z&&v==='trip'&&Z.renderStrip)Z.renderStrip();if(Z&&v==='city')Z.renderCity()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hmpick]');if(!b)return;const id=b.dataset.hmpick;location.hash='#trip';setTimeout(()=>{const p=document.getElementById(id);if(p)p.click()},80)});
 Promise.all([fetch(NEWS_URL()).then(r=>r.json()).catch(()=>null),fetch('metro.json').then(r=>r.json()).catch(()=>null)]).then(([n,m])=>{HN=n;HM=m;if(document.body.dataset.view==='home')renderHome()});
 window.addEventListener('blr-news',e=>{HN=e.detail;if(document.body.dataset.view==='home')renderHome()});
@@ -3082,38 +3116,123 @@ function daysLeft(){return 7-istParts().wd}
 function myWeek(){const w=ls.get('nm_wk');return w&&w.k===wkKey()?(+w.pts||0):0}
 function myBest(){return ls.get('nm_best')||{}}
 function myAll(){return +(ls.get('nm_pts')||0)||0}
-let DB=null,UID=null,ROWS=null,LBSTATE='loading',CANPOST=true,lastSent='',chain=Promise.resolve(),slowT=null;
-(async()=>{try{const c=window.claude;if(!c||!c.use){LBSTATE='off';rz();return}
- const [db,user]=await Promise.all([c.use('db'),c.use('user')]);
- if(!db||!user){LBSTATE='off';rz();return}
- UID=await user.id();if(!UID){LBSTATE='off';rz();return}
- DB=db;try{const cw=await user.can('data.write');if(cw===false)CANPOST=false}catch(e){}
- slowT=setTimeout(()=>{if(LBSTATE==='loading'){LBSTATE='slow';rz()}},10000);
- DB.collection('lb').onSnapshot(snap=>{const wk=wkKey();ROWS=snap.docs.map(d=>({id:d.id,...(d.data()||{})})).filter(r=>(+r.all||0)>0&&typeof r.name==='string');
-   if(!snap.metadata.fromCache){clearTimeout(slowT);LBSTATE='ok'}else if(LBSTATE==='loading')LBSTATE='ok';rz()},
-  e=>{clearTimeout(slowT);LBSTATE='off';rz()});
- sync()}catch(e){LBSTATE='off';rz()}})();
-function sync(){if(!DB||!UID||!CANPOST)return;const n=gname();if(!n)return;
- const body={name:n.slice(0,18),wk:wkKey(),pts:myWeek(),all:+(ls.get('nm_pts')||0)};const key=JSON.stringify(body);if(key===lastSent)return;lastSent=key;
- chain=chain.then(()=>DB.doc('lb/'+UID).set({...body,ts:Date.now()})).catch(e=>{if(e&&e.code==='invalid_argument'){CANPOST=false;rz()}else lastSent=''})}
-/* watch the game overlay: when a result screen appears or a game closes, post the score */
-let zmo=null;function watchGames(){const g=Z$('#gmo');if(!g||zmo)return;let tmr=null;zmo=new MutationObserver(()=>{clearTimeout(tmr);tmr=setTimeout(()=>{sync();if(document.body.dataset.view==='zone')rz()},400)});zmo.observe(g,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}
+/* ---------- shared weekly leaderboard + weekly prize: our own server, works in the app and on the website ---------- */
+const GZURL='https://asia-south1-blr-metro.cloudfunctions.net/gz';
+const RULES=location.pathname.startsWith('/preview')?'/preview/contest-rules.html':'https://ridevibe.live/contest-rules.html';
+const ZX={
+ en:{hdr:'This week’s leaderboard',ends:(d,h)=>d>0?`Ends in ${d}d ${h}h`:`Ends in ${h}h`,prizeDef:'Weekly prize for the No. 1 player',rules:'Contest rules',
+  off:'The leaderboard can’t be reached right now. Your points are saved on this phone and count when you’re back online.',
+  gap:n=>`${n.toLocaleString('en-IN')} points more to reach the top 10`,players:n=>`${n.toLocaleString('en-IN')} players this week`,
+  last:'Last week’s champion',lastOpen:'prize waiting to be claimed',lastDone:'prize claimed',
+  wonT:'You won the Game Zone!',wonS:(p,d)=>`${p.toLocaleString('en-IN')} points. Claim your prize by ${d}.`,claimBtn:'Claim prize',
+  claimedT:'Prize claimed',claimedS:'We’re preparing your voucher. It will appear here and in your email within 3 days.',
+  sentT:'Your voucher is here',sentS:k=>`${k==='flipkart'?'Flipkart':'Amazon'} gift card code:`,copy:'Copy',copied:'Copied',done:'Done',
+  cT:'Claim your prize',cSub:'Two quick steps. This makes sure the prize reaches the real winner.',
+  c1:'Step 1 of 2: sign in with Google. We use it only to send your prize.',google:'Sign in with Google',noAuth:'Sign-in isn’t available right now. Please try again in a minute.',
+  c2:'Step 2 of 2: choose your voucher',email:'Send the voucher to',agree:'I agree to the',claim:'Claim prize',
+  eAgree:'Please tick the box to agree to the contest rules.',eEmail:'Please enter a valid email address.',
+  eLimit:'This Google account has already won a prize this month. The prize goes to the next player.',eClosed:'The claim time for this prize has ended.',
+  eSign:'Please sign in with Google again.',eNet:'Couldn’t reach the server. Check your internet and try again.',claimedOk:'Claimed! We’ll send your voucher within 3 days.',
+  strLead:(n,p)=>`${n} leads this week with ${p.toLocaleString('en-IN')} points`,strYou:r=>`You: No. ${r}`,strEmpty:'Top player this week wins a prize. Be the first on the board.',
+  strWon:'You won the Game Zone! Claim your prize',strGo:'Game Zone',daysLeft:d=>d===1?'1 day left':`${d} days left`},
+ kn:{hdr:'ಈ ವಾರದ ಲೀಡರ್‌ಬೋರ್ಡ್',ends:(d,h)=>d>0?`${d} ದಿನ ${h} ಗಂಟೆಯಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ`:`${h} ಗಂಟೆಯಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ`,prizeDef:'ನಂ. 1 ಆಟಗಾರರಿಗೆ ವಾರದ ಬಹುಮಾನ',rules:'ಸ್ಪರ್ಧೆಯ ನಿಯಮಗಳು',
+  off:'ಈಗ ಲೀಡರ್‌ಬೋರ್ಡ್ ಸಿಗುತ್ತಿಲ್ಲ. ನಿಮ್ಮ ಅಂಕಗಳು ಈ ಫೋನ್‌ನಲ್ಲಿ ಉಳಿದಿವೆ.',
+  gap:n=>`ಟಾಪ್ 10 ತಲುಪಲು ಇನ್ನೂ ${n.toLocaleString('en-IN')} ಅಂಕ`,players:n=>`ಈ ವಾರ ${n.toLocaleString('en-IN')} ಆಟಗಾರರು`,
+  last:'ಕಳೆದ ವಾರದ ಚಾಂಪಿಯನ್',lastOpen:'ಬಹುಮಾನ ಪಡೆಯಬೇಕಿದೆ',lastDone:'ಬಹುಮಾನ ಪಡೆದಿದ್ದಾರೆ',
+  wonT:'ನೀವು ಗೇಮ್ ಜೋನ್ ಗೆದ್ದಿದ್ದೀರಿ!',wonS:(p,d)=>`${p.toLocaleString('en-IN')} ಅಂಕ. ${d} ಒಳಗೆ ಬಹುಮಾನ ಪಡೆಯಿರಿ.`,claimBtn:'ಬಹುಮಾನ ಪಡೆಯಿರಿ',
+  claimedT:'ಬಹುಮಾನಕ್ಕೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಲಾಗಿದೆ',claimedS:'ನಿಮ್ಮ ವೋಚರ್ ಸಿದ್ಧವಾಗುತ್ತಿದೆ. 3 ದಿನಗಳಲ್ಲಿ ಇಲ್ಲಿ ಮತ್ತು ನಿಮ್ಮ ಇಮೇಲ್‌ನಲ್ಲಿ ಬರುತ್ತದೆ.',
+  sentT:'ನಿಮ್ಮ ವೋಚರ್ ಬಂದಿದೆ',sentS:k=>`${k==='flipkart'?'Flipkart':'Amazon'} ಗಿಫ್ಟ್ ಕಾರ್ಡ್ ಕೋಡ್:`,copy:'ನಕಲಿಸಿ',copied:'ನಕಲಾಯಿತು',done:'ಆಯಿತು',
+  cT:'ಬಹುಮಾನ ಪಡೆಯಿರಿ',cSub:'ಎರಡು ಸುಲಭ ಹಂತಗಳು. ಬಹುಮಾನ ನಿಜವಾದ ವಿಜೇತರಿಗೆ ತಲುಪಲು.',
+  c1:'ಹಂತ 1/2: Google ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ. ಬಹುಮಾನ ಕಳುಹಿಸಲು ಮಾತ್ರ ಬಳಸುತ್ತೇವೆ.',google:'Google ಮೂಲಕ ಸೈನ್ ಇನ್',noAuth:'ಈಗ ಸೈನ್ ಇನ್ ಲಭ್ಯವಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.',
+  c2:'ಹಂತ 2/2: ವೋಚರ್ ಆರಿಸಿ',email:'ವೋಚರ್ ಕಳುಹಿಸುವ ಇಮೇಲ್',agree:'ನಾನು ಒಪ್ಪುತ್ತೇನೆ:',claim:'ಬಹುಮಾನ ಪಡೆಯಿರಿ',
+  eAgree:'ಸ್ಪರ್ಧೆಯ ನಿಯಮಗಳಿಗೆ ಒಪ್ಪಿಗೆ ನೀಡಲು ಬಾಕ್ಸ್ ಟಿಕ್ ಮಾಡಿ.',eEmail:'ಸರಿಯಾದ ಇಮೇಲ್ ವಿಳಾಸ ಹಾಕಿ.',
+  eLimit:'ಈ Google ಖಾತೆ ಈ ತಿಂಗಳು ಈಗಾಗಲೇ ಬಹುಮಾನ ಗೆದ್ದಿದೆ. ಬಹುಮಾನ ಮುಂದಿನ ಆಟಗಾರರಿಗೆ ಹೋಗುತ್ತದೆ.',eClosed:'ಈ ಬಹುಮಾನ ಪಡೆಯುವ ಸಮಯ ಮುಗಿದಿದೆ.',
+  eSign:'ದಯವಿಟ್ಟು ಮತ್ತೆ Google ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ.',eNet:'ಸರ್ವರ್ ಸಿಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',claimedOk:'ಆಯಿತು! 3 ದಿನಗಳಲ್ಲಿ ವೋಚರ್ ಕಳುಹಿಸುತ್ತೇವೆ.',
+  strLead:(n,p)=>`ಈ ವಾರ ${n} ${p.toLocaleString('en-IN')} ಅಂಕಗಳೊಂದಿಗೆ ಮುಂದಿದ್ದಾರೆ`,strYou:r=>`ನೀವು: ನಂ. ${r}`,strEmpty:'ಈ ವಾರದ ಟಾಪ್ ಆಟಗಾರರಿಗೆ ಬಹುಮಾನ. ಮೊದಲಿಗರಾಗಿ.',
+  strWon:'ನೀವು ಗೇಮ್ ಜೋನ್ ಗೆದ್ದಿದ್ದೀರಿ! ಬಹುಮಾನ ಪಡೆಯಿರಿ',strGo:'ಗೇಮ್ ಜೋನ್',daysLeft:d=>`${d} ದಿನ ಬಾಕಿ`}};
+const zx=k=>{const T=ZX[ZL()]||ZX.en;return T[k]??ZX.en[k]};
+function zrid(n){const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789',r=new Uint8Array(n);crypto.getRandomValues(r);let s='';for(const x of r)s+=a[x%a.length];return s}
+function gzMe(){let m=ls.get('nm_gzid');if(!m||!/^[A-Za-z0-9]{20}$/.test(m.p||'')||!/^[A-Za-z0-9]{32}$/.test(m.k||'')){m={p:zrid(20),k:zrid(32)};ls.set('nm_gzid',m)}return m}
+let MYH='';
+(async()=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('gz:'+gzMe().p));MYH=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,12);checkMine();rzAll()}catch(e){}})();
+let BOARD=ls.get('nm_gzb')||null,BST=BOARD?'ok':'loading',BLOAD=null,MINE=ls.get('nm_gzw')||null,MLOAD=null,CLAIM=null,CLAIMT=null;
+const tmo=ms=>{try{return AbortSignal.timeout(ms)}catch(e){return undefined}};
+function gzPost(o){const m=gzMe();return fetch(GZURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,pid:m.p,key:m.k}),signal:tmo(10000)}).then(r=>r.json())}
+function loadBoard(force){if(BLOAD)return BLOAD;if(!force&&BOARD&&Date.now()-(BOARD._got||0)<60e3)return Promise.resolve(BOARD);
+ BLOAD=fetch(GZURL+'?a=board',{signal:tmo(9000)}).then(r=>r.json()).then(d=>{if(d&&Array.isArray(d.rows)){d._got=Date.now();BOARD=d;BST='ok';ls.set('nm_gzb',d);checkMine()}else if(!BOARD)BST='off'})
+  .catch(()=>{if(!BOARD)BST='off'}).finally(()=>{BLOAD=null;rzAll()});return BLOAD}
+function checkMine(force){const L=BOARD&&BOARD.last;const maybe=(L&&MYH&&L.h===MYH)||(MINE&&MINE.st);if(!maybe||MLOAD)return;if(!force&&MINE&&Date.now()-(MINE._got||0)<3*60e3)return;
+ MLOAD=gzPost({a:'mine'}).then(d=>{if(d&&'win' in d){MINE=d.win?{...d.win,_got:Date.now()}:null;ls.set('nm_gzw',MINE)}}).catch(()=>{}).finally(()=>{MLOAD=null;rzAll()})}
+/* every finished round goes to the server, which checks it and adds it to this week's board */
+window.__gzPost=(g,sc,ms,prac)=>{if(!gname())return;gzPost({a:'score',name:gname(),g,s:Math.max(0,Math.round(sc)||0),ms:Math.round(ms)||0,prac:prac?1:0})
+ .then(d=>{if(d&&d.ok){ls.set('nm_gzr',{wk:d.wk,rank:d.rank,pts:d.pts,at:Date.now()});if(d.counted)loadBoard(true)}}).catch(()=>{}).finally(rzAll)};
+function sync(){const n=gname();if(!n)return;gzPost({a:'name',name:n}).then(()=>loadBoard(true)).catch(()=>{})}
+function myRank(){const r=ls.get('nm_gzr');return r&&r.wk===wkKey()?r:null}
+function rows(){const B=BOARD;if(!B||!Array.isArray(B.rows)||!B.ends||B.ends<Date.now())return[];return B.rows}
+function endsIn(){const B=BOARD;let ms=B&&B.ends>Date.now()?B.ends-Date.now():daysLeft()*864e5;const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);return zx('ends')(d,h)}
+function prizeTxt(){return (BOARD&&BOARD.prize)||zx('prizeDef')}
+function fmtDay(ms){try{return new Date(ms).toLocaleDateString(ZL()==='kn'?'kn-IN':'en-IN',{day:'numeric',month:'short'})}catch(e){return''}}
+function winHtml(){const M=MINE;if(!M||!M.st)return'';if(M.st==='sent'&&ls.get('nm_gzwdone')===M.wk)return'';
+ if(M.st==='open')return `<div class="gz-win"><span class="gz-wi" aria-hidden="true">🏆</span><div><b>${zx('wonT')}</b><small>${zesc(zx('wonS')(+M.pts||0,fmtDay(M.until)))}</small></div><button class="gz-wbtn" data-gzclaim="1">${zx('claimBtn')}</button></div>`;
+ if(M.st==='claimed')return `<div class="gz-win soft"><span class="gz-wi" aria-hidden="true">🎁</span><div><b>${zx('claimedT')}</b><small>${zx('claimedS')}</small></div></div>`;
+ if(M.st==='sent')return `<div class="gz-win"><span class="gz-wi" aria-hidden="true">🎉</span><div><b>${zx('sentT')}</b><small>${zesc(zx('sentS')(M.kind))}</small><code class="gz-code">${zesc(M.code)}</code><span class="gz-cact"><button class="gz-wbtn" data-gzcopy="1">${zx('copy')}</button><button class="gz-wbtn ghost" data-gzdone="1">${zx('done')}</button></span></div></div>`;
+ return''}
+function lbHtml(){const me=gname(),R=myRank(),rs=rows();
+ if(!BOARD&&BST==='loading')return `<div class="gz-lb"><p class="gz-note">${zt('loading')}</p></div>`;
+ if(!BOARD)return `<div class="gz-lb"><p class="gz-note">${zx('off')}</p></div>`;
+ const row=(r,i)=>`<div class="gz-row${r.h===MYH?' me':''}${i<3?' p'+(i+1):''}"><span class="rk">${i+1}</span><b>${zesc(r.n)}${r.h===MYH?` <small>(${zt('you')})</small>`:''}</b><span class="pt">${(+r.p||0).toLocaleString('en-IN')}</span></div>`;
+ let h=rs.length?rs.map(row).join(''):`<p class="gz-empty">${zt('empty')}</p>`;
+ if(me&&R&&R.pts>0&&!rs.some(r=>r.h===MYH)){h+=`<div class="gz-row me"><span class="rk">${R.rank||'–'}</span><b>${zesc(me)} <small>(${zt('you')})</small></b><span class="pt">${(+R.pts).toLocaleString('en-IN')}</span></div>`;
+  if(rs.length>=10)h+=`<p class="gz-gap">${zx('gap')(Math.max(1,(+rs[rs.length-1].p||0)-R.pts+1))}</p>`}
+ if(BOARD.players>rs.length)h+=`<p class="gz-cnt">${zx('players')(BOARD.players)}</p>`;
+ return `<div class="gz-lb">${h}</div>`}
+function lastHtml(){const L=BOARD&&BOARD.last;if(!L||!L.n)return'';return `<p class="gz-last">👑 <b>${zx('last')}:</b> ${zesc(L.n)} · ${(+L.p||0).toLocaleString('en-IN')} ${zt('pts')}${L.st==='open'?` · ${zx('lastOpen')}`:(L.st==='claimed'||L.st==='sent')?` · ${zx('lastDone')}`:''}</p>`}
 function rz(){if(document.body.dataset.view==='zone')renderZone()}
-function lbHtml(){const L=ZL(),me=gname();
- if(LBSTATE==='off')return `<div class="gz-lb"><p class="gz-note">${zt('offline')}</p>${me&&myAll()?`<div class="gz-row me"><span class="rk">–</span><b>${zesc(me)} <small>(${zt('you')})</small></b><span class="pt">${myAll().toLocaleString('en-IN')}</span></div>`:''}</div>`;
- if(!ROWS)return `<div class="gz-lb"><p class="gz-note">${LBSTATE==='slow'?zt('slow'):zt('loading')}</p></div>`;
- const rows=ROWS.slice().sort((a,b)=>(+b.all||0)-(+a.all||0)||(+a.ts||0)-(+b.ts||0));
- const top=rows.slice(0,10);
- const row=(r,i)=>`<div class="gz-row${r.id===UID?' me':''}${i<3?' p'+(i+1):''}"><span class="rk">${i+1}</span><b>${zesc(r.name)}${r.id===UID?` <small>(${zt('you')})</small>`:''}</b><span class="pt">${(+r.all||0).toLocaleString('en-IN')}</span></div>`;
- let h=rows.length?top.map(row).join(''):`<p class="gz-empty">${zt('empty')}</p>`;
- return `<div class="gz-lb">${h}${!CANPOST?`<p class="gz-note">${zt('noPost')}</p>`:''}</div>`}
-function renderZone(){const v=Z$('#zoneV');if(!v)return;watchGames();const L=ZL(),n=gname(),wk=myAll(),b=myBest();
+function rzAll(){rz();if(document.body.dataset.view==='trip')renderStrip()}
+function renderZone(){const v=Z$('#zoneV');if(!v)return;loadBoard();checkMine();const L=ZL(),n=gname(),wk=myAll(),b=myBest();
  v.innerHTML=`<div class="gz">
- <section class="gz-top"><div class="hm-h"><h3>🏆 ${zt('lb')}</h3><span class="gz-sub">${zt('lbSub')}</span></div>${lbHtml()}</section>
+ ${winHtml()}
+ <section class="gz-top"><div class="hm-h"><h3>🏆 ${zx('hdr')}</h3><span class="gz-sub">${endsIn()}</span></div>
+ <div class="gz-prize"><span>🎁 ${zesc(prizeTxt())}</span><a href="${RULES}" target="_blank" rel="noopener">${zx('rules')}</a></div>
+ ${lbHtml()}${lastHtml()}</section>
  <div class="gz-me"><div class="gz-av" aria-hidden="true">${n?zesc(n.trim()[0].toUpperCase()):'?'}</div><div class="gz-who"><small>${n?zt('me'):''}</small><b>${n?zesc(n):zt('noName')}</b><button class="gz-edit" data-gzname="1">${n?zt('edit'):zt('setName')}</button></div><div class="gz-pts"><b>${wk.toLocaleString('en-IN')}</b><small>${zt('wk')}</small></div></div>
  <section><div class="hm-h"><h3>${zt('games')}</h3></div><div class="gz-games">${GAMES.map(g=>{const T=g[L]||g.en;return `<div class="gz-g" style="--c:${g.c}"><div class="gz-gt"><span class="gz-ic">${GICON[g.k]}</span><div class="gz-gn"><b>${zesc(T[0])}</b><small>${zesc(T[1])}</small>${b[g.k]?`<em>${zt('best')} ${(+b[g.k]).toLocaleString('en-IN')}</em>`:''}</div><button class="gz-play" data-qgame="${g.k}">${zt('play')} ›</button></div><details class="gz-how"><summary>${zt('how')}</summary><ol>${T[2].map(x=>`<li>${zesc(x)}</li>`).join('')}</ol></details></div>`}).join('')}</div></section>
  <a class="gz-ride" href="#play"><svg aria-hidden="true"><use href="#i-bell"/></svg><span><b>${zt('ride')}</b><small>${zt('rideD')}</small></span><i>›</i></a>
  </div>`}
+/* the leader strip on the Trip tab */
+function renderStrip(){const v=Z$('#gzStrip');if(!v)return;loadBoard();checkMine();const rs=rows(),R=myRank(),M=MINE;
+ if(M&&M.st==='open'){v.innerHTML=`<a class="gz-strip won" href="#zone"><span class="gz-si" aria-hidden="true">🏆</span><span><b>${zx('strWon')}</b></span><i>›</i></a>`;return}
+ const top=rs[0];const left=BOARD&&BOARD.ends>Date.now()?Math.max(1,Math.ceil((BOARD.ends-Date.now())/864e5)):daysLeft();
+ v.innerHTML=`<a class="gz-strip" href="#zone"><span class="gz-si" aria-hidden="true">🏆</span><span>${top?`<b>${zesc(zx('strLead')(top.n,+top.p||0))}</b>`:`<b>${zx('strEmpty')}</b>`}<small>${R&&R.rank?zx('strYou')(R.rank)+' · ':''}${zx('daysLeft')(left)} · 🎁 ${zesc(prizeTxt())}</small></span><i>${zx('strGo')} ›</i></a>`}
+/* claim sheet */
+function openClaim(){if(!MINE||MINE.st!=='open')return;CLAIM={kind:'amazon',err:'',busy:false,uid:null};drawClaim();Z$('#gzSheet').hidden=false;
+ clearInterval(CLAIMT);CLAIMT=setInterval(()=>{const s=Z$('#gzSheet');if(!CLAIM||!s||s.hidden){clearInterval(CLAIMT);return}const A=window.BLRAUTH,u=A&&A.user;const id=u?u.uid:null;if(id!==CLAIM.uid){CLAIM.uid=id;drawClaim()}},700)}
+function drawClaim(){const s=Z$('#gzSheet');if(!s||!CLAIM)return;const A=window.BLRAUTH,u=A&&A.user;CLAIM.uid=u?u.uid:null;const em=(Z$('#gzEm')&&Z$('#gzEm').value)||(u&&u.email)||'';
+ s.innerHTML=`<div class="gz-card gz-claim" role="dialog" aria-modal="true" aria-labelledby="gzCT"><h2 id="gzCT">🏆 ${zx('cT')}</h2><p>${zx('cSub')}</p>
+ ${!u?`<p class="gz-step">${zx('c1')}</p><button class="gz-gbtn" data-gzgoogle="1" ${A&&A.busy?'disabled':''}><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>${zx('google')}</button>${!A||A.failed?`<p class="gz-err">${zx('noAuth')}</p>`:''}`
+ :`<p class="gz-step">${zx('c2')}</p><div class="gz-kinds" role="radiogroup">${[['amazon','Amazon'],['flipkart','Flipkart']].map(([k,l])=>`<button class="gz-kind" role="radio" aria-checked="${CLAIM.kind===k}" data-gzkind="${k}">${l}</button>`).join('')}</div>
+  <label class="gz-lbl">${zx('email')}<input id="gzEm" type="email" autocomplete="email" maxlength="120" value="${zesc(em)}"></label>
+  <label class="gz-agree"><input type="checkbox" id="gzAgree"${CLAIM.agree?' checked':''}> <span>${zx('agree')} <a href="${RULES}" target="_blank" rel="noopener">${zx('rules')}</a></span></label>`}
+ ${CLAIM.err?`<p class="gz-err">${zesc(CLAIM.err)}</p>`:''}
+ <div class="gz-acts"><button class="gz-cancel" data-gzcancel="1">${zt('cancel')}</button>${u?`<button class="gz-save" data-gzsubmit="1"${CLAIM.busy?' disabled':''}>${CLAIM.busy?'…':zx('claim')}</button>`:'<span></span>'}</div></div>`}
+async function submitClaim(){const A=window.BLRAUTH,u=A&&A.user;if(!u||!CLAIM||CLAIM.busy)return;const em=(Z$('#gzEm')?.value||'').trim();CLAIM.agree=!!Z$('#gzAgree')?.checked;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){CLAIM.err=zx('eEmail');drawClaim();return}
+ if(!CLAIM.agree){CLAIM.err=zx('eAgree');drawClaim();return}
+ CLAIM.busy=true;CLAIM.err='';drawClaim();
+ try{const tok=await u.getIdToken();const d=await gzPost({a:'claim',wk:MINE.wk,idToken:tok,email:em,kind:CLAIM.kind});
+  if(d&&d.ok){MINE={...MINE,st:'claimed',kind:CLAIM.kind,_got:Date.now()};ls.set('nm_gzw',MINE);CLAIM=null;Z$('#gzSheet').hidden=true;rzAll();return}
+  const e=d&&d.err;CLAIM.err=e==='limit'?zx('eLimit'):e==='signin'?zx('eSign'):e==='email'?zx('eEmail'):(e==='closed'||e==='notyou'||e==='none')?zx('eClosed'):e==='done'?zx('claimedOk'):zx('eNet');
+  if(e==='done'||e==='closed'||e==='notyou')checkMine(true)}
+ catch(e){CLAIM.err=zx('eNet')}
+ if(CLAIM){CLAIM.busy=false;drawClaim()}}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-gzclaim],[data-gzgoogle],[data-gzsubmit],[data-gzkind],[data-gzcopy],[data-gzdone]');if(!el)return;const d=el.dataset;
+ if(d.gzclaim)openClaim();
+ else if(d.gzgoogle){const A=window.BLRAUTH;if(A&&A.google&&!A.failed)A.google()}
+ else if(d.gzsubmit)submitClaim();
+ else if(d.gzkind&&CLAIM){CLAIM.kind=d.gzkind;CLAIM.agree=!!Z$('#gzAgree')?.checked;drawClaim()}
+ else if(d.gzcopy&&MINE){try{navigator.clipboard.writeText(MINE.code||'');el.textContent=zx('copied')}catch(_){}}
+ else if(d.gzdone&&MINE){ls.set('nm_gzwdone',MINE.wk);rzAll()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){const v=document.body.dataset.view;if(v==='zone'||v==='trip'){loadBoard();checkMine()}}});
 /* name sheet */
 let PEND=null;
 function openName(game){PEND=game||null;const s=Z$('#gzSheet'),cur=gname(),pick=SUGG.slice().sort(()=>Math.random()-.5).slice(0,4);
@@ -3125,7 +3244,7 @@ function saveName(){const i=Z$('#gzName');const v=(i?i.value:'').replace(/\s+/g,
  if(PEND){const g=PEND;PEND=null;const b=document.createElement('button');b.hidden=true;b.dataset.qgame=g;document.body.appendChild(b);b.click();b.remove()}}
 document.addEventListener('click',e=>{const q=e.target.closest('[data-qgame]');if(q&&q.isConnected&&!q.hidden&&!gname()){e.stopPropagation();e.preventDefault();openName(q.dataset.qgame);return}},true);
 document.addEventListener('click',e=>{const el=e.target.closest('[data-gzname],[data-gzidea],[data-gzsave],[data-gzcancel],[data-ctab]');if(!el)return;const d=el.dataset;
- if(d.gzname)openName(null);else if(d.gzidea!==undefined){const i=Z$('#gzName');if(i){i.value=d.gzidea;Z$('#gzErr').hidden=true}}else if(d.gzsave)saveName();else if(d.gzcancel){PEND=null;Z$('#gzSheet').hidden=true}
+ if(d.gzname)openName(null);else if(d.gzidea!==undefined){const i=Z$('#gzName');if(i){i.value=d.gzidea;Z$('#gzErr').hidden=true}}else if(d.gzsave)saveName();else if(d.gzcancel){PEND=null;CLAIM=null;Z$('#gzSheet').hidden=true}
  else if(d.ctab){CT=d.ctab;renderCity()}});
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='gzName'&&e.key==='Enter'){e.preventDefault();saveName()}if(e.key==='Escape'&&Z$('#gzSheet')&&!Z$('#gzSheet').hidden){PEND=null;Z$('#gzSheet').hidden=true}});
 Z$('#gzSheet')?.addEventListener('click',e=>{if(e.target.id==='gzSheet'){PEND=null;e.currentTarget.hidden=true}});
@@ -3145,7 +3264,7 @@ function renderCity(){const v=Z$('#cityV');if(!v)return;const L=ZL(),C=zt('city'
  else if(CT==='top')body=(N.top||[]).map(x=>A(x.url,`<div><span class="cb-tag">${zesc((CATL[x.cat]||[x.cat||''])[li]||x.cat||'')}</span><p>${zesc(x[L]||x.en)}</p><small class="src">${zesc(x.d)} · ${zesc(x.src)}</small></div>`,'hm-nw')).join('');
  else body=(N.biz||[]).map(x=>A(x.url,`<div><b>${zesc(x.title)}</b><p>${zesc(x[L]||x.en)}</p><small class="src">${x.deadline?`${C.last} ${zesc(x.deadline)} · `:''}${zesc(x.src)}</small></div>`,'hm-nw')).join('');
  v.innerHTML=`<div class="cb-tabs" role="tablist">${tabs.map(([k,l])=>`<button class="cb-t" role="tab" data-ctab="${k}" aria-selected="${CT===k}">${l}</button>`).join('')}</div><div class="hm-list cb-list">${body||`<p class="gz-note">—</p>`}</div>${N.updated?`<p class="hm-note">${C.upd}: ${zesc(N.updated)}</p>`:''}`}
-window.__nmZone={renderZone,renderCity,setTab:t=>{CT=t}};
+window.__nmZone={renderZone,renderCity,renderStrip,setTab:t=>{CT=t}};
 }
 </script>
 <script>
