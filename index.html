@@ -2697,11 +2697,11 @@ function gsBank(){if(gsBank.c)return gsBank.c;const Q=[],ids=lineIds(),all=[...n
  for(let x=0;x<ids.length;x++)for(let y=x+1;y<ids.length;y++){const A=M.lines[ids[x]].seq.map(s=>s[0]),B=new Set(M.lines[ids[y]].seq.map(s=>s[0]));const sh=A.filter(s=>B.has(s));
   if(sh.length===1)for(const [L1,L2] of [[ids[x],ids[y]],[ids[y],ids[x]]])Q.push({k:`g${L1}${L2}`,t:'g',L:L1,L2,ok:sh[0],pool:shuf(all.filter(s=>s!==sh[0]))})}
  return gsBank.c=Q}
-const GSW={a:30,b:20,c:12,h:12,e:8,f:8,d:5,g:5};
+const GSW={a:30,b:22,c:6,h:12,e:7,f:8,d:1,g:1};
 function gsPick(){const Q=gsBank(),rec=new Set(ls0('nm_gsr')||[]),seen=G.seen;let c=Q.filter(q=>!rec.has(q.k)&&!seen.has(q.k));if(!c.length)c=Q.filter(q=>!seen.has(q.k));if(!c.length)c=Q;
  // a good mix of question kinds: pick the kind first, then a question of that kind
  const by={};for(const q of c)(by[q.t]=by[q.t]||[]).push(q);const ks=Object.keys(by);let r=Math.random()*ks.reduce((x,k)=>x+(GSW[k]||5),0),kind=ks[0];for(const k of ks){r-=GSW[k]||5;if(r<=0){kind=k;break}}
- const q=rnd(by[kind]);seen.add(q.k);const rr=(ls0('nm_gsr')||[]).filter(x=>x!==q.k);rr.push(q.k);ls1('nm_gsr',rr.slice(-600));return q}
+ const q=rnd(by[kind]);seen.add(q.k);const rr=(ls0('nm_gsr')||[]).filter(x=>x!==q.k);rr.push(q.k);ls1('nm_gsr',rr.slice(-2000));return q}
 function ls0(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function ls1(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 const gsStat=()=>`<span>★ ${G.sc}</span>${G.stk>1?`<span class="fire">🔥${G.stk}</span>`:''}<span class="gs-lives" aria-label="${gsx('lives')}: ${3-G.wr}">${'❤️'.repeat(Math.max(0,3-G.wr))}${'🤍'.repeat(Math.min(3,G.wr))}</span>`;
@@ -2714,7 +2714,7 @@ function nsQ(){const q=gsPick(),c=M.lines[q.L].color,N=x=>esc(sname(x)),LN_=x=>l
  if(q.t==='a')txt=gsx('a')(N(q.s),N(q.T),q.N);else if(q.t==='b')txt=gsx('b')(N(q.s),N(q.T),q.N);else if(q.t==='c')txt=gsx('c')(N(q.a),N(q.b));
  else if(q.t==='d')txt=gsx('d')(LN_(q.L),N(q.a));else if(q.t==='e')txt=gsx('e')(LN_(q.L));else if(q.t==='f')txt=gsx('f')(LN_(q.L));else if(q.t==='g')txt=gsx('g')(LN_(q.L),LN_(q.L2));else txt=gsx('h')(LN_(q.L),N(q.a),N(q.b));
  let opts;if(q.num){const o=+q.ok,s=new Set([o]);for(const d of shuf([1,-1,2,-2,3]))if(o+d>=1&&s.size<4)s.add(o+d);opts=shuf([...s].map(String))}
- else opts=shuf([q.ok,...[...new Set(q.pool)].filter(x=>x!==q.ok).slice(0,3)]);
+ else opts=shuf([q.ok,...shuf([...new Set(q.pool)].filter(x=>x!==q.ok).slice(0,6)).slice(0,3)]); // a different order every time, and the 3 wrong options vary too
  G.ok=q.ok;const L2c=q.t==='g'?M.lines[q.L2].color:null;
  G.lock=0;$('#gQ').innerHTML=`<div class="qcard" style="--lc:${c}"><span class="pill" style="background:${c};color:${q.L==='YELLOW'?'#16151b':'#fff'}">${lname(q.L)}</span>${L2c?` <span class="pill" style="background:${L2c};color:${q.L2==='YELLOW'?'#16151b':'#fff'}">${lname(q.L2)}</span>`:''}<p class="gs-q">${txt}</p><p class="gs-msg" id="gsMsg" aria-live="polite"></p></div><div class="opts4">${opts.map(o=>`<button class="ob" data-qans="${esc(o)}">${q.num?esc(o):esc(sname(o))}</button>`).join('')}</div>`;gsClock()}
 function nsAns(btn){if(G.lock||G.over)return;const ok=btn.dataset.qans===G.ok;if(!ok){gsMiss(btn);return}
