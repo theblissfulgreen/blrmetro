@@ -1305,9 +1305,12 @@ exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, tim
       if (!gzBudget('read')) { res.json({ paused: true }); return; }
       const P = await gzPlayer(b.pid, b.key); if (P.bad) { res.status(403).json({ err: 'player' }); return; }
       const q = await db().collection('gzwin').where('pid', '==', b.pid).limit(10).get();
+      let docs = q.docs;
+      // signed in with Google (for example on a new phone): also find prizes claimed with that account
+      if (b.idToken) { try { const tok = await getAuth().verifyIdToken(String(b.idToken)); const q2 = await db().collection('gzwin').where('cuid', '==', tok.uid).limit(10).get(); const seen = new Set(docs.map((d) => d.id)); docs = docs.concat(q2.docs.filter((d) => !seen.has(d.id))); } catch (e) {} }
       const rank = { open: 0, claimed: 1, sent: 2 };
-      const list = q.docs.map((d) => ({ id: d.id, ...d.data() })).filter((x) => x.st in rank).sort((x, y) => rank[x.st] - rank[y.st] || ((y.at || 0) - (x.at || 0)));
-      const wins = list.map((x) => ({ wk: x.id, st: x.st, pts: x.pts, until: x.exp || 0, code: x.st === 'sent' ? (x.code || '') : '', prize: x.prize || '', title: x.title || '', place: x.place || 0 }));
+      const list = docs.map((d) => ({ id: d.id, ...d.data() })).filter((x) => x.st in rank).sort((x, y) => rank[x.st] - rank[y.st] || ((y.at || 0) - (x.at || 0)));
+      const wins = list.map((x) => ({ wk: x.id, st: x.st, pts: x.pts, until: x.exp || 0, code: x.st === 'sent' ? (x.code || '') : '', prize: x.prize || '', title: x.title || '', place: x.place || 0, sentAt: x.sentAt || 0 }));
       res.json({ win: wins[0] || null, wins }); return;
     }
     if (a === 'claim') {

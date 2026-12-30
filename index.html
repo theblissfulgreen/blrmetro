@@ -3171,7 +3171,7 @@ const ZX={
   eSign:'Please sign in with Google again.',ePhone:'Please enter a 10-digit mobile number, or leave it empty.',eNet:'Couldn’t reach the server. Check your internet and try again.',claimedOk:'Claimed! We’ll send your prize within 3 working days.',
   strLead:(n,p)=>`${n} leads this week with ${p.toLocaleString('en-IN')} points`,strYou:r=>`You: No. ${r}`,strEmpty:'Top player this week wins a prize. Be the first on the board.',
   strWon:'You won a Game Zone prize! Claim it',strGo:'Game Zone',daysLeft:d=>d===1?'1 day left':`${d} days left`,
-  tabWk:'This week',checking:'Checking…',nameTaken:n=>`“${n}” is already taken by another player. Please choose a different gaming name.`,nameNet:'Couldn’t check this name. Check your internet and try again.',takenT:'Your gaming name is taken',takenS:'Another player already has this name, so the leaderboard can’t show it for you. Please choose a new one.',takenB:'Choose a new name',stale:'Updating the leaderboard… this can take a few seconds.',picking:'This contest has ended. Winners are announced within an hour.',cPlayers:n=>`${n.toLocaleString('en-IN')} players in this contest`,place:n=>['1st','2nd','3rd'][n-1]||`${n}th`,contest:'CONTEST',playWin:'Play this game to win exciting prizes',soonWin:d=>`Contest starts ${d}`,endsIn:d=>`Ends in ${d}`,startsIn:d=>`Starts in ${d}`,ended:'Ended',
+  tabWk:'This week',tapSee:'Tap to see your voucher',hide:'Hide',sentUntil:t=>`Available here until ${t}. Save it before then.`,strSent:'🎁 Your prize is ready. Tap to see your voucher',checking:'Checking…',nameTaken:n=>`“${n}” is already taken by another player. Please choose a different gaming name.`,nameNet:'Couldn’t check this name. Check your internet and try again.',takenT:'Your gaming name is taken',takenS:'Another player already has this name, so the leaderboard can’t show it for you. Please choose a new one.',takenB:'Choose a new name',stale:'Updating the leaderboard… this can take a few seconds.',picking:'This contest has ended. Winners are announced within an hour.',cPlayers:n=>`${n.toLocaleString('en-IN')} players in this contest`,place:n=>['1st','2nd','3rd'][n-1]||`${n}th`,contest:'CONTEST',playWin:'Play this game to win exciting prizes',soonWin:d=>`Contest starts ${d}`,endsIn:d=>`Ends in ${d}`,startsIn:d=>`Starts in ${d}`,ended:'Ended',
   yourBest:(b,r)=>`Your best: ${b}${r?` (No. ${r})`:''}`,yourTot:(b,r)=>`Your contest total: ${b}${r?` (No. ${r})`:''}`,playWinM:'Part of a combo contest: play to win exciting prizes',cSoonB:d=>`The contest starts ${d}. Come back and play then.`,cWinners:'Winners of this contest',cEmpty:g=>`No scores yet. Play ${g} and be first on the board.`,
   wkRule:'Only your best round in each game counts this week. Namma Wordle: each day’s word counts once.',
   cRule:(g,a,b,w,m)=>m?`Only ${g} count, from ${a} to ${b}. Your best single game in each is added together: play again to beat any of them.`:w?`Only ${g} counts, from ${a} to ${b}. Each day’s word adds to your total.`:`Only ${g} counts, from ${a} to ${b}. Your best single round is your score: play again to beat it.`,
@@ -3191,7 +3191,7 @@ const ZX={
   eSign:'ದಯವಿಟ್ಟು ಮತ್ತೆ Google ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ.',ePhone:'10 ಅಂಕೆಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಹಾಕಿ, ಅಥವಾ ಖಾಲಿ ಬಿಡಿ.',eNet:'ಸರ್ವರ್ ಸಿಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',claimedOk:'ಆಯಿತು! 3 ಕೆಲಸದ ದಿನಗಳಲ್ಲಿ ಬಹುಮಾನ ಕಳುಹಿಸುತ್ತೇವೆ.',
   strLead:(n,p)=>`ಈ ವಾರ ${n} ${p.toLocaleString('en-IN')} ಅಂಕಗಳೊಂದಿಗೆ ಮುಂದಿದ್ದಾರೆ`,strYou:r=>`ನೀವು: ನಂ. ${r}`,strEmpty:'ಈ ವಾರದ ಟಾಪ್ ಆಟಗಾರರಿಗೆ ಬಹುಮಾನ. ಮೊದಲಿಗರಾಗಿ.',
   strWon:'ನೀವು ಗೇಮ್ ಜೋನ್ ಬಹುಮಾನ ಗೆದ್ದಿದ್ದೀರಿ! ಪಡೆಯಿರಿ',strGo:'ಗೇಮ್ ಜೋನ್',daysLeft:d=>`${d} ದಿನ ಬಾಕಿ`,
-  tabWk:'ಈ ವಾರ',checking:'ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…',nameTaken:n=>`“${n}” ಹೆಸರನ್ನು ಈಗಾಗಲೇ ಬೇರೆ ಆಟಗಾರರು ತೆಗೆದುಕೊಂಡಿದ್ದಾರೆ. ಬೇರೆ ಆಟದ ಹೆಸರು ಆರಿಸಿ.`,nameNet:'ಹೆಸರು ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',takenT:'ನಿಮ್ಮ ಆಟದ ಹೆಸರು ಬೇರೆಯವರದ್ದು',takenS:'ಈ ಹೆಸರು ಈಗಾಗಲೇ ಬೇರೆ ಆಟಗಾರರಿಗೆ ಇದೆ. ಹೊಸ ಹೆಸರು ಆರಿಸಿ.',takenB:'ಹೊಸ ಹೆಸರು ಆರಿಸಿ',stale:'ಲೀಡರ್‌ಬೋರ್ಡ್ ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ… ಕೆಲವು ಸೆಕೆಂಡು ಬೇಕಾಗಬಹುದು.',picking:'ಈ ಸ್ಪರ್ಧೆ ಮುಗಿದಿದೆ. ಒಂದು ಗಂಟೆಯೊಳಗೆ ವಿಜೇತರನ್ನು ಘೋಷಿಸಲಾಗುತ್ತದೆ.',cPlayers:n=>`ಈ ಸ್ಪರ್ಧೆಯಲ್ಲಿ ${n.toLocaleString('en-IN')} ಆಟಗಾರರು`,place:n=>`${n}ನೇ ಸ್ಥಾನ`,contest:'ಸ್ಪರ್ಧೆ',playWin:'ಈ ಆಟ ಆಡಿ, ಆಕರ್ಷಕ ಬಹುಮಾನ ಗೆಲ್ಲಿ',soonWin:d=>`ಸ್ಪರ್ಧೆ ${d} ಆರಂಭ`,endsIn:d=>`${d} ಬಾಕಿ`,startsIn:d=>`${d} ನಂತರ ಆರಂಭ`,ended:'ಮುಗಿದಿದೆ',
+  tabWk:'ಈ ವಾರ',tapSee:'ನಿಮ್ಮ ವೋಚರ್ ನೋಡಲು ಒತ್ತಿ',hide:'ಮರೆಮಾಡಿ',sentUntil:t=>`${t} ವರೆಗೆ ಇಲ್ಲಿ ಲಭ್ಯ. ಅದಕ್ಕೂ ಮೊದಲು ಉಳಿಸಿಕೊಳ್ಳಿ.`,strSent:'🎁 ನಿಮ್ಮ ಬಹುಮಾನ ಸಿದ್ಧ. ವೋಚರ್ ನೋಡಲು ಒತ್ತಿ',checking:'ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…',nameTaken:n=>`“${n}” ಹೆಸರನ್ನು ಈಗಾಗಲೇ ಬೇರೆ ಆಟಗಾರರು ತೆಗೆದುಕೊಂಡಿದ್ದಾರೆ. ಬೇರೆ ಆಟದ ಹೆಸರು ಆರಿಸಿ.`,nameNet:'ಹೆಸರು ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',takenT:'ನಿಮ್ಮ ಆಟದ ಹೆಸರು ಬೇರೆಯವರದ್ದು',takenS:'ಈ ಹೆಸರು ಈಗಾಗಲೇ ಬೇರೆ ಆಟಗಾರರಿಗೆ ಇದೆ. ಹೊಸ ಹೆಸರು ಆರಿಸಿ.',takenB:'ಹೊಸ ಹೆಸರು ಆರಿಸಿ',stale:'ಲೀಡರ್‌ಬೋರ್ಡ್ ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ… ಕೆಲವು ಸೆಕೆಂಡು ಬೇಕಾಗಬಹುದು.',picking:'ಈ ಸ್ಪರ್ಧೆ ಮುಗಿದಿದೆ. ಒಂದು ಗಂಟೆಯೊಳಗೆ ವಿಜೇತರನ್ನು ಘೋಷಿಸಲಾಗುತ್ತದೆ.',cPlayers:n=>`ಈ ಸ್ಪರ್ಧೆಯಲ್ಲಿ ${n.toLocaleString('en-IN')} ಆಟಗಾರರು`,place:n=>`${n}ನೇ ಸ್ಥಾನ`,contest:'ಸ್ಪರ್ಧೆ',playWin:'ಈ ಆಟ ಆಡಿ, ಆಕರ್ಷಕ ಬಹುಮಾನ ಗೆಲ್ಲಿ',soonWin:d=>`ಸ್ಪರ್ಧೆ ${d} ಆರಂಭ`,endsIn:d=>`${d} ಬಾಕಿ`,startsIn:d=>`${d} ನಂತರ ಆರಂಭ`,ended:'ಮುಗಿದಿದೆ',
   yourBest:(b,r)=>`ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ: ${b}${r?` (ನಂ. ${r})`:''}`,yourTot:(b,r)=>`ನಿಮ್ಮ ಸ್ಪರ್ಧೆಯ ಒಟ್ಟು: ${b}${r?` (ನಂ. ${r})`:''}`,playWinM:'ಸಂಯೋಜಿತ ಸ್ಪರ್ಧೆಯ ಭಾಗ: ಆಡಿ, ಬಹುಮಾನ ಗೆಲ್ಲಿ',cSoonB:d=>`ಸ್ಪರ್ಧೆ ${d} ಆರಂಭವಾಗುತ್ತದೆ. ಆಗ ಬಂದು ಆಡಿ.`,cWinners:'ಈ ಸ್ಪರ್ಧೆಯ ವಿಜೇತರು',cEmpty:g=>`ಇನ್ನೂ ಅಂಕಗಳಿಲ್ಲ. ${g} ಆಡಿ, ಮೊದಲಿಗರಾಗಿ.`,
   wkRule:'ಈ ವಾರ ಪ್ರತಿ ಆಟದಲ್ಲಿ ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಸುತ್ತು ಮಾತ್ರ ಎಣಿಕೆ. ನಮ್ಮ ವರ್ಡಲ್: ಪ್ರತಿ ದಿನದ ಪದ ಒಮ್ಮೆ.',
   cRule:(g,a,b,w,m)=>m?`${a} ರಿಂದ ${b} ವರೆಗೆ ${g} ಮಾತ್ರ ಎಣಿಕೆ. ಪ್ರತಿ ಆಟದ ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಅಂಕಗಳನ್ನು ಒಟ್ಟು ಸೇರಿಸಲಾಗುತ್ತದೆ.`:w?`${a} ರಿಂದ ${b} ವರೆಗೆ ${g} ಮಾತ್ರ ಎಣಿಕೆ. ಪ್ರತಿ ದಿನದ ಪದ ಒಟ್ಟಿಗೆ ಸೇರುತ್ತದೆ.`:`${a} ರಿಂದ ${b} ವರೆಗೆ ${g} ಮಾತ್ರ ಎಣಿಕೆ. ಒಂದು ಸುತ್ತಿನ ಅತ್ಯುತ್ತಮ ಅಂಕವೇ ನಿಮ್ಮ ಸ್ಕೋರ್: ಮುರಿಯಲು ಮತ್ತೆ ಆಡಿ.`,
@@ -3209,8 +3209,8 @@ let BRETRY=0;
 function loadBoard(force){if(BLOAD)return BLOAD;if(!force&&BOARD&&Date.now()-(BOARD._got||0)<60e3)return Promise.resolve(BOARD);
  BLOAD=fetch(GZURL+'?a=board&t='+Math.floor(Date.now()/30e3),{signal:tmo(25000),cache:'no-store'}).then(r=>r.json()).then(d=>{if(d&&Array.isArray(d.rows)){d._got=Date.now();BOARD=d;BST='ok';BRETRY=0;ls.set('nm_gzb',d);window.__gzdbg.board='ok '+new Date().toLocaleTimeString();checkMine()}else throw new Error('no rows')})
   .catch(e=>{window.__gzdbg.board='FAIL '+new Date().toLocaleTimeString()+' '+((e&&(e.name+': '+e.message))||e);if(!BOARD)BST='off';if(BRETRY<2){BRETRY++;setTimeout(()=>loadBoard(true),3000)}}).finally(()=>{BLOAD=null;rzAll()});return BLOAD}
-function checkMine(force){const L=BOARD&&BOARD.last;const maybe=(L&&MYH&&L.h===MYH)||(MINE&&MINE.st)||(MYH&&((BOARD&&BOARD.contests)||[]).some(c=>(c.winners||[]).some(w=>w.h===MYH)));if(!maybe||MLOAD)return;if(!force&&MINE&&Date.now()-(MINE._got||0)<3*60e3)return;
- MLOAD=gzPost({a:'mine'}).then(d=>{window.__gzdbg.mine='ok '+JSON.stringify(d&&d.win?{st:d.win.st,t:d.win.title}:d).slice(0,80);if(d&&'win' in d){MINE=d.win?{...d.win,_got:Date.now()}:null;ls.set('nm_gzw',MINE)}}).catch(()=>{}).finally(()=>{MLOAD=null;rzAll()})}
+function checkMine(force){const L=BOARD&&BOARD.last,AU=window.BLRAUTH&&window.BLRAUTH.user;const maybe=AU||(L&&MYH&&L.h===MYH)||(MINE&&MINE.st)||(MYH&&((BOARD&&BOARD.contests)||[]).some(c=>(c.winners||[]).some(w=>w.h===MYH)));if(!maybe||MLOAD)return;if(!force&&MINE&&Date.now()-(MINE._got||0)<3*60e3)return;
+ MLOAD=(AU&&AU.getIdToken?AU.getIdToken().catch(()=>''):Promise.resolve('')).then(tok=>gzPost(tok?{a:'mine',idToken:tok}:{a:'mine'})).then(d=>{window.__gzdbg.mine='ok '+JSON.stringify(d&&d.win?{st:d.win.st,t:d.win.title}:d).slice(0,80);if(d&&'win' in d){MINE=d.win?{...d.win,_got:Date.now()}:null;ls.set('nm_gzw',MINE)}}).catch(()=>{}).finally(()=>{MLOAD=null;rzAll()})}
 /* every finished round goes to the server, which checks it and adds it to this week's board */
 window.__gzPost=(g,sc,ms,prac)=>{if(!gname())return;gzPost({a:'score',name:gname(),g,s:Math.max(0,Math.round(sc)||0),ms:Math.round(ms)||0,prac:prac?1:0})
  .then(d=>{if(d&&d.ok){ls.set('nm_gztaken',d.nameTaken?1:0);ls.set('nm_gzr',{wk:d.wk,rank:d.rank,pts:d.pts,at:Date.now()});const cr=ls.get('nm_gzcr')||{};for(const c of d.contests||[])cr[c.id]={best:c.best,rank:c.rank,at:Date.now()};ls.set('nm_gzcr',cr);if(d.counted||(d.contests||[]).length)loadBoard(true)}}).catch(()=>{}).finally(rzAll)};
@@ -3228,11 +3228,16 @@ function endsIn(){const B=BOARD;let ms=B&&B.ends>Date.now()?B.ends-Date.now():da
 function prizeTxt(){return (BOARD&&BOARD.prize)||zx('prizeDef')}
 function prizeList(c){const P=c.prizes||[];return P.length===1?P[0]:P.map((p,i)=>`${zx('place')(i+1)}: ${p}`).join(' · ')}
 function fmtDay(ms){try{return new Date(ms).toLocaleDateString(ZL()==='kn'?'kn-IN':'en-IN',{day:'numeric',month:'short'})}catch(e){return''}}
-function winHtml(){const M=MINE;if(!M||!M.st)return'';if(M.st==='sent'&&ls.get('nm_gzwdone')===M.wk)return'';
+/* a sent prize stays here for 24 hours: tap to see the voucher, even after the phone restarts or you sign in again */
+let REVEAL=false;const SENT_MS=24*3600e3;
+function sentLive(M){return M&&M.st==='sent'&&Date.now()-(M.sentAt||M._got||0)<SENT_MS}
+function winHtml(){const M=MINE;if(!M||!M.st)return'';if(M.st==='sent'&&!sentLive(M))return'';
  const T=M.title&&M.title!=='the Game Zone weekly challenge'?zx('wonC')(M.title,M.place||1):zx('wonT');
  if(M.st==='open')return `<div class="gz-win"><span class="gz-wi" aria-hidden="true">🏆</span><div><b>${zesc(T)}</b><small>${M.prize?`🎁 ${zesc(M.prize)} · `:''}${zesc(zx('wonS')(+M.pts||0,fmtDay(M.until)))}</small></div><button class="gz-wbtn" data-gzclaim="1">${zx('claimBtn')}</button></div>`;
  if(M.st==='claimed')return `<div class="gz-win soft"><span class="gz-wi" aria-hidden="true">🎁</span><div><b>${zx('claimedT')}</b><small>${zx('claimedS')}</small></div></div>`;
- if(M.st==='sent')return `<div class="gz-win"><span class="gz-wi" aria-hidden="true">🎉</span><div><b>${zx('sentT')}</b><small>${zesc(zx('sentS')(M.prize))}</small><code class="gz-code${String(M.code||'').length>22?' long':''}">${zesc(M.code)}</code><span class="gz-cact"><button class="gz-wbtn" data-gzcopy="1">${zx('copy')}</button><button class="gz-wbtn ghost" data-gzdone="1">${zx('done')}</button></span></div></div>`;
+ if(M.st==='sent'){const until=fmtWhen((M.sentAt||M._got||Date.now())+SENT_MS);
+  if(!REVEAL)return `<div class="gz-win"><span class="gz-wi" aria-hidden="true">🎁</span><div><b>${zx('sentT')}</b><small>${M.prize?zesc(M.prize)+' · ':''}${zesc(zx('sentUntil')(until))}</small></div><button class="gz-wbtn" data-gzshow="1">${zx('tapSee')}</button></div>`;
+  return `<div class="gz-win"><span class="gz-wi" aria-hidden="true">🎉</span><div><b>${zx('sentT')}</b><small>${zesc(zx('sentS')(M.prize))}</small><code class="gz-code${String(M.code||'').length>22?' long':''}">${zesc(M.code)}</code><small>${zesc(zx('sentUntil')(until))}</small><span class="gz-cact"><button class="gz-wbtn" data-gzcopy="1">${zx('copy')}</button><button class="gz-wbtn ghost" data-gzhide="1">${zx('hide')}</button></span></div></div>`}
  return''}
 const rowH=(r,i)=>`<div class="gz-row${r.h===MYH?' me':''}${i<3?' p'+(i+1):''}"><span class="rk">${i+1}</span><b>${zesc(r.n)}${r.h===MYH?` <small>(${zt('you')})</small>`:''}</b><span class="pt">${(+r.p||0).toLocaleString('en-IN')}</span></div>`;
 function staleNote(){return BOARD&&Date.now()-(BOARD._got||0)>10*60e3?`<p class="gz-gap">⏳ ${zx('stale')}</p>`:''}
@@ -3282,6 +3287,7 @@ function renderZone(){const v=Z$('#zoneV');if(!v)return;loadBoard();checkMine();
 /* the leader strip on the Trip tab: a running contest first, otherwise the weekly board */
 function renderStrip(){const v=Z$('#gzStrip');if(!v)return;loadBoard();checkMine();const rs=rows(),R=myRank(),M=MINE;
  if(M&&M.st==='open'){v.innerHTML=`<a class="gz-strip won" href="#zone"><span class="gz-si" aria-hidden="true">🏆</span><span><b>${zx('strWon')}</b></span><i>›</i></a>`;return}
+ if(sentLive(M)){v.innerHTML=`<a class="gz-strip won" href="#zone" data-gzshow="1"><span class="gz-si" aria-hidden="true">🎁</span><span><b>${zx('strSent')}</b></span><i>›</i></a>`;return}
  const c=cons().find(cLive);
  if(c){const top=(c.rows||[])[0],CR=(ls.get('nm_gzcr')||{})[c.id];v.innerHTML=`<a class="gz-strip" href="#zone" data-gztab="${zesc(c.id)}"><span class="gz-si" aria-hidden="true">🏆</span><span><b>${zesc(zx('strC')(c.title,gList(c)))}</b><small>${top?zesc(zx('strCLead')(top.n,+top.p||0))+' · ':''}${CR&&CR.rank?zx('strYou')(CR.rank)+' · ':''}${zx('endsIn')(dur(c.end-Date.now()))} · 🎁 ${zesc((c.prizes||[])[0]||'')}</small></span><i>${zx('strGo')} ›</i></a>`;return}
  if(!BOARD||!BOARD.prize){v.innerHTML='';return}
@@ -3312,12 +3318,13 @@ async function submitClaim(){const A=window.BLRAUTH,u=A&&A.user;if(!u||!CLAIM||C
   if(e==='done'||e==='closed'||e==='notyou')checkMine(true)}
  catch(e){CLAIM.err=zx('eNet')}
  if(CLAIM){CLAIM.busy=false;drawClaim()}}
-document.addEventListener('click',e=>{const el=e.target.closest('[data-gzclaim],[data-gzgoogle],[data-gzsubmit],[data-gzcopy],[data-gzdone]');if(!el)return;const d=el.dataset;
+document.addEventListener('click',e=>{const el=e.target.closest('[data-gzclaim],[data-gzgoogle],[data-gzsubmit],[data-gzcopy],[data-gzshow],[data-gzhide]');if(!el)return;const d=el.dataset;
  if(d.gzclaim)openClaim();
  else if(d.gzgoogle){const A=window.BLRAUTH;if(A&&A.google&&!A.failed)A.google()}
  else if(d.gzsubmit)submitClaim();
   else if(d.gzcopy&&MINE){try{navigator.clipboard.writeText(MINE.code||'');el.textContent=zx('copied')}catch(_){}}
- else if(d.gzdone&&MINE){ls.set('nm_gzwdone',MINE.wk);rzAll()}});
+ else if(d.gzshow){REVEAL=true;checkMine(true);rzAll()}
+ else if(d.gzhide){REVEAL=false;rzAll()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){const v=document.body.dataset.view;if(v==='zone'||v==='trip'){loadBoard();checkMine()}}});
 /* name sheet */
 let PEND=null;
