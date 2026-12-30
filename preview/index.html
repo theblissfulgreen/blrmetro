@@ -3152,6 +3152,10 @@ function daysLeft(){return 7-istParts().wd}
 function myWeek(){const w=ls.get('nm_wk');return w&&w.k===wkKey()?(+w.pts||0):0}
 function myBest(){return ls.get('nm_best')||{}}
 function myAll(){return +(ls.get('nm_pts')||0)||0}
+window.__gzdbg=window.__gzdbg||{};window.__gzdbg.ver='gz-31dec-a';
+if(/gzdebug/.test(location.search))setInterval(()=>{let d=document.getElementById('gzDbg');if(!d){d=document.createElement('pre');d.id='gzDbg';d.style.cssText='position:fixed;left:6px;right:6px;bottom:90px;z-index:99999;background:#000;color:#0f0;font:11px/1.35 monospace;padding:8px;border-radius:8px;white-space:pre-wrap;max-height:40vh;overflow:auto';document.body.appendChild(d)}
+ const B=(()=>{try{return JSON.parse(localStorage.getItem('nm_gzb')||'null')}catch(e){return null}})(),M=(()=>{try{return JSON.parse(localStorage.getItem('nm_gzw')||'null')}catch(e){return null}})(),id=(()=>{try{return JSON.parse(localStorage.getItem('nm_gzid')||'null')}catch(e){return null}})();
+ d.textContent=['version '+window.__gzdbg.ver,'player '+(id&&id.p?id.p.slice(0,4)+'…':'none'),'board '+(window.__gzdbg.board||'-'),'saved board age '+(B&&B._got?Math.round((Date.now()-B._got)/60e3)+' min':'none')+', contests '+((B&&B.contests)||[]).length,'mine '+(window.__gzdbg.mine||'-'),'my win '+(M?M.st+' '+(M.title||''):'none'),'champs '+(window.__gzdbg.champs||'-'),'sw '+(navigator.serviceWorker&&navigator.serviceWorker.controller?'on':'off')].join('\n')},1000);
 /* ---------- shared weekly leaderboard + weekly prize: our own server, works in the app and on the website ---------- */
 const GZURL='https://asia-south1-blr-metro.cloudfunctions.net/gz';
 const RULES=location.pathname.startsWith('/preview')?'/preview/contest-rules.html':'https://ridevibe.live/contest-rules.html';
@@ -3207,10 +3211,10 @@ function gzPost(o){const m=gzMe();return fetch(GZURL,{method:'POST',headers:{'Co
 /* the server can take several seconds to wake up: wait up to 25 s, and try once more if it fails */
 let BRETRY=0;
 function loadBoard(force){if(BLOAD)return BLOAD;if(!force&&BOARD&&Date.now()-(BOARD._got||0)<60e3)return Promise.resolve(BOARD);
- BLOAD=fetch(GZURL+'?a=board&t='+Math.floor(Date.now()/30e3),{signal:tmo(25000),cache:'no-store'}).then(r=>r.json()).then(d=>{if(d&&Array.isArray(d.rows)){d._got=Date.now();BOARD=d;BST='ok';BRETRY=0;ls.set('nm_gzb',d);checkMine()}else throw 0})
-  .catch(()=>{if(!BOARD)BST='off';if(BRETRY<2){BRETRY++;setTimeout(()=>loadBoard(true),3000)}}).finally(()=>{BLOAD=null;rzAll()});return BLOAD}
+ BLOAD=fetch(GZURL+'?a=board&t='+Math.floor(Date.now()/30e3),{signal:tmo(25000),cache:'no-store'}).then(r=>r.json()).then(d=>{if(d&&Array.isArray(d.rows)){d._got=Date.now();BOARD=d;BST='ok';BRETRY=0;ls.set('nm_gzb',d);window.__gzdbg.board='ok '+new Date().toLocaleTimeString();checkMine()}else throw new Error('no rows')})
+  .catch(e=>{window.__gzdbg.board='FAIL '+new Date().toLocaleTimeString()+' '+((e&&(e.name+': '+e.message))||e);if(!BOARD)BST='off';if(BRETRY<2){BRETRY++;setTimeout(()=>loadBoard(true),3000)}}).finally(()=>{BLOAD=null;rzAll()});return BLOAD}
 function checkMine(force){const L=BOARD&&BOARD.last;const maybe=(L&&MYH&&L.h===MYH)||(MINE&&MINE.st)||(MYH&&((BOARD&&BOARD.contests)||[]).some(c=>(c.winners||[]).some(w=>w.h===MYH)));if(!maybe||MLOAD)return;if(!force&&MINE&&Date.now()-(MINE._got||0)<3*60e3)return;
- MLOAD=gzPost({a:'mine'}).then(d=>{if(d&&'win' in d){MINE=d.win?{...d.win,_got:Date.now()}:null;ls.set('nm_gzw',MINE)}}).catch(()=>{}).finally(()=>{MLOAD=null;rzAll()})}
+ MLOAD=gzPost({a:'mine'}).then(d=>{window.__gzdbg.mine='ok '+JSON.stringify(d&&d.win?{st:d.win.st,t:d.win.title}:d).slice(0,80);if(d&&'win' in d){MINE=d.win?{...d.win,_got:Date.now()}:null;ls.set('nm_gzw',MINE)}}).catch(()=>{}).finally(()=>{MLOAD=null;rzAll()})}
 /* every finished round goes to the server, which checks it and adds it to this week's board */
 window.__gzPost=(g,sc,ms,prac)=>{if(!gname())return;gzPost({a:'score',name:gname(),g,s:Math.max(0,Math.round(sc)||0),ms:Math.round(ms)||0,prac:prac?1:0})
  .then(d=>{if(d&&d.ok){ls.set('nm_gzr',{wk:d.wk,rank:d.rank,pts:d.pts,at:Date.now()});const cr=ls.get('nm_gzcr')||{};for(const c of d.contests||[])cr[c.id]={best:c.best,rank:c.rank,at:Date.now()};ls.set('nm_gzcr',cr);if(d.counted||(d.contests||[]).length)loadBoard(true)}}).catch(()=>{}).finally(rzAll)};
@@ -5079,9 +5083,9 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
  const t=k=>TX[L()][k];
  const val=v=>{if(!v)return null;if('stringValue'in v)return v.stringValue;if('booleanValue'in v)return v.booleanValue;if('integerValue'in v)return +v.integerValue;if('doubleValue'in v)return v.doubleValue;if('timestampValue'in v)return Date.parse(v.timestampValue);if('arrayValue'in v)return (v.arrayValue.values||[]).map(val);if('mapValue'in v){const o={};for(const[k,x]of Object.entries(v.mapValue.fields||{}))o[k]=val(x);return o}return null};
  let D=null,GC=[],GK=[];try{D=JSON.parse(localStorage.getItem('blr_prize')||'null');GC=JSON.parse(localStorage.getItem('blr_gzchamps')||'[]')||[];GK=JSON.parse(localStorage.getItem('blr_gzcons')||'[]')||[]}catch(e){}
- function loadG(){fetch(URLG,{cache:'no-store'}).then(r=>r.ok?r.json():r.status===404?{fields:{}}:Promise.reject(r.status)).then(j=>{const l=(j.fields&&j.fields.list)?val(j.fields.list):[];GC=Array.isArray(l)?l.filter(x=>x&&x.n):[];try{localStorage.setItem('blr_gzchamps',JSON.stringify(GC))}catch(e){}
+ function loadG(){window.__gzdbg=window.__gzdbg||{};window.__gzdbg.champs='loading';fetch(URLG,{cache:'no-store'}).then(r=>r.ok?r.json():r.status===404?{fields:{}}:Promise.reject(r.status)).then(j=>{const l=(j.fields&&j.fields.list)?val(j.fields.list):[];GC=Array.isArray(l)?l.filter(x=>x&&x.n):[];window.__gzdbg.champs='ok '+GC.length;try{localStorage.setItem('blr_gzchamps',JSON.stringify(GC))}catch(e){}
   const v=document.body.dataset.view;if(v==='home'&&window.__nmView)window.__nmView('home');if(v==='contest')page()}).catch(()=>{})}
- function loadC(){fetch(URLC,{cache:'no-store'}).then(r=>r.ok?r.json():r.status===404?{fields:{}}:Promise.reject(r.status)).then(j=>{const l=(j.fields&&j.fields.list)?val(j.fields.list):[];GK=Array.isArray(l)?l.filter(c=>c&&c.id&&c.title&&c.on!==false):[];try{localStorage.setItem('blr_gzcons',JSON.stringify(GK))}catch(e){}if(document.body.dataset.view==='contest')page()}).catch(()=>{})}
+ function loadC(){fetch(URLC,{cache:'no-store'}).then(r=>r.ok?r.json():r.status===404?{fields:{}}:Promise.reject(r.status)).then(j=>{const l=(j.fields&&j.fields.list)?val(j.fields.list):[];GK=Array.isArray(l)?l.filter(c=>c&&c.id&&c.title&&c.on!==false):[];try{localStorage.setItem('blr_gzcons',JSON.stringify(GK))}catch(e){}if(document.body.dataset.view==='contest')page()}).catch(e=>{window.__gzdbg.champs='FAIL '+((e&&e.message)||e)})}
  function load(){loadG();loadC();fetch(URL_,{cache:'no-store'}).then(r=>r.ok?r.json():r.status===404?{fields:{}}:Promise.reject(r.status)).then(j=>{const o={};for(const[k,x]of Object.entries(j.fields||{}))o[k]=val(x);D=o;try{localStorage.setItem('blr_prize',JSON.stringify(o))}catch(e){}
   const v=document.body.dataset.view;if(v==='home'&&window.__nmView)window.__nmView('home');if(v==='contest')page()}).catch(()=>{})}
  const fmtN=n=>(+n||0).toLocaleString('en-IN');
