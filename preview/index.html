@@ -4848,7 +4848,7 @@ html:not([lang=kn]) #v-trip .rail .kn2{display:none}
 .pz-big{display:block;font-family:"Outfit","Anek",sans-serif;font-weight:800;font-size:clamp(24px,6.8vw,30px);line-height:1.08;letter-spacing:-.03em;margin-top:10px;color:#24130a;text-shadow:0 1px 0 rgb(255 255 255/.5)}
 .pz-s{display:block;margin-top:4px;font-family:"Outfit","Anek",sans-serif;font-size:16px;font-weight:500;color:#4a2e0e}
 .pz-go{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:#2a1608;border-bottom:1.5px solid currentColor}
-.pz-rot{position:relative;min-height:88px}
+.pz-rot{position:relative;min-height:126px}
 .pz-slide{position:absolute;inset:0;opacity:0;animation:pzRot calc(var(--n)*4.5s) infinite;animation-delay:calc(var(--i)*4.5s)}
 .pz-rot[style*="--n:1"] .pz-slide{position:relative;opacity:1;animation:none}
 @keyframes pzRot{0%{opacity:0;transform:translateY(10px)}3%,22%{opacity:1;transform:none}26%,100%{opacity:0;transform:translateY(-8px)}}
@@ -4868,6 +4868,8 @@ html:not([lang=kn]) #v-trip .rail .kn2{display:none}
 .pz-how summary{cursor:pointer;color:#dcb672;font-weight:600;list-style:none}
 .pz-soon{text-align:center;padding:26px 18px}
 .pz-soon p{color:var(--mut)}
+.pz-top{margin:0 0 16px}
+
 .pz-btn{border:0;font:inherit;cursor:pointer;box-shadow:0 4px 0 #8c6a2a;margin-top:10px;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#dcb672;color:#1a0f20;font-weight:600;text-decoration:none}
 .pz-rails{position:relative;height:28px;margin:0 auto 6px;width:180px}
 .pz-rails i{position:absolute;left:0;right:0;height:2px;background:rgb(220 182 114/.5)}
@@ -4990,25 +4992,33 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* ---------- Prize Junction: contests + winners, edited from the admin page (site/prize in Firestore) ---------- */
-(function(){const KEY='AIzaSyC-7u0v3Wmv5Kqgvdlipn5MiAr2JCdKc-M',URL_='https://firestore.googleapis.com/v1/projects/blr-metro/databases/(default)/documents/site/prize?key='+KEY;
+(function(){const KEY='AIzaSyC-7u0v3Wmv5Kqgvdlipn5MiAr2JCdKc-M',URL_='https://firestore.googleapis.com/v1/projects/blr-metro/databases/(default)/documents/site/prize?key='+KEY,URLG='https://firestore.googleapis.com/v1/projects/blr-metro/databases/(default)/documents/site/gzchamps?key='+KEY;
  const L=()=>document.documentElement.lang==='kn'?'kn':'en',E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const TX={en:{wp:'Winners’ Platform',congrats:n=>`Congratulations, ${n}!`,won:p=>`You won ${p}`,none:'Winners will be announced here',noneS:'Join a contest at Prize Junction — the next name on this board could be yours.',see:'See contests',title:'Prize Junction',soon:'Exciting contests are on the way',soonS:'Keep watching this platform — the next contest is arriving soon. Turn on notifications so you don’t miss it.',ends:'Ends',how:'How to take part',past:'Recent winners',live:'Live now'},
-  kn:{wp:'ವಿಜೇತರ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್',congrats:n=>`ಅಭಿನಂದನೆಗಳು, ${n}!`,won:p=>`ನೀವು ${p} ಗೆದ್ದಿದ್ದೀರಿ`,none:'ವಿಜೇತರನ್ನು ಇಲ್ಲಿ ಘೋಷಿಸಲಾಗುವುದು',noneS:'ಬಹುಮಾನ ಜಂಕ್ಷನ್‌ನಲ್ಲಿ ಸ್ಪರ್ಧೆಗೆ ಸೇರಿ — ಮುಂದಿನ ಹೆಸರು ನಿಮ್ಮದಾಗಬಹುದು.',see:'ಸ್ಪರ್ಧೆಗಳನ್ನು ನೋಡಿ',title:'ಬಹುಮಾನ ಜಂಕ್ಷನ್',soon:'ರೋಚಕ ಸ್ಪರ್ಧೆಗಳು ಬರುತ್ತಿವೆ',soonS:'ಈ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಮೇಲೆ ಕಣ್ಣಿಡಿ — ಮುಂದಿನ ಸ್ಪರ್ಧೆ ಶೀಘ್ರದಲ್ಲೇ. ತಪ್ಪಿಸಿಕೊಳ್ಳದಿರಲು ಅಧಿಸೂಚನೆ ಆನ್ ಮಾಡಿ.',ends:'ಕೊನೆಯ ದಿನ',how:'ಭಾಗವಹಿಸುವುದು ಹೇಗೆ',past:'ಇತ್ತೀಚಿನ ವಿಜೇತರು',live:'ಈಗ ನಡೆಯುತ್ತಿದೆ'}};
+ const TX={en:{wp:'Winners’ Platform',congrats:n=>`Congratulations, ${n}!`,won:p=>`You won ${p}`,none:'Winners will be announced here',noneS:'Join a contest at Prize Junction — the next name on this board could be yours.',see:'See contests',title:'Prize Junction',soon:'Exciting contests are on the way',soonS:'Keep watching this platform — the next contest is arriving soon. Turn on notifications so you don’t miss it.',ends:'Ends',how:'How to take part',past:'Recent winners',live:'Live now',gzT:'Game Zone weekly challenge',gzD:'Play quick metro games. The player with the most points from Monday to Sunday wins this week’s prize.',gzHow:'Open Game Zone, pick a gaming name and play any game. Every right answer adds points to this week’s leaderboard.',gzEnds:'Every week, Monday to Sunday',gzPlay:'Play now',gzWon:(p,x)=>`Game Zone No. 1 · ${p} points${x?' · won '+x:''}`},
+  kn:{wp:'ವಿಜೇತರ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್',congrats:n=>`ಅಭಿನಂದನೆಗಳು, ${n}!`,won:p=>`ನೀವು ${p} ಗೆದ್ದಿದ್ದೀರಿ`,none:'ವಿಜೇತರನ್ನು ಇಲ್ಲಿ ಘೋಷಿಸಲಾಗುವುದು',noneS:'ಬಹುಮಾನ ಜಂಕ್ಷನ್‌ನಲ್ಲಿ ಸ್ಪರ್ಧೆಗೆ ಸೇರಿ — ಮುಂದಿನ ಹೆಸರು ನಿಮ್ಮದಾಗಬಹುದು.',see:'ಸ್ಪರ್ಧೆಗಳನ್ನು ನೋಡಿ',title:'ಬಹುಮಾನ ಜಂಕ್ಷನ್',soon:'ರೋಚಕ ಸ್ಪರ್ಧೆಗಳು ಬರುತ್ತಿವೆ',soonS:'ಈ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಮೇಲೆ ಕಣ್ಣಿಡಿ — ಮುಂದಿನ ಸ್ಪರ್ಧೆ ಶೀಘ್ರದಲ್ಲೇ. ತಪ್ಪಿಸಿಕೊಳ್ಳದಿರಲು ಅಧಿಸೂಚನೆ ಆನ್ ಮಾಡಿ.',ends:'ಕೊನೆಯ ದಿನ',how:'ಭಾಗವಹಿಸುವುದು ಹೇಗೆ',past:'ಇತ್ತೀಚಿನ ವಿಜೇತರು',live:'ಈಗ ನಡೆಯುತ್ತಿದೆ',gzT:'ಗೇಮ್ ಜೋನ್ ವಾರದ ಸವಾಲು',gzD:'ಮೆಟ್ರೋ ಆಟಗಳನ್ನು ಆಡಿ. ಸೋಮವಾರದಿಂದ ಭಾನುವಾರದವರೆಗೆ ಹೆಚ್ಚು ಅಂಕ ಪಡೆದವರಿಗೆ ಈ ವಾರದ ಬಹುಮಾನ.',gzHow:'ಗೇಮ್ ಜೋನ್ ತೆರೆಯಿರಿ, ಆಟದ ಹೆಸರು ಆರಿಸಿ, ಯಾವುದೇ ಆಟ ಆಡಿ. ಪ್ರತಿ ಸರಿ ಉತ್ತರ ಈ ವಾರದ ಲೀಡರ್‌ಬೋರ್ಡ್‌ಗೆ ಅಂಕ ಸೇರಿಸುತ್ತದೆ.',gzEnds:'ಪ್ರತಿ ವಾರ, ಸೋಮವಾರದಿಂದ ಭಾನುವಾರ',gzPlay:'ಈಗ ಆಡಿ',gzWon:(p,x)=>`ಗೇಮ್ ಜೋನ್ ನಂ. 1 · ${p} ಅಂಕ${x?' · ಗೆದ್ದದ್ದು '+x:''}`}};
  const t=k=>TX[L()][k];
  const val=v=>{if(!v)return null;if('stringValue'in v)return v.stringValue;if('booleanValue'in v)return v.booleanValue;if('integerValue'in v)return +v.integerValue;if('doubleValue'in v)return v.doubleValue;if('timestampValue'in v)return Date.parse(v.timestampValue);if('arrayValue'in v)return (v.arrayValue.values||[]).map(val);if('mapValue'in v){const o={};for(const[k,x]of Object.entries(v.mapValue.fields||{}))o[k]=val(x);return o}return null};
- let D=null;try{D=JSON.parse(localStorage.getItem('blr_prize')||'null')}catch(e){}
- function load(){fetch(URL_,{cache:'no-store'}).then(r=>r.ok?r.json():r.status===404?{fields:{}}:Promise.reject(r.status)).then(j=>{const o={};for(const[k,x]of Object.entries(j.fields||{}))o[k]=val(x);D=o;try{localStorage.setItem('blr_prize',JSON.stringify(o))}catch(e){}
+ let D=null,GC=[];try{D=JSON.parse(localStorage.getItem('blr_prize')||'null');GC=JSON.parse(localStorage.getItem('blr_gzchamps')||'[]')||[]}catch(e){}
+ function loadG(){fetch(URLG,{cache:'no-store'}).then(r=>r.ok?r.json():r.status===404?{fields:{}}:Promise.reject(r.status)).then(j=>{const l=(j.fields&&j.fields.list)?val(j.fields.list):[];GC=Array.isArray(l)?l.filter(x=>x&&x.n):[];try{localStorage.setItem('blr_gzchamps',JSON.stringify(GC))}catch(e){}
   const v=document.body.dataset.view;if(v==='home'&&window.__nmView)window.__nmView('home');if(v==='contest')page()}).catch(()=>{})}
- const winners=()=>((D&&D.winners)||[]).filter(w=>w&&w.name);
+ function load(){loadG();fetch(URL_,{cache:'no-store'}).then(r=>r.ok?r.json():r.status===404?{fields:{}}:Promise.reject(r.status)).then(j=>{const o={};for(const[k,x]of Object.entries(j.fields||{}))o[k]=val(x);D=o;try{localStorage.setItem('blr_prize',JSON.stringify(o))}catch(e){}
+  const v=document.body.dataset.view;if(v==='home'&&window.__nmView)window.__nmView('home');if(v==='contest')page()}).catch(()=>{})}
+ const fmtN=n=>(+n||0).toLocaleString('en-IN');
+ /* Game Zone weekly No. 1 players (added by the server as soon as each week ends) + winners the admin adds; the newest Game Zone champion first */
+ const winners=()=>{const A=((D&&D.winners)||[]).filter(w=>w&&w.name).map(w=>({name:w.name,prize:w.prize||'',sub:w.prize?t('won')(w.prize):''}));
+  const G=(GC||[]).slice().sort((a,b)=>a.wk<b.wk?1:-1).map(g=>({name:g.n,prize:g.prize||'',sub:t('gzWon')(fmtN(g.p),g.prize||''),gz:1}));
+  return (G.length?[G[0]]:[]).concat(A,G.slice(1)).slice(0,10)};
+ const gzOn=()=>D&&D.gz&&D.gz.on!==false&&D.gz.prize;
  const contests=()=>((D&&D.contests)||[]).filter(c=>c&&c.title&&c.on!==false&&!(c.ends&&Date.parse(c.ends)+864e5<Date.now()));
  function box(){const W=winners();
   if(!W.length)return `<a class="pz-box pz-empty" href="#contest"><span class="pz-k">${ico2()} ${t('wp')}</span><b class="pz-big">${t('none')}</b><span class="pz-s">${t('noneS')}</span><span class="pz-go">${t('see')} ›</span></a>`;
-  return `<a class="pz-box" href="#contest" aria-live="polite"><span class="pz-k">${ico2()} ${t('wp')}</span><div class="pz-rot" style="--n:${W.length}">${W.map((w,i)=>`<div class="pz-slide" style="--i:${i}"><b class="pz-big">${E(t('congrats')(w.name))}</b><span class="pz-s">${E(w.prize?t('won')(w.prize):'')}</span></div>`).join('')}</div>${W.length>1?`<span class="pz-dots">${W.map((_,i)=>`<i style="--i:${i}"></i>`).join('')}</span>`:''}<i class="pz-shine" aria-hidden="true"></i></a>`}
+  return `<a class="pz-box" href="#contest" aria-live="polite"><span class="pz-k">${ico2()} ${t('wp')}</span><div class="pz-rot" style="--n:${W.length}">${W.map((w,i)=>`<div class="pz-slide" style="--i:${i}"><b class="pz-big">${E(t('congrats')(w.name))}</b><span class="pz-s">${E(w.sub)}</span></div>`).join('')}</div>${W.length>1?`<span class="pz-dots">${W.map((_,i)=>`<i style="--i:${i}"></i>`).join('')}</span>`:''}<i class="pz-shine" aria-hidden="true"></i></a>`}
  function ico2(){return '<svg width="16" height="16" aria-hidden="true"><use href="#i-prize"/></svg>'}
  function page(){const v=document.getElementById('contestV');if(!v)return;const C=contests(),W=winners();
-  v.innerHTML=`<h2 class="pz-h">${t('title')}</h2>`+(C.length?C.map(c=>`<article class="pz-card"><span class="pz-live">● ${t('live')}</span><h3>${E(c.title)}</h3>${c.prize?`<p class="pz-prize">${ico2()} ${E(c.prize)}</p>`:''}${c.desc?`<p>${E(c.desc)}</p>`:''}${c.how?`<details class="pz-how"><summary>${t('how')} ▾</summary><p>${E(c.how)}</p></details>`:''}${c.ends?`<p class="pz-ends">${t('ends')}: <b>${E(new Date(c.ends).toLocaleDateString(L()==='kn'?'kn-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'}))}</b></p>`:''}</article>`).join('')
+  const gzCard=gzOn()?`<article class="pz-card"><span class="pz-live">● ${t('live')}</span><h3>🎮 ${t('gzT')}</h3><p class="pz-prize">${ico2()} ${E(D.gz.prize)}</p><p>${t('gzD')}</p><details class="pz-how"><summary>${t('how')} ▾</summary><p>${t('gzHow')}</p></details><p class="pz-ends">${t('gzEnds')}</p><a class="pz-btn" href="#zone">${t('gzPlay')} ›</a></article>`:'';
+  v.innerHTML=`<div class="pz-top">${box()}</div><h2 class="pz-h">${t('title')}</h2>`+gzCard+(C.length||gzCard?C.map(c=>`<article class="pz-card"><span class="pz-live">● ${t('live')}</span><h3>${E(c.title)}</h3>${c.prize?`<p class="pz-prize">${ico2()} ${E(c.prize)}</p>`:''}${c.desc?`<p>${E(c.desc)}</p>`:''}${c.how?`<details class="pz-how"><summary>${t('how')} ▾</summary><p>${E(c.how)}</p></details>`:''}${c.ends?`<p class="pz-ends">${t('ends')}: <b>${E(new Date(c.ends).toLocaleDateString(L()==='kn'?'kn-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'}))}</b></p>`:''}</article>`).join('')
    :`<article class="pz-card pz-soon"><div class="pz-rails" aria-hidden="true"><i></i><i></i><b></b></div><h3>${E((D&&D.soon)||t('soon'))}</h3><p>${t('soonS')}</p><button class="pz-btn" type="button" onclick="window.BLRNOTIF&&window.BLRNOTIF.open()">${L()==='kn'?'ಅಧಿಸೂಚನೆ ಆನ್ ಮಾಡಿ':'Turn on notifications'}</button></article>`)+
-   (W.length?`<h3 class="pz-sub">${t('past')}</h3><div class="pz-wl">${W.map(w=>`<div><b>${E(w.name)}</b><span>${E(w.prize||'')}</span></div>`).join('')}</div>`:'')}
+   (W.length?`<h3 class="pz-sub">${t('past')}</h3><div class="pz-wl">${W.map(w=>`<div><b>${E(w.name)}</b><span>${E(w.gz?w.sub:(w.prize||''))}</span></div>`).join('')}</div>`:'')}
  window.BLRPRIZE={box,page,load};load();setInterval(load,10*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 })();
 </script>
