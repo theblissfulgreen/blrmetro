@@ -2952,9 +2952,10 @@ const BUSP=fetch('bus.json').then(r=>r.json()).then(b=>{BUS=b||{}}).catch(()=>{}
 /* news never holds up opening: each try has a time limit, and after 3.5 s the copy saved in the app is used
    (some networks stall raw.githubusercontent.com, which left the app stuck at 82%) */
 const tFetch=(u,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal,cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}).finally(()=>clearTimeout(t))};
-const liveNews=()=>IS_LOCAL?tFetch(NEWS_URL('?t='+Date.now()),6000).catch(()=>tFetch('https://ridevibe.live/news.json?t='+Date.now(),6000)):tFetch('news.json?live=1',8000);
+const liveNews=()=>IS_LOCAL?tFetch('https://ridevibe.live/news.json?t='+Date.now(),6000).catch(()=>tFetch(NEWS_URL('?t='+Date.now()),6000)):tFetch('news.json?live=1',8000);
 const localNews=()=>fetch('news.json').then(r=>r.json()).catch(()=>null);
-const NEWSP=Promise.race([liveNews().catch(()=>localNews()),new Promise(r=>setTimeout(r,3500)).then(localNews)]).catch(()=>null);
+/* open at once with the news saved in the app; today's news replaces it in the background a moment later */
+const NEWSP=IS_LOCAL?localNews():Promise.race([liveNews().catch(()=>localNews()),new Promise(r=>setTimeout(r,3500)).then(localNews)]).catch(()=>null);
 Promise.all([BOOT.fetchJSON('metro.json',.3),BOOT.fetchJSON('places.json',.7),NEWSP]).then(([m,p,n])=>{M=m;P=p;applyNews(n);init();setTimeout(()=>{liveNews().then(f=>{if(!f||(RAWNEWS&&f.updated===RAWNEWS.updated))return;applyNews(f);window.dispatchEvent(new CustomEvent('blr-news',{detail:f}));const v=document.body.dataset.view;if(v&&v!=='buddy'&&v!=='zone')window.dispatchEvent(new HashChangeEvent('hashchange'))}).catch(()=>{})},400)}).catch(e=>{console.error('INIT',e&&e.stack||e);BOOT.fail();const l=$('#loading');if(l)l.textContent='Could not load data. Please reload.'})
 }
 </script>
