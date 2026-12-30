@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><base href="/"><meta charset="utf-8">
+<head><base href="/">
+<script>/* preview: the page lives at /preview/ but uses <base href="/">, so a link like "#zone" would jump to the live site. Keep such links on this page. */
+if(location.pathname!=='/')document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||a.target||e.ctrlKey||e.metaKey)return;e.preventDefault();const h=a.getAttribute('href');if(location.hash===h)window.dispatchEvent(new HashChangeEvent('hashchange'));else location.hash=h},true);</script><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://ridevibe.live/"><script>/* same dark Aubergine & Brass look as the live app; ?theme=light still shows the light one */document.documentElement.dataset.theme='dark';try{var th=new URLSearchParams(location.search).get('theme');if(th==='light')document.documentElement.dataset.theme=th}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
