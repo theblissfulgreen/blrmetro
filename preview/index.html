@@ -353,6 +353,9 @@ body.gaming .rbar{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 .qcard .ql{margin:10px 0 0;color:var(--mut);font-size:15px}
 .qcard .qh{font-size:26px;margin:4px 0;line-height:1.15}.qcard .qh.big{font-size:30px}
 .qcard .qt{margin:0;color:var(--mut);font-weight:600}
+.gs-q{font-size:19px;font-weight:700;line-height:1.35;margin:12px 4px 4px}
+.gs-msg{min-height:20px;margin:4px 0 0;font-weight:800;color:var(--acc)}
+.gs-lives{letter-spacing:1px}
 .opts4{display:grid;gap:10px}
 .ob{min-height:58px;border-radius:16px;border:2px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit;font-size:18px;font-weight:700;cursor:pointer;padding:8px 14px;text-align:left;transition:transform .1s}
 .ob:active{transform:scale(.98)}
@@ -2534,14 +2537,14 @@ let tT=null;function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false
 
 /* ---------- PLAY: games + stop alert ---------- */
 Object.assign(W.en,{tabPlay:'Play',playT:'Play on the metro',playSub:'Quick games that work offline. Scores stay on this phone.',best:'Best',play:'Play',again:'Play again',back:'Back',score:'Score',done:'Time’s up!',newBest:'New best!',yourBest:'Your best',ptsTotal:'points',
- g_next:'Next Station',g_nextD:'Name the next stop before the doors close.',g_line:'Which Line?',g_lineD:'Tap the right line colour for each station.',g_stop:'Stop the Train',g_stopD:'Brake at the right moment to stop at the board.',g_word:'Namma Wordle',g_wordD:'Guess today’s 5-letter word in 6 tries.',g_kan:'Kannada a Minute',g_kanD:'Everyday Kannada for autos, shops and stations.',
+ g_next:'Guess the Station',g_nextD:'A metro quiz: stations before, after and between.',g_line:'Which Line?',g_lineD:'Tap the right line colour for each station.',g_stop:'Stop the Train',g_stopD:'Brake at the right moment to stop at the board.',g_word:'Namma Wordle',g_wordD:'Guess today’s 5-letter word in 6 tries.',g_kan:'Kannada a Minute',g_kanD:'Everyday Kannada for autos, shops and stations.',
  rideT:'Stop alert',rideOff:'Plan a trip, then tap “Start journey”. We’ll warn you one stop before you change or get off, even while you play.',rideHave:'Your trip is ready',rideStart:'Turn on stop alert',onTrain:'I’m on the train',boardAt:'Board at',tapOn:'Tap when your train leaves',nextStop:'Next',stopsTo:'to',stopsN1:'stop',stopsN:'stops',atSt:'At',endRide:'End',
  alertNext:'Next stop',alertChange:'Change here to the',alertOff:'Get off here',alertGet:'Get ready to get off',alertGetC:'Get ready to change trains',ready:'OK, I’m ready',arrived:'You’ve arrived. Have a good day!',keepOpen:'Keep this app open with the screen on so the alert can ring. Tap “At …” if the train is early or late.',rideOn:'Stop alert is on. Play a game while you ride!',rideNone:'Plan a trip on the Trip tab first.',
  nsQ:'Next stop after',towards:'Towards',wlQ:'Which line stops here?',stTap:'BRAKE',stPerfect:'Perfect stop!',stGreat:'Great stop!',stGood:'Good stop',stShort:'Stopped short',stLong:'Overshot the board',stGo:'Start',stHint:'brake here',lvl:'Level',lives:'Lives',over:'Game over',
  wdHint:'English letters. Green: right spot. Yellow: in the word, wrong spot.',wdWin:'You got it!',wdLose:'The word was',wdNext:'A new word comes tomorrow.',wdPractice:'Play a practice word',wdShort:'Type 5 letters',
  knQ:'How do you say this in Kannada?',knQk:'What does this mean in English?',enter:'Enter',del:'⌫'});
 Object.assign(W.kn,{tabPlay:'ಆಟ',playT:'ಮೆಟ್ರೋದಲ್ಲಿ ಆಟ',playSub:'ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ಆಡುವ ಸಣ್ಣ ಆಟಗಳು. ಅಂಕಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.',best:'ಅತ್ಯುತ್ತಮ',play:'ಆಡಿ',again:'ಮತ್ತೆ ಆಡಿ',back:'ಹಿಂದೆ',score:'ಅಂಕ',done:'ಸಮಯ ಮುಗಿಯಿತು!',newBest:'ಹೊಸ ದಾಖಲೆ!',yourBest:'ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ',ptsTotal:'ಅಂಕಗಳು',
- g_next:'ಮುಂದಿನ ನಿಲ್ದಾಣ',g_nextD:'ಬಾಗಿಲು ಮುಚ್ಚುವ ಮೊದಲು ಮುಂದಿನ ನಿಲ್ದಾಣ ಹೇಳಿ.',g_line:'ಯಾವ ಮಾರ್ಗ?',g_lineD:'ಪ್ರತಿ ನಿಲ್ದಾಣಕ್ಕೆ ಸರಿಯಾದ ಮಾರ್ಗದ ಬಣ್ಣ ಒತ್ತಿ.',g_stop:'ರೈಲು ನಿಲ್ಲಿಸಿ',g_stopD:'ಸರಿಯಾದ ಕ್ಷಣದಲ್ಲಿ ಬ್ರೇಕ್ ಹಾಕಿ ಫಲಕದ ಬಳಿ ನಿಲ್ಲಿಸಿ.',g_word:'ನಮ್ಮ ವರ್ಡಲ್',g_wordD:'ಇಂದಿನ 5 ಅಕ್ಷರದ ಪದವನ್ನು 6 ಪ್ರಯತ್ನದಲ್ಲಿ ಊಹಿಸಿ.',g_kan:'ಒಂದು ನಿಮಿಷ ಕನ್ನಡ',g_kanD:'ಆಟೋ, ಅಂಗಡಿ, ನಿಲ್ದಾಣದಲ್ಲಿ ಬಳಸುವ ಕನ್ನಡ.',
+ g_next:'ನಿಲ್ದಾಣ ಊಹಿಸಿ',g_nextD:'ಮೆಟ್ರೋ ರಸಪ್ರಶ್ನೆ: ಮೊದಲು, ನಂತರ ಮತ್ತು ನಡುವಿನ ನಿಲ್ದಾಣಗಳು.',g_line:'ಯಾವ ಮಾರ್ಗ?',g_lineD:'ಪ್ರತಿ ನಿಲ್ದಾಣಕ್ಕೆ ಸರಿಯಾದ ಮಾರ್ಗದ ಬಣ್ಣ ಒತ್ತಿ.',g_stop:'ರೈಲು ನಿಲ್ಲಿಸಿ',g_stopD:'ಸರಿಯಾದ ಕ್ಷಣದಲ್ಲಿ ಬ್ರೇಕ್ ಹಾಕಿ ಫಲಕದ ಬಳಿ ನಿಲ್ಲಿಸಿ.',g_word:'ನಮ್ಮ ವರ್ಡಲ್',g_wordD:'ಇಂದಿನ 5 ಅಕ್ಷರದ ಪದವನ್ನು 6 ಪ್ರಯತ್ನದಲ್ಲಿ ಊಹಿಸಿ.',g_kan:'ಒಂದು ನಿಮಿಷ ಕನ್ನಡ',g_kanD:'ಆಟೋ, ಅಂಗಡಿ, ನಿಲ್ದಾಣದಲ್ಲಿ ಬಳಸುವ ಕನ್ನಡ.',
  rideT:'ನಿಲ್ದಾಣ ಎಚ್ಚರಿಕೆ',rideOff:'ಮೊದಲು ಪ್ರಯಾಣ ಯೋಜಿಸಿ, ನಂತರ “ಪ್ರಯಾಣ ಆರಂಭಿಸಿ” ಒತ್ತಿ. ನೀವು ಬದಲಿಸುವ ಅಥವಾ ಇಳಿಯುವ ಒಂದು ನಿಲ್ದಾಣ ಮೊದಲೇ ಎಚ್ಚರಿಸುತ್ತೇವೆ, ಆಡುತ್ತಿದ್ದರೂ ಸಹ.',rideHave:'ನಿಮ್ಮ ಪ್ರಯಾಣ ಸಿದ್ಧ',rideStart:'ನಿಲ್ದಾಣ ಎಚ್ಚರಿಕೆ ಆನ್ ಮಾಡಿ',onTrain:'ನಾನು ರೈಲಿನಲ್ಲಿದ್ದೇನೆ',boardAt:'ರೈಲು ಹತ್ತುವುದು',tapOn:'ರೈಲು ಹೊರಟಾಗ ಒತ್ತಿ',nextStop:'ಮುಂದೆ',stopsTo:'ವರೆಗೆ',stopsN1:'ನಿಲ್ದಾಣ',stopsN:'ನಿಲ್ದಾಣ',atSt:'ಈಗ',endRide:'ಮುಗಿಸಿ',
  alertNext:'ಮುಂದಿನ ನಿಲ್ದಾಣ',alertChange:'ಇಲ್ಲಿ ಬದಲಿಸಿ:',alertOff:'ಇಲ್ಲಿ ಇಳಿಯಿರಿ',alertGet:'ಇಳಿಯಲು ಸಿದ್ಧರಾಗಿ',alertGetC:'ರೈಲು ಬದಲಿಸಲು ಸಿದ್ಧರಾಗಿ',ready:'ಸರಿ, ಸಿದ್ಧ',arrived:'ನೀವು ತಲುಪಿದ್ದೀರಿ. ಶುಭ ದಿನ!',keepOpen:'ಎಚ್ಚರಿಕೆ ಕೇಳಲು ಈ ಆ್ಯಪ್ ತೆರೆದಿಡಿ, ಸ್ಕ್ರೀನ್ ಆನ್ ಇರಲಿ. ರೈಲು ಬೇಗ ಅಥವಾ ತಡವಾದರೆ “ಈಗ …” ಒತ್ತಿ.',rideOn:'ನಿಲ್ದಾಣ ಎಚ್ಚರಿಕೆ ಆನ್ ಆಗಿದೆ. ಪ್ರಯಾಣದಲ್ಲಿ ಆಟ ಆಡಿ!',rideNone:'ಮೊದಲು ಪ್ರಯಾಣ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಪ್ರಯಾಣ ಯೋಜಿಸಿ.',
  nsQ:'ಇದರ ನಂತರದ ನಿಲ್ದಾಣ',towards:'ಕಡೆಗೆ',wlQ:'ಯಾವ ಮಾರ್ಗದ ರೈಲು ಇಲ್ಲಿ ನಿಲ್ಲುತ್ತದೆ?',stTap:'ಬ್ರೇಕ್',stPerfect:'ಅದ್ಭುತ ನಿಲುಗಡೆ!',stGreat:'ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ!',stGood:'ಚೆನ್ನಾಗಿದೆ',stShort:'ಮೊದಲೇ ನಿಂತಿತು',stLong:'ಫಲಕ ದಾಟಿ ಹೋಯಿತು',stGo:'ಆರಂಭಿಸಿ',stHint:'ಇಲ್ಲಿ ಬ್ರೇಕ್',lvl:'ಹಂತ',lives:'ಜೀವ',over:'ಆಟ ಮುಗಿಯಿತು',
@@ -2551,7 +2554,7 @@ Object.assign(W.kn,{tabPlay:'ಆಟ',playT:'ಮೆಟ್ರೋದಲ್ಲಿ �
 Object.assign(W.en,{tabGuide:'Route',chooseBoth:'Pick start and end',estNote:'Road prices are approximate.',dataNote:'Unofficial app · not affiliated with BMRCL · Times may vary a few minutes.',safe:'Stop alert',buyT:'Ticket',share:'Share',am9:'9 AM',pm6:'6 PM',allWays:'All ways, side by side',savings:'Money you save',retTrip:'Daily return trip',assume:'Petrol ₹111/litre (Bengaluru, Nov 2026). Parking at your destination not included.',playSub:'Games for your ride',g_nextD:'Guess the next stop',g_lineD:'Pick the line colour',g_stopD:'Stop at the board',g_wordD:'Guess the word',g_kanD:'Easy Kannada words',rideOff:'Plan a trip, then tap Start. We alert you before your stop.',keepOpen:'Keep the screen on for alerts.',rideOn:'Alert on. Enjoy the ride!',rideNone:'Plan a trip first.',lastAlert:'Last train:',firstLast:'This trip',noParkSt:'No parking here',busNone:'No direct bus. Take an auto or walk.',noTrain:'No trains now. Showing tomorrow’s first train.',inside:'Same ticket. Stay inside.',wdHint:'Green = right spot · Yellow = wrong spot'});Object.assign(W.kn,{tabGuide:'ದಾರಿ',chooseBoth:'ಎಲ್ಲಿಂದ, ಎಲ್ಲಿಗೆ ಆರಿಸಿ',estNote:'ರಸ್ತೆ ದರ ಅಂದಾಜು.',dataNote:'ಅನಧಿಕೃತ ಆ್ಯಪ್ · BMRCL ಜೊತೆ ಸಂಬಂಧವಿಲ್ಲ · ಸಮಯ ಸ್ವಲ್ಪ ಬದಲಾಗಬಹುದು.',safe:'ನಿಲ್ದಾಣ ಎಚ್ಚರಿಕೆ',buyT:'ಟಿಕೆಟ್',share:'ಹಂಚಿ',am9:'ಬೆಳಿಗ್ಗೆ 9',pm6:'ಸಂಜೆ 6',allWays:'ಎಲ್ಲಾ ದಾರಿಗಳ ಹೋಲಿಕೆ',savings:'ನಿಮ್ಮ ಉಳಿತಾಯ',retTrip:'ದಿನವೂ ಹೋಗಿ-ಬರುವುದು',assume:'ಪೆಟ್ರೋಲ್ ₹111/ಲೀ (ಬೆಂಗಳೂರು, ನವೆಂಬರ್ 2026). ತಲುಪುವ ಸ್ಥಳದ ನಿಲುಗಡೆ ಸೇರಿಲ್ಲ.',playSub:'ಪ್ರಯಾಣದಲ್ಲಿ ಆಟ',g_nextD:'ಮುಂದಿನ ನಿಲ್ದಾಣ ಊಹಿಸಿ',g_lineD:'ಮಾರ್ಗದ ಬಣ್ಣ ಆರಿಸಿ',g_stopD:'ಫಲಕದ ಬಳಿ ನಿಲ್ಲಿಸಿ',g_wordD:'ಪದ ಊಹಿಸಿ',g_kanD:'ಸುಲಭ ಕನ್ನಡ ಪದಗಳು',rideOff:'ಪ್ರಯಾಣ ಆರಿಸಿ, ಶುರು ಒತ್ತಿ. ನಿಲ್ದಾಣಕ್ಕೆ ಮೊದಲೇ ಎಚ್ಚರಿಸುತ್ತೇವೆ.',keepOpen:'ಎಚ್ಚರಿಕೆಗೆ ಸ್ಕ್ರೀನ್ ಆನ್ ಇಡಿ.',rideOn:'ಎಚ್ಚರಿಕೆ ಆನ್. ಶುಭ ಪ್ರಯಾಣ!',rideNone:'ಮೊದಲು ಪ್ರಯಾಣ ಆರಿಸಿ.',lastAlert:'ಕೊನೆಯ ರೈಲು:',firstLast:'ಈ ಪ್ರಯಾಣ',noParkSt:'ಇಲ್ಲಿ ನಿಲುಗಡೆ ಇಲ್ಲ',busNone:'ನೇರ ಬಸ್ ಇಲ್ಲ. ಆಟೋ ಅಥವಾ ನಡಿಗೆ.',noTrain:'ಈಗ ರೈಲು ಇಲ್ಲ. ನಾಳೆಯ ಮೊದಲ ರೈಲು ತೋರಿಸಲಾಗಿದೆ.',inside:'ಅದೇ ಟಿಕೆಟ್. ಒಳಗೇ ಇರಿ.',wdHint:'ಹಸಿರು = ಸರಿ ಸ್ಥಾನ · ಹಳದಿ = ಬೇರೆ ಸ್ಥಾನ'});
 const PGAMES=['next','line','stop','word','kan'];
 const pBest=()=>store.get('nm_best')||{},pPts=()=>+(store.get('nm_pts')||0);
-function pSave(g,sc){try{window.__gzPost&&window.__gzPost(g,sc,Date.now()-((G&&G.t0)||Date.now()),!!(G&&G.practice))}catch(e){}const b=pBest(),nb=sc>(b[g]||0);if(nb){b[g]=sc;store.set('nm_best',b)}store.set('nm_pts',pPts()+Math.max(0,sc));const w=wkPts();store.set('nm_wk',{k:wkKey(),pts:w+Math.max(0,sc)});return nb}
+function pSave(g,sc){try{window.__gzPost&&window.__gzPost(g,sc,Date.now()-((G&&G.t0)||Date.now()),!!(G&&G.practice),G&&G.q)}catch(e){}const b=pBest(),nb=sc>(b[g]||0);if(nb){b[g]=sc;store.set('nm_best',b)}store.set('nm_pts',pPts()+Math.max(0,sc));const w=wkPts();store.set('nm_wk',{k:wkKey(),pts:w+Math.max(0,sc)});return nb}
 function wkKey(){const n=istNow(),d=new Date(Date.UTC(+n.year,+n.month-1,+n.day)),wd=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-wd);return d.toISOString().slice(0,10)}
 function wkPts(){const w=store.get('nm_wk');return w&&w.k===wkKey()?+w.pts||0:0}
 function wkLeft(){const n=istNow(),d=new Date(Date.UTC(+n.year,+n.month-1,+n.day));return 7-((d.getUTCDay()+6)%7)}
@@ -2660,14 +2663,67 @@ function timer(sec,onEnd){G.left=sec;G.t0=Date.now();clearInterval(G.tm);G.tm=se
 const statHtml=()=>`<span>★ ${G.sc}</span>${G.stk>1?`<span class="fire">🔥${G.stk}</span>`:''}`;
 function flash(btn,ok){btn.classList.add(ok?'ok':'no');if(!ok){const b=$('#gBody');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}}
 
-/* 1. Next Station */
-function gNext(){G.sc=0;G.stk=0;shell(t('g_next'),statHtml(),`<div class="tbar"><i id="gBar"></i></div><div id="gQ"></div>`);nsQ();timer(60,()=>gameOver('next',G.sc))}
-function nsQ(){const L=rnd(lineIds()),sq=M.lines[L].seq,n=sq.length;let i=Math.floor(Math.random()*n),dir=Math.random()<.5?1:-1;if(i+dir<0||i+dir>=n)dir=-dir;
- const ok=sq[i+dir][0],pool=[sq[i-dir]&&sq[i-dir][0],sq[i+2*dir]&&sq[i+2*dir][0],sq[i+3*dir]&&sq[i+3*dir][0],...shuf(sq.map(x=>x[0]))].filter(x=>x&&x!==ok&&x!==sq[i][0]);
- const opts=shuf([ok,...[...new Set(pool)].slice(0,3)]);G.ok=ok;const c=M.lines[L].color,term=sq[dir>0?n-1:0][0];
- $('#gQ').innerHTML=`<div class="qcard" style="--lc:${c}"><span class="pill" style="background:${c};color:${L==='YELLOW'?'#16151b':'#fff'}">${lname(L)}</span><p class="ql">${t('nsQ')}</p><h3 class="qh">${esc(sname(sq[i][0]))}</h3><p class="qt">${t('towards')} ${esc(sshort(term))} →</p></div><div class="opts4">${opts.map(o=>`<button class="ob" data-qans="${o}">${esc(sname(o))}</button>`).join('')}</div>`}
-function nsAns(btn){if(G.lock)return;const ok=btn.dataset.qans===G.ok;G.lock=1;flash(btn,ok);if(!ok)document.querySelector(`[data-qans="${G.ok}"]`).classList.add('ok');
- if(ok){G.stk++;G.sc+=10+Math.min(G.stk-1,5)*2}else G.stk=0;$('#gStat').innerHTML=statHtml();const g0=G;setTimeout(()=>{if(G===g0&&!G.over){G.lock=0;nsQ()}},ok?380:900)}
+/* 1. Guess the Station: a metro quiz with 4 options. +10 for a right answer, −5 for a wrong one (score never below 0),
+   3 wrong answers = game over. Streak bonus: 10 right in a row, then +50 on the 11th, +100 on the 21st, +150 on the 31st…
+   Questions are built from the metro map (well over 1,000 different ones) and recent ones aren't repeated. */
+const GSX={en:{ord:n=>['','1st','2nd','3rd'][n]||n+'th',
+  a:(s,T,N)=>N===1?`From ${s}, towards ${T}: which is the next station?`:`From ${s}, towards ${T}: which is the ${['','1st','2nd','3rd'][N]} station after it?`,
+  b:(s,T,N)=>`On a train towards ${T}: which station comes ${N===1?'1 stop':N+' stops'} before ${s}?`,
+  c:(a,b)=>`Which station is between ${a} and ${b}?`,
+  d:(L,a)=>`One end of the ${L} is ${a}. Which station is at the other end?`,
+  e:L=>`Which of these stations is on the ${L}?`,
+  f:L=>`Which of these stations is NOT on the ${L}?`,
+  g:(L1,L2)=>`Where can you change between the ${L1} and the ${L2}?`,
+  h:(L,a,b)=>`On the ${L}, how many stops is it from ${a} to ${b}?`,
+  lives:'Lives',bonus:n=>`🔥 Streak bonus +${n}`,wrong:'−5',over:'3 wrong answers. Game over!',right:'Right answers'},
+ kn:{a:(s,T,N)=>N===1?`${s} ನಿಂದ ${T} ಕಡೆಗೆ: ಮುಂದಿನ ನಿಲ್ದಾಣ ಯಾವುದು?`:`${s} ನಿಂದ ${T} ಕಡೆಗೆ: ${N}ನೇ ನಿಲ್ದಾಣ ಯಾವುದು?`,
+  b:(s,T,N)=>`${T} ಕಡೆಗೆ ಹೋಗುವ ರೈಲಿನಲ್ಲಿ, ${s} ಗಿಂತ ${N} ನಿಲ್ದಾಣ ಮೊದಲು ಯಾವುದು?`,
+  c:(a,b)=>`${a} ಮತ್ತು ${b} ನಡುವಿನ ನಿಲ್ದಾಣ ಯಾವುದು?`,
+  d:(L,a)=>`${L} ಒಂದು ತುದಿ ${a}. ಇನ್ನೊಂದು ತುದಿಯ ನಿಲ್ದಾಣ ಯಾವುದು?`,
+  e:L=>`ಈ ನಿಲ್ದಾಣಗಳಲ್ಲಿ ಯಾವುದು ${L} ನಲ್ಲಿದೆ?`,
+  f:L=>`ಈ ನಿಲ್ದಾಣಗಳಲ್ಲಿ ಯಾವುದು ${L} ನಲ್ಲಿ ಇಲ್ಲ?`,
+  g:(L1,L2)=>`${L1} ಮತ್ತು ${L2} ನಡುವೆ ಎಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು?`,
+  h:(L,a,b)=>`${L} ನಲ್ಲಿ ${a} ನಿಂದ ${b} ಗೆ ಎಷ್ಟು ನಿಲ್ದಾಣಗಳು?`,
+  lives:'ಜೀವಗಳು',bonus:n=>`🔥 ಸರಣಿ ಬೋನಸ್ +${n}`,wrong:'−5',over:'3 ತಪ್ಪು ಉತ್ತರಗಳು. ಆಟ ಮುಗಿಯಿತು!',right:'ಸರಿ ಉತ್ತರಗಳು'}};
+const gsx=k=>(GSX[LANG==='kn'?'kn':'en'][k]||GSX.en[k]);
+function gsBank(){if(gsBank.c)return gsBank.c;const Q=[],ids=lineIds(),all=[...new Set(ids.flatMap(L=>M.lines[L].seq.map(x=>x[0])))];
+ const near=(sq,j,ex)=>{const o=[];for(const d of [1,-1,2,-2,3,-3,4,-4,5,-5])if(sq[j+d])o.push(sq[j+d]);return [...new Set([...o,...shuf(sq)])].filter(x=>!ex.includes(x))};
+ for(const L of ids){const sq=M.lines[L].seq.map(x=>x[0]),n=sq.length,on=new Set(sq),off=all.filter(x=>!on.has(x));if(n<3)continue;
+  for(let i=0;i<n;i++)for(const dir of [1,-1]){const T=sq[dir>0?n-1:0];if(sq[i]===T)continue;
+   for(let N=1;N<=3;N++){const j=i+N*dir,k2=i-N*dir;
+    if(sq[j])Q.push({k:`a${L}${i}${dir}${N}`,t:'a',L,s:sq[i],T,N,ok:sq[j],pool:near(sq,j,[sq[i]])});
+    if(sq[k2])Q.push({k:`b${L}${i}${dir}${N}`,t:'b',L,s:sq[i],T,N,ok:sq[k2],pool:near(sq,k2,[sq[i]])})}}
+  for(let i=0;i+2<n;i++)Q.push({k:`c${L}${i}`,t:'c',L,a:sq[i],b:sq[i+2],ok:sq[i+1],pool:near(sq,i+1,[sq[i],sq[i+2]])});
+  Q.push({k:`d${L}0`,t:'d',L,a:sq[0],ok:sq[n-1],pool:near(sq,n-1,[sq[0]])},{k:`d${L}1`,t:'d',L,a:sq[n-1],ok:sq[0],pool:near(sq,0,[sq[n-1]])});
+  if(off.length>=3){for(const s of sq)Q.push({k:`e${L}${s}`,t:'e',L,ok:s,pool:shuf(off)});for(const s of off)Q.push({k:`f${L}${s}`,t:'f',L,ok:s,pool:shuf(sq)})}
+  for(let i=0;i<n;i++)for(let j=i+2;j<Math.min(n,i+9);j++){Q.push({k:`h${L}${i}${j}`,t:'h',L,a:sq[i],b:sq[j],ok:String(j-i),num:1},{k:`h${L}${j}${i}`,t:'h',L,a:sq[j],b:sq[i],ok:String(j-i),num:1})}}
+ for(let x=0;x<ids.length;x++)for(let y=x+1;y<ids.length;y++){const A=M.lines[ids[x]].seq.map(s=>s[0]),B=new Set(M.lines[ids[y]].seq.map(s=>s[0]));const sh=A.filter(s=>B.has(s));
+  if(sh.length===1)for(const [L1,L2] of [[ids[x],ids[y]],[ids[y],ids[x]]])Q.push({k:`g${L1}${L2}`,t:'g',L:L1,L2,ok:sh[0],pool:shuf(all.filter(s=>s!==sh[0]))})}
+ return gsBank.c=Q}
+const GSW={a:30,b:20,c:12,h:12,e:8,f:8,d:5,g:5};
+function gsPick(){const Q=gsBank(),rec=new Set(ls0('nm_gsr')||[]),seen=G.seen;let c=Q.filter(q=>!rec.has(q.k)&&!seen.has(q.k));if(!c.length)c=Q.filter(q=>!seen.has(q.k));if(!c.length)c=Q;
+ // a good mix of question kinds: pick the kind first, then a question of that kind
+ const by={};for(const q of c)(by[q.t]=by[q.t]||[]).push(q);const ks=Object.keys(by);let r=Math.random()*ks.reduce((x,k)=>x+(GSW[k]||5),0),kind=ks[0];for(const k of ks){r-=GSW[k]||5;if(r<=0){kind=k;break}}
+ const q=rnd(by[kind]);seen.add(q.k);const rr=(ls0('nm_gsr')||[]).filter(x=>x!==q.k);rr.push(q.k);ls1('nm_gsr',rr.slice(-600));return q}
+function ls0(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function ls1(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const gsStat=()=>`<span>★ ${G.sc}</span>${G.stk>1?`<span class="fire">🔥${G.stk}</span>`:''}<span class="gs-lives" aria-label="${gsx('lives')}: ${3-G.wr}">${'❤️'.repeat(Math.max(0,3-G.wr))}${'🤍'.repeat(Math.min(3,G.wr))}</span>`;
+window.__gsState=()=>G;
+function gNext(){G.sc=0;G.stk=0;G.wr=0;G.q=0;G.right=0;G.seen=new Set();shell(t('g_next'),gsStat(),`<div id="gQ"></div>`);nsQ()}
+function nsQ(){const q=gsPick(),c=M.lines[q.L].color,N=x=>esc(sname(x)),LN_=x=>lname(x);let txt='';
+ if(q.t==='a')txt=gsx('a')(N(q.s),N(q.T),q.N);else if(q.t==='b')txt=gsx('b')(N(q.s),N(q.T),q.N);else if(q.t==='c')txt=gsx('c')(N(q.a),N(q.b));
+ else if(q.t==='d')txt=gsx('d')(LN_(q.L),N(q.a));else if(q.t==='e')txt=gsx('e')(LN_(q.L));else if(q.t==='f')txt=gsx('f')(LN_(q.L));else if(q.t==='g')txt=gsx('g')(LN_(q.L),LN_(q.L2));else txt=gsx('h')(LN_(q.L),N(q.a),N(q.b));
+ let opts;if(q.num){const o=+q.ok,s=new Set([o]);for(const d of shuf([1,-1,2,-2,3]))if(o+d>=1&&s.size<4)s.add(o+d);opts=shuf([...s].map(String))}
+ else opts=shuf([q.ok,...[...new Set(q.pool)].filter(x=>x!==q.ok).slice(0,3)]);
+ G.ok=q.ok;const L2c=q.t==='g'?M.lines[q.L2].color:null;
+ $('#gQ').innerHTML=`<div class="qcard" style="--lc:${c}"><span class="pill" style="background:${c};color:${q.L==='YELLOW'?'#16151b':'#fff'}">${lname(q.L)}</span>${L2c?` <span class="pill" style="background:${L2c};color:${q.L2==='YELLOW'?'#16151b':'#fff'}">${lname(q.L2)}</span>`:''}<p class="gs-q">${txt}</p><p class="gs-msg" id="gsMsg" aria-live="polite"></p></div><div class="opts4">${opts.map(o=>`<button class="ob" data-qans="${esc(o)}">${q.num?esc(o):esc(sname(o))}</button>`).join('')}</div>`}
+function nsAns(btn){if(G.lock||G.over)return;const ok=btn.dataset.qans===G.ok;G.lock=1;G.q++;flash(btn,ok);const msg=$('#gsMsg');
+ if(!ok){const r=document.querySelector(`[data-qans="${CSS.escape(G.ok)}"]`);if(r)r.classList.add('ok')}
+ if(ok){G.stk++;G.right++;let add=10;if(G.stk>10&&(G.stk-1)%10===0){const b=50*((G.stk-1)/10);add+=b;if(msg)msg.textContent=gsx('bonus')(b)}G.sc+=add}
+ else{G.stk=0;G.wr++;G.sc=Math.max(0,G.sc-5);if(msg)msg.textContent=G.wr>=3?gsx('over'):gsx('wrong')}
+ $('#gStat').innerHTML=gsStat();const g0=G;
+ if(G.wr>=3){setTimeout(()=>{if(G===g0&&!G.over)gameOver('next',G.sc,`<p class="note">${gsx('right')}: ${G.right}</p>`)},1100);return}
+ setTimeout(()=>{if(G===g0&&!G.over){G.lock=0;nsQ()}},ok?(msg&&msg.textContent?900:420):1000)}
 
 /* 2. Which Line */
 function gLine(){G.sc=0;G.stk=0;shell(t('g_line'),statHtml(),`<div class="tbar"><i id="gBar"></i></div><div id="gQ"></div>`);wlQ();timer(60,()=>gameOver('line',G.sc))}
@@ -3133,8 +3189,8 @@ const ZT={
   city:{top:'ಮುಖ್ಯ ಸುದ್ದಿ',events:'ಕಾರ್ಯಕ್ರಮಗಳು',jobs:'ಉದ್ಯೋಗಗಳು',biz:'ವ್ಯಾಪಾರ',upd:'ನವೀಕರಣ',open:'ತೆರೆಯಿರಿ',posted:'ಪ್ರಕಟ',last:'ಕೊನೆಯ ದಿನ',src:'ಮೂಲ'}}};
 const zt=k=>ZT[ZL()][k]??ZT.en[k];
 const GAMES=[
- {k:'next',c:'#0f9a46',en:['Next Station','Name the next stop before time runs out.',['You get 60 seconds.','A station and its direction appear. Tap the next stop from 4 choices.','+10 for each right answer, and up to +10 more for a streak.']],
-  kn:['ಮುಂದಿನ ನಿಲ್ದಾಣ','ಸಮಯ ಮುಗಿಯುವ ಮೊದಲು ಮುಂದಿನ ನಿಲ್ದಾಣ ಹೇಳಿ.',['ನಿಮಗೆ 60 ಸೆಕೆಂಡ್ ಇದೆ.','ಒಂದು ನಿಲ್ದಾಣ ಮತ್ತು ದಿಕ್ಕು ಕಾಣುತ್ತದೆ. 4 ಆಯ್ಕೆಗಳಲ್ಲಿ ಮುಂದಿನ ನಿಲ್ದಾಣ ಒತ್ತಿ.','ಪ್ರತಿ ಸರಿ ಉತ್ತರಕ್ಕೆ +10, ಸತತ ಸರಿ ಉತ್ತರಕ್ಕೆ +10 ವರೆಗೆ ಹೆಚ್ಚುವರಿ.']]},
+ {k:'next',c:'#0f9a46',en:['Guess the Station','A metro quiz: stations before, after and between.',['Each question has 4 options and 1 right answer: the next station, 2 or 3 stops after or before, the station between two others, the end of a line, and more.','+10 for each right answer, −5 for a wrong one. 3 wrong answers and the game is over.','Streak bonus: 10 right in a row, then +50 on the 11th, +100 on the 21st, +150 on the 31st, and so on.']],
+  kn:['ನಿಲ್ದಾಣ ಊಹಿಸಿ','ಮೆಟ್ರೋ ರಸಪ್ರಶ್ನೆ: ಮೊದಲು, ನಂತರ ಮತ್ತು ನಡುವಿನ ನಿಲ್ದಾಣಗಳು.',['ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ 4 ಆಯ್ಕೆ, 1 ಸರಿ ಉತ್ತರ: ಮುಂದಿನ ನಿಲ್ದಾಣ, 2 ಅಥವಾ 3 ನಿಲ್ದಾಣ ಮೊದಲು/ನಂತರ, ಎರಡು ನಿಲ್ದಾಣಗಳ ನಡುವೆ, ಮಾರ್ಗದ ಕೊನೆ ಇತ್ಯಾದಿ.','ಪ್ರತಿ ಸರಿ ಉತ್ತರಕ್ಕೆ +10, ತಪ್ಪಿಗೆ −5. 3 ತಪ್ಪು ಉತ್ತರಗಳಾದರೆ ಆಟ ಮುಗಿಯುತ್ತದೆ.','ಸರಣಿ ಬೋನಸ್: ಸತತ 10 ಸರಿ, ನಂತರ 11ನೇಯದಕ್ಕೆ +50, 21ನೇಯದಕ್ಕೆ +100, 31ನೇಯದಕ್ಕೆ +150, ಹೀಗೆ.']]},
  {k:'line',c:'#8e2c90',en:['Which Line?','Tap the right line colour for each station.',['You get 60 seconds.','A station name appears. Tap the line it is on. Interchanges have two right answers.','+10 for each right answer, plus a streak bonus.']],
   kn:['ಯಾವ ಮಾರ್ಗ?','ಪ್ರತಿ ನಿಲ್ದಾಣಕ್ಕೆ ಸರಿಯಾದ ಮಾರ್ಗದ ಬಣ್ಣ ಒತ್ತಿ.',['ನಿಮಗೆ 60 ಸೆಕೆಂಡ್ ಇದೆ.','ನಿಲ್ದಾಣದ ಹೆಸರು ಕಾಣುತ್ತದೆ. ಅದು ಇರುವ ಮಾರ್ಗ ಒತ್ತಿ. ಇಂಟರ್‌ಚೇಂಜ್‌ಗೆ ಎರಡು ಸರಿ ಉತ್ತರ.','ಪ್ರತಿ ಸರಿ ಉತ್ತರಕ್ಕೆ +10, ಜೊತೆಗೆ ಸತತ ಬೋನಸ್.']]},
  {k:'stop',c:'#e5468f',en:['Stop the Train','Brake at the right moment to stop at the board.',['Tap Start, then tap Brake so the train stops at the platform board.','Perfect stop 100, great 60, good 30, plus a level bonus.','Stop short or overshoot and you lose a life. You have 3, and each level is faster.']],
@@ -3218,7 +3274,7 @@ function loadBoard(force){if(BLOAD)return BLOAD;if(!force&&BOARD&&Date.now()-(BO
 function checkMine(force){const L=BOARD&&BOARD.last,AU=window.BLRAUTH&&window.BLRAUTH.user;const maybe=AU||(L&&MYH&&L.h===MYH)||(MINE&&MINE.st)||(MYH&&((BOARD&&BOARD.contests)||[]).some(c=>(c.winners||[]).some(w=>w.h===MYH)));if(!maybe||MLOAD)return;if(!force&&MINE&&Date.now()-(MINE._got||0)<3*60e3)return;
  MLOAD=(AU&&AU.getIdToken?AU.getIdToken().catch(()=>''):Promise.resolve('')).then(tok=>gzPost(tok?{a:'mine',idToken:tok}:{a:'mine'})).then(d=>{window.__gzdbg.mine='ok '+JSON.stringify(d&&d.win?{st:d.win.st,t:d.win.title}:d).slice(0,80);if(d&&'win' in d){MINE=d.win?{...d.win,_got:Date.now()}:null;ls.set('nm_gzw',MINE)}}).catch(()=>{}).finally(()=>{MLOAD=null;rzAll()})}
 /* every finished round goes to the server, which checks it and adds it to this week's board */
-window.__gzPost=(g,sc,ms,prac)=>{if(!gname())return;gzPost({a:'score',name:gname(),g,s:Math.max(0,Math.round(sc)||0),ms:Math.round(ms)||0,prac:prac?1:0})
+window.__gzPost=(g,sc,ms,prac,q)=>{if(!gname())return;gzPost({a:'score',name:gname(),g,s:Math.max(0,Math.round(sc)||0),ms:Math.round(ms)||0,prac:prac?1:0,...(g==='next'&&q!=null?{q}:{})})
  .then(d=>{if(d&&d.ok){ls.set('nm_gztaken',d.nameTaken?1:0);ls.set('nm_gzr',{wk:d.wk,rank:d.rank,pts:d.pts,at:Date.now()});const cr=ls.get('nm_gzcr')||{};for(const c of d.contests||[])cr[c.id]={best:c.best,rank:c.rank,at:Date.now()};ls.set('nm_gzcr',cr);if(d.counted||(d.contests||[]).length)loadBoard(true)}}).catch(()=>{}).finally(rzAll)};
 function sync(){const n=gname();if(!n)return;gzPost({a:'name',name:n}).then(d=>{if(d&&d.err==='taken'){ls.set('nm_gztaken',1);rzAll()}else if(d&&d.ok){ls.set('nm_gztaken',0);loadBoard(true)}}).catch(()=>{})}
 function myRank(){const r=ls.get('nm_gzr');return r&&r.wk===wkKey()?r:null}
@@ -5121,7 +5177,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   return `<a class="pz-box" href="#contest" aria-live="polite"><span class="pz-k">${ico2()} ${t('wp')}</span><div class="pz-rot" style="--n:${W.length}">${W.map((w,i)=>`<div class="pz-slide" style="--i:${i}"><b class="pz-big">${E(t('congrats')(w.name))}</b><span class="pz-s">${E(w.sub)}</span></div>`).join('')}</div>${W.length>1?`<span class="pz-dots">${W.map((_,i)=>`<i style="--i:${i}"></i>`).join('')}</span>`:''}<i class="pz-shine" aria-hidden="true"></i></a>`}
  function ico2(){return '<svg width="16" height="16" aria-hidden="true"><use href="#i-prize"/></svg>'}
  function page(){const v=document.getElementById('contestV');if(!v)return;const C=contests(),W=winners();
-  const gScore=k=>{try{const g=(window.__nmGames||[]).find(x=>x.k===k);const T=g?(g[L()]||g.en):null;const I={next:[0,2],line:[0,2],stop:[1,2],word:[2],kan:[0,2]}[k]||[T?T[2].length-1:0];return T?`${T[0]}: ${I.map(i=>T[2][i]).filter(Boolean).join(' ')}`:k}catch(e){return k}};
+  const gScore=k=>{try{const g=(window.__nmGames||[]).find(x=>x.k===k);const T=g?(g[L()]||g.en):null;const I={next:[1,2],line:[0,2],stop:[1,2],word:[2],kan:[0,2]}[k]||[T?T[2].length-1:0];return T?`${T[0]}: ${I.map(i=>T[2][i]).filter(Boolean).join(' ')}`:k}catch(e){return k}};
   const gzCard=gzOn()?`<article class="pz-card"><span class="pz-live">● ${t('live')}</span><h3>🎮 ${t('gzT')}</h3><p class="pz-prize">${ico2()} ${E(D.gz.prize)}</p><p>${t('gzD')}</p><details class="pz-how"><summary>${t('how')} ▾</summary><ol>${t('gzHow').map(x=>`<li>${E(x)}</li>`).join('')}</ol><p><b>${t('ptsHow')}</b></p><ul>${['next','line','stop','word','kan'].map(k=>`<li>${E(gScore(k))}</li>`).join('')}</ul></details><p class="pz-ends">${t('gzEnds')}</p><a class="pz-btn" href="#zone">${t('gzPlay')} ›</a></article>`:'';
   const now=Date.now(),gs=c=>(Array.isArray(c.games)&&c.games.length?c.games:[c.game]).filter(Boolean),gNs=c=>{const n=gs(c).map(gN);return n.length<2?n[0]||'':n.slice(0,-1).join(', ')+(L()==='kn'?' ಮತ್ತು ':' and ')+n[n.length-1]},gN=k=>{try{const g=(window.__nmGames||[]).find(x=>x.k===k);return g?(g[L()]||g.en)[0]:k}catch(e){return k}},dt=ms=>new Date(+ms).toLocaleString(L()==='kn'?'kn-IN':'en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
   const KC=(GK||[]).filter(c=>+c.end>now).sort((a,b)=>a.start-b.start).map(c=>{const live=+c.start<=now,P=(c.prizes||[]).filter(Boolean);return `<article class="pz-card${live?'':' pz-later'}"><span class="pz-live">${live?'● '+t('live'):'◷ '+t('soonT')}</span><h3>🏆 ${E(c.title)}</h3><p class="pz-prize">${ico2()} ${E(P.length>1?P.map((p,i)=>t('pl')(i+1)+': '+p).join(' · '):P[0]||'')}</p><p><b>${E(t('cGame')(gNs(c)))}</b>. ${gs(c).length>1?t('cRuleM'):c.game==='word'?t('cRuleW'):t('cRule')}</p><details class="pz-how"><summary>${t('how')} ▾</summary><ol><li>${E(t('cH1')(gNs(c)))}</li><li>${E(t('cH2')(dt(c.start),dt(c.end)))}</li><li>${E(gs(c).length>1?t('cH3m'):c.game==='word'?t('cH3w'):t('cH3'))}</li><li>${E(t('cH4'))}</li></ol><p><b>${t('ptsHow')}</b></p><ul>${gs(c).map(k=>`<li>${E(gScore(k))}</li>`).join('')}</ul></details><p class="pz-ends">${live?'':t('cStarts')+': <b>'+E(dt(c.start))+'</b> · '}${t('ends')}: <b>${E(dt(c.end))}</b></p>${live?`<a class="pz-btn" href="#zone">${t('gzPlay')} ›</a>`:''}</article>`}).join('');
