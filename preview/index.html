@@ -2663,8 +2663,8 @@ function timer(sec,onEnd){G.left=sec;G.t0=Date.now();clearInterval(G.tm);G.tm=se
 const statHtml=()=>`<span>★ ${G.sc}</span>${G.stk>1?`<span class="fire">🔥${G.stk}</span>`:''}`;
 function flash(btn,ok){btn.classList.add(ok?'ok':'no');if(!ok){const b=$('#gBody');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}}
 
-/* 1. Guess the Station: a metro quiz with 4 options. +10 for a right answer, −5 for a wrong one (score never below 0),
-   3 wrong answers = game over. Streak bonus: 10 right in a row, then +50 on the 11th, +100 on the 21st, +150 on the 31st…
+/* 1. Guess the Station: a metro quiz with 4 options and 10 seconds per question. +10 for a right answer; −5 for a wrong answer or
+   no answer in 10 seconds (the score can go below 0); 3 misses (wrong or timed out, in any mix) = game over. Streak bonus: 10 right in a row, then +50 on the 11th, +100 on the 21st, +150 on the 31st…
    Questions are built from the metro map (well over 1,000 different ones) and recent ones aren't repeated. */
 const GSX={en:{ord:n=>['','1st','2nd','3rd'][n]||n+'th',
   a:(s,T,N)=>N===1?`From ${s}, towards ${T}: which is the next station?`:`From ${s}, towards ${T}: which is the ${['','1st','2nd','3rd'][N]} station after it?`,
@@ -2675,7 +2675,7 @@ const GSX={en:{ord:n=>['','1st','2nd','3rd'][n]||n+'th',
   f:L=>`Which of these stations is NOT on the ${L}?`,
   g:(L1,L2)=>`Where can you change between the ${L1} and the ${L2}?`,
   h:(L,a,b)=>`On the ${L}, how many stops is it from ${a} to ${b}?`,
-  lives:'Lives',bonus:n=>`🔥 Streak bonus +${n}`,wrong:'−5',over:'3 wrong answers. Game over!',right:'Right answers'},
+  lives:'Lives',bonus:n=>`🔥 Streak bonus +${n}`,wrong:'Wrong · −5',late:'Time’s up · −5',over:'3 misses. Game over!',right:'Right answers'},
  kn:{a:(s,T,N)=>N===1?`${s} ನಿಂದ ${T} ಕಡೆಗೆ: ಮುಂದಿನ ನಿಲ್ದಾಣ ಯಾವುದು?`:`${s} ನಿಂದ ${T} ಕಡೆಗೆ: ${N}ನೇ ನಿಲ್ದಾಣ ಯಾವುದು?`,
   b:(s,T,N)=>`${T} ಕಡೆಗೆ ಹೋಗುವ ರೈಲಿನಲ್ಲಿ, ${s} ಗಿಂತ ${N} ನಿಲ್ದಾಣ ಮೊದಲು ಯಾವುದು?`,
   c:(a,b)=>`${a} ಮತ್ತು ${b} ನಡುವಿನ ನಿಲ್ದಾಣ ಯಾವುದು?`,
@@ -2684,7 +2684,7 @@ const GSX={en:{ord:n=>['','1st','2nd','3rd'][n]||n+'th',
   f:L=>`ಈ ನಿಲ್ದಾಣಗಳಲ್ಲಿ ಯಾವುದು ${L} ನಲ್ಲಿ ಇಲ್ಲ?`,
   g:(L1,L2)=>`${L1} ಮತ್ತು ${L2} ನಡುವೆ ಎಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು?`,
   h:(L,a,b)=>`${L} ನಲ್ಲಿ ${a} ನಿಂದ ${b} ಗೆ ಎಷ್ಟು ನಿಲ್ದಾಣಗಳು?`,
-  lives:'ಜೀವಗಳು',bonus:n=>`🔥 ಸರಣಿ ಬೋನಸ್ +${n}`,wrong:'−5',over:'3 ತಪ್ಪು ಉತ್ತರಗಳು. ಆಟ ಮುಗಿಯಿತು!',right:'ಸರಿ ಉತ್ತರಗಳು'}};
+  lives:'ಜೀವಗಳು',bonus:n=>`🔥 ಸರಣಿ ಬೋನಸ್ +${n}`,wrong:'ತಪ್ಪು · −5',late:'ಸಮಯ ಮುಗಿಯಿತು · −5',over:'3 ತಪ್ಪುಗಳು. ಆಟ ಮುಗಿಯಿತು!',right:'ಸರಿ ಉತ್ತರಗಳು'}};
 const gsx=k=>(GSX[LANG==='kn'?'kn':'en'][k]||GSX.en[k]);
 function gsBank(){if(gsBank.c)return gsBank.c;const Q=[],ids=lineIds(),all=[...new Set(ids.flatMap(L=>M.lines[L].seq.map(x=>x[0])))];
  const near=(sq,j,ex)=>{const o=[];for(const d of [1,-1,2,-2,3,-3,4,-4,5,-5])if(sq[j+d])o.push(sq[j+d]);return [...new Set([...o,...shuf(sq)])].filter(x=>!ex.includes(x))};
@@ -2709,21 +2709,28 @@ function ls0(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){
 function ls1(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 const gsStat=()=>`<span>★ ${G.sc}</span>${G.stk>1?`<span class="fire">🔥${G.stk}</span>`:''}<span class="gs-lives" aria-label="${gsx('lives')}: ${3-G.wr}">${'❤️'.repeat(Math.max(0,3-G.wr))}${'🤍'.repeat(Math.min(3,G.wr))}</span>`;
 window.__gsState=()=>G;
-function gNext(){G.sc=0;G.stk=0;G.wr=0;G.q=0;G.right=0;G.seen=new Set();shell(t('g_next'),gsStat(),`<div id="gQ"></div>`);nsQ()}
+const GS_SEC=10;
+function gNext(){G.sc=0;G.stk=0;G.wr=0;G.q=0;G.right=0;G.seen=new Set();shell(t('g_next'),gsStat(),`<div class="tbar"><i id="gBar"></i></div><div id="gQ"></div>`);nsQ()}
+/* 10 seconds per question; the clock stops while the game is paused */
+function gsClock(){clearInterval(G.tm);G.qLeft=GS_SEC*1000;let last=Date.now();G.tm=setInterval(()=>{const now=Date.now(),d=now-last;last=now;if(PAUSE||G.lock||G.over)return;G.qLeft-=d;const bar=$('#gBar');if(bar)bar.style.width=Math.max(0,G.qLeft/(GS_SEC*10))+'%';if(G.qLeft<=0){clearInterval(G.tm);gsMiss(null)}},100)}
 function nsQ(){const q=gsPick(),c=M.lines[q.L].color,N=x=>esc(sname(x)),LN_=x=>lname(x);let txt='';
  if(q.t==='a')txt=gsx('a')(N(q.s),N(q.T),q.N);else if(q.t==='b')txt=gsx('b')(N(q.s),N(q.T),q.N);else if(q.t==='c')txt=gsx('c')(N(q.a),N(q.b));
  else if(q.t==='d')txt=gsx('d')(LN_(q.L),N(q.a));else if(q.t==='e')txt=gsx('e')(LN_(q.L));else if(q.t==='f')txt=gsx('f')(LN_(q.L));else if(q.t==='g')txt=gsx('g')(LN_(q.L),LN_(q.L2));else txt=gsx('h')(LN_(q.L),N(q.a),N(q.b));
  let opts;if(q.num){const o=+q.ok,s=new Set([o]);for(const d of shuf([1,-1,2,-2,3]))if(o+d>=1&&s.size<4)s.add(o+d);opts=shuf([...s].map(String))}
  else opts=shuf([q.ok,...[...new Set(q.pool)].filter(x=>x!==q.ok).slice(0,3)]);
  G.ok=q.ok;const L2c=q.t==='g'?M.lines[q.L2].color:null;
- $('#gQ').innerHTML=`<div class="qcard" style="--lc:${c}"><span class="pill" style="background:${c};color:${q.L==='YELLOW'?'#16151b':'#fff'}">${lname(q.L)}</span>${L2c?` <span class="pill" style="background:${L2c};color:${q.L2==='YELLOW'?'#16151b':'#fff'}">${lname(q.L2)}</span>`:''}<p class="gs-q">${txt}</p><p class="gs-msg" id="gsMsg" aria-live="polite"></p></div><div class="opts4">${opts.map(o=>`<button class="ob" data-qans="${esc(o)}">${q.num?esc(o):esc(sname(o))}</button>`).join('')}</div>`}
-function nsAns(btn){if(G.lock||G.over)return;const ok=btn.dataset.qans===G.ok;G.lock=1;G.q++;flash(btn,ok);const msg=$('#gsMsg');
- if(!ok){const r=document.querySelector(`[data-qans="${CSS.escape(G.ok)}"]`);if(r)r.classList.add('ok')}
- if(ok){G.stk++;G.right++;let add=10;if(G.stk>10&&(G.stk-1)%10===0){const b=50*((G.stk-1)/10);add+=b;if(msg)msg.textContent=gsx('bonus')(b)}G.sc+=add}
- else{G.stk=0;G.wr++;G.sc=Math.max(0,G.sc-5);if(msg)msg.textContent=G.wr>=3?gsx('over'):gsx('wrong')}
- $('#gStat').innerHTML=gsStat();const g0=G;
- if(G.wr>=3){setTimeout(()=>{if(G===g0&&!G.over)gameOver('next',G.sc,`<p class="note">${gsx('right')}: ${G.right}</p>`)},1100);return}
- setTimeout(()=>{if(G===g0&&!G.over){G.lock=0;nsQ()}},ok?(msg&&msg.textContent?900:420):1000)}
+ G.lock=0;$('#gQ').innerHTML=`<div class="qcard" style="--lc:${c}"><span class="pill" style="background:${c};color:${q.L==='YELLOW'?'#16151b':'#fff'}">${lname(q.L)}</span>${L2c?` <span class="pill" style="background:${L2c};color:${q.L2==='YELLOW'?'#16151b':'#fff'}">${lname(q.L2)}</span>`:''}<p class="gs-q">${txt}</p><p class="gs-msg" id="gsMsg" aria-live="polite"></p></div><div class="opts4">${opts.map(o=>`<button class="ob" data-qans="${esc(o)}">${q.num?esc(o):esc(sname(o))}</button>`).join('')}</div>`;gsClock()}
+function nsAns(btn){if(G.lock||G.over)return;const ok=btn.dataset.qans===G.ok;if(!ok){gsMiss(btn);return}
+ G.lock=1;clearInterval(G.tm);G.q++;flash(btn,true);const msg=$('#gsMsg');G.stk++;G.right++;let add=10;
+ if(G.stk>10&&(G.stk-1)%10===0){const b=50*((G.stk-1)/10);add+=b;if(msg)msg.textContent=gsx('bonus')(b)}
+ G.sc+=add;$('#gStat').innerHTML=gsStat();const g0=G;setTimeout(()=>{if(G===g0&&!G.over)nsQ()},msg&&msg.textContent?900:420)}
+/* a wrong answer (btn) or no answer in 10 seconds (btn = null): −5 and one life gone */
+function gsMiss(btn){if(G.lock||G.over)return;G.lock=1;clearInterval(G.tm);G.q++;G.stk=0;G.wr++;G.sc-=5;const msg=$('#gsMsg');
+ if(btn)flash(btn,false);else{const b=$('#gBody');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
+ const r=document.querySelector(`[data-qans="${CSS.escape(G.ok)}"]`);if(r)r.classList.add('ok');
+ if(msg)msg.textContent=G.wr>=3?gsx('over'):gsx(btn?'wrong':'late');$('#gStat').innerHTML=gsStat();const g0=G;
+ if(G.wr>=3){setTimeout(()=>{if(G===g0&&!G.over)gameOver('next',G.sc,`<p class="note">${gsx('right')}: ${G.right}</p>`)},1200);return}
+ setTimeout(()=>{if(G===g0&&!G.over)nsQ()},1100)}
 
 /* 2. Which Line */
 function gLine(){G.sc=0;G.stk=0;shell(t('g_line'),statHtml(),`<div class="tbar"><i id="gBar"></i></div><div id="gQ"></div>`);wlQ();timer(60,()=>gameOver('line',G.sc))}
@@ -3189,8 +3196,8 @@ const ZT={
   city:{top:'ಮುಖ್ಯ ಸುದ್ದಿ',events:'ಕಾರ್ಯಕ್ರಮಗಳು',jobs:'ಉದ್ಯೋಗಗಳು',biz:'ವ್ಯಾಪಾರ',upd:'ನವೀಕರಣ',open:'ತೆರೆಯಿರಿ',posted:'ಪ್ರಕಟ',last:'ಕೊನೆಯ ದಿನ',src:'ಮೂಲ'}}};
 const zt=k=>ZT[ZL()][k]??ZT.en[k];
 const GAMES=[
- {k:'next',c:'#0f9a46',en:['Guess the Station','A metro quiz: stations before, after and between.',['Each question has 4 options and 1 right answer: the next station, 2 or 3 stops after or before, the station between two others, the end of a line, and more.','+10 for each right answer, −5 for a wrong one. 3 wrong answers and the game is over.','Streak bonus: 10 right in a row, then +50 on the 11th, +100 on the 21st, +150 on the 31st, and so on.']],
-  kn:['ನಿಲ್ದಾಣ ಊಹಿಸಿ','ಮೆಟ್ರೋ ರಸಪ್ರಶ್ನೆ: ಮೊದಲು, ನಂತರ ಮತ್ತು ನಡುವಿನ ನಿಲ್ದಾಣಗಳು.',['ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ 4 ಆಯ್ಕೆ, 1 ಸರಿ ಉತ್ತರ: ಮುಂದಿನ ನಿಲ್ದಾಣ, 2 ಅಥವಾ 3 ನಿಲ್ದಾಣ ಮೊದಲು/ನಂತರ, ಎರಡು ನಿಲ್ದಾಣಗಳ ನಡುವೆ, ಮಾರ್ಗದ ಕೊನೆ ಇತ್ಯಾದಿ.','ಪ್ರತಿ ಸರಿ ಉತ್ತರಕ್ಕೆ +10, ತಪ್ಪಿಗೆ −5. 3 ತಪ್ಪು ಉತ್ತರಗಳಾದರೆ ಆಟ ಮುಗಿಯುತ್ತದೆ.','ಸರಣಿ ಬೋನಸ್: ಸತತ 10 ಸರಿ, ನಂತರ 11ನೇಯದಕ್ಕೆ +50, 21ನೇಯದಕ್ಕೆ +100, 31ನೇಯದಕ್ಕೆ +150, ಹೀಗೆ.']]},
+ {k:'next',c:'#0f9a46',en:['Guess the Station','A metro quiz: stations before, after and between.',['Each question has 4 options and 1 right answer: the next station, 2 or 3 stops after or before, the station between two others, the end of a line, and more.','You have 10 seconds for each question. +10 for a right answer. −5 for a wrong answer or no answer in time, and the score can go below 0.','3 misses (wrong or out of time, in any mix) and the game is over. Streak bonus: 10 right in a row, then +50 on the 11th, +100 on the 21st, +150 on the 31st, and so on.',]],
+  kn:['ನಿಲ್ದಾಣ ಊಹಿಸಿ','ಮೆಟ್ರೋ ರಸಪ್ರಶ್ನೆ: ಮೊದಲು, ನಂತರ ಮತ್ತು ನಡುವಿನ ನಿಲ್ದಾಣಗಳು.',['ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ 4 ಆಯ್ಕೆ, 1 ಸರಿ ಉತ್ತರ: ಮುಂದಿನ ನಿಲ್ದಾಣ, 2 ಅಥವಾ 3 ನಿಲ್ದಾಣ ಮೊದಲು/ನಂತರ, ಎರಡು ನಿಲ್ದಾಣಗಳ ನಡುವೆ, ಮಾರ್ಗದ ಕೊನೆ ಇತ್ಯಾದಿ.','ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ 10 ಸೆಕೆಂಡ್. ಸರಿ ಉತ್ತರಕ್ಕೆ +10. ತಪ್ಪು ಉತ್ತರ ಅಥವಾ ಸಮಯದಲ್ಲಿ ಉತ್ತರಿಸದಿದ್ದರೆ −5; ಅಂಕ 0 ಕ್ಕಿಂತ ಕಡಿಮೆಯೂ ಆಗಬಹುದು.','3 ತಪ್ಪುಗಳು (ತಪ್ಪು ಉತ್ತರ ಅಥವಾ ಸಮಯ ಮೀರಿದರೆ, ಯಾವುದೇ ಸೇರಿಕೆ) ಆದರೆ ಆಟ ಮುಗಿಯುತ್ತದೆ. ಸರಣಿ ಬೋನಸ್: ಸತತ 10 ಸರಿ, ನಂತರ 11ನೇಯದಕ್ಕೆ +50, 21ನೇಯದಕ್ಕೆ +100, 31ನೇಯದಕ್ಕೆ +150, ಹೀಗೆ.',]]},
  {k:'line',c:'#8e2c90',en:['Which Line?','Tap the right line colour for each station.',['You get 60 seconds.','A station name appears. Tap the line it is on. Interchanges have two right answers.','+10 for each right answer, plus a streak bonus.']],
   kn:['ಯಾವ ಮಾರ್ಗ?','ಪ್ರತಿ ನಿಲ್ದಾಣಕ್ಕೆ ಸರಿಯಾದ ಮಾರ್ಗದ ಬಣ್ಣ ಒತ್ತಿ.',['ನಿಮಗೆ 60 ಸೆಕೆಂಡ್ ಇದೆ.','ನಿಲ್ದಾಣದ ಹೆಸರು ಕಾಣುತ್ತದೆ. ಅದು ಇರುವ ಮಾರ್ಗ ಒತ್ತಿ. ಇಂಟರ್‌ಚೇಂಜ್‌ಗೆ ಎರಡು ಸರಿ ಉತ್ತರ.','ಪ್ರತಿ ಸರಿ ಉತ್ತರಕ್ಕೆ +10, ಜೊತೆಗೆ ಸತತ ಬೋನಸ್.']]},
  {k:'stop',c:'#e5468f',en:['Stop the Train','Brake at the right moment to stop at the board.',['Tap Start, then tap Brake so the train stops at the platform board.','Perfect stop 100, great 60, good 30, plus a level bonus.','Stop short or overshoot and you lose a life. You have 3, and each level is faster.']],
