@@ -55,7 +55,7 @@ table.rt{border-collapse:collapse;width:100%;font-size:.86rem}.rt th,.rt td{padd
 <main id="app"><div class="msg">Loading…</div></main>
 <script type="module">
 import {initializeApp,getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut,
- getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs,query,where,limit} from '/js/fb.js';
+ getFirestore,doc,getDoc,setDoc,deleteDoc,collection,getDocs,query,where,limit,updateDoc} from '/js/fb.js';
 const ADMIN='theblissfulgreen@gmail.com';
 const app=initializeApp({apiKey:"AIzaSyC-7u0v3Wmv5Kqgvdlipn5MiAr2JCdKc-M",authDomain:"blr-metro.firebaseapp.com",projectId:"blr-metro",
  storageBucket:"blr-metro.firebasestorage.app",messagingSenderId:"2388468951",appId:"1:2388468951:web:27d1ff0ac49f39cec27c92"});
@@ -86,8 +86,22 @@ function drawTools(){app_.innerHTML=`<div class="bar tabs"><button data-tab="ope
    await setDoc(doc(fs,'quota',uid),{refs:n,lockUntil:0,used:0},{merge:true});m.textContent=`Done – that rider now counts ${n} friends. Reopen the app to see it.`}catch(e){m.textContent='Could not save: '+(e.code||e.message)}}}
 async function drawPrize(){const bar=`<div class="bar tabs"><button data-tab="open">Reported, still visible</button><button data-tab="hidden">Hidden</button><button data-tab="all">All</button><button data-tab="tools">Test tools</button><button data-tab="prize" aria-pressed="true">Prize Junction</button><button data-tab="lookup">Rider lookup</button><button data-tab="feedback"${TAB==='feedback'?' aria-pressed="true"':''}>Feedback</button><button data-tab="selfie"${TAB==='selfie'?' aria-pressed="true"':''}>Selfie checks</button><span style="flex:1"></span><button id="so">Sign out</button></div>`;
  app_.innerHTML=bar+'<div class="msg">Loading…</div>';let d={};try{const x=await getDoc(doc(fs,'site','prize'));d=x.exists()?x.data():{}}catch(e){app_.innerHTML=bar+`<div class="msg">Could not load: ${esc(e.code||e.message)}</div>`;return}
- let WIN=(d.winners||[]).map(w=>({name:w.name||'',prize:w.prize||''}));let CON=(d.contests||[]).map(c=>({title:c.title||'',prize:c.prize||'',desc:c.desc||'',how:c.how||'',ends:c.ends||'',on:c.on!==false}));let SOON=d.soon||'';
+ let WIN=(d.winners||[]).map(w=>({name:w.name||'',prize:w.prize||''}));let CON=(d.contests||[]).map(c=>({title:c.title||'',prize:c.prize||'',desc:c.desc||'',how:c.how||'',ends:c.ends||'',on:c.on!==false}));let SOON=d.soon||'';let GZP={prize:(d.gz&&d.gz.prize)||'',on:!(d.gz&&d.gz.on===false)};let GZW=null,GZERR='';
+ const loadGz=async()=>{try{const q=await getDocs(collection(fs,'gzwin'));GZW=q.docs.map(x=>({id:x.id,...x.data()})).filter(x=>x.st!=='none').sort((a,b)=>a.wk<b.wk?1:-1).slice(0,10)}catch(e){GZERR=e.code||e.message;GZW=[]}draw()};
+ const gzSt={open:'Waiting for the winner to claim',claimed:'Claimed – send the prize',sent:'Prize sent',lapsed:'Nobody claimed – prize not given'};
+ const gzRow=w=>{const wk=new Date(w.wk+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+  return `<div class="pzc"><div class="pzch"><b>Week of ${esc(wk)} · ${esc(w.name||'–')} · ${(+w.pts||0).toLocaleString('en-IN')} pts</b><span class="meta"><b>${esc(gzSt[w.st]||w.st)}</b></span></div>
+  ${w.st==='open'?`<p class="meta">Claim window ends ${w.exp?new Date(w.exp).toLocaleString('en-IN'):'–'}. If they don’t claim, the prize goes to the next player automatically.${w.i?` (Offered to No. ${w.i+1} after earlier players didn’t claim.)`:''}</p>`:''}
+  ${w.st==='claimed'||w.st==='sent'?`<p class="meta">Prize: <b>${esc(w.prize||'(no prize text was set that week)')}</b> · Send to: <b>${esc(w.cemail||'')}</b>${w.cmob?` · Mobile for tickets: <b>${esc(w.cmob)}</b>`:''}${w.cgemail&&w.cgemail!==w.cemail?` · Google account: ${esc(w.cgemail)}`:''}${w.cphone?` · Phone: ${esc(w.cphone)}`:''} · Claimed ${w.cAt?new Date(w.cAt).toLocaleString('en-IN'):''}</p>`:''}
+  ${w.st==='claimed'?`<div class="pzadd"><input data-gzcode="${esc(w.id)}" maxlength="300" placeholder="Voucher code, ticket booking ID, or how to collect the prize"><button data-gzsend="${esc(w.id)}">Mark prize sent</button></div><p class="meta">Buy or book the prize, paste the code or ticket details here and click Mark prize sent. The winner sees it in the app at once. Then use the email link to send it by email too (attach ticket files there if there are any).</p>`:''}
+  ${w.st==='sent'?`<p class="meta">Sent: <b>${esc(w.code||'')}</b> · <a href="mailto:${encodeURIComponent(w.cemail||'')}?subject=${encodeURIComponent('Your BLR Metro Game Zone prize')}&body=${encodeURIComponent('Congratulations '+(w.name||'')+'! You were the No. 1 player in the BLR Metro Game Zone for the week of '+wk+'.\n\nYour prize'+(w.prize?' ('+w.prize+')':'')+': '+(w.code||'')+'\n\nThank you for playing.\nThe Blissful Green')}">Email the code to the winner</a></p>`:''}
+  ${w.st==='open'||w.st==='claimed'?`<p><button class="del" data-gzdq="${esc(w.id)}">Disqualify (cheating) and offer to the next player</button></p>`:''}</div>`};
  const draw=()=>{app_.innerHTML=bar+`<div class="msg pz-ed">
+ <h3 style="margin-top:0">Game Zone weekly prize <small class="meta">(the week’s No. 1 player wins; riders see this prize on the leaderboard)</small></h3>
+ <div class="pzadd"><input id="gzP" maxlength="80" value="${esc(GZP.prize)}" placeholder="e.g. ₹500 Myntra voucher, 2 movie tickets, Wonderla tickets for 2"><label class="meta"><input type="checkbox" id="gzOn" ${GZP.on?'checked':''}> Prize on</label></div>
+ <p class="meta">Change it any week: riders see it on the leaderboard after Save and publish below. The winner gets the prize shown when their week ended. Keep each prize under ₹10,000 (above that, tax must be deducted on winnings).</p>
+ <h4>Weekly winners</h4>
+ ${GZW==null?'<p class="meta">Loading winners…</p>':GZERR?`<p class="meta">Could not load winners: ${esc(GZERR)}</p>`:GZW.length?GZW.map(gzRow).join(''):'<p class="meta">No weekly winners yet. The first winner is picked within an hour after Monday 12:00 am.</p>'}
  <h3 style="margin-top:0">Winners’ Platform <small class="meta">(shown at the top of Features, newest first)</small></h3>
  ${WIN.length?`<ol class="pzl">${WIN.map((w,k)=>`<li><div><b>${esc(w.name)}</b><span class="meta">${esc(w.prize||'–')}</span></div><span class="pzb">${k?`<button data-wup="${k}" title="Move up">↑</button>`:''}<button class="del" data-wdel="${k}">Delete</button></span></li>`).join('')}</ol>`:`<p class="meta">No winners yet. Riders see “Winners will be announced here”.</p>`}
  <div class="pzadd"><input id="wN" placeholder="Winner’s name, e.g. Farheen"><input id="wP" placeholder="What they won, e.g. a ₹500 Namma Metro card"><button id="wAdd">+ Add winner</button></div>
@@ -104,6 +118,13 @@ async function drawPrize(){const bar=`<div class="bar tabs"><button data-tab="op
  <p class="pzsave"><button class="pri" id="pzSave">Save and publish</button> <span id="pzM" class="meta">${DIRTY?'You have changes that are not published yet.':''}</span></p><p class="meta">Riders see changes the next time they open Features (within about 10 minutes if the app is already open).</p></div>`;
   const ch=()=>{DIRTY=true};
   $('#pzS').oninput=e=>{SOON=e.target.value;ch()};
+  $('#gzP').oninput=e=>{GZP.prize=e.target.value;ch()};$('#gzOn').onchange=e=>{GZP.on=e.target.checked;ch()};
+  app_.querySelectorAll('[data-gzsend]').forEach(b=>b.onclick=async()=>{const id=b.dataset.gzsend,w=GZW.find(x=>x.id===id),code=(app_.querySelector(`[data-gzcode="${CSS.escape(id)}"]`).value||'').trim().slice(0,300);if(!code){window.alert('Paste the code or ticket details first.');return}
+   b.disabled=true;b.textContent='Saving…';try{await updateDoc(doc(fs,'gzwin',id),{st:'sent',code,sentAt:Date.now()});w.st='sent';w.code=code;
+    WIN.unshift({name:w.name||'Game Zone winner',prize:(w.prize?w.prize+' · ':'')+'Game Zone No. 1'});
+    await setDoc(doc(fs,'site','prize'),{winners:WIN.slice(0,20),contests:CON.slice(0,10),soon:SOON.trim().slice(0,120),gz:{prize:GZP.prize.trim().slice(0,80),on:GZP.on},updatedAt:Date.now()});DIRTY=false}catch(e){window.alert('Could not save: '+(e.code||e.message))}draw()});
+  app_.querySelectorAll('[data-gzdq]').forEach(b=>b.onclick=async()=>{const id=b.dataset.gzdq,w=GZW.find(x=>x.id===id);if(!window.confirm('Disqualify '+(w.name||'this player')+'? Their points are removed and the prize is offered to the next player within an hour.'))return;
+   try{await updateDoc(doc(fs,'gzp',w.pid),{ban:true,wkpts:0});await updateDoc(doc(fs,'gzwin',id),{st:'open',exp:Date.now()-1000});GZW=null;draw();loadGz()}catch(e){window.alert('Could not save: '+(e.code||e.message))}});
   $('#wAdd').onclick=()=>{const n=$('#wN').value.trim().slice(0,60),pz=$('#wP').value.trim().slice(0,120);if(!n){$('#wN').focus();return}WIN.unshift({name:n,prize:pz});ch();draw()};
   app_.querySelectorAll('[data-wdel]').forEach(b=>b.onclick=()=>{WIN.splice(+b.dataset.wdel,1);ch();draw()});
   app_.querySelectorAll('[data-wup]').forEach(b=>b.onclick=()=>{const k=+b.dataset.wup;[WIN[k-1],WIN[k]]=[WIN[k],WIN[k-1]];ch();draw()});
@@ -114,8 +135,8 @@ async function drawPrize(){const bar=`<div class="bar tabs"><button data-tab="op
   $('#cOk').onclick=()=>{const c={title:$('#cT').value.trim().slice(0,100),prize:$('#cP').value.trim().slice(0,120),desc:$('#cD').value.trim().slice(0,600),how:$('#cH').value.trim().slice(0,600),ends:$('#cE').value||'',on:true};
    if(!c.title){$('#cT').focus();return}if(EDIT!=null){c.on=CON[EDIT].on;CON[EDIT]=c}else CON.unshift(c);EDIT=null;ch();draw()};
   $('#pzSave').onclick=async()=>{const m=$('#pzM');m.textContent='Saving…';
-   try{await setDoc(doc(fs,'site','prize'),{winners:WIN.slice(0,20),contests:CON.slice(0,10),soon:SOON.trim().slice(0,120),updatedAt:Date.now()});DIRTY=false;m.textContent='Published ✓'}catch(e){m.textContent='Could not save: '+(e.code||e.message)}}};
- let EDIT=null,DIRTY=false;const confirmDel=t=>window.confirm('Delete the contest “'+t+'”? This takes effect when you click Save and publish.');draw()}
+   try{await setDoc(doc(fs,'site','prize'),{winners:WIN.slice(0,20),contests:CON.slice(0,10),soon:SOON.trim().slice(0,120),gz:{prize:GZP.prize.trim().slice(0,80),on:GZP.on},updatedAt:Date.now()});DIRTY=false;m.textContent='Published ✓'}catch(e){m.textContent='Could not save: '+(e.code||e.message)}}};
+ let EDIT=null,DIRTY=false;const confirmDel=t=>window.confirm('Delete the contest “'+t+'”? This takes effect when you click Save and publish.');draw();loadGz()}
 /* chats are saved in parts; they load when you open them */
 function evBox(label,path,pref,about,labels){return `<details class="ev" data-evpath="${esc(path)}" data-evpref="${esc(pref||'')}" data-about="${esc(about)}" data-lb="${esc(labels||'')}"><summary>${label}</summary><div class="evl"><p class="meta">Loading…</p></div></details>`}
 async function loadChat(path,pref){const r=await getDocs(collection(fs,...path.split('/')));return r.docs.filter(d=>!pref||d.id.startsWith(pref+'_')).sort((a,b)=>a.id<b.id?-1:1).flatMap(d=>d.data().msgs||[])}

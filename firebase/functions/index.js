@@ -203,6 +203,8 @@ exports.hourly = onSchedule({ schedule: 'every 60 minutes', timeZone: 'Asia/Kolk
     await mg.set({ at: now }); } } catch (e) { logger.warn('migSaid', e.message || e); }
   // people who join after being added to someone's "hide me" list are hidden within the hour
   try { const hs = await fs.collection('hide').get(); for (const d of hs.docs) { try { await applyHide(d.id); } catch (e) {} } } catch (e) { logger.warn('hide sync', e.message || e); }
+  // Game Zone: last week's winner, and unclaimed prizes passed on
+  try { await gzWeekly(fs, now); } catch (e) { logger.warn('gz weekly', e.message || e); }
   const ist = new Date(now + 5.5 * 3600e3), hour = ist.getUTCHours(), dow = ist.getUTCDay();
 
   // clean-up: no face keys, photo scores or checked selfie photos are kept any more
@@ -560,6 +562,8 @@ exports.deleteAccount = onDocumentCreated({ document: 'delReq/{uid}', region: RE
 // After 180 days: remove sealed records and old reports.
 exports.purgeOld = onSchedule({ schedule: 'every day 03:17', timeZone: 'Asia/Kolkata', region: REGION }, async () => {
   const now = Date.now();
+  // Game Zone players who haven't played for 12 months: name and points removed
+  try { const old = await db().collection('gzp').where('seen', '<', now - 365 * 864e5).limit(400).get(); for (const d of old.docs) await d.ref.delete(); } catch (e) { logger.warn('gz purge', e.message || e); }
   const s = await db().collection('sealed').where('purgeAt', '<', now).get();
   for (const d of s.docs) await db().recursiveDelete(d.ref);
   const r = await db().collection('reports').where('at', '<', now - KEEP_DAYS * DAY).get();
@@ -1109,3 +1113,165 @@ exports.selfieNudge = onDocumentCreated({ document: 'nudgeReq/{id}', region: REG
   }
   await event.data.ref.set({ done: true, total, sent, waiting, verified, noPhone, at: Date.now() }, { merge: true });
 });
+
+// =====================================================================================
+// Game Zone: shared weekly leaderboard and weekly prize (no sign-in needed to play)
+// - Each phone gets a random player id + secret key; the server keeps only a hash of the key.
+// - Scores are checked against what each game can really give; impossible scores are refused.
+// - The board is public (names + points only). Weeks run Monday 12:00 am to Sunday midnight, India time.
+// - The weekly No. 1 is picked by the hourly job; they claim by signing in with Google; the admin sends the voucher.
+// - Free-tier safe: no new scheduled job, board cached for 60 s, max 2 instances, daily request cap per instance.
+// =====================================================================================
+const crypto = require('crypto');
+const GZ_GAMES = { next: { max: 1300, min: 50e3 }, line: { max: 1300, min: 50e3 }, stop: { max: 4000, min: 3e3 }, word: { max: 120, min: 4e3 }, kan: { max: 400, min: 10e3 } };
+const GZ_DAY_ROUNDS = 40;      // rounds per game per player per day that count
+const GZ_DAY_POSTS = 6000;     // score posts per server instance per day (hard cap)
+const GZ_DAY_READS = 20000;    // other requests per server instance per day (hard cap)
+const GZ_CLAIM_DAYS = 7;
+const GZ_ORIGINS = ['https://ridevibe.live', 'https://www.ridevibe.live', 'http://localhost', 'https://localhost', 'capacitor://localhost'];
+const sha = (s) => crypto.createHash('sha256').update(String(s)).digest('hex');
+const gzH = (pid) => sha('gz:' + pid).slice(0, 12);
+function gzWeek(ms) {
+  const d = new Date((ms || Date.now()) + 5.5 * 3600e3), wd = (d.getUTCDay() + 6) % 7;
+  const m = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - wd);
+  return { key: new Date(m).toISOString().slice(0, 10), idx: Math.floor(m / 864e5 / 7), ends: m + 7 * 864e5 - 5.5 * 3600e3 };
+}
+const gzDay = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+const gzName = (v) => { v = String(v || '').replace(/\s+/g, ' ').trim(); return v.length >= 2 && v.length <= 18 && /^[\p{L}\p{N} _.\-]+$/u.test(v) ? v : ''; };
+const GZC = { day: '', posts: 0, reads: 0, board: null, boardAt: 0 };
+function gzBudget(kind) {
+  const d = gzDay(); if (GZC.day !== d) { GZC.day = d; GZC.posts = 0; GZC.reads = 0; }
+  if (kind === 'post') return ++GZC.posts <= GZ_DAY_POSTS;
+  return ++GZC.reads <= GZ_DAY_READS;
+}
+async function gzPlayer(pid, key) {
+  if (!/^[A-Za-z0-9]{20}$/.test(String(pid || '')) || !/^[A-Za-z0-9]{32}$/.test(String(key || ''))) return { bad: true };
+  const ref = db().doc(`gzp/${pid}`); const s = await ref.get();
+  if (s.exists && s.get('kh') !== sha(key)) return { bad: true };
+  return { ref, snap: s };
+}
+async function gzBoard() {
+  if (GZC.board && Date.now() - GZC.boardAt < 60e3) return GZC.board;
+  const w = gzWeek(), fs = db();
+  const top = await fs.collection('gzp').where('wkpts', '>=', w.idx * 1e7 + 1).where('wkpts', '<', (w.idx + 1) * 1e7).orderBy('wkpts', 'desc').limit(10).get();
+  const rows = top.docs.filter((d) => !d.get('ban')).map((d) => ({ n: d.get('name') || 'Player', p: d.get('wkpts') - w.idx * 1e7, h: gzH(d.id) }));
+  let players = rows.length;
+  try { const c = await fs.collection('gzp').where('wkpts', '>=', w.idx * 1e7 + 1).where('wkpts', '<', (w.idx + 1) * 1e7).count().get(); players = c.data().count; } catch (e) {}
+  const prev = gzWeek(Date.now() - 7 * 864e5);
+  let last = null;
+  try { const lw = await fs.doc(`gzwin/${prev.key}`).get(); if (lw.exists && lw.get('pid')) last = { wk: prev.key, n: lw.get('name'), p: lw.get('pts'), st: lw.get('st'), h: gzH(lw.get('pid')) }; } catch (e) {}
+  let prize = '';
+  try { const sp = await fs.doc('site/prize').get(); const g = sp.exists && sp.get('gz'); if (g && g.on !== false) prize = String(g.prize || '').slice(0, 80); } catch (e) {}
+  GZC.board = { wk: w.key, ends: w.ends, rows, players, last, prize, at: Date.now() }; GZC.boardAt = Date.now();
+  return GZC.board;
+}
+exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, timeoutSeconds: 15 }, async (req, res) => {
+  const o = req.get('origin') || '';
+  if (GZ_ORIGINS.includes(o)) res.set('Access-Control-Allow-Origin', o);
+  res.set('Vary', 'Origin');
+  if (req.method === 'OPTIONS') { res.set('Access-Control-Allow-Methods', 'GET, POST'); res.set('Access-Control-Allow-Headers', 'Content-Type'); res.status(204).send(''); return; }
+  let b = {};
+  if (req.method === 'POST') { try { b = typeof req.body === 'object' && req.body ? req.body : JSON.parse(String(req.body || '{}')); } catch (e) { b = {}; } }
+  const a = String((req.query && req.query.a) || b.a || '');
+  try {
+    if (a === 'board') {
+      if (!gzBudget('read')) { res.json({ paused: true }); return; }
+      res.set('Cache-Control', 'public, max-age=30');
+      res.json(await gzBoard()); return;
+    }
+    if (req.method !== 'POST') { res.status(405).json({ err: 'method' }); return; }
+    if (a === 'score' || a === 'name') {
+      if (!gzBudget('post')) { res.json({ paused: true }); return; }
+      const P = await gzPlayer(b.pid, b.key); if (P.bad) { res.status(403).json({ err: 'player' }); return; }
+      const name = gzName(b.name), now = Date.now(), w = gzWeek(now), day = gzDay();
+      const out = await db().runTransaction(async (tx) => {
+        const s = await tx.get(P.ref), p = s.exists ? s.data() : { kh: sha(b.key), at: now, all: 0, pts: 0, wk: w.key, wkpts: 0 };
+        if (name) p.name = name;
+        if (!p.name) p.name = 'Player';
+        if (p.wk !== w.key) { p.wk = w.key; p.pts = 0; p.wkpts = 0; }
+        let counted = 0, why = '';
+        if (a === 'score') {
+          const G = GZ_GAMES[b.g], sc = Math.round(Number(b.s)), ms = Number(b.ms) || 0;
+          if (!G) why = 'game';
+          else if (!Number.isFinite(sc) || sc < 0 || sc > G.max) why = 'score';
+          else if (ms < G.min) why = 'fast';
+          else {
+            const d = p.d && p.d.day === day ? p.d : { day, c: {} };
+            const last = (p.last && p.last[b.g]) || 0;
+            if (now - last < G.min * 0.85) why = 'often';
+            else if ((d.c[b.g] || 0) >= (b.g === 'word' ? 1 : GZ_DAY_ROUNDS)) why = 'limit';
+            else if (b.prac) why = 'practice';
+            else { d.c[b.g] = (d.c[b.g] || 0) + 1; counted = p.ban ? 0 : sc; }
+            p.d = d; p.last = { ...(p.last || {}), [b.g]: now };
+          }
+          p.pts = (p.pts || 0) + counted; p.all = (p.all || 0) + counted;
+        }
+        p.wkpts = p.pts > 0 && !p.ban ? w.idx * 1e7 + p.pts : 0;
+        p.seen = now;
+        tx.set(P.ref, p);
+        return { counted, why, pts: p.pts, wkpts: p.wkpts };
+      });
+      let rank = 0;
+      if (out.wkpts > 0) { try { const c = await db().collection('gzp').where('wkpts', '>', out.wkpts).where('wkpts', '<', (w.idx + 1) * 1e7).count().get(); rank = c.data().count + 1; } catch (e) {} }
+      if (out.counted) GZC.boardAt = Math.min(GZC.boardAt, Date.now() - 50e3); // refresh the board soon
+      res.json({ ok: true, counted: out.counted, why: out.why || undefined, pts: out.pts, rank, wk: w.key }); return;
+    }
+    if (a === 'mine') {
+      if (!gzBudget('read')) { res.json({ paused: true }); return; }
+      const P = await gzPlayer(b.pid, b.key); if (P.bad) { res.status(403).json({ err: 'player' }); return; }
+      const q = await db().collection('gzwin').where('pid', '==', b.pid).limit(5).get();
+      const list = q.docs.map((d) => d.data()).filter((x) => ['open', 'claimed', 'sent'].includes(x.st)).sort((x, y) => (y.wk > x.wk ? 1 : -1));
+      const x = list[0];
+      res.json(x ? { win: { wk: x.wk, st: x.st, pts: x.pts, until: x.exp || 0, code: x.st === 'sent' ? (x.code || '') : '', prize: x.prize || '' } } : { win: null }); return;
+    }
+    if (a === 'claim') {
+      if (!gzBudget('read')) { res.json({ paused: true }); return; }
+      const P = await gzPlayer(b.pid, b.key); if (P.bad) { res.status(403).json({ err: 'player' }); return; }
+      let tok; try { tok = await getAuth().verifyIdToken(String(b.idToken || '')); } catch (e) { res.status(401).json({ err: 'signin' }); return; }
+      if (!tok.email || !tok.email_verified) { res.status(401).json({ err: 'signin' }); return; }
+      const mob = String(b.phone || '').replace(/\D/g, '').slice(-10);
+      if (b.phone && !/^[6-9]\d{9}$/.test(mob)) { res.status(400).json({ err: 'phone' }); return; }
+      const email = String(b.email || tok.email).trim().slice(0, 120);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { res.status(400).json({ err: 'email' }); return; }
+      const month = gzDay().slice(0, 7);
+      const prev = await db().collection('gzwin').where('cuid', '==', tok.uid).limit(20).get();
+      if (prev.docs.some((d) => d.get('cmonth') === month && d.get('wk') !== b.wk)) { res.json({ err: 'limit' }); return; }
+      const ref = db().doc(`gzwin/${String(b.wk || '').replace(/[^0-9-]/g, '').slice(0, 10)}`);
+      const r = await db().runTransaction(async (tx) => {
+        const s = await tx.get(ref); if (!s.exists) return 'none';
+        const x = s.data(); if (x.pid !== b.pid) return 'notyou';
+        if (x.st !== 'open') return x.st === 'claimed' || x.st === 'sent' ? 'done' : 'closed';
+        if ((x.exp || 0) < Date.now()) return 'closed';
+        tx.update(ref, { st: 'claimed', cuid: tok.uid, cemail: email, cphone: tok.phone_number || '', cmob: mob ? '+91' + mob : '', cgemail: tok.email, cmonth: month, cAt: Date.now(), exp: FieldValue.delete() });
+        tx.set(P.ref, { uid: tok.uid }, { merge: true });
+        return 'ok';
+      });
+      res.json(r === 'ok' ? { ok: true } : { err: r }); return;
+    }
+    res.status(400).json({ err: 'action' });
+  } catch (e) { logger.error('gz', e); res.status(500).json({ err: 'server' }); }
+});
+// Called from the hourly job: pick last week's No. 1, and pass an unclaimed prize to the next player after 7 days.
+async function gzWeekly(fs, now) {
+  const prev = gzWeek(now - 7 * 864e5), ref = fs.doc(`gzwin/${prev.key}`);
+  let prize = '';
+  try { const sp = await fs.doc('site/prize').get(); const g = sp.exists && sp.get('gz'); if (g && g.on !== false) prize = String(g.prize || '').slice(0, 80); } catch (e) {}
+  if (!(await ref.get()).exists) {
+    const top = await fs.collection('gzp').where('wkpts', '>=', prev.idx * 1e7 + 1).where('wkpts', '<', (prev.idx + 1) * 1e7).orderBy('wkpts', 'desc').limit(6).get();
+    const cand = top.docs.filter((d) => !d.get('ban')).map((d) => ({ pid: d.id, name: d.get('name') || 'Player', pts: d.get('wkpts') - prev.idx * 1e7, uid: d.get('uid') || '' }));
+    if (!cand.length) await ref.set({ wk: prev.key, st: 'none', at: now });
+    else {
+      const c = cand[0];
+      await ref.set({ wk: prev.key, cand: cand.map(({ pid, name, pts }) => ({ pid, name, pts })), i: 0, pid: c.pid, name: c.name, pts: c.pts, st: 'open', exp: now + GZ_CLAIM_DAYS * 864e5, prize, at: now });
+      if (c.uid) { try { await pushTo(c.uid, { en: '🏆 You won this week’s Game Zone!', kn: '🏆 ಈ ವಾರದ ಗೇಮ್ ಜೋನ್ ನೀವು ಗೆದ್ದಿದ್ದೀರಿ!' }, { en: 'Open BLR Metro to claim your prize within 7 days.', kn: '7 ದಿನಗಳಲ್ಲಿ ಬಹುಮಾನ ಪಡೆಯಲು BLR Metro ತೆರೆಯಿರಿ.' }, 'prize', 'zone'); } catch (e) {} }
+    }
+  }
+  const late = await fs.collection('gzwin').where('exp', '<', now).limit(10).get();
+  for (const d of late.docs) {
+    const x = d.data(); if (x.st !== 'open') { await d.ref.update({ exp: FieldValue.delete() }); continue; }
+    const i = (x.i || 0) + 1, c = (x.cand || [])[i];
+    const skipped = (x.skipped || []).concat([{ pid: x.pid, name: x.name, pts: x.pts }]);
+    if (c && i < 3) await d.ref.update({ i, pid: c.pid, name: c.name, pts: c.pts, exp: now + GZ_CLAIM_DAYS * 864e5, skipped });
+    else await d.ref.update({ st: 'lapsed', exp: FieldValue.delete(), skipped });
+  }
+}
