@@ -3308,7 +3308,8 @@ function winHtml(){const M=MINE;if(!M||!M.st)return'';if(M.st==='sent'&&!sentLiv
   if(!REVEAL)return `<div class="gz-win"><span class="gz-wi" aria-hidden="true">🎁</span><div><b>${zx('sentT')}</b><small>${M.prize?zesc(M.prize)+' · ':''}${zesc(zx('sentUntil')(until))}</small></div><button class="gz-wbtn" data-gzshow="1">${zx('tapSee')}</button></div>`;
   return `<div class="gz-win"><span class="gz-wi" aria-hidden="true">🎉</span><div><b>${zx('sentT')}</b><small>${zesc(zx('sentS')(M.prize))}</small><code class="gz-code${String(M.code||'').length>22?' long':''}">${zesc(M.code)}</code><small>${zesc(zx('sentUntil')(until))}</small><span class="gz-cact"><button class="gz-wbtn" data-gzcopy="1">${zx('copy')}</button><button class="gz-wbtn ghost" data-gzhide="1">${zx('hide')}</button></span></div></div>`}
  return''}
-const rowH=(r,i)=>`<div class="gz-row${r.h===MYH?' me':''}${i<3?' p'+(i+1):''}"><span class="rk">${i+1}</span><b>${zesc(r.n)}${r.h===MYH?` <small>(${zt('you')})</small>`:''}</b><span class="pt">${(+r.p||0).toLocaleString('en-IN')}</span></div>`;
+/* your own row always shows the name you just chose, without waiting for the server */
+const rowH=(r,i)=>`<div class="gz-row${r.h===MYH?' me':''}${i<3?' p'+(i+1):''}"><span class="rk">${i+1}</span><b>${zesc(r.h===MYH&&gname()?gname():r.n)}${r.h===MYH?` <small>(${zt('you')})</small>`:''}</b><span class="pt">${(+r.p||0).toLocaleString('en-IN')}</span></div>`;
 function staleNote(){return BOARD&&Date.now()-(BOARD._got||0)>10*60e3?`<p class="gz-gap">⏳ ${zx('stale')}</p>`:''}
 function lbHtml(){const me=gname(),R=myRank(),rs=rows();
  if(!BOARD&&BST==='loading')return `<div class="gz-lb"><p class="gz-note">${zt('loading')}</p></div>`;
@@ -3320,7 +3321,7 @@ function lbHtml(){const me=gname(),R=myRank(),rs=rows();
  return `<div class="gz-lb">${staleNote()}${h}</div>`}
 function cBoardHtml(c){const me=gname(),R=(ls.get('nm_gzcr')||{})[c.id],rs=c.rows||[];
  if(cSoon(c))return `<div class="gz-lb"><p class="gz-empty">${zx('cSoonB')(fmtWhen(c.start))}</p></div>`;
- if(cDone(c)&&c.winners&&c.winners.length)return `<div class="gz-lb">${c.winners.map((w,i)=>`<div class="gz-row p${Math.min(3,w.pl||i+1)}${w.h===MYH?' me':''}"><span class="rk">${w.pl||i+1}</span><b>${zesc(w.n)}${w.h===MYH?` <small>(${zt('you')})</small>`:''}</b><span class="pt">🏆 ${(+w.p||0).toLocaleString('en-IN')}</span></div>`).join('')}<p class="gz-cnt">${zx('cWinners')}</p></div>`;
+ if(cDone(c)&&c.winners&&c.winners.length)return `<div class="gz-lb">${c.winners.map((w,i)=>`<div class="gz-row p${Math.min(3,w.pl||i+1)}${w.h===MYH?' me':''}"><span class="rk">${w.pl||i+1}</span><b>${zesc(w.h===MYH&&gname()?gname():w.n)}${w.h===MYH?` <small>(${zt('you')})</small>`:''}</b><span class="pt">🏆 ${(+w.p||0).toLocaleString('en-IN')}</span></div>`).join('')}<p class="gz-cnt">${zx('cWinners')}</p></div>`;
  let h=rs.length?rs.map(rowH).join(''):`<p class="gz-empty">${zx('cEmpty')(gList(c))}</p>`;
  if(cDone(c))h=`<p class="gz-gap">⏳ ${zx('picking')}</p>`+h;
  if(me&&R&&R.best>0&&!rs.some(r=>r.h===MYH))h+=`<div class="gz-row me"><span class="rk">${R.rank||'–'}</span><b>${zesc(me)} <small>(${zt('you')})</small></b><span class="pt">${(+R.best).toLocaleString('en-IN')}</span></div>`;
