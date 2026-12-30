@@ -135,6 +135,8 @@ exports.notifyMatch = onDocumentCreated({ document: 'matches/{mid}', region: REG
 exports.notifyMessage = onDocumentCreated({ document: 'matches/{mid}/msgs/{id}', region: REGION }, async (event) => {
   const q = event.data && event.data.data();
   if (!q || !q.by) return;
+  // remember who has spoken: until both have, the first message is the only one allowed (see the rules)
+  if (!q.sys) { try { await db().doc(`matches/${event.params.mid}`).set({ said: { [q.by]: true } }, { merge: true }); } catch (e) { logger.warn('said', e.message || e); } }
   const m = await db().doc(`matches/${event.params.mid}`).get();
   const u = (m.exists && m.get('u')) || [];
   const other = u.find((x) => x !== q.by);
@@ -195,6 +197,12 @@ async function pushAllWho(kind, title, body) {
 }
 exports.hourly = onSchedule({ schedule: 'every 60 minutes', timeZone: 'Asia/Kolkata', region: REGION }, async () => {
   const fs = db(), now = Date.now();
+  // one-time: record who has already spoken in chats that existed before the "one message until they reply" rule
+  try { const mg = fs.doc('site/migSaid'); if (!(await mg.get()).exists) { const ms = await fs.collection('matches').get();
+    for (const m of ms.docs) { if (m.get('said')) continue; const said = {}; (await m.ref.collection('msgs').get()).docs.forEach((d) => { const x = d.data(); if (x.by && !x.sys) said[x.by] = true; }); if (Object.keys(said).length) await m.ref.set({ said }, { merge: true }); }
+    await mg.set({ at: now }); } } catch (e) { logger.warn('migSaid', e.message || e); }
+  // people who join after being added to someone's "hide me" list are hidden within the hour
+  try { const hs = await fs.collection('hide').get(); for (const d of hs.docs) { try { await applyHide(d.id); } catch (e) {} } } catch (e) { logger.warn('hide sync', e.message || e); }
   const ist = new Date(now + 5.5 * 3600e3), hour = ist.getUTCHours(), dow = ist.getUTCDay();
 
   // clean-up: no face keys, photo scores or checked selfie photos are kept any more
@@ -445,6 +453,35 @@ async function delColl(path) {
   for (const d of s.docs) await d.ref.delete();
 }
 
+// "Hide me from people I know": the app keeps a private list in hide/{uid} (phone numbers / emails).
+// The server finds those accounts and hides both people from each other with block records marked hide:true.
+// Nobody is told, and the list is never shown to anyone (hideRes/{uid} is server-only).
+const normHide = (x) => { x = String(x || '').trim().toLowerCase(); if (!x) return ''; if (x.includes('@')) return x; const d = x.replace(/\D/g, ''); return d.length >= 10 ? '+91' + d.slice(-10) : ''; };
+async function applyHide(uid) {
+  const h = await db().doc(`hide/${uid}`).get();
+  const list = [...new Set(((h.exists && h.get('list')) || []).map(normHide).filter(Boolean))].slice(0, 200);
+  const want = new Set();
+  for (const k of list) {
+    try { const u = k.includes('@') ? await getAuth().getUserByEmail(k) : await getAuth().getUserByPhoneNumber(k); if (u && u.uid !== uid) want.add(u.uid); } catch (e) { /* not on the app (yet) */ }
+  }
+  const resRef = db().doc(`hideRes/${uid}`), res = await resRef.get();
+  const prev = new Set((res.exists && res.get('uids')) || []);
+  const now = Date.now();
+  for (const o of want) for (const [a, b] of [[uid, o], [o, uid]]) {
+    const r = db().doc(`blocks/${a}_${b}`), d = await r.get();
+    if (!d.exists) await r.set({ from: a, to: b, at: now, hide: true, hideBy: uid });
+  }
+  for (const o of prev) if (!want.has(o)) for (const id of [`${uid}_${o}`, `${o}_${uid}`]) {
+    const r = db().doc(`blocks/${id}`), d = await r.get();
+    if (d.exists && d.get('hide') && d.get('hideBy') === uid) await r.delete();
+  }
+  if (!list.length && !want.size) { try { await resRef.delete(); } catch (e) {} return; }
+  await resRef.set({ uids: [...want], at: now });
+}
+exports.hideList = onDocumentWritten({ document: 'hide/{uid}', region: REGION }, async (event) => {
+  try { await applyHide(event.params.uid); } catch (e) { logger.warn('hideList', e.message || e); }
+});
+
 // "Delete my data": the app writes delReq/{uid}; the server does the rest.
 exports.deleteAccount = onDocumentCreated({ document: 'delReq/{uid}', region: REGION, timeoutSeconds: 300 }, async (event) => {
   const uid = event.params.uid;
@@ -465,8 +502,8 @@ exports.deleteAccount = onDocumentCreated({ document: 'delReq/{uid}', region: RE
   });
   // remove the person everywhere
   for (const m of ms.docs) { try { await delColl(`matches/${m.id}/msgs`); await m.ref.delete(); } catch (e) { logger.warn('del match', e); } }
-  for (const [col, f] of [['likes', 'from'], ['likes', 'to'], ['blocks', 'from'], ['shots', 'by'], ['codes', 'uid']]) { try { await delWhere(col, f, uid); } catch (e) {} }
-  for (const p of [`profiles/${uid}`, `tokens/${uid}`, `quota/${uid}`, `refs/${uid}`, `turn/${uid}`, `turnReq/${uid}`, `faces/${uid}`, `selfieReq/${uid}`]) { try { await db().doc(p).delete(); } catch (e) {} }
+  for (const [col, f] of [['likes', 'from'], ['likes', 'to'], ['blocks', 'from'], ['blocks', 'to'], ['shots', 'by'], ['codes', 'uid']]) { try { await delWhere(col, f, uid); } catch (e) {} }
+  for (const p of [`hide/${uid}`, `hideRes/${uid}`, `profiles/${uid}`, `tokens/${uid}`, `quota/${uid}`, `refs/${uid}`, `turn/${uid}`, `turnReq/${uid}`, `faces/${uid}`, `selfieReq/${uid}`]) { try { await db().doc(p).delete(); } catch (e) {} }
   try { await delWhere('photoReview', 'uid', uid); } catch (e) {}
   try { await db().recursiveDelete(db().doc(`users/${uid}`)); } catch (e) {}
   try { await getStorage().bucket().deleteFiles({ prefix: `photos/${uid}/` }); } catch (e) {}

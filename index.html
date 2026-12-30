@@ -1785,6 +1785,11 @@ nav.tabs a.ns:not([aria-current=page]) span[data-nav]{color:var(--mut)!important
 .lm-utk.ok .lm-uton{background:#57D692}.lm-utk.ok .lm-utst.on{border-color:#57D692;background:#57D692}
 .lm-utk.err .lm-utrail{background:rgb(255 155 155/.25)}
 @media (prefers-reduced-motion:reduce){.lm-uttrain,.lm-uton{transition:none}.lm-utk.up .lm-uttrain svg{animation:none}}
+.obunof{font-size:12px;opacity:.7;margin-top:10px;line-height:1.5}
+.lm-hideta{width:100%;box-sizing:border-box;margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid rgb(255 255 255/.18);background:rgb(255 255 255/.06);color:inherit;font:inherit;font-size:14px}
+.lm-askc{margin:8px 12px 0;padding:12px;border-radius:14px;background:rgb(220 182 114/.12);border:1px solid rgb(220 182 114/.35)}.lm-askc b{display:block;margin-bottom:8px}.lm-askc div{display:flex;flex-wrap:wrap;gap:6px}
+.lm-pzbar{margin:8px 12px 0;padding:8px 12px;border-radius:12px;background:rgb(255 255 255/.06);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.lm-pzwait{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 </style>
 </head>
 <body>
@@ -2420,7 +2425,7 @@ function stListHtml(q){q=(q||'').trim().toLowerCase();const L=stAll().filter(s=>
  if(!L.length)return `<p class="stnone">${ot('none')}</p>`;
  return L.map(s=>`<button class="sto${s.id===HSEL?' on':''}" data-hst="${esc(s.id)}"><b>${esc(LANG==='kn'?s.kn:s.en)}</b>${LANG==='kn'?`<small>${esc(s.en)}</small>`:''}</button>`).join('')}
 function onboard(){$('#ov').hidden=false;const q=Q[QI];const prog=`<div class="prog">${Q.map((_,i)=>`<i class="${i<=QI?'on':''}"></i>`).join('')}</div>`;let h='';
- if(q.k==='lang')h=`${prog}<h2>ನಮಸ್ಕಾರ! Welcome!</h2><p>BLR Metro · ಬಿಎಲ್‌ಆರ್ ಮೆಟ್ರೋ</p><p>${'No sign-up · ಲಾಗಿನ್ ಬೇಕಿಲ್ಲ'}</p><div class="opts"><button data-ans="en">English</button><button data-ans="kn">ಕನ್ನಡ</button></div>`;
+ if(q.k==='lang')h=`${prog}<h2>ನಮಸ್ಕಾರ! Welcome!</h2><p>BLR Metro · ಬಿಎಲ್‌ಆರ್ ಮೆಟ್ರೋ</p><p>${'No sign-up · ಲಾಗಿನ್ ಬೇಕಿಲ್ಲ'}</p><p class="obunof">Unofficial app · not affiliated with BMRCL<br>ಅನಧಿಕೃತ ಆ್ಯಪ್ · BMRCL ಜೊತೆ ಸಂಬಂಧವಿಲ್ಲ</p><div class="opts"><button data-ans="en">English</button><button data-ans="kn">ಕನ್ನಡ</button></div>`;
  else if(q.k==='home'){if(HSEL===null&&ANS.st)HSEL=ANS.st;
   h=`${prog}<h2>${q[LANG]}</h2><p>${LANG==='kn'?q.skn:q.s}</p>
   <button class="obloc" id="useLoc">📍 ${ot('loc')}</button><p class="obmsg" id="locMsg" role="status"></p>
@@ -2467,7 +2472,7 @@ Object.assign(W.kn,{tabPlay:'ಆಟ',playT:'ಮೆಟ್ರೋದಲ್ಲಿ �
  wdHint:'ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರಗಳು. ಹಸಿರು: ಸರಿಯಾದ ಸ್ಥಾನ. ಹಳದಿ: ಪದದಲ್ಲಿದೆ, ಸ್ಥಾನ ಬೇರೆ.',wdWin:'ಸರಿಯಾಗಿ ಊಹಿಸಿದಿರಿ!',wdLose:'ಪದ ಇದು',wdNext:'ನಾಳೆ ಹೊಸ ಪದ ಬರುತ್ತದೆ.',wdPractice:'ಅಭ್ಯಾಸ ಪದ ಆಡಿ',wdShort:'5 ಅಕ್ಷರ ಟೈಪ್ ಮಾಡಿ',
  knQ:'ಇದನ್ನು ಕನ್ನಡದಲ್ಲಿ ಹೇಗೆ ಹೇಳುವುದು?',knQk:'ಇದರ ಇಂಗ್ಲಿಷ್ ಅರ್ಥ ಏನು?',enter:'ಸರಿ',del:'⌫'});
 
-Object.assign(W.en,{tabGuide:'Route',chooseBoth:'Pick start and end',estNote:'Road prices are approximate.',dataNote:'Unofficial app · Times may vary a few minutes.',safe:'Stop alert',buyT:'Ticket',share:'Share',am9:'9 AM',pm6:'6 PM',allWays:'All ways, side by side',savings:'Money you save',retTrip:'Daily return trip',assume:'Petrol ₹111/litre (Bengaluru, Nov 2026). Parking at your destination not included.',playSub:'Games for your ride',g_nextD:'Guess the next stop',g_lineD:'Pick the line colour',g_stopD:'Stop at the board',g_wordD:'Guess the word',g_kanD:'Easy Kannada words',rideOff:'Plan a trip, then tap Start. We alert you before your stop.',keepOpen:'Keep the screen on for alerts.',rideOn:'Alert on. Enjoy the ride!',rideNone:'Plan a trip first.',lastAlert:'Last train:',firstLast:'This trip',noParkSt:'No parking here',busNone:'No direct bus. Take an auto or walk.',noTrain:'No trains now. Showing tomorrow’s first train.',inside:'Same ticket. Stay inside.',wdHint:'Green = right spot · Yellow = wrong spot'});Object.assign(W.kn,{tabGuide:'ದಾರಿ',chooseBoth:'ಎಲ್ಲಿಂದ, ಎಲ್ಲಿಗೆ ಆರಿಸಿ',estNote:'ರಸ್ತೆ ದರ ಅಂದಾಜು.',dataNote:'ಅನಧಿಕೃತ ಆ್ಯಪ್ · ಸಮಯ ಸ್ವಲ್ಪ ಬದಲಾಗಬಹುದು.',safe:'ನಿಲ್ದಾಣ ಎಚ್ಚರಿಕೆ',buyT:'ಟಿಕೆಟ್',share:'ಹಂಚಿ',am9:'ಬೆಳಿಗ್ಗೆ 9',pm6:'ಸಂಜೆ 6',allWays:'ಎಲ್ಲಾ ದಾರಿಗಳ ಹೋಲಿಕೆ',savings:'ನಿಮ್ಮ ಉಳಿತಾಯ',retTrip:'ದಿನವೂ ಹೋಗಿ-ಬರುವುದು',assume:'ಪೆಟ್ರೋಲ್ ₹111/ಲೀ (ಬೆಂಗಳೂರು, ನವೆಂಬರ್ 2026). ತಲುಪುವ ಸ್ಥಳದ ನಿಲುಗಡೆ ಸೇರಿಲ್ಲ.',playSub:'ಪ್ರಯಾಣದಲ್ಲಿ ಆಟ',g_nextD:'ಮುಂದಿನ ನಿಲ್ದಾಣ ಊಹಿಸಿ',g_lineD:'ಮಾರ್ಗದ ಬಣ್ಣ ಆರಿಸಿ',g_stopD:'ಫಲಕದ ಬಳಿ ನಿಲ್ಲಿಸಿ',g_wordD:'ಪದ ಊಹಿಸಿ',g_kanD:'ಸುಲಭ ಕನ್ನಡ ಪದಗಳು',rideOff:'ಪ್ರಯಾಣ ಆರಿಸಿ, ಶುರು ಒತ್ತಿ. ನಿಲ್ದಾಣಕ್ಕೆ ಮೊದಲೇ ಎಚ್ಚರಿಸುತ್ತೇವೆ.',keepOpen:'ಎಚ್ಚರಿಕೆಗೆ ಸ್ಕ್ರೀನ್ ಆನ್ ಇಡಿ.',rideOn:'ಎಚ್ಚರಿಕೆ ಆನ್. ಶುಭ ಪ್ರಯಾಣ!',rideNone:'ಮೊದಲು ಪ್ರಯಾಣ ಆರಿಸಿ.',lastAlert:'ಕೊನೆಯ ರೈಲು:',firstLast:'ಈ ಪ್ರಯಾಣ',noParkSt:'ಇಲ್ಲಿ ನಿಲುಗಡೆ ಇಲ್ಲ',busNone:'ನೇರ ಬಸ್ ಇಲ್ಲ. ಆಟೋ ಅಥವಾ ನಡಿಗೆ.',noTrain:'ಈಗ ರೈಲು ಇಲ್ಲ. ನಾಳೆಯ ಮೊದಲ ರೈಲು ತೋರಿಸಲಾಗಿದೆ.',inside:'ಅದೇ ಟಿಕೆಟ್. ಒಳಗೇ ಇರಿ.',wdHint:'ಹಸಿರು = ಸರಿ ಸ್ಥಾನ · ಹಳದಿ = ಬೇರೆ ಸ್ಥಾನ'});
+Object.assign(W.en,{tabGuide:'Route',chooseBoth:'Pick start and end',estNote:'Road prices are approximate.',dataNote:'Unofficial app · not affiliated with BMRCL · Times may vary a few minutes.',safe:'Stop alert',buyT:'Ticket',share:'Share',am9:'9 AM',pm6:'6 PM',allWays:'All ways, side by side',savings:'Money you save',retTrip:'Daily return trip',assume:'Petrol ₹111/litre (Bengaluru, Nov 2026). Parking at your destination not included.',playSub:'Games for your ride',g_nextD:'Guess the next stop',g_lineD:'Pick the line colour',g_stopD:'Stop at the board',g_wordD:'Guess the word',g_kanD:'Easy Kannada words',rideOff:'Plan a trip, then tap Start. We alert you before your stop.',keepOpen:'Keep the screen on for alerts.',rideOn:'Alert on. Enjoy the ride!',rideNone:'Plan a trip first.',lastAlert:'Last train:',firstLast:'This trip',noParkSt:'No parking here',busNone:'No direct bus. Take an auto or walk.',noTrain:'No trains now. Showing tomorrow’s first train.',inside:'Same ticket. Stay inside.',wdHint:'Green = right spot · Yellow = wrong spot'});Object.assign(W.kn,{tabGuide:'ದಾರಿ',chooseBoth:'ಎಲ್ಲಿಂದ, ಎಲ್ಲಿಗೆ ಆರಿಸಿ',estNote:'ರಸ್ತೆ ದರ ಅಂದಾಜು.',dataNote:'ಅನಧಿಕೃತ ಆ್ಯಪ್ · BMRCL ಜೊತೆ ಸಂಬಂಧವಿಲ್ಲ · ಸಮಯ ಸ್ವಲ್ಪ ಬದಲಾಗಬಹುದು.',safe:'ನಿಲ್ದಾಣ ಎಚ್ಚರಿಕೆ',buyT:'ಟಿಕೆಟ್',share:'ಹಂಚಿ',am9:'ಬೆಳಿಗ್ಗೆ 9',pm6:'ಸಂಜೆ 6',allWays:'ಎಲ್ಲಾ ದಾರಿಗಳ ಹೋಲಿಕೆ',savings:'ನಿಮ್ಮ ಉಳಿತಾಯ',retTrip:'ದಿನವೂ ಹೋಗಿ-ಬರುವುದು',assume:'ಪೆಟ್ರೋಲ್ ₹111/ಲೀ (ಬೆಂಗಳೂರು, ನವೆಂಬರ್ 2026). ತಲುಪುವ ಸ್ಥಳದ ನಿಲುಗಡೆ ಸೇರಿಲ್ಲ.',playSub:'ಪ್ರಯಾಣದಲ್ಲಿ ಆಟ',g_nextD:'ಮುಂದಿನ ನಿಲ್ದಾಣ ಊಹಿಸಿ',g_lineD:'ಮಾರ್ಗದ ಬಣ್ಣ ಆರಿಸಿ',g_stopD:'ಫಲಕದ ಬಳಿ ನಿಲ್ಲಿಸಿ',g_wordD:'ಪದ ಊಹಿಸಿ',g_kanD:'ಸುಲಭ ಕನ್ನಡ ಪದಗಳು',rideOff:'ಪ್ರಯಾಣ ಆರಿಸಿ, ಶುರು ಒತ್ತಿ. ನಿಲ್ದಾಣಕ್ಕೆ ಮೊದಲೇ ಎಚ್ಚರಿಸುತ್ತೇವೆ.',keepOpen:'ಎಚ್ಚರಿಕೆಗೆ ಸ್ಕ್ರೀನ್ ಆನ್ ಇಡಿ.',rideOn:'ಎಚ್ಚರಿಕೆ ಆನ್. ಶುಭ ಪ್ರಯಾಣ!',rideNone:'ಮೊದಲು ಪ್ರಯಾಣ ಆರಿಸಿ.',lastAlert:'ಕೊನೆಯ ರೈಲು:',firstLast:'ಈ ಪ್ರಯಾಣ',noParkSt:'ಇಲ್ಲಿ ನಿಲುಗಡೆ ಇಲ್ಲ',busNone:'ನೇರ ಬಸ್ ಇಲ್ಲ. ಆಟೋ ಅಥವಾ ನಡಿಗೆ.',noTrain:'ಈಗ ರೈಲು ಇಲ್ಲ. ನಾಳೆಯ ಮೊದಲ ರೈಲು ತೋರಿಸಲಾಗಿದೆ.',inside:'ಅದೇ ಟಿಕೆಟ್. ಒಳಗೇ ಇರಿ.',wdHint:'ಹಸಿರು = ಸರಿ ಸ್ಥಾನ · ಹಳದಿ = ಬೇರೆ ಸ್ಥಾನ'});
 const PGAMES=['next','line','stop','word','kan'];
 const pBest=()=>store.get('nm_best')||{},pPts=()=>+(store.get('nm_pts')||0);
 function pSave(g,sc){const b=pBest(),nb=sc>(b[g]||0);if(nb){b[g]=sc;store.set('nm_best',b)}store.set('nm_pts',pPts()+Math.max(0,sc));const w=wkPts();store.set('nm_wk',{k:wkKey(),pts:w+Math.max(0,sc)});return nb}
@@ -3440,13 +3445,13 @@ function personOf(r){const pos=myPos(),q=r.lat!=null?{lat:r.lat,lng:r.lng}:(r.v&
 let RM={},LIKEDME={},BLOCKEDME={},WATCH_UID=null,MSG_MID=null,MSG_UNSUB=null,SESSION_SEEN={},CHAT_OPENED_AT=0;
 /* old sample riders (from the early test version) must never come back, e.g. from an account's cloud copy */
 function dropSamples(){if(SHOW_SAMPLES)return false;let ch=false;for(const k of ['matches','liked','passed','dist','ack','blocked']){const o=S[k];if(o&&typeof o==='object')for(const id of Object.keys(o))if(isSample(id)){delete o[id];ch=true}}if(S.chat&&isSample(S.chat)){S.chat=null;ch=true}if(S.rewound&&isSample(S.rewound)){S.rewound=null;ch=true}return ch}
-const MT=()=>{const o={...S.matches};if(!SHOW_SAMPLES)for(const k of Object.keys(o))if(isSample(k))delete o[k];for(const k in RM)if(!RM[k].closed&&!S.blocked[k])o[k]=RM[k];return o};
+const MT=()=>{const o={...S.matches};if(!SHOW_SAMPLES)for(const k of Object.keys(o))if(isSample(k))delete o[k];for(const k in RM)if(!RM[k].closed&&!S.blocked[k]&&!BLOCKEDME[k])o[k]=RM[k];return o};
 function startWatch(){const A=netA();if(!A)return;const me=A.user.uid;if(WATCH_UID===me)return;WATCH_UID=me;
  /* likes made before matching existed are sent once, so earlier likes still turn into matches */
  Object.keys(S.liked||{}).filter(k=>k.startsWith('u_')).forEach(k=>{A.net.like(k.slice(2)).then(r=>{NETST.like=r?'match':'sent';(S.likeSent=S.likeSent||{})[k]=1;save();if(isOpen())render()}).catch(e=>{NETST.like=String(e&&e.code||e);if(isOpen())render()})});
  A.net.watchMatches(list=>{if(!list){NETST.mw='error';if(isOpen())render();return}NETST.mw=String(list.length);const nw={};
   list.forEach(m=>{const o=(m.u||[]).find(x=>x!==me);if(!o)return;const id='u_'+o,old=RM[id];
-   nw[id]={real:1,mid:m.mid,callOk:m.callOk||{},reveal:m.reveal||{},closedBy:m.closedBy||'',ttl:m.ttl||'off',at:m.at||Date.now(),last:m.last||m.at||0,closed:!!m.closed,open:!!(m.unlocked||m.opened),lastTx:m.lastTx||'',lastBy:m.lastBy||'',msgs:old?old.msgs:[]};
+   nw[id]={real:1,mid:m.mid,callOk:m.callOk||{},reveal:m.reveal||{},closedBy:m.closedBy||'',ttl:m.ttl||'off',at:m.at||Date.now(),last:m.last||m.at||0,closed:!!m.closed,open:!!(m.unlocked||m.opened),said:m.said||{},mute:m.mute||[],cmute:m.cmute||[],ask:m.ask||{},noAsk:m.noAsk||[],lastTx:m.lastTx||'',lastBy:m.lastBy||'',msgs:old?old.msgs:[]};
    S.seenM=S.seenM||{};if(!S.seenM[m.mid]){S.seenM[m.mid]=1;save();if(!m.closed&&isOpen())setTimeout(()=>matchPop(id),300)}});
   RM=nw;unlockNear();if(isOpen())render()});
  A.net.watchIncoming(onIncoming);
@@ -3820,7 +3825,7 @@ function matchesHtml0(){const MM=MT(),ids=Object.keys(MM).filter(id=>!S.blocked[
  if(!ids.length)return `<div class="lm-empty"><div class="lm-rails" aria-hidden="true"><i></i><i></i></div><h3>${t('noMatches')}</h3><p>${t('noMatchesS')}</p></div>`;
  ids.sort((a,b)=>(MM[b].last||MM[b].at)-(MM[a].last||MM[a].at));
  const list=ids.map(id=>{const x=smp(id),m=MM[id],lastMsg=m.msgs.at(-1)||(m.lastTx?{t:m.lastTx}:null),st=m.open?'open':near(id)?'hi':'lock';
-  return `<button class="lm-mrow" data-lmopen="${id}">${avatar(x,52,x.blur?'bl':'')}<span class="lm-mt"><b>${e_(x.n)}</b><small>${lastMsg?e_(lastMsg.t).slice(0,44):e_(t('away')(bandTxt(km(id))))}</small></span><span class="lm-pill ${st}">${st==='lock'?'🔒 '+t('lockPill'):st==='hi'?t('openPill'):t('chatPill')}</span></button>`}).join('');
+  return `<button class="lm-mrow" data-lmopen="${id}">${avatar(x,52,x.blur?'bl':'')}<span class="lm-mt"><b>${e_(x.n)}</b><small>${(()=>{const z=m.real?pz(id):null,at=z&&((z.iMsg&&z.their.msg)||(z.iCall&&z.their.call));return at&&Date.now()-at<ASK_TTL?'🙋 '+e_(LK()==='kn'?'ನಿಮ್ಮ ಅನುಮತಿ ಕೇಳುತ್ತಿದ್ದಾರೆ':'Asking to reach you'):lastMsg?e_(lastMsg.t).slice(0,44):e_(t('away')(bandTxt(km(id))))})()}</small></span><span class="lm-pill ${st}">${st==='lock'?'🔒 '+t('lockPill'):st==='hi'?t('openPill'):t('chatPill')}</span></button>`}).join('');
  const tools=`<details class="lm-tools"><summary>🧪 ${t('tools')}</summary><p>${t('toolsS')}</p>${ids.filter(isSample).map(id=>`<div class="lm-trow"><span>${e_(smp(id).n)}</span><div class="lm-seg">${[10,27,35,45].map(k=>`<button data-lmdist="${id}" data-km="${k}" aria-pressed="${bandI(km(id))===bandI(k)}">${t('bands')[bandI(k)]}</button>`).join('')}</div><button class="lm-btn ghost sm" data-lmshot="${id}">${t('simShot')}</button></div>`).join('')}<button class="lm-btn ghost sm" data-lmresetall="1">${t('resetAll')}</button></details>`;
  return `<div class="lm-mlist">${list}</div>${tools}`}
 function standI(){const s=S.strikes||{};return s.perma?3:(s.banUntil&&Date.now()<s.banUntil)?2:s.n>=2?4:s.n>=1?1:0}
@@ -3837,6 +3842,7 @@ function meHtml(){const p=S.prof,now=Date.now(),nameNext=(p.nameAt||0)+NAME_LOCK
   <div class="lm-srow"><span><small>${t('seeRow')}</small></span><div class="lm-pair">${[['w',t('women')],['m',t('men')],['all',t('everyone')]].map(([k,l])=>`<button class="lm-chip sm" data-lmsee2="${k}" aria-pressed="${p.see===k}">${l}</button>`).join('')}</div></div>
   <div class="lm-srow col"><span><small>${t('photosRow')}</small></span>${photoSlots(p.photos||[],'p')}${blurToggle(!!p.blur,'p')}</div>
   <div class="lm-srow"><span><small>${t('vibeRow')}</small></span><button class="lm-btn sm" data-lmeditvibe="1">${t('editVibe')}</button></div>
+  <div class="lm-srow"><span><small>${LK()==='kn'?'ನನ್ನ ಪರಿಚಿತರಿಂದ ನನ್ನನ್ನು ಮರೆಮಾಡಿ':'Hide me from people I know'}</small><b>${(S.hideList||[]).length?(LK()==='kn'?(S.hideList.length+' ಮಂದಿಯಿಂದ ಮರೆ'):(S.hideList.length+' hidden')):(LK()==='kn'?'ಆಫ್':'Off')}</b></span><button class="lm-btn sm" data-lmhide="1">${(S.hideList||[]).length?(LK()==='kn'?'ಬದಲಿಸಿ':'Edit'):(LK()==='kn'?'ಸೇರಿಸಿ':'Add')}</button></div>
   <div class="lm-srow"><span><small>${t('verRow')}</small><b class="lm-ver2">✓ ${e_(mask(p.email))} · ✓ +91 ••••• ${e_(String(p.phone||'').slice(-4))}</b></span></div>
  </div>
  <div class="lm-set"><div class="lm-srow"><span><small>${t('standing')}</small><b class="lm-stand s${standI()}">${standTxt()}</b></span></div>${S.case?`<div class="lm-srow lm-case"><span><small>⚖ ${LK()==='kn'?'ಪರಿಶೀಲನೆ':'Review'}</small><b>${S.case.status==='appealed'?t('caseApp'):e_(t('caseRow')(t('reasons')[S.case.reason],fmtD(S.case.until)))}</b></span>${S.case.status==='notice'?`<button class="lm-btn sm pri" data-lmappeal="1">${t('appeal')}</button>`:''}</div>`:''}</div>
@@ -3869,23 +3875,54 @@ function renderMain(v){if(S.chat&&MT()[S.chat]&&!S.blocked[S.chat])return render
  if(v.firstElementChild){v.firstElementChild.__lmH=html;v.firstElementChild.__lmK=S.tab}
  if(S.tab==='disc'&&!gate)bindSwipe()}
 /* ---------- CHAT ---------- */
+/* pause messages / calls from one person; they can ask once a day; "Don't ask again" stops the asking */
+const meU=()=>(netA()||{user:{}}).user.uid,ASK_TTL=3*864e5,ASK_GAP=864e5;
+function pz(id){const m=MT()[id]||{},me=meU(),o=String(id).slice(2),A=m.ask||{};return {iMsg:(m.mute||[]).includes(o),iCall:(m.cmute||[]).includes(o),heMsg:(m.mute||[]).includes(me),heCall:(m.cmute||[]).includes(me),noAsk:(m.noAsk||[]).includes(me),their:A[o]||{},mine:A[me]||{}}}
+function setPause(id,kind,on){const m=MT()[id],A=netA();if(!m||!A)return;const o=id.slice(2),l=new Set(m[kind]||[]);on?l.add(o):l.delete(o);m[kind]=[...l];const p={[kind]:m[kind]};if(!on){p['ask.'+o+'.'+(kind==='mute'?'msg':'call')]=0;((m.ask=m.ask||{})[o]=m.ask[o]||{})[kind==='mute'?'msg':'call']=0}
+ A.net.setMatch(m.mid,p).then(()=>toast(t('saved'))).catch(()=>toast(t('sendFail')));render()}
+function askFor(id,k){const m=MT()[id],A=netA(),x=smp(id),z=pz(id),kn=LK()==='kn';if(!m||!A)return;if(z.noAsk)return;
+ if(z.mine[k]&&Date.now()-z.mine[k]<ASK_GAP){toast(kn?'ಇಂದು ಕೇಳಿದ್ದೀರಿ. ನಾಳೆ ಮತ್ತೆ ಕೇಳಬಹುದು.':'You asked today. You can ask again tomorrow.');return}
+ const now=Date.now();((m.ask=m.ask||{})[meU()]=m.ask[meU()]||{})[k]=now;A.net.setMatch(m.mid,{['ask.'+meU()+'.'+k]:now}).then(()=>toast(kn?`ನೀವು ${k==='msg'?'ಸಂದೇಶ ಕಳುಹಿಸಲು':'ಕರೆ ಮಾಡಲು'} ಬಯಸುತ್ತೀರಿ ಎಂದು ${x.n} ಅವರಿಗೆ ತಿಳಿಸಿದ್ದೇವೆ.`:`We’ve let ${x.n} know you’d like to ${k==='msg'?'message':'call'}.`)).catch(()=>toast(t('sendFail')));render()}
+function answerAsk(id,k,how){const m=MT()[id],A=netA();if(!m||!A)return;const o=id.slice(2),kind=k==='msg'?'mute':'cmute';
+ if(how==='allow'){setPause(id,kind,false);return}
+ const p={['ask.'+o+'.'+k]:0};((m.ask=m.ask||{})[o]=m.ask[o]||{})[k]=0;if(how==='never'){m.noAsk=[...new Set([...(m.noAsk||[]),o])];p.noAsk=m.noAsk}
+ A.net.setMatch(m.mid,p).then(()=>toast(t('saved'))).catch(()=>toast(t('sendFail')));render()}
+function pauseSheet(id){const x=smp(id),z=pz(id),kn=LK()==='kn';
+ dialog(e_(kn?'ಸಂದೇಶ ಅಥವಾ ಕರೆ ವಿರಾಮ':'Pause messages or calls'),`<p>${e_(kn?`ವಿರಾಮ ನೀಡಿದರೆ ${x.n} ಅವರ ಸಂದೇಶ/ಕರೆ ನಿಮಗೆ ಬರುವುದಿಲ್ಲ. ${x.n} ದಿನಕ್ಕೆ ಒಮ್ಮೆ ಮಾತ್ರ ಕೇಳಬಹುದು; ನಿರ್ಧಾರ ನಿಮ್ಮದು.`:`Pausing stops ${x.n}’s messages or calls from reaching you. ${x.n} can ask you at most once a day, and you decide.`)}</p>`,
+  [{label:z.iMsg?(kn?'ಸಂದೇಶ ಮತ್ತೆ ಆರಂಭಿಸಿ':'Resume messages'):(kn?'ಸಂದೇಶಕ್ಕೆ ವಿರಾಮ':'Pause messages'),cls:z.iMsg?'pri':'',fn:()=>setPause(id,'mute',!z.iMsg)},
+   {label:z.iCall?(kn?'ಕರೆ ಮತ್ತೆ ಆರಂಭಿಸಿ':'Resume calls'):(kn?'ಕರೆಗೆ ವಿರಾಮ':'Pause calls'),cls:z.iCall?'pri':'',fn:()=>setPause(id,'cmute',!z.iCall)},
+   {label:kn?'ಮುಚ್ಚಿ':'Close',cls:'ghost'}])}
+function askCards(id){const x=smp(id),z=pz(id),kn=LK()==='kn',now=Date.now();let h='';
+ for(const [k,on] of [['msg',z.iMsg],['call',z.iCall]]){const at=z.their[k];if(!on||!at||now-at>ASK_TTL)continue;
+  h+=`<div class="lm-askc"><b>${e_(kn?`${x.n} ನಿಮಗೆ ${k==='msg'?'ಸಂದೇಶ ಕಳುಹಿಸಲು':'ಕರೆ ಮಾಡಲು'} ಬಯಸುತ್ತಾರೆ`:`${x.n} would like to ${k==='msg'?'message':'call'} you`)}</b><div><button class="lm-btn sm pri" data-lmask="${id}|${k}|allow">${kn?'ಅನುಮತಿಸಿ':'Allow'}</button><button class="lm-btn sm" data-lmask="${id}|${k}|later">${kn?'ಈಗ ಬೇಡ':'Not now'}</button><button class="lm-btn sm ghost" data-lmask="${id}|${k}|never">${kn?'ಮತ್ತೆ ಕೇಳಬೇಡಿ':'Don’t ask again'}</button></div></div>`}
+ if(z.iMsg||z.iCall)h+=`<div class="lm-pzbar"><span>⏸ ${e_(kn?`${x.n} ಅವರಿಂದ ${z.iMsg&&z.iCall?'ಸಂದೇಶ ಮತ್ತು ಕರೆ':z.iMsg?'ಸಂದೇಶ':'ಕರೆ'} ವಿರಾಮದಲ್ಲಿದೆ`:`You paused ${z.iMsg&&z.iCall?'messages and calls':z.iMsg?'messages':'calls'} from ${x.n}`)}</span><button class="lm-btn sm" data-lmpause="${id}">${kn?'ಬದಲಿಸಿ':'Change'}</button></div>`;
+ return h}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lmpause],[data-lmask],[data-lmaskfor]');if(!b)return;e.preventDefault();e.stopPropagation();
+ if(b.dataset.lmpause){pauseSheet(b.dataset.lmpause);return}
+ if(b.dataset.lmaskfor){const [id,k]=b.dataset.lmaskfor.split('|');askFor(id,k);return}
+ const [id,k,how]=b.dataset.lmask.split('|');answerAsk(id,k,how)},true);
+/* one message each until both have spoken: the first message is the only one until the other person replies */
+function spoke(id){const m=MT()[id]||{},me=meU(),o=String(id).slice(2),sd=m.said||{},ms=(m.msgs||[]).filter(q=>!q.sys);
+ const iSaid=!!sd[me]||ms.some(q=>q.me)||m.lastBy===me,theySaid=!!sd[o]||ms.some(q=>!q.me)||(!!m.lastBy&&m.lastBy!==me);return {iSaid,theySaid,both:iSaid&&theySaid,waiting:iSaid&&!theySaid}}
 function renderChat(v){const id=S.chat,x=smp(id),m=MT()[id];if(m&&m.real)watchChat(id);const k=km(id),b=bandTxt(k),canStart=near(id);
  const now0=Date.now(),vis=m.msgs.filter(q=>!(q.exp&&q.exp<now0)&&!(q.gone));
  const msgs=(m.real&&m.ttl&&m.ttl!=='off'?`<div class="lm-sys">⏱ ${e_(t('ttlOn')[m.ttl]||'')}</div>`:'')+vis.map(q=>q.sys?`<div class="lm-sys">${e_(q.t)}${q.act&&!(m.callOk&&m.callOk[(netA()||{user:{}}).user.uid])?` <button class="lm-btn sm pri" data-lmcallok="${id}">${t('callAllow')}</button>`:''}</div>`:`<div class="lm-msg ${q.me?'me':''}">${e_(q.t)}${q.me&&q.read&&m.real?'<small class="lm-seen">✓✓</small>':''}</div>`).join('')+(m.typing?'<div class="lm-msg typing"><i></i><i></i><i></i></div>':'');
- let foot='';
- if(m.open){foot=`<form class="lm-send" id="lmSend"><input class="lm-in" id="lmMsg" maxlength="500" placeholder="${t('typeMsg')}" autocomplete="off"><button class="lm-btn pri" type="submit">${t('sendB')}</button></form>`}
+ let foot='';const z0=m.real?pz(id):{},kn0=LK()==='kn';
+ if(m.open&&z0.heMsg){foot=`<div class="lm-wait lm-pzwait">${e_(kn0?`${x.n} ಸದ್ಯಕ್ಕೆ ಸಂದೇಶಗಳಿಗೆ ವಿರಾಮ ನೀಡಿದ್ದಾರೆ.`:`${x.n} has paused messages for now.`)}${z0.noAsk?'':z0.mine.msg&&Date.now()-z0.mine.msg<ASK_GAP?`<small>${kn0?'ಇಂದು ಕೇಳಿದ್ದೀರಿ. ನಾಳೆ ಮತ್ತೆ ಕೇಳಬಹುದು.':'You asked today. You can ask again tomorrow.'}</small>`:`<button class="lm-btn sm pri" data-lmaskfor="${id}|msg">${kn0?'ಸಂದೇಶ ಕಳುಹಿಸಲು ಕೇಳಿ':'Ask to message'}</button>`}</div>`}
+ else if(m.open&&m.real&&spoke(id).waiting){foot=`<p class="lm-wait">${t('waitReply')}</p>`}
+ else if(m.open){foot=`${m.real&&!spoke(id).iSaid&&!spoke(id).theySaid?`<p class="lm-wait">${e_(kn0?`ಹಾಯ್ ಹೇಳಲು ಒಂದು ಸಂದೇಶ ಕಳುಹಿಸಿ. ${x.n} ಉತ್ತರಿಸಿದ ನಂತರ ಮುಕ್ತವಾಗಿ ಚಾಟ್ ಮಾಡಬಹುದು, ಕರೆಯೂ ಮಾಡಬಹುದು.`:`Send one message to say hi. Once ${x.n} replies, you can chat freely and call.`)}</p>`:''}<form class="lm-send" id="lmSend"><input class="lm-in" id="lmMsg" maxlength="500" placeholder="${t('typeMsg')}" autocomplete="off"><button class="lm-btn pri" type="submit">${t('sendB')}</button></form>`}
  else if(m.msgs.some(q=>q.me&&!q.sys)){foot=`<p class="lm-wait">${t('waitReply')}</p>`}
  else if(canStart){foot=`<p class="lm-wait">${t('firstMsg')}</p><form class="lm-send" id="lmSend"><input class="lm-in" id="lmMsg" maxlength="500" placeholder="${t('typeMsg')}" value="${LK()==='kn'?'ನಮಸ್ಕಾರ! 👋':'Hi! 👋'}"><button class="lm-btn pri" type="submit">${t('sendB')}</button></form>`}
  else{foot=`<button class="lm-lockbar" data-lmlockinfo="${id}"><span class="lm-pad">🔒</span><span><b>${t('lockT')}</b><small>${t('mLocked')}</small></span></button>`}
  const far=false; /* matched chats stay open wherever the two riders are */
  const meUid=(netA()||{user:{}}).user.uid,iShow=!!(m.real&&m.reveal&&m.reveal[meUid]);
  const phBar=m.real?`<div class="lm-phbar"><span>${iShow?'🔓 '+e_(t('phOn')(x.n)):'🔒 '+e_(t('phOff')(x.n))}</span><button class="lm-btn sm ${iShow?'ghost':'pri'}" data-lmreveal="${id}" data-on="${iShow?0:1}">${iShow?t('phHide'):t('phShow')}</button></div>${x.shown?`<button class="lm-phsee" data-lmprof="${id}">🔓 ${e_(t('phTheirs')(x.n))}</button>`:''}`:'';
- v.innerHTML=`<div class="lm lm-chatv"><div class="lm-chead"><button class="lm-ib" data-lmclose="1" aria-label="${t('back')}"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="lm-who2" data-lmprof="${id}" aria-label="${e_(t('viewProf'))}">${avatar(x,40,x.blur?'bl':'')}<span class="lm-mt"><b>${e_(x.n)}</b><small>${e_(t('away')(b))}${m.real&&m.ttl&&m.ttl!=='off'?' · ⏱ '+e_(t('ttlShort')[m.ttl]||''):''}</small></span></button>${m.real?`<button class="lm-ib" data-lmttl="${id}" aria-label="${e_(t('ttlT'))}"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:''}${m.real&&m.open?`<button class="lm-ib" data-lmcallstart="${id}" aria-label="${e_(t('callBtn'))}">📞</button>`:''}<button class="lm-ib" data-lmunmatch="${id}" aria-label="${e_(t('unmatch'))}">🚪</button><button class="lm-ib" data-lmrep="${id}" aria-label="${t('report')}"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 21V4h11l-2 4 2 4H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
- ${phBar}<div class="lm-msgs" id="lmMsgs"><div class="lm-matched">${avatar(x,64,x.blur?'bl':'')}<p>${t('mS')(e_(x.n))}</p><small>${fmtD(m.at)}</small></div>${msgs}</div>
+ v.innerHTML=`<div class="lm lm-chatv"><div class="lm-chead"><button class="lm-ib" data-lmclose="1" aria-label="${t('back')}"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="lm-who2" data-lmprof="${id}" aria-label="${e_(t('viewProf'))}">${avatar(x,40,x.blur?'bl':'')}<span class="lm-mt"><b>${e_(x.n)}</b><small>${e_(t('away')(b))}${m.real&&m.ttl&&m.ttl!=='off'?' · ⏱ '+e_(t('ttlShort')[m.ttl]||''):''}</small></span></button>${m.real?`<button class="lm-ib" data-lmttl="${id}" aria-label="${e_(t('ttlT'))}"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:''}${m.real&&m.open&&spoke(id).both?`<button class="lm-ib" data-lmcallstart="${id}" aria-label="${e_(t('callBtn'))}">📞</button>`:''}${m.real?`<button class="lm-ib" data-lmpause="${id}" aria-label="${LK()==='kn'?'ವಿರಾಮ':'Pause'}">⏸</button>`:''}<button class="lm-ib" data-lmunmatch="${id}" aria-label="${e_(t('unmatch'))}">🚪</button><button class="lm-ib" data-lmrep="${id}" aria-label="${t('report')}"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 21V4h11l-2 4 2 4H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>
+ ${phBar}${m.real?askCards(id):''}<div class="lm-msgs" id="lmMsgs"><div class="lm-matched">${avatar(x,64,x.blur?'bl':'')}<p>${t('mS')(e_(x.n))}</p><small>${fmtD(m.at)}</small></div>${msgs}</div>
  ${far?`<div class="lm-far">↗ ${e_(t('moved')(x.n,b))}</div>`:''}${foot}</div>`;
  const box=L$('#lmMsgs');if(box)box.scrollTop=box.scrollHeight;
  if(far&&S.ack[id]!==bandI(k)){setTimeout(()=>dialog(e_(t('movedT')(x.n)),`<p>${t('movedB')}</p>`,[{label:t('unmatch'),cls:'ghost',fn:()=>{if(m.real){const A=netA();if(A)A.net.close(m.mid).catch(()=>{});m.closed=true}else delete S.matches[id];S.chat=null;save();render()}},{label:t('cont'),cls:'pri',fn:()=>{S.ack[id]=bandI(k);save()}}]),250)}}
-function sendMsg(txt){const id=S.chat,m=MT()[id],x=smp(id);if(!m||!txt.trim())return;
+function sendMsg(txt){const id=S.chat,m=MT()[id],x=smp(id);if(!m||!txt.trim())return;if(m.real&&pz(id).heMsg){askFor(id,'msg');return}if(m.real&&m.open&&spoke(id).waiting){toast(t('waitReply'));return}
  if(!m.open&&!near(id)&&!m.msgs.some(q=>q.me)){lockInfo(id);return}
  if(m.real){const A=netA();if(!A)return;const tx=txt.trim().slice(0,500);m.msgs.push({me:1,t:tx,ts:Date.now()});render();A.net.send(m.mid,tx,m.ttl||'off').catch(e=>{toast(t('sendFail'));console.warn('LM send',e&&e.code||e)});return}
  m.msgs.push({me:1,t:txt.trim().slice(0,500),ts:Date.now()});m.last=Date.now();save();render();
@@ -3981,7 +4018,9 @@ function mkPeer(c,ice){let pc;try{pc=new RTCPeerConnection({iceServers:ice})}cat
   if(['failed','closed'].includes(pc.connectionState)){callLog('connection '+pc.connectionState);endCall(c.state==='live'?'ended':'failed')}};
  return pc}
 async function getMic(){try{return await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false})}catch(e){toast(t('callMic'));return null}}
-async function startCall(id){const m=MT()[id],A=netA();if(!m||!m.real||!A||CALL)return;if(!m.open){lockInfo(id);return}
+async function startCall(id){const m=MT()[id],A=netA();if(!m||!m.real||!A||CALL)return;if(!m.open){lockInfo(id);return}if(!spoke(id).both){toast(t('waitReply'));return}
+ {const z=pz(id),x0=smp(id),kn=LK()==='kn';if(z.heCall){if(z.noAsk){toast(kn?`${x0.n} ಕರೆಗಳಿಗೆ ವಿರಾಮ ನೀಡಿದ್ದಾರೆ.`:`${x0.n} has paused calls.`);return}
+  dialog(e_(kn?`${x0.n} ಕರೆಗಳಿಗೆ ವಿರಾಮ ನೀಡಿದ್ದಾರೆ`:`${x0.n} has paused calls`),`<p>${e_(kn?'ಕರೆ ಮಾಡಲು ಅನುಮತಿ ಕೇಳುವುದೇ? ಅವರು ನಿರ್ಧರಿಸುತ್ತಾರೆ.':'Ask if you can call? They decide.')}</p>`,[{label:kn?'ರದ್ದು':'Cancel',cls:'ghost'},{label:kn?'ಕರೆ ಮಾಡಲು ಕೇಳಿ':'Ask to call',cls:'pri',fn:()=>askFor(id,'call')}]);return}}
  const me=A.user.uid,other=id.slice(2),x=smp(id);
  if(!(m.callOk&&m.callOk[me]))A.net.callOk(m.mid,true).catch(()=>{});
  if(!(m.callOk&&m.callOk[other])){A.net.shotChat(m.mid,'callreq').catch(()=>{});toast(t('callAsked')(x.n));return}
@@ -4019,7 +4058,7 @@ function onIncoming(list){const A=netA();if(!A)return;const now=Date.now();
  const c=(list||[]).filter(x=>x.status==='ringing'&&Math.abs(now-(x.at||now))<180000).sort((a,b)=>b.at-a.at)[0];
  if(!c){if(INCOMING&&!INCOMING.fromNote){INCOMING=null;ringTone(false);callUI()}return}
  if(CALL||(INCOMING&&INCOMING.id===c.id))return;
- if((S.blocked||{})['u_'+c.from]){A.net.updCall(c.id,{status:'declined'}).catch(()=>{});return}
+ if((S.blocked||{})['u_'+c.from]||((RM['u_'+c.from]||{}).cmute||[]).includes(c.from)){A.net.updCall(c.id,{status:'declined'}).catch(()=>{});return}
  INCOMING={id:c.id,mid:c.mid,other:c.from};if(!document.hidden)ringTone(true);callUI();callLog('incoming');
  setTimeout(()=>{if(INCOMING&&INCOMING.id===c.id){INCOMING=null;ringTone(false);callUI()}},60000)}
 async function nativeCall(){const sh=SHD();if(!sh||!sh.pendingCall)return;let r={};try{r=await sh.pendingCall()}catch(e){return}
@@ -4133,6 +4172,14 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
     {label:t('save'),cls:'pri',fn:()=>{const v=document.querySelector('input[name=lmTtl]:checked')?.value||'off';const A=netA();const co=!!L$('#lmCallOk')?.checked,meU=A&&A.user.uid;if(A&&!!(m.callOk&&m.callOk[meU])!==co){(m.callOk=m.callOk||{})[meU]=co;A.net.callOk(m.mid,co).catch(()=>{})}if(A&&v!==cur)A.net.setTtl(m.mid,v).then(()=>{m.ttl=v;render();toast(t('saved'))}).catch(()=>toast(t('sendFail')))}}])}
 },true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDlg();const pv=L$('#lmProf');if(pv){pv.classList.remove('on');pv.hidden=true}const mo=L$('#lmMatch');if(mo){mo.classList.remove('on');mo.hidden=true}}});
+/* "Hide me from people I know": a private list of phone numbers / emails; the server hides both people from each other */
+const normHide=x=>{x=String(x||'').trim().toLowerCase();if(!x)return '';if(x.includes('@'))return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)?x:'';const d=x.replace(/\D/g,'');return d.length>=10?'+91'+d.slice(-10):''};
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-lmhide]');if(!b)return;const A=netA(),kn=LK()==='kn';if(!A){toast(t('sendFail'));return}
+ try{S.hideList=await A.net.getHide();save()}catch(_){}
+ const cur=(S.hideList||[]).map(x=>x.startsWith('+91')?x.slice(3):x).join('\n');
+ dialog(e_(kn?'ನನ್ನ ಪರಿಚಿತರಿಂದ ನನ್ನನ್ನು ಮರೆಮಾಡಿ':'Hide me from people I know'),`<p>${kn?'ನಿಮ್ಮನ್ನು ಇಲ್ಲಿ ನೋಡಬಾರದ ವ್ಯಕ್ತಿಗಳ (ಬಾಸ್, ಸಂಬಂಧಿ, ಮಾಜಿ) ಫೋನ್ ನಂಬರ್ ಅಥವಾ ಇಮೇಲ್ ಅನ್ನು ಸಾಲಿಗೊಂದರಂತೆ ಸೇರಿಸಿ. ಅವರು Life on a Metro ಬಳಸುತ್ತಿದ್ದರೆ, ನೀವಿಬ್ಬರೂ ಪರಸ್ಪರ ಕಾಣುವುದಿಲ್ಲ.':'Add the phone numbers or emails of people who shouldn’t see you here (a boss, a relative, an ex), one per line. If they use Life on a Metro, you won’t see each other.'}</p><p class="lm-qh">${kn?'ಅವರಿಗೆ ತಿಳಿಸಲಾಗುವುದಿಲ್ಲ. ಈ ಪಟ್ಟಿಯನ್ನು ಯಾರಿಗೂ ತೋರಿಸಲಾಗುವುದಿಲ್ಲ.':'They are never told, and this list is never shown to anyone.'}</p><textarea id="lmHideTa" rows="6" class="lm-hideta" placeholder="98xxxxxxxx&#10;name@example.com">${e_(cur)}</textarea>`,
+  [{label:kn?'ರದ್ದು':'Cancel',cls:'ghost'},{label:kn?'ಉಳಿಸಿ':'Save',cls:'pri',fn:()=>{const ta=L$('#lmHideTa');const raw=(ta?ta.value:'').split(/[\n,;]+/),list=[...new Set(raw.map(normHide).filter(Boolean))].slice(0,200);
+   const bad=raw.filter(x=>x.trim()&&!normHide(x)).length;A.net.saveHide(list).then(()=>{S.hideList=list;save();render();toast(kn?`ಉಳಿಸಲಾಗಿದೆ${bad?` (${bad} ಸಾಲು ಅರ್ಥವಾಗಲಿಲ್ಲ)`:''}. ಒಂದು ನಿಮಿಷ ಬೇಕಾಗಬಹುದು.`:`Saved${bad?` (${bad} line${bad===1?'':'s'} not understood)`:''}. It can take a minute.`)}).catch(()=>toast(t('sendFail')))}}])},true);
 window.__nmLM={render,onAuth,beforeSignOut,afterSignOut};
 try{if(dropSamples())save()}catch(e){console.warn('LM tidy',e)}
 if(location.hash==='#buddy'&&document.querySelector('#buddyV .lmwait')){try{render()}catch(e){console.warn('LM start',e)}}
@@ -4187,6 +4234,8 @@ A.net={
  block:to=>{const me=auth.currentUser.uid;return setDoc(doc(fs,'blocks',me+'_'+to),{from:me,to,at:Date.now()})},
  watchMatches:cb=>onSnapshot(query(collection(fs,'matches'),where('u','array-contains',auth.currentUser.uid)),s=>cb(s.docs.map(d=>({mid:d.id,...d.data()}))),e=>{console.warn('LM matches',e&&e.code);window.__lmErr=e&&e.code;cb(null)}),
  watchLikesMe:cb=>onSnapshot(query(collection(fs,'likes'),where('to','==',auth.currentUser.uid)),s=>cb(s.docs.map(d=>d.data())),e=>console.warn('LM likes',e&&e.code)),
+ saveHide:list=>setDoc(doc(fs,'hide',auth.currentUser.uid),{list,at:Date.now()}),
+ getHide:async()=>{const d=await getDoc(doc(fs,'hide',auth.currentUser.uid));return d.exists()?(d.data().list||[]):[]},
  watchBlocksMe:cb=>onSnapshot(query(collection(fs,'blocks'),where('to','==',auth.currentUser.uid)),s=>cb(s.docs.map(d=>d.data())),e=>console.warn('LM blocks',e&&e.code)),
  watchMsgs:(mid,cb)=>onSnapshot(query(collection(fs,'matches',mid,'msgs'),orderBy('at'),limit(300)),s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>{console.warn('LM msgs',e&&e.code);cb(null)}),
  send:async(mid,tx,ttl)=>{const me=auth.currentUser.uid,at=Date.now(),nd={by:me,tx,at};if(ttl==='24h')nd.expireAt=at+864e5;if(ttl==='read')nd.once=true;await setDoc(doc(collection(fs,'matches',mid,'msgs')),nd);
@@ -4214,6 +4263,7 @@ A.net={
  markRead:(mid,id,once)=>{const now=Date.now(),u={readAt:now};if(once)u.expireAt=now+864e5;return updateDoc(doc(fs,'matches',mid,'msgs',id),u)},
  reveal:(mid,on)=>updateDoc(doc(fs,'matches',mid),{['reveal.'+auth.currentUser.uid]:on}),
  unlock:mid=>updateDoc(doc(fs,'matches',mid),{unlocked:true,unlockedAt:Date.now()}),
+ setMatch:(mid,p)=>updateDoc(doc(fs,'matches',mid),p),
  setTtl:(mid,ttl)=>updateDoc(doc(fs,'matches',mid),{ttl,ttlBy:auth.currentUser.uid,ttlAt:Date.now()}),
  clearChat:async mid=>{const r=await getDocs(collection(fs,'matches',mid,'msgs'));for(const d of r.docs)await deleteDoc(d.ref);await updateDoc(doc(fs,'matches',mid),{lastTx:'',last:Date.now()})},
  close:mid=>updateDoc(doc(fs,'matches',mid),{closed:true,closedBy:auth.currentUser.uid,last:Date.now()}),
