@@ -37,8 +37,35 @@ jobs:
           gh release view ota -R "$R" >/dev/null 2>&1 || gh release create ota -R "$R" --title "App updates" --notes "Live updates for the BLR Metro Android app. Do not delete." --latest=false
           gh release upload ota "bundle-$V.zip" -R "$R" --clobber
           SUM="$(sha256sum "bundle-$V.zip" | cut -d' ' -f1)"
-          printf '{"version":"%s","url":"https://github.com/%s/releases/download/ota/bundle-%s.zip","checksum":"%s"}\n' "$V" "$R" "$V" "$SUM" > latest.json
+          # main copy on ridevibe.live (GitHub's file servers stall on some Indian networks); GitHub release as backup
+          AT="$(git log -1 --format=%ct)"
+          printf '{"version":"%s","at":%s,"url":"https://ridevibe.live/ota/bundle-%s.zip","url2":"https://github.com/%s/releases/download/ota/bundle-%s.zip","checksum":"%s"}\n' "$V" "$AT" "$V" "$R" "$V" "$SUM" > latest.json
           gh release upload ota latest.json -R "$R" --clobber
           # keep only the newest 5 bundles
           gh release view ota -R "$R" --json assets -q '.assets[] | select(.name|startswith("bundle-")) | [.createdAt,.name] | @tsv' | sort -r | tail -n +6 | cut -f2 | while read -r n; do gh release delete-asset ota "$n" -R "$R" -y; done
           cat latest.json
+
+      - name: Also publish the update on ridevibe.live
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          # the zip goes up first, the pointer (latest.json) only once the zip is in place
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p ota && git rm -q --ignore-unmatch 'ota/bundle-*.zip' >/dev/null
+            cp "bundle-$V.zip" "ota/bundle-$V.zip"
+            [ -f ota/latest.json ] || echo '{}' > ota/latest.json
+            git add ota && git commit -qm "App update $V: bundle on ridevibe.live" && git push -q origin HEAD:main && break
+            sleep $((i*5))
+          done
+          # wait until the site serves the new zip (GitHub Pages rebuild), then switch the pointer
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://ridevibe.live/ota/bundle-$V.zip") ; [ "$code" = 200 ] && break; sleep 20
+          done
+          echo "site answered $code for the zip"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp latest.json ota/latest.json
+            git add ota/latest.json && { git diff --cached --quiet && break; git commit -qm "App update $V: point to it" && git push -q origin HEAD:main && break; }
+            sleep $((i*5))
+          done

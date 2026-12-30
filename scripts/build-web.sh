@@ -8,5 +8,8 @@ cp index.html privacy.html delete-account.html admin.html manifest.webmanifest m
 cp -r js icons auth fonts "$OUT"/
 # the stamped version tells the app which copy it is running
 sed -i "s/__APP_VERSION__/${VER}/" "$OUT/index.html"
+# build time (the commit's time), so the app only ever moves forward to a newer update
+AT="$(git log -1 --format=%ct 2>/dev/null || date +%s)"
+sed -i "s/__APP_AT__/${AT}/" "$OUT/index.html"
 grep -q "APP_VERSION='${VER}'" "$OUT/index.html"
 echo "built web app version ${VER} in ${OUT}"

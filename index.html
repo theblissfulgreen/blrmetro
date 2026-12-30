@@ -4269,7 +4269,7 @@ if(!window.IS_LOCAL&&'serviceWorker' in navigator&&(location.protocol==='https:'
    - Found when the app comes back after 5+ minutes away: switch to it straight away.
    - Otherwise (short switch away, or a slow download): download quietly and switch the next time.
    If a new version ever fails to start, the updater goes back to the previous working one by itself. */
-window.APP_VERSION='__APP_VERSION__';
+window.APP_VERSION='__APP_VERSION__';window.APP_AT='__APP_AT__';
 (async()=>{if(!window.IS_LOCAL)return;const C=window.Capacitor,U=C.Plugins&&C.Plugins.CapacitorUpdater,H=C.Plugins&&C.Plugins.CapacitorHttp,AP=C.Plugins&&C.Plugins.App;
  const log=(step,err)=>{try{localStorage.setItem('blr_upd',JSON.stringify({at:Date.now(),step,err:err?String(err&&err.message||err).slice(0,160):''}))}catch(e){}};
  if(!U){log('no updater');return}
@@ -4278,12 +4278,15 @@ window.APP_VERSION='__APP_VERSION__';
  const BOOT=Date.now();let busy=false,awayAt=0;
  const within=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r('slow'),ms))]);
  async function check(mode){if(busy)return;busy=true;
-  try{log('checking ('+mode+')');const r=await H.get({url:'https://github.com/theblissfulgreen/blrmetro/releases/download/ota/latest.json?t='+Date.now()});
-   const j=typeof r.data==='string'?JSON.parse(r.data):r.data;if(!j||!j.version||!j.url){log('no info (http '+(r&&r.status)+')');return}
-   if(j.version===window.APP_VERSION){log('up to date');return}
+  try{log('checking ('+mode+')');
+   /* updates come from ridevibe.live first; GitHub only as a backup (its file servers stall on some Indian networks). Every step has a time limit. */
+   const getJ=async u=>{const r=await within(H.get({url:u+'?t='+Date.now(),connectTimeout:8000,readTimeout:8000}),10000);if(r==='slow')throw new Error('slow: '+u.split('/')[2]);
+    const x=typeof r.data==='string'?JSON.parse(r.data):r.data;if(!x||!x.version||!x.url)throw new Error('no info (http '+(r&&r.status)+')');return x};
+   let j;try{j=await getJ('https://ridevibe.live/ota/latest.json')}catch(e1){try{j=await getJ('https://github.com/theblissfulgreen/blrmetro/releases/download/ota/latest.json')}catch(e2){log('no info',e2);return}}
+   if(j.version===window.APP_VERSION||(+j.at&&+window.APP_AT&&+j.at<=+window.APP_AT)){log('up to date');return}
    const l=await U.list().catch(()=>({bundles:[]}));let b=(l.bundles||[]).find(x=>x.version===j.version&&x.status!=='error');
    let prof=null;try{prof=localStorage.getItem('nm_profile')}catch(e){}const now=(mode==='start'||mode==='back')&&!!prof&&prof!=='null';
-   if(!b){log('downloading '+j.version);const dl=U.download({url:j.url,version:j.version,checksum:j.checksum||''});
+   if(!b){log('downloading '+j.version);const dlFrom=u=>U.download({url:u,version:j.version,checksum:j.checksum||''});const dl=dlFrom(j.url).catch(e=>{if(!j.url2)throw e;log('backup download '+j.version,e);return dlFrom(j.url2)});
     const got=now?await within(dl,mode==='start'?12000:8000):await dl;
     if(got==='slow'){dl.then(x=>{if(x&&x.id)U.next({id:x.id}).then(()=>log('ready '+j.version+' – applies next time')).catch(()=>{})}).catch(e=>log('failed',e));log('slow download – applies next time');return}
     b=got}
