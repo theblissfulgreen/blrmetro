@@ -2717,7 +2717,7 @@ function nsQ(){const q=gsPick(),c=M.lines[q.L].color,N=x=>esc(sname(x)),LN_=x=>l
  if(q.t==='a')txt=gsx('a')(N(q.s),N(q.T),q.N);else if(q.t==='b')txt=gsx('b')(N(q.s),N(q.T),q.N);else if(q.t==='c')txt=gsx('c')(N(q.a),N(q.b));
  else if(q.t==='d')txt=gsx('d')(LN_(q.L),N(q.a));else if(q.t==='e')txt=gsx('e')(LN_(q.L));else if(q.t==='f')txt=gsx('f')(LN_(q.L));else if(q.t==='g')txt=gsx('g')(LN_(q.L),LN_(q.L2));else txt=gsx('h')(LN_(q.L),N(q.a),N(q.b));
  let opts;if(q.num){const o=+q.ok,s=new Set([o]);for(const d of shuf([1,-1,2,-2,3]))if(o+d>=1&&s.size<4)s.add(o+d);opts=shuf([...s].map(String))}
- else opts=shuf([q.ok,...[...new Set(q.pool)].filter(x=>x!==q.ok).slice(0,3)]);
+ else opts=shuf([q.ok,...shuf([...new Set(q.pool)].filter(x=>x!==q.ok).slice(0,6)).slice(0,3)]); // a different order every time, and the 3 wrong options vary too
  G.ok=q.ok;const L2c=q.t==='g'?M.lines[q.L2].color:null;
  G.lock=0;$('#gQ').innerHTML=`<div class="qcard" style="--lc:${c}"><span class="pill" style="background:${c};color:${q.L==='YELLOW'?'#16151b':'#fff'}">${lname(q.L)}</span>${L2c?` <span class="pill" style="background:${L2c};color:${q.L2==='YELLOW'?'#16151b':'#fff'}">${lname(q.L2)}</span>`:''}<p class="gs-q">${txt}</p><p class="gs-msg" id="gsMsg" aria-live="polite"></p></div><div class="opts4">${opts.map(o=>`<button class="ob" data-qans="${esc(o)}">${q.num?esc(o):esc(sname(o))}</button>`).join('')}</div>`;gsClock()}
 function nsAns(btn){if(G.lock||G.over)return;const ok=btn.dataset.qans===G.ok;if(!ok){gsMiss(btn);return}
