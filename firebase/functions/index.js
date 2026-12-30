@@ -1251,6 +1251,15 @@ exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, tim
     res.status(400).json({ err: 'action' });
   } catch (e) { logger.error('gz', e); res.status(500).json({ err: 'server' }); }
 });
+// The Winners' Platform (Features and Prize Junction) shows each week's Game Zone No. 1 automatically: site/gzchamps
+async function gzChamp(fs, wk, e) {
+  const ref = fs.doc('site/gzchamps');
+  await fs.runTransaction(async (tx) => {
+    const s = await tx.get(ref); let list = ((s.exists && s.get('list')) || []).filter((x) => x && x.wk !== wk);
+    if (e) list.push({ wk, n: String(e.n || 'Player').slice(0, 18), p: +e.p || 0, prize: String(e.prize || '').slice(0, 80) });
+    list.sort((a, b) => (a.wk < b.wk ? 1 : -1)); tx.set(ref, { list: list.slice(0, 12), at: Date.now() });
+  });
+}
 // Called from the hourly job: pick last week's No. 1, and pass an unclaimed prize to the next player after 7 days.
 async function gzWeekly(fs, now) {
   const prev = gzWeek(now - 7 * 864e5), ref = fs.doc(`gzwin/${prev.key}`);
@@ -1262,7 +1271,8 @@ async function gzWeekly(fs, now) {
     if (!cand.length) await ref.set({ wk: prev.key, st: 'none', at: now });
     else {
       const c = cand[0];
-      await ref.set({ wk: prev.key, cand: cand.map(({ pid, name, pts }) => ({ pid, name, pts })), i: 0, pid: c.pid, name: c.name, pts: c.pts, st: 'open', exp: now + GZ_CLAIM_DAYS * 864e5, prize, at: now });
+      await ref.set({ wk: prev.key, cand: cand.map(({ pid, name, pts }) => ({ pid, name, pts })), i: 0, pid: c.pid, champ: c.pid, name: c.name, pts: c.pts, st: 'open', exp: now + GZ_CLAIM_DAYS * 864e5, prize, at: now });
+      await gzChamp(fs, prev.key, { n: c.name, p: c.pts, prize });
       if (c.uid) { try { await pushTo(c.uid, { en: '🏆 You won this week’s Game Zone!', kn: '🏆 ಈ ವಾರದ ಗೇಮ್ ಜೋನ್ ನೀವು ಗೆದ್ದಿದ್ದೀರಿ!' }, { en: 'Open BLR Metro to claim your prize within 7 days.', kn: '7 ದಿನಗಳಲ್ಲಿ ಬಹುಮಾನ ಪಡೆಯಲು BLR Metro ತೆರೆಯಿರಿ.' }, 'prize', 'zone'); } catch (e) {} }
     }
   }
@@ -1271,7 +1281,12 @@ async function gzWeekly(fs, now) {
     const x = d.data(); if (x.st !== 'open') { await d.ref.update({ exp: FieldValue.delete() }); continue; }
     const i = (x.i || 0) + 1, c = (x.cand || [])[i];
     const skipped = (x.skipped || []).concat([{ pid: x.pid, name: x.name, pts: x.pts }]);
-    if (c && i < 3) await d.ref.update({ i, pid: c.pid, name: c.name, pts: c.pts, exp: now + GZ_CLAIM_DAYS * 864e5, skipped });
-    else await d.ref.update({ st: 'lapsed', exp: FieldValue.delete(), skipped });
+    if (c && i < 3) await d.ref.update({ i, pid: c.pid, name: c.name, pts: c.pts, exp: now + GZ_CLAIM_DAYS * 864e5, skipped, dq: FieldValue.delete() });
+    else await d.ref.update({ st: 'lapsed', exp: FieldValue.delete(), skipped, dq: FieldValue.delete() });
+    // a disqualified champion is replaced on the Winners' Platform by the next player (an unclaimed prize doesn't change who was No. 1)
+    if (x.dq && x.champ === x.pid) {
+      await gzChamp(fs, x.wk || d.id, c && i < 3 ? { n: c.name, p: c.pts, prize: x.prize || '' } : null);
+      await d.ref.update({ champ: c && i < 3 ? c.pid : '' });
+    }
   }
 }

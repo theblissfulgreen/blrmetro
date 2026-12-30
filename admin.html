@@ -100,7 +100,7 @@ async function drawPrize(){const bar=`<div class="bar tabs"><button data-tab="op
  <h3 style="margin-top:0">Game Zone weekly prize <small class="meta">(the week’s No. 1 player wins; riders see this prize on the leaderboard)</small></h3>
  <div class="pzadd"><input id="gzP" maxlength="80" value="${esc(GZP.prize)}" placeholder="e.g. ₹500 Myntra voucher, 2 movie tickets, Wonderla tickets for 2"><label class="meta"><input type="checkbox" id="gzOn" ${GZP.on?'checked':''}> Prize on</label></div>
  <p class="meta">Change it any week: riders see it on the leaderboard after Save and publish below. The winner gets the prize shown when their week ended. Keep each prize under ₹10,000 (above that, tax must be deducted on winnings).</p>
- <h4>Weekly winners</h4>
+ <h4>Weekly winners <small class="meta">(each week’s No. 1 appears on the Winners’ Platform in Features and Prize Junction automatically; you don’t need to add them below)</small></h4>
  ${GZW==null?'<p class="meta">Loading winners…</p>':GZERR?`<p class="meta">Could not load winners: ${esc(GZERR)}</p>`:GZW.length?GZW.map(gzRow).join(''):'<p class="meta">No weekly winners yet. The first winner is picked within an hour after Monday 12:00 am.</p>'}
  <h3 style="margin-top:0">Winners’ Platform <small class="meta">(shown at the top of Features, newest first)</small></h3>
  ${WIN.length?`<ol class="pzl">${WIN.map((w,k)=>`<li><div><b>${esc(w.name)}</b><span class="meta">${esc(w.prize||'–')}</span></div><span class="pzb">${k?`<button data-wup="${k}" title="Move up">↑</button>`:''}<button class="del" data-wdel="${k}">Delete</button></span></li>`).join('')}</ol>`:`<p class="meta">No winners yet. Riders see “Winners will be announced here”.</p>`}
@@ -121,10 +121,9 @@ async function drawPrize(){const bar=`<div class="bar tabs"><button data-tab="op
   $('#gzP').oninput=e=>{GZP.prize=e.target.value;ch()};$('#gzOn').onchange=e=>{GZP.on=e.target.checked;ch()};
   app_.querySelectorAll('[data-gzsend]').forEach(b=>b.onclick=async()=>{const id=b.dataset.gzsend,w=GZW.find(x=>x.id===id),code=(app_.querySelector(`[data-gzcode="${CSS.escape(id)}"]`).value||'').trim().slice(0,300);if(!code){window.alert('Paste the code or ticket details first.');return}
    b.disabled=true;b.textContent='Saving…';try{await updateDoc(doc(fs,'gzwin',id),{st:'sent',code,sentAt:Date.now()});w.st='sent';w.code=code;
-    WIN.unshift({name:w.name||'Game Zone winner',prize:(w.prize?w.prize+' · ':'')+'Game Zone No. 1'});
-    await setDoc(doc(fs,'site','prize'),{winners:WIN.slice(0,20),contests:CON.slice(0,10),soon:SOON.trim().slice(0,120),gz:{prize:GZP.prize.trim().slice(0,80),on:GZP.on},updatedAt:Date.now()});DIRTY=false}catch(e){window.alert('Could not save: '+(e.code||e.message))}draw()});
+}catch(e){window.alert('Could not save: '+(e.code||e.message))}draw()});
   app_.querySelectorAll('[data-gzdq]').forEach(b=>b.onclick=async()=>{const id=b.dataset.gzdq,w=GZW.find(x=>x.id===id);if(!window.confirm('Disqualify '+(w.name||'this player')+'? Their points are removed and the prize is offered to the next player within an hour.'))return;
-   try{await updateDoc(doc(fs,'gzp',w.pid),{ban:true,wkpts:0});await updateDoc(doc(fs,'gzwin',id),{st:'open',exp:Date.now()-1000});GZW=null;draw();loadGz()}catch(e){window.alert('Could not save: '+(e.code||e.message))}});
+   try{await updateDoc(doc(fs,'gzp',w.pid),{ban:true,wkpts:0});await updateDoc(doc(fs,'gzwin',id),{st:'open',dq:true,exp:Date.now()-1000});GZW=null;draw();loadGz()}catch(e){window.alert('Could not save: '+(e.code||e.message))}});
   $('#wAdd').onclick=()=>{const n=$('#wN').value.trim().slice(0,60),pz=$('#wP').value.trim().slice(0,120);if(!n){$('#wN').focus();return}WIN.unshift({name:n,prize:pz});ch();draw()};
   app_.querySelectorAll('[data-wdel]').forEach(b=>b.onclick=()=>{WIN.splice(+b.dataset.wdel,1);ch();draw()});
   app_.querySelectorAll('[data-wup]').forEach(b=>b.onclick=()=>{const k=+b.dataset.wup;[WIN[k-1],WIN[k]]=[WIN[k],WIN[k-1]];ch();draw()});
