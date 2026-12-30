@@ -1137,6 +1137,15 @@ nav.tabs a.ns[aria-current=page] .nsb::after{animation:none}
 .gz-agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:14px}
 .gz-agree input{width:20px;height:20px;margin-top:1px;flex:none}
 .gz-agree a{color:var(--acc)}
+.gz-tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px;scrollbar-width:none}
+.gz-tab{flex:none;border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:999px;font:inherit;font-size:13.5px;font-weight:700;padding:0 14px;min-height:36px;cursor:pointer;white-space:nowrap}
+.gz-tab[aria-selected="true"]{background:#ffd84a;color:#3b0f45;border-color:#ffd84a}
+.gz-rule{margin:0 2px 8px;font-size:12.5px;color:var(--mut);line-height:1.4}
+.gz-hot{border-left-color:#ffd84a;box-shadow:0 0 0 2px #ffd84a,var(--sh)}
+.gz-cb{margin:-12px -12px 10px;padding:10px 12px;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(135deg,#ffd84a,#f2b21b);color:#3b0f45}
+.gz-cbt{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.06em;background:#3b0f45;color:#ffd84a;border-radius:999px;padding:2px 9px;margin-bottom:4px}
+.gz-cb b{display:block;font-size:15px}
+.gz-cb small{display:block;font-size:12.5px;opacity:.9;margin-top:1px}
 .gz-sheet{position:fixed;inset:0;z-index:80;background:rgb(10 5 15/.55);display:flex;align-items:flex-end;justify-content:center}
 .gz-sheet[hidden]{display:none}
 .gz-card{width:100%;max-width:560px;background:var(--card);color:var(--ink);border-radius:22px 22px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom,0px))}
@@ -3161,7 +3170,12 @@ const ZX={
   eLimit:'This Google account has already won a prize this month. The prize goes to the next player.',eClosed:'The claim time for this prize has ended.',
   eSign:'Please sign in with Google again.',ePhone:'Please enter a 10-digit mobile number, or leave it empty.',eNet:'Couldn’t reach the server. Check your internet and try again.',claimedOk:'Claimed! We’ll send your prize within 3 working days.',
   strLead:(n,p)=>`${n} leads this week with ${p.toLocaleString('en-IN')} points`,strYou:r=>`You: No. ${r}`,strEmpty:'Top player this week wins a prize. Be the first on the board.',
-  strWon:'You won the Game Zone! Claim your prize',strGo:'Game Zone',daysLeft:d=>d===1?'1 day left':`${d} days left`},
+  strWon:'You won a Game Zone prize! Claim it',strGo:'Game Zone',daysLeft:d=>d===1?'1 day left':`${d} days left`,
+  tabWk:'This week',cPlayers:n=>`${n.toLocaleString('en-IN')} players in this contest`,place:n=>['1st','2nd','3rd'][n-1]||`${n}th`,contest:'CONTEST',playWin:'Play this game to win exciting prizes',soonWin:d=>`Contest starts ${d}`,endsIn:d=>`Ends in ${d}`,startsIn:d=>`Starts in ${d}`,ended:'Ended',
+  yourBest:(b,r)=>`Your best: ${b}${r?` (No. ${r})`:''}`,cSoonB:d=>`The contest starts ${d}. Come back and play then.`,cWinners:'Winners of this contest',cEmpty:g=>`No scores yet. Play ${g} and be first on the board.`,
+  wkRule:'Only your best round in each game counts this week. Namma Wordle: each day’s word counts once.',
+  cRule:(g,a,b,w)=>w?`Only ${g} counts, from ${a} to ${b}. Each day’s word adds to your total.`:`Only ${g} counts, from ${a} to ${b}. Your best single round is your score: play again to beat it.`,
+  wonC:(t,p)=>`You won ${['1st','2nd','3rd'][p-1]||''} place in ${t}!`,strC:(t,g)=>`${t}: play ${g} to win`,strCLead:(n,p)=>`${n} leads with ${p.toLocaleString('en-IN')}`},
  kn:{hdr:'ಈ ವಾರದ ಲೀಡರ್‌ಬೋರ್ಡ್',ends:(d,h)=>d>0?`${d} ದಿನ ${h} ಗಂಟೆಯಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ`:`${h} ಗಂಟೆಯಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ`,prizeDef:'ನಂ. 1 ಆಟಗಾರರಿಗೆ ವಾರದ ಬಹುಮಾನ',rules:'ಸ್ಪರ್ಧೆಯ ನಿಯಮಗಳು',
   off:'ಈಗ ಲೀಡರ್‌ಬೋರ್ಡ್ ಸಿಗುತ್ತಿಲ್ಲ. ನಿಮ್ಮ ಅಂಕಗಳು ಈ ಫೋನ್‌ನಲ್ಲಿ ಉಳಿದಿವೆ.',
   gap:n=>`ಟಾಪ್ 10 ತಲುಪಲು ಇನ್ನೂ ${n.toLocaleString('en-IN')} ಅಂಕ`,players:n=>`ಈ ವಾರ ${n.toLocaleString('en-IN')} ಆಟಗಾರರು`,
@@ -3176,7 +3190,12 @@ const ZX={
   eLimit:'ಈ Google ಖಾತೆ ಈ ತಿಂಗಳು ಈಗಾಗಲೇ ಬಹುಮಾನ ಗೆದ್ದಿದೆ. ಬಹುಮಾನ ಮುಂದಿನ ಆಟಗಾರರಿಗೆ ಹೋಗುತ್ತದೆ.',eClosed:'ಈ ಬಹುಮಾನ ಪಡೆಯುವ ಸಮಯ ಮುಗಿದಿದೆ.',
   eSign:'ದಯವಿಟ್ಟು ಮತ್ತೆ Google ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ.',ePhone:'10 ಅಂಕೆಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಹಾಕಿ, ಅಥವಾ ಖಾಲಿ ಬಿಡಿ.',eNet:'ಸರ್ವರ್ ಸಿಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',claimedOk:'ಆಯಿತು! 3 ಕೆಲಸದ ದಿನಗಳಲ್ಲಿ ಬಹುಮಾನ ಕಳುಹಿಸುತ್ತೇವೆ.',
   strLead:(n,p)=>`ಈ ವಾರ ${n} ${p.toLocaleString('en-IN')} ಅಂಕಗಳೊಂದಿಗೆ ಮುಂದಿದ್ದಾರೆ`,strYou:r=>`ನೀವು: ನಂ. ${r}`,strEmpty:'ಈ ವಾರದ ಟಾಪ್ ಆಟಗಾರರಿಗೆ ಬಹುಮಾನ. ಮೊದಲಿಗರಾಗಿ.',
-  strWon:'ನೀವು ಗೇಮ್ ಜೋನ್ ಗೆದ್ದಿದ್ದೀರಿ! ಬಹುಮಾನ ಪಡೆಯಿರಿ',strGo:'ಗೇಮ್ ಜೋನ್',daysLeft:d=>`${d} ದಿನ ಬಾಕಿ`}};
+  strWon:'ನೀವು ಗೇಮ್ ಜೋನ್ ಬಹುಮಾನ ಗೆದ್ದಿದ್ದೀರಿ! ಪಡೆಯಿರಿ',strGo:'ಗೇಮ್ ಜೋನ್',daysLeft:d=>`${d} ದಿನ ಬಾಕಿ`,
+  tabWk:'ಈ ವಾರ',cPlayers:n=>`ಈ ಸ್ಪರ್ಧೆಯಲ್ಲಿ ${n.toLocaleString('en-IN')} ಆಟಗಾರರು`,place:n=>`${n}ನೇ ಸ್ಥಾನ`,contest:'ಸ್ಪರ್ಧೆ',playWin:'ಈ ಆಟ ಆಡಿ, ಆಕರ್ಷಕ ಬಹುಮಾನ ಗೆಲ್ಲಿ',soonWin:d=>`ಸ್ಪರ್ಧೆ ${d} ಆರಂಭ`,endsIn:d=>`${d} ಬಾಕಿ`,startsIn:d=>`${d} ನಂತರ ಆರಂಭ`,ended:'ಮುಗಿದಿದೆ',
+  yourBest:(b,r)=>`ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ: ${b}${r?` (ನಂ. ${r})`:''}`,cSoonB:d=>`ಸ್ಪರ್ಧೆ ${d} ಆರಂಭವಾಗುತ್ತದೆ. ಆಗ ಬಂದು ಆಡಿ.`,cWinners:'ಈ ಸ್ಪರ್ಧೆಯ ವಿಜೇತರು',cEmpty:g=>`ಇನ್ನೂ ಅಂಕಗಳಿಲ್ಲ. ${g} ಆಡಿ, ಮೊದಲಿಗರಾಗಿ.`,
+  wkRule:'ಈ ವಾರ ಪ್ರತಿ ಆಟದಲ್ಲಿ ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಸುತ್ತು ಮಾತ್ರ ಎಣಿಕೆ. ನಮ್ಮ ವರ್ಡಲ್: ಪ್ರತಿ ದಿನದ ಪದ ಒಮ್ಮೆ.',
+  cRule:(g,a,b,w)=>w?`${a} ರಿಂದ ${b} ವರೆಗೆ ${g} ಮಾತ್ರ ಎಣಿಕೆ. ಪ್ರತಿ ದಿನದ ಪದ ಒಟ್ಟಿಗೆ ಸೇರುತ್ತದೆ.`:`${a} ರಿಂದ ${b} ವರೆಗೆ ${g} ಮಾತ್ರ ಎಣಿಕೆ. ಒಂದು ಸುತ್ತಿನ ಅತ್ಯುತ್ತಮ ಅಂಕವೇ ನಿಮ್ಮ ಸ್ಕೋರ್: ಮುರಿಯಲು ಮತ್ತೆ ಆಡಿ.`,
+  wonC:(t,p)=>`ನೀವು ${t} ನಲ್ಲಿ ${p}ನೇ ಸ್ಥಾನ ಗೆದ್ದಿದ್ದೀರಿ!`,strC:(t,g)=>`${t}: ${g} ಆಡಿ ಗೆಲ್ಲಿ`,strCLead:(n,p)=>`${n} ${p.toLocaleString('en-IN')} ಅಂಕದೊಂದಿಗೆ ಮುಂದೆ`}};
 const zx=k=>{const T=ZX[ZL()]||ZX.en;return T[k]??ZX.en[k]};
 function zrid(n){const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789',r=new Uint8Array(n);crypto.getRandomValues(r);let s='';for(const x of r)s+=a[x%a.length];return s}
 function gzMe(){let m=ls.get('nm_gzid');if(!m||!/^[A-Za-z0-9]{20}$/.test(m.p||'')||!/^[A-Za-z0-9]{32}$/.test(m.k||'')){m={p:zrid(20),k:zrid(32)};ls.set('nm_gzid',m)}return m}
@@ -3188,49 +3207,80 @@ function gzPost(o){const m=gzMe();return fetch(GZURL,{method:'POST',headers:{'Co
 function loadBoard(force){if(BLOAD)return BLOAD;if(!force&&BOARD&&Date.now()-(BOARD._got||0)<60e3)return Promise.resolve(BOARD);
  BLOAD=fetch(GZURL+'?a=board',{signal:tmo(9000)}).then(r=>r.json()).then(d=>{if(d&&Array.isArray(d.rows)){d._got=Date.now();BOARD=d;BST='ok';ls.set('nm_gzb',d);checkMine()}else if(!BOARD)BST='off'})
   .catch(()=>{if(!BOARD)BST='off'}).finally(()=>{BLOAD=null;rzAll()});return BLOAD}
-function checkMine(force){const L=BOARD&&BOARD.last;const maybe=(L&&MYH&&L.h===MYH)||(MINE&&MINE.st);if(!maybe||MLOAD)return;if(!force&&MINE&&Date.now()-(MINE._got||0)<3*60e3)return;
+function checkMine(force){const L=BOARD&&BOARD.last;const maybe=(L&&MYH&&L.h===MYH)||(MINE&&MINE.st)||(MYH&&((BOARD&&BOARD.contests)||[]).some(c=>(c.winners||[]).some(w=>w.h===MYH)));if(!maybe||MLOAD)return;if(!force&&MINE&&Date.now()-(MINE._got||0)<3*60e3)return;
  MLOAD=gzPost({a:'mine'}).then(d=>{if(d&&'win' in d){MINE=d.win?{...d.win,_got:Date.now()}:null;ls.set('nm_gzw',MINE)}}).catch(()=>{}).finally(()=>{MLOAD=null;rzAll()})}
 /* every finished round goes to the server, which checks it and adds it to this week's board */
 window.__gzPost=(g,sc,ms,prac)=>{if(!gname())return;gzPost({a:'score',name:gname(),g,s:Math.max(0,Math.round(sc)||0),ms:Math.round(ms)||0,prac:prac?1:0})
- .then(d=>{if(d&&d.ok){ls.set('nm_gzr',{wk:d.wk,rank:d.rank,pts:d.pts,at:Date.now()});if(d.counted)loadBoard(true)}}).catch(()=>{}).finally(rzAll)};
+ .then(d=>{if(d&&d.ok){ls.set('nm_gzr',{wk:d.wk,rank:d.rank,pts:d.pts,at:Date.now()});const cr=ls.get('nm_gzcr')||{};for(const c of d.contests||[])cr[c.id]={best:c.best,rank:c.rank,at:Date.now()};ls.set('nm_gzcr',cr);if(d.counted||(d.contests||[]).length)loadBoard(true)}}).catch(()=>{}).finally(rzAll)};
 function sync(){const n=gname();if(!n)return;gzPost({a:'name',name:n}).then(()=>loadBoard(true)).catch(()=>{})}
 function myRank(){const r=ls.get('nm_gzr');return r&&r.wk===wkKey()?r:null}
 function rows(){const B=BOARD;if(!B||!Array.isArray(B.rows)||!B.ends||B.ends<Date.now())return[];return B.rows}
+function cons(){return (BOARD&&Array.isArray(BOARD.contests)?BOARD.contests:[]).filter(c=>c&&c.id)}
+const cLive=c=>c.start<=Date.now()&&Date.now()<c.end,cSoon=c=>c.start>Date.now(),cDone=c=>c.end<=Date.now();
+function gTitle(k){const g=GAMES.find(x=>x.k===k);if(!g)return k;return (g[ZL()]||g.en)[0]}
+function dur(ms){ms=Math.max(0,ms);const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d>0?`${d}d ${h}h`:h>0?`${h}h ${m}m`:`${Math.max(1,m)}m`}
+function fmtWhen(ms){try{return new Date(ms).toLocaleString(ZL()==='kn'?'kn-IN':'en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}catch(e){return''}}
 function endsIn(){const B=BOARD;let ms=B&&B.ends>Date.now()?B.ends-Date.now():daysLeft()*864e5;const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);return zx('ends')(d,h)}
 function prizeTxt(){return (BOARD&&BOARD.prize)||zx('prizeDef')}
+function prizeList(c){const P=c.prizes||[];return P.length===1?P[0]:P.map((p,i)=>`${zx('place')(i+1)}: ${p}`).join(' · ')}
 function fmtDay(ms){try{return new Date(ms).toLocaleDateString(ZL()==='kn'?'kn-IN':'en-IN',{day:'numeric',month:'short'})}catch(e){return''}}
 function winHtml(){const M=MINE;if(!M||!M.st)return'';if(M.st==='sent'&&ls.get('nm_gzwdone')===M.wk)return'';
- if(M.st==='open')return `<div class="gz-win"><span class="gz-wi" aria-hidden="true">🏆</span><div><b>${zx('wonT')}</b><small>${M.prize?`🎁 ${zesc(M.prize)} · `:''}${zesc(zx('wonS')(+M.pts||0,fmtDay(M.until)))}</small></div><button class="gz-wbtn" data-gzclaim="1">${zx('claimBtn')}</button></div>`;
+ const T=M.title&&M.title!=='the Game Zone weekly challenge'?zx('wonC')(M.title,M.place||1):zx('wonT');
+ if(M.st==='open')return `<div class="gz-win"><span class="gz-wi" aria-hidden="true">🏆</span><div><b>${zesc(T)}</b><small>${M.prize?`🎁 ${zesc(M.prize)} · `:''}${zesc(zx('wonS')(+M.pts||0,fmtDay(M.until)))}</small></div><button class="gz-wbtn" data-gzclaim="1">${zx('claimBtn')}</button></div>`;
  if(M.st==='claimed')return `<div class="gz-win soft"><span class="gz-wi" aria-hidden="true">🎁</span><div><b>${zx('claimedT')}</b><small>${zx('claimedS')}</small></div></div>`;
  if(M.st==='sent')return `<div class="gz-win"><span class="gz-wi" aria-hidden="true">🎉</span><div><b>${zx('sentT')}</b><small>${zesc(zx('sentS')(M.prize))}</small><code class="gz-code${String(M.code||'').length>22?' long':''}">${zesc(M.code)}</code><span class="gz-cact"><button class="gz-wbtn" data-gzcopy="1">${zx('copy')}</button><button class="gz-wbtn ghost" data-gzdone="1">${zx('done')}</button></span></div></div>`;
  return''}
+const rowH=(r,i)=>`<div class="gz-row${r.h===MYH?' me':''}${i<3?' p'+(i+1):''}"><span class="rk">${i+1}</span><b>${zesc(r.n)}${r.h===MYH?` <small>(${zt('you')})</small>`:''}</b><span class="pt">${(+r.p||0).toLocaleString('en-IN')}</span></div>`;
 function lbHtml(){const me=gname(),R=myRank(),rs=rows();
  if(!BOARD&&BST==='loading')return `<div class="gz-lb"><p class="gz-note">${zt('loading')}</p></div>`;
  if(!BOARD)return `<div class="gz-lb"><p class="gz-note">${zx('off')}</p></div>`;
- const row=(r,i)=>`<div class="gz-row${r.h===MYH?' me':''}${i<3?' p'+(i+1):''}"><span class="rk">${i+1}</span><b>${zesc(r.n)}${r.h===MYH?` <small>(${zt('you')})</small>`:''}</b><span class="pt">${(+r.p||0).toLocaleString('en-IN')}</span></div>`;
- let h=rs.length?rs.map(row).join(''):`<p class="gz-empty">${zt('empty')}</p>`;
+ let h=rs.length?rs.map(rowH).join(''):`<p class="gz-empty">${zt('empty')}</p>`;
  if(me&&R&&R.pts>0&&!rs.some(r=>r.h===MYH)){h+=`<div class="gz-row me"><span class="rk">${R.rank||'–'}</span><b>${zesc(me)} <small>(${zt('you')})</small></b><span class="pt">${(+R.pts).toLocaleString('en-IN')}</span></div>`;
   if(rs.length>=10)h+=`<p class="gz-gap">${zx('gap')(Math.max(1,(+rs[rs.length-1].p||0)-R.pts+1))}</p>`}
  if(BOARD.players>rs.length)h+=`<p class="gz-cnt">${zx('players')(BOARD.players)}</p>`;
  return `<div class="gz-lb">${h}</div>`}
+function cBoardHtml(c){const me=gname(),R=(ls.get('nm_gzcr')||{})[c.id],rs=c.rows||[];
+ if(cSoon(c))return `<div class="gz-lb"><p class="gz-empty">${zx('cSoonB')(fmtWhen(c.start))}</p></div>`;
+ if(cDone(c)&&c.winners&&c.winners.length)return `<div class="gz-lb">${c.winners.map((w,i)=>`<div class="gz-row p${Math.min(3,w.pl||i+1)}${w.h===MYH?' me':''}"><span class="rk">${w.pl||i+1}</span><b>${zesc(w.n)}${w.h===MYH?` <small>(${zt('you')})</small>`:''}</b><span class="pt">🏆 ${(+w.p||0).toLocaleString('en-IN')}</span></div>`).join('')}<p class="gz-cnt">${zx('cWinners')}</p></div>`;
+ let h=rs.length?rs.map(rowH).join(''):`<p class="gz-empty">${zx('cEmpty')(gTitle(c.game))}</p>`;
+ if(me&&R&&R.best>0&&!rs.some(r=>r.h===MYH))h+=`<div class="gz-row me"><span class="rk">${R.rank||'–'}</span><b>${zesc(me)} <small>(${zt('you')})</small></b><span class="pt">${(+R.best).toLocaleString('en-IN')}</span></div>`;
+ if(c.players>rs.length)h+=`<p class="gz-cnt">${zx('cPlayers')(c.players)}</p>`;
+ return `<div class="gz-lb">${h}</div>`}
+let LBT=null;
+function tabs(){const C=cons().filter(c=>!cDone(c)||(c.winners&&c.winners.length));const T=C.map(c=>({k:c.id,l:c.title,c}));T.push({k:'wk',l:zx('tabWk')});return T}
+function boardSection(){const T=tabs();if(!T.find(x=>x.k===LBT))LBT=(T.find(x=>x.c&&cLive(x.c))||T[T.length-1]).k;const cur=T.find(x=>x.k===LBT),c=cur.c;
+ const tabH=T.length>1?`<div class="gz-tabs" role="tablist">${T.map(x=>`<button class="gz-tab" role="tab" aria-selected="${x.k===LBT}" data-gztab="${zesc(x.k)}">${x.c&&cLive(x.c)?'🏆 ':''}${zesc(x.l)}</button>`).join('')}</div>`:'';
+ if(!c)return `${tabH}<div class="hm-h"><h3>🏆 ${zx('hdr')}</h3><span class="gz-sub">${endsIn()}</span></div>
+ <div class="gz-prize"><span>🎁 ${zesc(prizeTxt())}</span><a href="${RULES}" target="_blank" rel="noopener">${zx('rules')}</a></div>
+ <p class="gz-rule">${zx('wkRule')}</p>${lbHtml()}${lastHtml()}`;
+ return `${tabH}<div class="hm-h"><h3>🏆 ${zesc(c.title)}</h3><span class="gz-sub">${cLive(c)?zx('endsIn')(dur(c.end-Date.now())):cSoon(c)?zx('startsIn')(dur(c.start-Date.now())):zx('ended')}</span></div>
+ <div class="gz-prize"><span>🎁 ${zesc(prizeList(c))}</span><a href="${RULES}" target="_blank" rel="noopener">${zx('rules')}</a></div>
+ <p class="gz-rule">${zx('cRule')(gTitle(c.game),fmtWhen(c.start),fmtWhen(c.end),c.game==='word')}</p>${cBoardHtml(c)}`}
 function lastHtml(){const L=BOARD&&BOARD.last;if(!L||!L.n)return'';return `<p class="gz-last">👑 <b>${zx('last')}:</b> ${zesc(L.n)} · ${(+L.p||0).toLocaleString('en-IN')} ${zt('pts')}${L.st==='open'?` · ${zx('lastOpen')}`:(L.st==='claimed'||L.st==='sent')?` · ${zx('lastDone')}`:''}</p>`}
 function rz(){if(document.body.dataset.view==='zone')renderZone()}
 function rzAll(){rz();if(document.body.dataset.view==='trip')renderStrip()}
+function gameCard(g,L,b){const T=g[L]||g.en,C=cons().filter(c=>c.game===g.k&&(cLive(c)||cSoon(c))).sort((x,y)=>x.start-y.start),c=C[0],R=c&&(ls.get('nm_gzcr')||{})[c.id];
+ const badge=c?`<div class="gz-cb"><span class="gz-cbt">🏆 ${zx('contest')}</span><b>${cLive(c)?zx('playWin'):zx('soonWin')(fmtWhen(c.start))}</b><small>${zesc(c.title)} · 🎁 ${zesc(prizeList(c))}</small><small>${cLive(c)?zx('endsIn')(dur(c.end-Date.now())):zx('startsIn')(dur(c.start-Date.now()))}${R&&R.best&&cLive(c)?` · ${zx('yourBest')(R.best.toLocaleString('en-IN'),R.rank)}`:''}</small></div>`:'';
+ return `<div class="gz-g${c?' gz-hot':''}" style="--c:${g.c}">${badge}<div class="gz-gt"><span class="gz-ic">${GICON[g.k]}</span><div class="gz-gn"><b>${zesc(T[0])}</b><small>${zesc(T[1])}</small>${b[g.k]?`<em>${zt('best')} ${(+b[g.k]).toLocaleString('en-IN')}</em>`:''}</div><button class="gz-play" data-qgame="${g.k}">${zt('play')} ›</button></div><details class="gz-how"><summary>${zt('how')}</summary><ol>${T[2].map(x=>`<li>${zesc(x)}</li>`).join('')}</ol></details></div>`}
 function renderZone(){const v=Z$('#zoneV');if(!v)return;loadBoard();checkMine();const L=ZL(),n=gname(),wk=myAll(),b=myBest();
+ const rank=g=>{const C=cons().filter(c=>c.game===g.k);return C.some(cLive)?0:C.some(cSoon)?1:2};
+ const list=GAMES.map((g,i)=>({g,i})).sort((x,y)=>rank(x.g)-rank(y.g)||x.i-y.i).map(x=>x.g);
  v.innerHTML=`<div class="gz">
  ${winHtml()}
- <section class="gz-top"><div class="hm-h"><h3>🏆 ${zx('hdr')}</h3><span class="gz-sub">${endsIn()}</span></div>
- <div class="gz-prize"><span>🎁 ${zesc(prizeTxt())}</span><a href="${RULES}" target="_blank" rel="noopener">${zx('rules')}</a></div>
- ${lbHtml()}${lastHtml()}</section>
+ <section class="gz-top">${boardSection()}</section>
  <div class="gz-me"><div class="gz-av" aria-hidden="true">${n?zesc(n.trim()[0].toUpperCase()):'?'}</div><div class="gz-who"><small>${n?zt('me'):''}</small><b>${n?zesc(n):zt('noName')}</b><button class="gz-edit" data-gzname="1">${n?zt('edit'):zt('setName')}</button></div><div class="gz-pts"><b>${wk.toLocaleString('en-IN')}</b><small>${zt('wk')}</small></div></div>
- <section><div class="hm-h"><h3>${zt('games')}</h3></div><div class="gz-games">${GAMES.map(g=>{const T=g[L]||g.en;return `<div class="gz-g" style="--c:${g.c}"><div class="gz-gt"><span class="gz-ic">${GICON[g.k]}</span><div class="gz-gn"><b>${zesc(T[0])}</b><small>${zesc(T[1])}</small>${b[g.k]?`<em>${zt('best')} ${(+b[g.k]).toLocaleString('en-IN')}</em>`:''}</div><button class="gz-play" data-qgame="${g.k}">${zt('play')} ›</button></div><details class="gz-how"><summary>${zt('how')}</summary><ol>${T[2].map(x=>`<li>${zesc(x)}</li>`).join('')}</ol></details></div>`}).join('')}</div></section>
+ <section><div class="hm-h"><h3>${zt('games')}</h3></div><div class="gz-games">${list.map(g=>gameCard(g,L,b)).join('')}</div></section>
  <a class="gz-ride" href="#play"><svg aria-hidden="true"><use href="#i-bell"/></svg><span><b>${zt('ride')}</b><small>${zt('rideD')}</small></span><i>›</i></a>
  </div>`}
-/* the leader strip on the Trip tab */
+/* the leader strip on the Trip tab: a running contest first, otherwise the weekly board */
 function renderStrip(){const v=Z$('#gzStrip');if(!v)return;loadBoard();checkMine();const rs=rows(),R=myRank(),M=MINE;
  if(M&&M.st==='open'){v.innerHTML=`<a class="gz-strip won" href="#zone"><span class="gz-si" aria-hidden="true">🏆</span><span><b>${zx('strWon')}</b></span><i>›</i></a>`;return}
+ const c=cons().find(cLive);
+ if(c){const top=(c.rows||[])[0],CR=(ls.get('nm_gzcr')||{})[c.id];v.innerHTML=`<a class="gz-strip" href="#zone" data-gztab="${zesc(c.id)}"><span class="gz-si" aria-hidden="true">🏆</span><span><b>${zesc(zx('strC')(c.title,gTitle(c.game)))}</b><small>${top?zesc(zx('strCLead')(top.n,+top.p||0))+' · ':''}${CR&&CR.rank?zx('strYou')(CR.rank)+' · ':''}${zx('endsIn')(dur(c.end-Date.now()))} · 🎁 ${zesc((c.prizes||[])[0]||'')}</small></span><i>${zx('strGo')} ›</i></a>`;return}
+ if(!BOARD||!BOARD.prize){v.innerHTML='';return}
  const top=rs[0];const left=BOARD&&BOARD.ends>Date.now()?Math.max(1,Math.ceil((BOARD.ends-Date.now())/864e5)):daysLeft();
  v.innerHTML=`<a class="gz-strip" href="#zone"><span class="gz-si" aria-hidden="true">🏆</span><span>${top?`<b>${zesc(zx('strLead')(top.n,+top.p||0))}</b>`:`<b>${zx('strEmpty')}</b>`}<small>${R&&R.rank?zx('strYou')(R.rank)+' · ':''}${zx('daysLeft')(left)} · 🎁 ${zesc(prizeTxt())}</small></span><i>${zx('strGo')} ›</i></a>`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-gztab]');if(!t)return;LBT=t.dataset.gztab;if(t.classList.contains('gz-tab'))rz()});
 /* claim sheet */
 function openClaim(){if(!MINE||MINE.st!=='open')return;CLAIM={err:'',busy:false,uid:null,mob:''};drawClaim();Z$('#gzSheet').hidden=false;
  clearInterval(CLAIMT);CLAIMT=setInterval(()=>{const s=Z$('#gzSheet');if(!CLAIM||!s||s.hidden){clearInterval(CLAIMT);return}const A=window.BLRAUTH,u=A&&A.user;const id=u?u.uid:null;if(id!==CLAIM.uid){CLAIM.uid=id;drawClaim()}},700)}
@@ -3293,7 +3343,7 @@ function renderCity(){const v=Z$('#cityV');if(!v)return;const L=ZL(),C=zt('city'
  else if(CT==='top')body=(N.top||[]).map(x=>A(x.url,`<div><span class="cb-tag">${zesc((CATL[x.cat]||[x.cat||''])[li]||x.cat||'')}</span><p>${zesc(x[L]||x.en)}</p><small class="src">${zesc(x.d)} · ${zesc(x.src)}</small></div>`,'hm-nw')).join('');
  else body=(N.biz||[]).map(x=>A(x.url,`<div><b>${zesc(x.title)}</b><p>${zesc(x[L]||x.en)}</p><small class="src">${x.deadline?`${C.last} ${zesc(x.deadline)} · `:''}${zesc(x.src)}</small></div>`,'hm-nw')).join('');
  v.innerHTML=`<div class="cb-tabs" role="tablist">${tabs.map(([k,l])=>`<button class="cb-t" role="tab" data-ctab="${k}" aria-selected="${CT===k}">${l}</button>`).join('')}</div><div class="hm-list cb-list">${body||`<p class="gz-note">—</p>`}</div>${N.updated?`<p class="hm-note">${C.upd}: ${zesc(N.updated)}</p>`:''}`}
-window.__nmZone={renderZone,renderCity,renderStrip,setTab:t=>{CT=t}};
+window.__nmZone={renderZone,renderCity,renderStrip,setTab:t=>{CT=t}};window.__nmGames=GAMES;
 }
 </script>
 <script>
@@ -5018,21 +5068,22 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 </script>
 <script>
 /* ---------- Prize Junction: contests + winners, edited from the admin page (site/prize in Firestore) ---------- */
-(function(){const KEY='AIzaSyC-7u0v3Wmv5Kqgvdlipn5MiAr2JCdKc-M',URL_='https://firestore.googleapis.com/v1/projects/blr-metro/databases/(default)/documents/site/prize?key='+KEY,URLG='https://firestore.googleapis.com/v1/projects/blr-metro/databases/(default)/documents/site/gzchamps?key='+KEY;
+(function(){const KEY='AIzaSyC-7u0v3Wmv5Kqgvdlipn5MiAr2JCdKc-M',URL_='https://firestore.googleapis.com/v1/projects/blr-metro/databases/(default)/documents/site/prize?key='+KEY,URLG='https://firestore.googleapis.com/v1/projects/blr-metro/databases/(default)/documents/site/gzchamps?key='+KEY,URLC='https://firestore.googleapis.com/v1/projects/blr-metro/databases/(default)/documents/site/gzcontests?key='+KEY;
  const L=()=>document.documentElement.lang==='kn'?'kn':'en',E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const TX={en:{wp:'Winners’ Platform',congrats:n=>`Congratulations, ${n}!`,won:p=>`You won ${p}`,none:'Winners will be announced here',noneS:'Join a contest at Prize Junction — the next name on this board could be yours.',see:'See contests',title:'Prize Junction',soon:'Exciting contests are on the way',soonS:'Keep watching this platform — the next contest is arriving soon. Turn on notifications so you don’t miss it.',ends:'Ends',how:'How to take part',past:'Recent winners',live:'Live now',gzT:'Game Zone weekly challenge',gzD:'Play quick metro games. The player with the most points from Monday to Sunday wins this week’s prize.',gzHow:'Open Game Zone, pick a gaming name and play any game. Every right answer adds points to this week’s leaderboard.',gzEnds:'Every week, Monday to Sunday',gzPlay:'Play now',gzWon:(p,x)=>`Game Zone No. 1 · ${p} points${x?' · won '+x:''}`},
-  kn:{wp:'ವಿಜೇತರ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್',congrats:n=>`ಅಭಿನಂದನೆಗಳು, ${n}!`,won:p=>`ನೀವು ${p} ಗೆದ್ದಿದ್ದೀರಿ`,none:'ವಿಜೇತರನ್ನು ಇಲ್ಲಿ ಘೋಷಿಸಲಾಗುವುದು',noneS:'ಬಹುಮಾನ ಜಂಕ್ಷನ್‌ನಲ್ಲಿ ಸ್ಪರ್ಧೆಗೆ ಸೇರಿ — ಮುಂದಿನ ಹೆಸರು ನಿಮ್ಮದಾಗಬಹುದು.',see:'ಸ್ಪರ್ಧೆಗಳನ್ನು ನೋಡಿ',title:'ಬಹುಮಾನ ಜಂಕ್ಷನ್',soon:'ರೋಚಕ ಸ್ಪರ್ಧೆಗಳು ಬರುತ್ತಿವೆ',soonS:'ಈ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಮೇಲೆ ಕಣ್ಣಿಡಿ — ಮುಂದಿನ ಸ್ಪರ್ಧೆ ಶೀಘ್ರದಲ್ಲೇ. ತಪ್ಪಿಸಿಕೊಳ್ಳದಿರಲು ಅಧಿಸೂಚನೆ ಆನ್ ಮಾಡಿ.',ends:'ಕೊನೆಯ ದಿನ',how:'ಭಾಗವಹಿಸುವುದು ಹೇಗೆ',past:'ಇತ್ತೀಚಿನ ವಿಜೇತರು',live:'ಈಗ ನಡೆಯುತ್ತಿದೆ',gzT:'ಗೇಮ್ ಜೋನ್ ವಾರದ ಸವಾಲು',gzD:'ಮೆಟ್ರೋ ಆಟಗಳನ್ನು ಆಡಿ. ಸೋಮವಾರದಿಂದ ಭಾನುವಾರದವರೆಗೆ ಹೆಚ್ಚು ಅಂಕ ಪಡೆದವರಿಗೆ ಈ ವಾರದ ಬಹುಮಾನ.',gzHow:'ಗೇಮ್ ಜೋನ್ ತೆರೆಯಿರಿ, ಆಟದ ಹೆಸರು ಆರಿಸಿ, ಯಾವುದೇ ಆಟ ಆಡಿ. ಪ್ರತಿ ಸರಿ ಉತ್ತರ ಈ ವಾರದ ಲೀಡರ್‌ಬೋರ್ಡ್‌ಗೆ ಅಂಕ ಸೇರಿಸುತ್ತದೆ.',gzEnds:'ಪ್ರತಿ ವಾರ, ಸೋಮವಾರದಿಂದ ಭಾನುವಾರ',gzPlay:'ಈಗ ಆಡಿ',gzWon:(p,x)=>`ಗೇಮ್ ಜೋನ್ ನಂ. 1 · ${p} ಅಂಕ${x?' · ಗೆದ್ದದ್ದು '+x:''}`}};
+ const TX={en:{wp:'Winners’ Platform',congrats:n=>`Congratulations, ${n}!`,won:p=>`You won ${p}`,none:'Winners will be announced here',noneS:'Join a contest at Prize Junction — the next name on this board could be yours.',see:'See contests',title:'Prize Junction',soon:'Exciting contests are on the way',soonS:'Keep watching this platform — the next contest is arriving soon. Turn on notifications so you don’t miss it.',ends:'Ends',how:'How to take part',past:'Recent winners',live:'Live now',gzT:'Game Zone weekly challenge',gzD:'Play quick metro games. Your best round in each game counts, added together. The top player from Monday to Sunday wins this week’s prize.',gzHow:'Open Game Zone, pick a gaming name and play any game. Every right answer adds points to this week’s leaderboard.',gzEnds:'Every week, Monday to Sunday',gzPlay:'Play now',gzWon:(p,x)=>`Game Zone No. 1 · ${p} points${x?' · won '+x:''}`,cWon:(t,pl,p,x)=>`${t} · ${['1st','2nd','3rd'][pl-1]||''} place · ${p} points${x?' · won '+x:''}`,cGame:g=>`Play ${g} to win`,cRule:'Your best single round in this game counts. Play again to beat it.',cRuleW:'Each day’s word adds to your total.',cStarts:'Starts',soonT:'Coming soon',pl:n=>['1st','2nd','3rd'][n-1]},
+  kn:{wp:'ವಿಜೇತರ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್',congrats:n=>`ಅಭಿನಂದನೆಗಳು, ${n}!`,won:p=>`ನೀವು ${p} ಗೆದ್ದಿದ್ದೀರಿ`,none:'ವಿಜೇತರನ್ನು ಇಲ್ಲಿ ಘೋಷಿಸಲಾಗುವುದು',noneS:'ಬಹುಮಾನ ಜಂಕ್ಷನ್‌ನಲ್ಲಿ ಸ್ಪರ್ಧೆಗೆ ಸೇರಿ — ಮುಂದಿನ ಹೆಸರು ನಿಮ್ಮದಾಗಬಹುದು.',see:'ಸ್ಪರ್ಧೆಗಳನ್ನು ನೋಡಿ',title:'ಬಹುಮಾನ ಜಂಕ್ಷನ್',soon:'ರೋಚಕ ಸ್ಪರ್ಧೆಗಳು ಬರುತ್ತಿವೆ',soonS:'ಈ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಮೇಲೆ ಕಣ್ಣಿಡಿ — ಮುಂದಿನ ಸ್ಪರ್ಧೆ ಶೀಘ್ರದಲ್ಲೇ. ತಪ್ಪಿಸಿಕೊಳ್ಳದಿರಲು ಅಧಿಸೂಚನೆ ಆನ್ ಮಾಡಿ.',ends:'ಕೊನೆಯ ದಿನ',how:'ಭಾಗವಹಿಸುವುದು ಹೇಗೆ',past:'ಇತ್ತೀಚಿನ ವಿಜೇತರು',live:'ಈಗ ನಡೆಯುತ್ತಿದೆ',gzT:'ಗೇಮ್ ಜೋನ್ ವಾರದ ಸವಾಲು',gzD:'ಮೆಟ್ರೋ ಆಟಗಳನ್ನು ಆಡಿ. ಸೋಮವಾರದಿಂದ ಭಾನುವಾರದವರೆಗೆ ಹೆಚ್ಚು ಅಂಕ ಪಡೆದವರಿಗೆ ಈ ವಾರದ ಬಹುಮಾನ.',gzHow:'ಗೇಮ್ ಜೋನ್ ತೆರೆಯಿರಿ, ಆಟದ ಹೆಸರು ಆರಿಸಿ, ಯಾವುದೇ ಆಟ ಆಡಿ. ಪ್ರತಿ ಸರಿ ಉತ್ತರ ಈ ವಾರದ ಲೀಡರ್‌ಬೋರ್ಡ್‌ಗೆ ಅಂಕ ಸೇರಿಸುತ್ತದೆ.',gzEnds:'ಪ್ರತಿ ವಾರ, ಸೋಮವಾರದಿಂದ ಭಾನುವಾರ',gzPlay:'ಈಗ ಆಡಿ',gzWon:(p,x)=>`ಗೇಮ್ ಜೋನ್ ನಂ. 1 · ${p} ಅಂಕ${x?' · ಗೆದ್ದದ್ದು '+x:''}`,cWon:(t,pl,p,x)=>`${t} · ${pl}ನೇ ಸ್ಥಾನ · ${p} ಅಂಕ${x?' · ಗೆದ್ದದ್ದು '+x:''}`,cGame:g=>`${g} ಆಡಿ ಗೆಲ್ಲಿ`,cRule:'ಈ ಆಟದ ಒಂದು ಸುತ್ತಿನ ಅತ್ಯುತ್ತಮ ಅಂಕ ಎಣಿಕೆ. ಮುರಿಯಲು ಮತ್ತೆ ಆಡಿ.',cRuleW:'ಪ್ರತಿ ದಿನದ ಪದ ಒಟ್ಟಿಗೆ ಸೇರುತ್ತದೆ.',cStarts:'ಆರಂಭ',soonT:'ಶೀಘ್ರದಲ್ಲಿ',pl:n=>`${n}ನೇ`}};
  const t=k=>TX[L()][k];
  const val=v=>{if(!v)return null;if('stringValue'in v)return v.stringValue;if('booleanValue'in v)return v.booleanValue;if('integerValue'in v)return +v.integerValue;if('doubleValue'in v)return v.doubleValue;if('timestampValue'in v)return Date.parse(v.timestampValue);if('arrayValue'in v)return (v.arrayValue.values||[]).map(val);if('mapValue'in v){const o={};for(const[k,x]of Object.entries(v.mapValue.fields||{}))o[k]=val(x);return o}return null};
- let D=null,GC=[];try{D=JSON.parse(localStorage.getItem('blr_prize')||'null');GC=JSON.parse(localStorage.getItem('blr_gzchamps')||'[]')||[]}catch(e){}
+ let D=null,GC=[],GK=[];try{D=JSON.parse(localStorage.getItem('blr_prize')||'null');GC=JSON.parse(localStorage.getItem('blr_gzchamps')||'[]')||[];GK=JSON.parse(localStorage.getItem('blr_gzcons')||'[]')||[]}catch(e){}
  function loadG(){fetch(URLG,{cache:'no-store'}).then(r=>r.ok?r.json():r.status===404?{fields:{}}:Promise.reject(r.status)).then(j=>{const l=(j.fields&&j.fields.list)?val(j.fields.list):[];GC=Array.isArray(l)?l.filter(x=>x&&x.n):[];try{localStorage.setItem('blr_gzchamps',JSON.stringify(GC))}catch(e){}
   const v=document.body.dataset.view;if(v==='home'&&window.__nmView)window.__nmView('home');if(v==='contest')page()}).catch(()=>{})}
- function load(){loadG();fetch(URL_,{cache:'no-store'}).then(r=>r.ok?r.json():r.status===404?{fields:{}}:Promise.reject(r.status)).then(j=>{const o={};for(const[k,x]of Object.entries(j.fields||{}))o[k]=val(x);D=o;try{localStorage.setItem('blr_prize',JSON.stringify(o))}catch(e){}
+ function loadC(){fetch(URLC,{cache:'no-store'}).then(r=>r.ok?r.json():r.status===404?{fields:{}}:Promise.reject(r.status)).then(j=>{const l=(j.fields&&j.fields.list)?val(j.fields.list):[];GK=Array.isArray(l)?l.filter(c=>c&&c.id&&c.title&&c.on!==false):[];try{localStorage.setItem('blr_gzcons',JSON.stringify(GK))}catch(e){}if(document.body.dataset.view==='contest')page()}).catch(()=>{})}
+ function load(){loadG();loadC();fetch(URL_,{cache:'no-store'}).then(r=>r.ok?r.json():r.status===404?{fields:{}}:Promise.reject(r.status)).then(j=>{const o={};for(const[k,x]of Object.entries(j.fields||{}))o[k]=val(x);D=o;try{localStorage.setItem('blr_prize',JSON.stringify(o))}catch(e){}
   const v=document.body.dataset.view;if(v==='home'&&window.__nmView)window.__nmView('home');if(v==='contest')page()}).catch(()=>{})}
  const fmtN=n=>(+n||0).toLocaleString('en-IN');
  /* Game Zone weekly No. 1 players (added by the server as soon as each week ends) + winners the admin adds; the newest Game Zone champion first */
  const winners=()=>{const A=((D&&D.winners)||[]).filter(w=>w&&w.name).map(w=>({name:w.name,prize:w.prize||'',sub:w.prize?t('won')(w.prize):''}));
-  const G=(GC||[]).slice().sort((a,b)=>a.wk<b.wk?1:-1).map(g=>({name:g.n,prize:g.prize||'',sub:t('gzWon')(fmtN(g.p),g.prize||''),gz:1}));
+  const G=(GC||[]).slice().sort((a,b)=>(b.at||0)-(a.at||0)||(a.pl||0)-(b.pl||0)).map(g=>({name:g.n,prize:g.prize||'',sub:g.t?t('cWon')(g.t,g.pl||1,fmtN(g.p),g.prize||''):t('gzWon')(fmtN(g.p),g.prize||''),gz:1}));
   return (G.length?[G[0]]:[]).concat(A,G.slice(1)).slice(0,10)};
  const gzOn=()=>D&&D.gz&&D.gz.on!==false&&D.gz.prize;
  const contests=()=>((D&&D.contests)||[]).filter(c=>c&&c.title&&c.on!==false&&!(c.ends&&Date.parse(c.ends)+864e5<Date.now()));
@@ -5042,7 +5093,9 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
  function ico2(){return '<svg width="16" height="16" aria-hidden="true"><use href="#i-prize"/></svg>'}
  function page(){const v=document.getElementById('contestV');if(!v)return;const C=contests(),W=winners();
   const gzCard=gzOn()?`<article class="pz-card"><span class="pz-live">● ${t('live')}</span><h3>🎮 ${t('gzT')}</h3><p class="pz-prize">${ico2()} ${E(D.gz.prize)}</p><p>${t('gzD')}</p><details class="pz-how"><summary>${t('how')} ▾</summary><p>${t('gzHow')}</p></details><p class="pz-ends">${t('gzEnds')}</p><a class="pz-btn" href="#zone">${t('gzPlay')} ›</a></article>`:'';
-  v.innerHTML=`<div class="pz-top">${box()}</div><h2 class="pz-h">${t('title')}</h2>`+gzCard+(C.length||gzCard?C.map(c=>`<article class="pz-card"><span class="pz-live">● ${t('live')}</span><h3>${E(c.title)}</h3>${c.prize?`<p class="pz-prize">${ico2()} ${E(c.prize)}</p>`:''}${c.desc?`<p>${E(c.desc)}</p>`:''}${c.how?`<details class="pz-how"><summary>${t('how')} ▾</summary><p>${E(c.how)}</p></details>`:''}${c.ends?`<p class="pz-ends">${t('ends')}: <b>${E(new Date(c.ends).toLocaleDateString(L()==='kn'?'kn-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'}))}</b></p>`:''}</article>`).join('')
+  const now=Date.now(),gN=k=>{try{const g=(window.__nmGames||[]).find(x=>x.k===k);return g?(g[L()]||g.en)[0]:k}catch(e){return k}},dt=ms=>new Date(+ms).toLocaleString(L()==='kn'?'kn-IN':'en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+  const KC=(GK||[]).filter(c=>+c.end>now).sort((a,b)=>a.start-b.start).map(c=>{const live=+c.start<=now,P=(c.prizes||[]).filter(Boolean);return `<article class="pz-card${live?'':' pz-later'}"><span class="pz-live">${live?'● '+t('live'):'◷ '+t('soonT')}</span><h3>🏆 ${E(c.title)}</h3><p class="pz-prize">${ico2()} ${E(P.length>1?P.map((p,i)=>t('pl')(i+1)+': '+p).join(' · '):P[0]||'')}</p><p><b>${E(t('cGame')(gN(c.game)))}</b>. ${c.game==='word'?t('cRuleW'):t('cRule')}</p><p class="pz-ends">${live?'':t('cStarts')+': <b>'+E(dt(c.start))+'</b> · '}${t('ends')}: <b>${E(dt(c.end))}</b></p>${live?`<a class="pz-btn" href="#zone">${t('gzPlay')} ›</a>`:''}</article>`}).join('');
+  v.innerHTML=`<div class="pz-top">${box()}</div><h2 class="pz-h">${t('title')}</h2>`+KC+gzCard+(C.length||gzCard||KC?C.map(c=>`<article class="pz-card"><span class="pz-live">● ${t('live')}</span><h3>${E(c.title)}</h3>${c.prize?`<p class="pz-prize">${ico2()} ${E(c.prize)}</p>`:''}${c.desc?`<p>${E(c.desc)}</p>`:''}${c.how?`<details class="pz-how"><summary>${t('how')} ▾</summary><p>${E(c.how)}</p></details>`:''}${c.ends?`<p class="pz-ends">${t('ends')}: <b>${E(new Date(c.ends).toLocaleDateString(L()==='kn'?'kn-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'}))}</b></p>`:''}</article>`).join('')
    :`<article class="pz-card pz-soon"><div class="pz-rails" aria-hidden="true"><i></i><i></i><b></b></div><h3>${E((D&&D.soon)||t('soon'))}</h3><p>${t('soonS')}</p><button class="pz-btn" type="button" onclick="window.BLRNOTIF&&window.BLRNOTIF.open()">${L()==='kn'?'ಅಧಿಸೂಚನೆ ಆನ್ ಮಾಡಿ':'Turn on notifications'}</button></article>`)+
    (W.length?`<h3 class="pz-sub">${t('past')}</h3><div class="pz-wl">${W.map(w=>`<div><b>${E(w.name)}</b><span>${E(w.gz?w.sub:(w.prize||''))}</span></div>`).join('')}</div>`:'')}
  window.BLRPRIZE={box,page,load};load();setInterval(load,10*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
