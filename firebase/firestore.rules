@@ -271,6 +271,7 @@ service cloud.firestore {
     // Game Zone: players and weekly winners are kept by the server; only the admin reads them and marks vouchers sent
     match /gzp/{pid} { allow read, update: if isAdmin(); }
     match /gzwin/{wk} { allow read, update: if isAdmin(); }
+    match /gzc/{pid} { allow read, update: if isAdmin(); }
 
     // Address search daily counters (written by the server only)
     match /usage/{d} {

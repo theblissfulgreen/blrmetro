@@ -1115,16 +1115,18 @@ exports.selfieNudge = onDocumentCreated({ document: 'nudgeReq/{id}', region: REG
 });
 
 // =====================================================================================
-// Game Zone: shared weekly leaderboard and weekly prize (no sign-in needed to play)
+// Game Zone: shared weekly leaderboard, game contests and prizes (no sign-in needed to play)
 // - Each phone gets a random player id + secret key; the server keeps only a hash of the key.
 // - Scores are checked against what each game can really give; impossible scores are refused.
-// - The board is public (names + points only). Weeks run Monday 12:00 am to Sunday midnight, India time.
-// - The weekly No. 1 is picked by the hourly job; they claim by signing in with Google; the admin sends the voucher.
+// - Only a player's BEST round counts (weekly board: best round of each game; contest: best round of the contest game).
+//   Replaying the easy part adds nothing. Namma Wordle is one word a day, so each day's word counts once.
+// - Game contests are set up by the admin in site/gzcontests: game, start, end, 1-3 prizes.
+// - Winners are picked by the hourly job; they claim by signing in with Google; the admin sends the prize.
 // - Free-tier safe: no new scheduled job, board cached for 60 s, max 2 instances, daily request cap per instance.
 // =====================================================================================
 const crypto = require('crypto');
 const GZ_GAMES = { next: { max: 1300, min: 50e3 }, line: { max: 1300, min: 50e3 }, stop: { max: 4000, min: 3e3 }, word: { max: 120, min: 4e3 }, kan: { max: 400, min: 10e3 } };
-const GZ_DAY_ROUNDS = 40;      // rounds per game per player per day that count
+const GZ_DAY_ROUNDS = 40;      // rounds per game per player per day that are looked at
 const GZ_DAY_POSTS = 6000;     // score posts per server instance per day (hard cap)
 const GZ_DAY_READS = 20000;    // other requests per server instance per day (hard cap)
 const GZ_CLAIM_DAYS = 7;
@@ -1136,13 +1138,25 @@ function gzWeek(ms) {
   const m = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - wd);
   return { key: new Date(m).toISOString().slice(0, 10), idx: Math.floor(m / 864e5 / 7), ends: m + 7 * 864e5 - 5.5 * 3600e3 };
 }
-const gzDay = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+const gzDay = (ms) => new Date((ms || Date.now()) + 5.5 * 3600e3).toISOString().slice(0, 10);
 const gzName = (v) => { v = String(v || '').replace(/\s+/g, ' ').trim(); return v.length >= 2 && v.length <= 18 && /^[\p{L}\p{N} _.\-]+$/u.test(v) ? v : ''; };
-const GZC = { day: '', posts: 0, reads: 0, board: null, boardAt: 0 };
+// contest rank key: score first, then whoever reached it earlier
+const gzKey = (score, at, start) => score > 0 ? score * 1e9 + (1e9 - 1 - Math.max(0, Math.min(1e9 - 1, Math.floor((at - start) / 1000)))) : 0;
+const gzScore = (k) => Math.floor((+k || 0) / 1e9);
+const GZC = { day: '', posts: 0, reads: 0, board: null, boardAt: 0, cons: null, consAt: 0 };
 function gzBudget(kind) {
   const d = gzDay(); if (GZC.day !== d) { GZC.day = d; GZC.posts = 0; GZC.reads = 0; }
   if (kind === 'post') return ++GZC.posts <= GZ_DAY_POSTS;
   return ++GZC.reads <= GZ_DAY_READS;
+}
+async function gzContests(force) {
+  if (!force && GZC.cons && Date.now() - GZC.consAt < 60e3) return GZC.cons;
+  let list = [];
+  try { const s = await db().doc('site/gzcontests').get(); list = ((s.exists && s.get('list')) || []); } catch (e) {}
+  GZC.cons = list.filter((c) => c && /^[A-Za-z0-9]{4,24}$/.test(String(c.id || '')) && GZ_GAMES[c.game] && +c.start > 0 && +c.end > +c.start && c.on !== false)
+    .map((c) => ({ id: c.id, title: String(c.title || 'Game contest').slice(0, 60), game: c.game, start: +c.start, end: +c.end, prizes: (c.prizes || []).map((p) => String(p || '').slice(0, 80)).filter(Boolean).slice(0, 3) }));
+  GZC.consAt = Date.now();
+  return GZC.cons;
 }
 async function gzPlayer(pid, key) {
   if (!/^[A-Za-z0-9]{20}$/.test(String(pid || '')) || !/^[A-Za-z0-9]{32}$/.test(String(key || ''))) return { bad: true };
@@ -1150,19 +1164,42 @@ async function gzPlayer(pid, key) {
   if (s.exists && s.get('kh') !== sha(key)) return { bad: true };
   return { ref, snap: s };
 }
+async function gzTop(field, lo, hi, n) {
+  const q = await db().collection(field.c).where(field.f, '>=', lo).where(field.f, '<', hi).orderBy(field.f, 'desc').limit(n).get();
+  return q.docs.filter((d) => !d.get('ban'));
+}
 async function gzBoard() {
   if (GZC.board && Date.now() - GZC.boardAt < 60e3) return GZC.board;
-  const w = gzWeek(), fs = db();
-  const top = await fs.collection('gzp').where('wkpts', '>=', w.idx * 1e7 + 1).where('wkpts', '<', (w.idx + 1) * 1e7).orderBy('wkpts', 'desc').limit(10).get();
-  const rows = top.docs.filter((d) => !d.get('ban')).map((d) => ({ n: d.get('name') || 'Player', p: d.get('wkpts') - w.idx * 1e7, h: gzH(d.id) }));
+  const w = gzWeek(), fs = db(), now = Date.now();
+  const top = await gzTop({ c: 'gzp', f: 'wkpts' }, w.idx * 1e7 + 1, (w.idx + 1) * 1e7, 10);
+  const rows = top.map((d) => ({ n: d.get('name') || 'Player', p: d.get('wkpts') - w.idx * 1e7, h: gzH(d.id) }));
   let players = rows.length;
   try { const c = await fs.collection('gzp').where('wkpts', '>=', w.idx * 1e7 + 1).where('wkpts', '<', (w.idx + 1) * 1e7).count().get(); players = c.data().count; } catch (e) {}
-  const prev = gzWeek(Date.now() - 7 * 864e5);
+  const prev = gzWeek(now - 7 * 864e5);
   let last = null;
   try { const lw = await fs.doc(`gzwin/${prev.key}`).get(); if (lw.exists && lw.get('pid')) last = { wk: prev.key, n: lw.get('name'), p: lw.get('pts'), st: lw.get('st'), h: gzH(lw.get('pid')) }; } catch (e) {}
   let prize = '';
   try { const sp = await fs.doc('site/prize').get(); const g = sp.exists && sp.get('gz'); if (g && g.on !== false) prize = String(g.prize || '').slice(0, 80); } catch (e) {}
-  GZC.board = { wk: w.key, ends: w.ends, rows, players, last, prize, at: Date.now() }; GZC.boardAt = Date.now();
+  // game contests: coming up, running, and ended in the last 14 days
+  const contests = [];
+  for (const c of (await gzContests(true))) {
+    if (c.end < now - 14 * 864e5) continue;
+    const C = { id: c.id, title: c.title, game: c.game, start: c.start, end: c.end, prizes: c.prizes, rows: [], players: 0, winners: null };
+    if (c.start <= now) {
+      const f = `c_${c.id}`;
+      try {
+        const t = await gzTop({ c: 'gzc', f }, 1, 9e15, 10);
+        C.rows = t.map((d) => ({ n: d.get('name') || 'Player', p: gzScore(d.get(f)), h: gzH(d.id) }));
+        const cnt = await fs.collection('gzc').where(f, '>', 0).count().get(); C.players = cnt.data().count;
+      } catch (e) { logger.warn('gz contest board', c.id, e.message || e); }
+    }
+    if (c.end <= now) {
+      try { const m = await fs.doc(`gzwin/c-${c.id}`).get(); if (m.exists) C.winners = (m.get('places') || []).map((x) => ({ n: x.name, p: x.pts, pl: x.place, h: gzH(x.pid) })); } catch (e) {}
+    }
+    contests.push(C);
+  }
+  contests.sort((a, b) => (a.end <= now) - (b.end <= now) || a.start - b.start);
+  GZC.board = { wk: w.key, ends: w.ends, rows, players, last, prize, contests, at: now }; GZC.boardAt = now;
   return GZC.board;
 }
 exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, timeoutSeconds: 15 }, async (req, res) => {
@@ -1183,15 +1220,18 @@ exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, tim
     if (a === 'score' || a === 'name') {
       if (!gzBudget('post')) { res.json({ paused: true }); return; }
       const P = await gzPlayer(b.pid, b.key); if (P.bad) { res.status(403).json({ err: 'player' }); return; }
-      const name = gzName(b.name), now = Date.now(), w = gzWeek(now), day = gzDay();
+      const name = gzName(b.name), now = Date.now(), w = gzWeek(now), day = gzDay(now);
+      const cons = a === 'score' ? (await gzContests()).filter((c) => c.game === b.g && c.start <= now && now < c.end) : [];
+      const cref = db().doc(`gzc/${b.pid}`);
       const out = await db().runTransaction(async (tx) => {
         const s = await tx.get(P.ref), p = s.exists ? s.data() : { kh: sha(b.key), at: now, all: 0, pts: 0, wk: w.key, wkpts: 0 };
+        const cs = cons.length ? await tx.get(cref) : null;
         if (name) p.name = name;
         if (!p.name) p.name = 'Player';
-        if (p.wk !== w.key) { p.wk = w.key; p.pts = 0; p.wkpts = 0; }
-        let counted = 0, why = '';
+        if (p.wk !== w.key) { p.wk = w.key; p.pts = 0; p.wkpts = 0; p.wb = {}; p.ww = {}; }
+        let ok = false, why = '', sc = 0, gain = 0; const cres = [];
         if (a === 'score') {
-          const G = GZ_GAMES[b.g], sc = Math.round(Number(b.s)), ms = Number(b.ms) || 0;
+          const G = GZ_GAMES[b.g]; sc = Math.round(Number(b.s)); const ms = Number(b.ms) || 0;
           if (!G) why = 'game';
           else if (!Number.isFinite(sc) || sc < 0 || sc > G.max) why = 'score';
           else if (ms < G.min) why = 'fast';
@@ -1201,28 +1241,57 @@ exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, tim
             if (now - last < G.min * 0.85) why = 'often';
             else if ((d.c[b.g] || 0) >= (b.g === 'word' ? 1 : GZ_DAY_ROUNDS)) why = 'limit';
             else if (b.prac) why = 'practice';
-            else { d.c[b.g] = (d.c[b.g] || 0) + 1; counted = p.ban ? 0 : sc; }
+            else if (p.ban) why = 'ban';
+            else { d.c[b.g] = (d.c[b.g] || 0) + 1; ok = true; }
             p.d = d; p.last = { ...(p.last || {}), [b.g]: now };
           }
-          p.pts = (p.pts || 0) + counted; p.all = (p.all || 0) + counted;
+          if (ok) {
+            // weekly: best round of each game, plus each day's Wordle once
+            p.wb = p.wb || {}; p.ww = p.ww || {};
+            if (b.g === 'word') { if (p.ww[day] == null) { p.ww[day] = sc; gain = sc; } }
+            else if (sc > (p.wb[b.g] || 0)) { gain = sc - (p.wb[b.g] || 0); p.wb[b.g] = sc; }
+            p.pts = Object.values(p.wb).reduce((x, y) => x + (+y || 0), 0) + Object.values(p.ww).reduce((x, y) => x + (+y || 0), 0);
+            p.all = (p.all || 0) + gain;
+            // contests for this game that are running now
+            if (cons.length) {
+              const c0 = cs && cs.exists ? cs.data() : {}; const upd = { name: p.name };
+              for (const c of cons) {
+                const f = `c_${c.id}`, info = (c0.cd && c0.cd[c.id]) || { best: 0, at: 0, days: {} };
+                let total = info.best || 0, changed = false;
+                if (c.game === 'word') { info.days = info.days || {}; if (info.days[day] == null) { info.days[day] = sc; total = Object.values(info.days).reduce((x, y) => x + (+y || 0), 0); changed = true; } }
+                else if (sc > (info.best || 0)) { total = sc; changed = true; }
+                if (changed) { info.best = total; info.at = now; upd[f] = gzKey(total, now, c.start); }
+                upd.cd = { ...(upd.cd || c0.cd || {}), [c.id]: info };
+                cres.push({ id: c.id, best: info.best || 0, key: changed ? upd[f] : (c0[f] || 0) });
+              }
+              tx.set(cref, upd, { merge: true });
+            }
+          }
         }
         p.wkpts = p.pts > 0 && !p.ban ? w.idx * 1e7 + p.pts : 0;
         p.seen = now;
         tx.set(P.ref, p);
-        return { counted, why, pts: p.pts, wkpts: p.wkpts };
+        return { ok, why, gain, pts: p.pts, wkpts: p.wkpts, cres };
       });
       let rank = 0;
       if (out.wkpts > 0) { try { const c = await db().collection('gzp').where('wkpts', '>', out.wkpts).where('wkpts', '<', (w.idx + 1) * 1e7).count().get(); rank = c.data().count + 1; } catch (e) {} }
-      if (out.counted) GZC.boardAt = Math.min(GZC.boardAt, Date.now() - 50e3); // refresh the board soon
-      res.json({ ok: true, counted: out.counted, why: out.why || undefined, pts: out.pts, rank, wk: w.key }); return;
+      const contests = [];
+      for (const r of out.cres) {
+        let crank = 0;
+        if (r.key > 0) { try { const c = await db().collection('gzc').where(`c_${r.id}`, '>', r.key).count().get(); crank = c.data().count + 1; } catch (e) {} }
+        contests.push({ id: r.id, best: r.best, rank: crank });
+      }
+      if (out.gain || out.cres.length) GZC.boardAt = Math.min(GZC.boardAt, Date.now() - 50e3); // refresh the board soon
+      res.json({ ok: true, counted: out.ok ? out.gain : 0, why: out.why || undefined, pts: out.pts, rank, wk: w.key, contests }); return;
     }
     if (a === 'mine') {
       if (!gzBudget('read')) { res.json({ paused: true }); return; }
       const P = await gzPlayer(b.pid, b.key); if (P.bad) { res.status(403).json({ err: 'player' }); return; }
-      const q = await db().collection('gzwin').where('pid', '==', b.pid).limit(5).get();
-      const list = q.docs.map((d) => d.data()).filter((x) => ['open', 'claimed', 'sent'].includes(x.st)).sort((x, y) => (y.wk > x.wk ? 1 : -1));
-      const x = list[0];
-      res.json(x ? { win: { wk: x.wk, st: x.st, pts: x.pts, until: x.exp || 0, code: x.st === 'sent' ? (x.code || '') : '', prize: x.prize || '' } } : { win: null }); return;
+      const q = await db().collection('gzwin').where('pid', '==', b.pid).limit(10).get();
+      const rank = { open: 0, claimed: 1, sent: 2 };
+      const list = q.docs.map((d) => ({ id: d.id, ...d.data() })).filter((x) => x.st in rank).sort((x, y) => rank[x.st] - rank[y.st] || ((y.at || 0) - (x.at || 0)));
+      const wins = list.map((x) => ({ wk: x.id, st: x.st, pts: x.pts, until: x.exp || 0, code: x.st === 'sent' ? (x.code || '') : '', prize: x.prize || '', title: x.title || '', place: x.place || 0 }));
+      res.json({ win: wins[0] || null, wins }); return;
     }
     if (a === 'claim') {
       if (!gzBudget('read')) { res.json({ paused: true }); return; }
@@ -1233,10 +1302,10 @@ exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, tim
       if (b.phone && !/^[6-9]\d{9}$/.test(mob)) { res.status(400).json({ err: 'phone' }); return; }
       const email = String(b.email || tok.email).trim().slice(0, 120);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { res.status(400).json({ err: 'email' }); return; }
-      const month = gzDay().slice(0, 7);
+      const month = gzDay().slice(0, 7), wid = String(b.wk || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 40);
       const prev = await db().collection('gzwin').where('cuid', '==', tok.uid).limit(20).get();
-      if (prev.docs.some((d) => d.get('cmonth') === month && d.get('wk') !== b.wk)) { res.json({ err: 'limit' }); return; }
-      const ref = db().doc(`gzwin/${String(b.wk || '').replace(/[^0-9-]/g, '').slice(0, 10)}`);
+      if (prev.docs.some((d) => d.get('cmonth') === month && d.id !== wid)) { res.json({ err: 'limit' }); return; }
+      const ref = db().doc(`gzwin/${wid}`);
       const r = await db().runTransaction(async (tx) => {
         const s = await tx.get(ref); if (!s.exists) return 'none';
         const x = s.data(); if (x.pid !== b.pid) return 'notyou';
@@ -1251,16 +1320,20 @@ exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, tim
     res.status(400).json({ err: 'action' });
   } catch (e) { logger.error('gz', e); res.status(500).json({ err: 'server' }); }
 });
-// The Winners' Platform (Features and Prize Junction) shows each week's Game Zone No. 1 automatically: site/gzchamps
+// The Winners' Platform (Features and Prize Junction) shows Game Zone winners automatically: site/gzchamps
 async function gzChamp(fs, wk, e) {
   const ref = fs.doc('site/gzchamps');
   await fs.runTransaction(async (tx) => {
     const s = await tx.get(ref); let list = ((s.exists && s.get('list')) || []).filter((x) => x && x.wk !== wk);
-    if (e) list.push({ wk, n: String(e.n || 'Player').slice(0, 18), p: +e.p || 0, prize: String(e.prize || '').slice(0, 80) });
-    list.sort((a, b) => (a.wk < b.wk ? 1 : -1)); tx.set(ref, { list: list.slice(0, 12), at: Date.now() });
+    if (e) list.push({ wk, n: String(e.n || 'Player').slice(0, 18), p: +e.p || 0, prize: String(e.prize || '').slice(0, 80), t: String(e.t || '').slice(0, 60), pl: +e.pl || 0, at: e.at || Date.now() });
+    list.sort((a, b) => (b.at || 0) - (a.at || 0) || (a.pl || 0) - (b.pl || 0)); tx.set(ref, { list: list.slice(0, 15), at: Date.now() });
   });
 }
-// Called from the hourly job: pick last week's No. 1, and pass an unclaimed prize to the next player after 7 days.
+async function gzNotify(uid, title) {
+  if (!uid) return;
+  try { await pushTo(uid, { en: `🏆 You won ${title}!`, kn: `🏆 ನೀವು ${title} ಗೆದ್ದಿದ್ದೀರಿ!` }, { en: 'Open BLR Metro to claim your prize within 7 days.', kn: '7 ದಿನಗಳಲ್ಲಿ ಬಹುಮಾನ ಪಡೆಯಲು BLR Metro ತೆರೆಯಿರಿ.' }, 'prize', 'zone'); } catch (e) {}
+}
+// Called from the hourly job: pick last week's No. 1 and each finished contest's winners; pass unclaimed prizes on after 7 days.
 async function gzWeekly(fs, now) {
   const prev = gzWeek(now - 7 * 864e5), ref = fs.doc(`gzwin/${prev.key}`);
   let prize = '';
@@ -1268,25 +1341,54 @@ async function gzWeekly(fs, now) {
   if (!(await ref.get()).exists) {
     const top = await fs.collection('gzp').where('wkpts', '>=', prev.idx * 1e7 + 1).where('wkpts', '<', (prev.idx + 1) * 1e7).orderBy('wkpts', 'desc').limit(6).get();
     const cand = top.docs.filter((d) => !d.get('ban')).map((d) => ({ pid: d.id, name: d.get('name') || 'Player', pts: d.get('wkpts') - prev.idx * 1e7, uid: d.get('uid') || '' }));
-    if (!cand.length) await ref.set({ wk: prev.key, st: 'none', at: now });
+    if (!cand.length || !prize) await ref.set({ wk: prev.key, st: 'none', at: now, ...(cand.length ? { name: cand[0].name, pts: cand[0].pts } : {}) });
     else {
       const c = cand[0];
-      await ref.set({ wk: prev.key, cand: cand.map(({ pid, name, pts }) => ({ pid, name, pts })), i: 0, pid: c.pid, champ: c.pid, name: c.name, pts: c.pts, st: 'open', exp: now + GZ_CLAIM_DAYS * 864e5, prize, at: now });
-      await gzChamp(fs, prev.key, { n: c.name, p: c.pts, prize });
-      if (c.uid) { try { await pushTo(c.uid, { en: '🏆 You won this week’s Game Zone!', kn: '🏆 ಈ ವಾರದ ಗೇಮ್ ಜೋನ್ ನೀವು ಗೆದ್ದಿದ್ದೀರಿ!' }, { en: 'Open BLR Metro to claim your prize within 7 days.', kn: '7 ದಿನಗಳಲ್ಲಿ ಬಹುಮಾನ ಪಡೆಯಲು BLR Metro ತೆರೆಯಿರಿ.' }, 'prize', 'zone'); } catch (e) {} }
+      await ref.set({ wk: prev.key, title: 'the Game Zone weekly challenge', cand: cand.map(({ pid, name, pts }) => ({ pid, name, pts })), i: 0, pid: c.pid, champ: c.pid, name: c.name, pts: c.pts, st: 'open', exp: now + GZ_CLAIM_DAYS * 864e5, prize, place: 1, at: now });
+      await gzChamp(fs, prev.key, { n: c.name, p: c.pts, prize, pl: 1, at: now });
+      await gzNotify(c.uid, 'this week’s Game Zone');
     }
   }
+  // finished game contests
+  for (const c of (await gzContests(true))) {
+    if (c.end > now || c.end < now - 30 * 864e5 || !c.prizes.length) continue;
+    const mref = fs.doc(`gzwin/c-${c.id}`);
+    if ((await mref.get()).exists) continue;
+    const f = `c_${c.id}`, n = c.prizes.length;
+    const top = await fs.collection('gzc').where(f, '>', 0).orderBy(f, 'desc').limit(n + 6).get();
+    const cand = [];
+    for (const d of top.docs) { const pl = await fs.doc(`gzp/${d.id}`).get(); if (pl.exists && pl.get('ban')) continue; cand.push({ pid: d.id, name: d.get('name') || 'Player', pts: gzScore(d.get(f)), uid: (pl.exists && pl.get('uid')) || '' }); }
+    const places = cand.slice(0, n).map((x, k) => ({ ...x, place: k + 1 }));
+    await mref.set({ kind: 'meta', st: 'none', cid: c.id, title: c.title, game: c.game, end: c.end, cand: cand.map(({ pid, name, pts }) => ({ pid, name, pts })), next: places.length, places: places.map(({ pid, name, pts, place }) => ({ pid, name, pts, place })), at: now });
+    for (const x of places) {
+      const id = `c-${c.id}-${x.place}`;
+      await fs.doc(`gzwin/${id}`).set({ wk: gzDay(c.end), cid: c.id, title: c.title, place: x.place, pid: x.pid, champ: x.pid, name: x.name, pts: x.pts, st: 'open', exp: now + GZ_CLAIM_DAYS * 864e5, prize: c.prizes[x.place - 1], at: now });
+      await gzChamp(fs, id, { n: x.name, p: x.pts, prize: c.prizes[x.place - 1], t: c.title, pl: x.place, at: now });
+      await gzNotify(x.uid, c.title);
+    }
+  }
+  // unclaimed or disqualified prizes
   const late = await fs.collection('gzwin').where('exp', '<', now).limit(10).get();
   for (const d of late.docs) {
     const x = d.data(); if (x.st !== 'open') { await d.ref.update({ exp: FieldValue.delete() }); continue; }
-    const i = (x.i || 0) + 1, c = (x.cand || [])[i];
     const skipped = (x.skipped || []).concat([{ pid: x.pid, name: x.name, pts: x.pts }]);
-    if (c && i < 3) await d.ref.update({ i, pid: c.pid, name: c.name, pts: c.pts, exp: now + GZ_CLAIM_DAYS * 864e5, skipped, dq: FieldValue.delete() });
+    let c = null, i = 0;
+    if (x.cid) {
+      // contests: the next player after everyone already offered a prize in this contest
+      const mref = fs.doc(`gzwin/c-${x.cid}`);
+      c = await fs.runTransaction(async (tx) => {
+        const m = await tx.get(mref); if (!m.exists) return null;
+        const M = m.data(), k = M.next || 0, nx = (M.cand || [])[k];
+        if (!nx || k >= (M.places || []).length + 3) return null;
+        tx.update(mref, { next: k + 1 }); return nx;
+      });
+    } else { i = (x.i || 0) + 1; c = (x.cand || [])[i] && i < 3 ? x.cand[i] : null; }
+    if (c) await d.ref.update({ ...(x.cid ? {} : { i }), pid: c.pid, name: c.name, pts: c.pts, exp: now + GZ_CLAIM_DAYS * 864e5, skipped, dq: FieldValue.delete() });
     else await d.ref.update({ st: 'lapsed', exp: FieldValue.delete(), skipped, dq: FieldValue.delete() });
-    // a disqualified champion is replaced on the Winners' Platform by the next player (an unclaimed prize doesn't change who was No. 1)
+    // a disqualified champion is replaced on the Winners' Platform by the next player (an unclaimed prize doesn't change who won)
     if (x.dq && x.champ === x.pid) {
-      await gzChamp(fs, x.wk || d.id, c && i < 3 ? { n: c.name, p: c.pts, prize: x.prize || '' } : null);
-      await d.ref.update({ champ: c && i < 3 ? c.pid : '' });
+      await gzChamp(fs, d.id, c ? { n: c.name, p: c.pts, prize: x.prize || '', t: x.cid ? x.title : '', pl: x.place || 1 } : null);
+      await d.ref.update({ champ: c ? c.pid : '' });
     }
   }
 }
