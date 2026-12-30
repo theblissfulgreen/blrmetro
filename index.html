@@ -3859,7 +3859,7 @@ function meHtml(){const p=S.prof,now=Date.now(),nameNext=(p.nameAt||0)+NAME_LOCK
  <div class="lm-set"><div class="lm-srow"><span><small>${t('standing')}</small><b class="lm-stand s${standI()}">${standTxt()}</b></span></div>${S.case?`<div class="lm-srow lm-case"><span><small>⚖ ${LK()==='kn'?'ಪರಿಶೀಲನೆ':'Review'}</small><b>${S.case.status==='appealed'?t('caseApp'):e_(t('caseRow')(t('reasons')[S.case.reason],fmtD(S.case.until)))}</b></span>${S.case.status==='notice'?`<button class="lm-btn sm pri" data-lmappeal="1">${t('appeal')}</button>`:''}</div>`:''}</div>
  <div class="lm-fair"><b>${t('fairT')}</b><ul>${t('fair').map(x=>`<li>${x}</li>`).join('')}</ul></div>
  
- <div class="lm-safe"><b>${t('safety')}</b><ul>${t('tips').map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="lm-fair"><b>${t('safety')}</b><ul>${t('tips').map(x=>`<li>${x}</li>`).join('')}</ul></div>
  <div class="lm-pair"><button class="lm-btn ghost" data-lmpause="${S.paused?0:1}">${S.paused?t('unpause'):t('pause')}</button><button class="lm-btn danger" data-lmdel="1">${t('del')}</button></div><div class="lm-pair lm-so2"><button class="lm-btn ghost" data-lmauth="signOut">${at('signOut')}</button></div><p class="lm-hint lm-so">${at('soHint')}</p>`}
 /* change only the pieces of the screen that differ (cards matched by rider), so photos and cards never blink */
 const lmKey=x=>x.nodeType===1?(x.id||x.getAttribute('data-id')||''):'';
