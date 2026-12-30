@@ -3171,7 +3171,7 @@ const ZX={
   eSign:'Please sign in with Google again.',ePhone:'Please enter a 10-digit mobile number, or leave it empty.',eNet:'Couldn’t reach the server. Check your internet and try again.',claimedOk:'Claimed! We’ll send your prize within 3 working days.',
   strLead:(n,p)=>`${n} leads this week with ${p.toLocaleString('en-IN')} points`,strYou:r=>`You: No. ${r}`,strEmpty:'Top player this week wins a prize. Be the first on the board.',
   strWon:'You won a Game Zone prize! Claim it',strGo:'Game Zone',daysLeft:d=>d===1?'1 day left':`${d} days left`,
-  tabWk:'This week',picking:'This contest has ended. Winners are announced within an hour.',cPlayers:n=>`${n.toLocaleString('en-IN')} players in this contest`,place:n=>['1st','2nd','3rd'][n-1]||`${n}th`,contest:'CONTEST',playWin:'Play this game to win exciting prizes',soonWin:d=>`Contest starts ${d}`,endsIn:d=>`Ends in ${d}`,startsIn:d=>`Starts in ${d}`,ended:'Ended',
+  tabWk:'This week',stale:'Updating the leaderboard… this can take a few seconds.',picking:'This contest has ended. Winners are announced within an hour.',cPlayers:n=>`${n.toLocaleString('en-IN')} players in this contest`,place:n=>['1st','2nd','3rd'][n-1]||`${n}th`,contest:'CONTEST',playWin:'Play this game to win exciting prizes',soonWin:d=>`Contest starts ${d}`,endsIn:d=>`Ends in ${d}`,startsIn:d=>`Starts in ${d}`,ended:'Ended',
   yourBest:(b,r)=>`Your best: ${b}${r?` (No. ${r})`:''}`,cSoonB:d=>`The contest starts ${d}. Come back and play then.`,cWinners:'Winners of this contest',cEmpty:g=>`No scores yet. Play ${g} and be first on the board.`,
   wkRule:'Only your best round in each game counts this week. Namma Wordle: each day’s word counts once.',
   cRule:(g,a,b,w)=>w?`Only ${g} counts, from ${a} to ${b}. Each day’s word adds to your total.`:`Only ${g} counts, from ${a} to ${b}. Your best single round is your score: play again to beat it.`,
@@ -3191,7 +3191,7 @@ const ZX={
   eSign:'ದಯವಿಟ್ಟು ಮತ್ತೆ Google ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ.',ePhone:'10 ಅಂಕೆಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಹಾಕಿ, ಅಥವಾ ಖಾಲಿ ಬಿಡಿ.',eNet:'ಸರ್ವರ್ ಸಿಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',claimedOk:'ಆಯಿತು! 3 ಕೆಲಸದ ದಿನಗಳಲ್ಲಿ ಬಹುಮಾನ ಕಳುಹಿಸುತ್ತೇವೆ.',
   strLead:(n,p)=>`ಈ ವಾರ ${n} ${p.toLocaleString('en-IN')} ಅಂಕಗಳೊಂದಿಗೆ ಮುಂದಿದ್ದಾರೆ`,strYou:r=>`ನೀವು: ನಂ. ${r}`,strEmpty:'ಈ ವಾರದ ಟಾಪ್ ಆಟಗಾರರಿಗೆ ಬಹುಮಾನ. ಮೊದಲಿಗರಾಗಿ.',
   strWon:'ನೀವು ಗೇಮ್ ಜೋನ್ ಬಹುಮಾನ ಗೆದ್ದಿದ್ದೀರಿ! ಪಡೆಯಿರಿ',strGo:'ಗೇಮ್ ಜೋನ್',daysLeft:d=>`${d} ದಿನ ಬಾಕಿ`,
-  tabWk:'ಈ ವಾರ',picking:'ಈ ಸ್ಪರ್ಧೆ ಮುಗಿದಿದೆ. ಒಂದು ಗಂಟೆಯೊಳಗೆ ವಿಜೇತರನ್ನು ಘೋಷಿಸಲಾಗುತ್ತದೆ.',cPlayers:n=>`ಈ ಸ್ಪರ್ಧೆಯಲ್ಲಿ ${n.toLocaleString('en-IN')} ಆಟಗಾರರು`,place:n=>`${n}ನೇ ಸ್ಥಾನ`,contest:'ಸ್ಪರ್ಧೆ',playWin:'ಈ ಆಟ ಆಡಿ, ಆಕರ್ಷಕ ಬಹುಮಾನ ಗೆಲ್ಲಿ',soonWin:d=>`ಸ್ಪರ್ಧೆ ${d} ಆರಂಭ`,endsIn:d=>`${d} ಬಾಕಿ`,startsIn:d=>`${d} ನಂತರ ಆರಂಭ`,ended:'ಮುಗಿದಿದೆ',
+  tabWk:'ಈ ವಾರ',stale:'ಲೀಡರ್‌ಬೋರ್ಡ್ ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ… ಕೆಲವು ಸೆಕೆಂಡು ಬೇಕಾಗಬಹುದು.',picking:'ಈ ಸ್ಪರ್ಧೆ ಮುಗಿದಿದೆ. ಒಂದು ಗಂಟೆಯೊಳಗೆ ವಿಜೇತರನ್ನು ಘೋಷಿಸಲಾಗುತ್ತದೆ.',cPlayers:n=>`ಈ ಸ್ಪರ್ಧೆಯಲ್ಲಿ ${n.toLocaleString('en-IN')} ಆಟಗಾರರು`,place:n=>`${n}ನೇ ಸ್ಥಾನ`,contest:'ಸ್ಪರ್ಧೆ',playWin:'ಈ ಆಟ ಆಡಿ, ಆಕರ್ಷಕ ಬಹುಮಾನ ಗೆಲ್ಲಿ',soonWin:d=>`ಸ್ಪರ್ಧೆ ${d} ಆರಂಭ`,endsIn:d=>`${d} ಬಾಕಿ`,startsIn:d=>`${d} ನಂತರ ಆರಂಭ`,ended:'ಮುಗಿದಿದೆ',
   yourBest:(b,r)=>`ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ: ${b}${r?` (ನಂ. ${r})`:''}`,cSoonB:d=>`ಸ್ಪರ್ಧೆ ${d} ಆರಂಭವಾಗುತ್ತದೆ. ಆಗ ಬಂದು ಆಡಿ.`,cWinners:'ಈ ಸ್ಪರ್ಧೆಯ ವಿಜೇತರು',cEmpty:g=>`ಇನ್ನೂ ಅಂಕಗಳಿಲ್ಲ. ${g} ಆಡಿ, ಮೊದಲಿಗರಾಗಿ.`,
   wkRule:'ಈ ವಾರ ಪ್ರತಿ ಆಟದಲ್ಲಿ ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಸುತ್ತು ಮಾತ್ರ ಎಣಿಕೆ. ನಮ್ಮ ವರ್ಡಲ್: ಪ್ರತಿ ದಿನದ ಪದ ಒಮ್ಮೆ.',
   cRule:(g,a,b,w)=>w?`${a} ರಿಂದ ${b} ವರೆಗೆ ${g} ಮಾತ್ರ ಎಣಿಕೆ. ಪ್ರತಿ ದಿನದ ಪದ ಒಟ್ಟಿಗೆ ಸೇರುತ್ತದೆ.`:`${a} ರಿಂದ ${b} ವರೆಗೆ ${g} ಮಾತ್ರ ಎಣಿಕೆ. ಒಂದು ಸುತ್ತಿನ ಅತ್ಯುತ್ತಮ ಅಂಕವೇ ನಿಮ್ಮ ಸ್ಕೋರ್: ಮುರಿಯಲು ಮತ್ತೆ ಆಡಿ.`,
@@ -3203,10 +3203,12 @@ let MYH='';
 (async()=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('gz:'+gzMe().p));MYH=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,12);checkMine();rzAll()}catch(e){}})();
 let BOARD=ls.get('nm_gzb')||null,BST=BOARD?'ok':'loading',BLOAD=null,MINE=ls.get('nm_gzw')||null,MLOAD=null,CLAIM=null,CLAIMT=null;
 const tmo=ms=>{try{return AbortSignal.timeout(ms)}catch(e){return undefined}};
-function gzPost(o){const m=gzMe();return fetch(GZURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,pid:m.p,key:m.k}),signal:tmo(10000)}).then(r=>r.json())}
+function gzPost(o){const m=gzMe();return fetch(GZURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...o,pid:m.p,key:m.k}),signal:tmo(25000)}).then(r=>r.json())}
+/* the server can take several seconds to wake up: wait up to 25 s, and try once more if it fails */
+let BRETRY=0;
 function loadBoard(force){if(BLOAD)return BLOAD;if(!force&&BOARD&&Date.now()-(BOARD._got||0)<60e3)return Promise.resolve(BOARD);
- BLOAD=fetch(GZURL+'?a=board',{signal:tmo(9000)}).then(r=>r.json()).then(d=>{if(d&&Array.isArray(d.rows)){d._got=Date.now();BOARD=d;BST='ok';ls.set('nm_gzb',d);checkMine()}else if(!BOARD)BST='off'})
-  .catch(()=>{if(!BOARD)BST='off'}).finally(()=>{BLOAD=null;rzAll()});return BLOAD}
+ BLOAD=fetch(GZURL+'?a=board&t='+Math.floor(Date.now()/30e3),{signal:tmo(25000),cache:'no-store'}).then(r=>r.json()).then(d=>{if(d&&Array.isArray(d.rows)){d._got=Date.now();BOARD=d;BST='ok';BRETRY=0;ls.set('nm_gzb',d);checkMine()}else throw 0})
+  .catch(()=>{if(!BOARD)BST='off';if(BRETRY<2){BRETRY++;setTimeout(()=>loadBoard(true),3000)}}).finally(()=>{BLOAD=null;rzAll()});return BLOAD}
 function checkMine(force){const L=BOARD&&BOARD.last;const maybe=(L&&MYH&&L.h===MYH)||(MINE&&MINE.st)||(MYH&&((BOARD&&BOARD.contests)||[]).some(c=>(c.winners||[]).some(w=>w.h===MYH)));if(!maybe||MLOAD)return;if(!force&&MINE&&Date.now()-(MINE._got||0)<3*60e3)return;
  MLOAD=gzPost({a:'mine'}).then(d=>{if(d&&'win' in d){MINE=d.win?{...d.win,_got:Date.now()}:null;ls.set('nm_gzw',MINE)}}).catch(()=>{}).finally(()=>{MLOAD=null;rzAll()})}
 /* every finished round goes to the server, which checks it and adds it to this week's board */
@@ -3231,6 +3233,7 @@ function winHtml(){const M=MINE;if(!M||!M.st)return'';if(M.st==='sent'&&ls.get('
  if(M.st==='sent')return `<div class="gz-win"><span class="gz-wi" aria-hidden="true">🎉</span><div><b>${zx('sentT')}</b><small>${zesc(zx('sentS')(M.prize))}</small><code class="gz-code${String(M.code||'').length>22?' long':''}">${zesc(M.code)}</code><span class="gz-cact"><button class="gz-wbtn" data-gzcopy="1">${zx('copy')}</button><button class="gz-wbtn ghost" data-gzdone="1">${zx('done')}</button></span></div></div>`;
  return''}
 const rowH=(r,i)=>`<div class="gz-row${r.h===MYH?' me':''}${i<3?' p'+(i+1):''}"><span class="rk">${i+1}</span><b>${zesc(r.n)}${r.h===MYH?` <small>(${zt('you')})</small>`:''}</b><span class="pt">${(+r.p||0).toLocaleString('en-IN')}</span></div>`;
+function staleNote(){return BOARD&&Date.now()-(BOARD._got||0)>10*60e3?`<p class="gz-gap">⏳ ${zx('stale')}</p>`:''}
 function lbHtml(){const me=gname(),R=myRank(),rs=rows();
  if(!BOARD&&BST==='loading')return `<div class="gz-lb"><p class="gz-note">${zt('loading')}</p></div>`;
  if(!BOARD)return `<div class="gz-lb"><p class="gz-note">${zx('off')}</p></div>`;
@@ -3238,7 +3241,7 @@ function lbHtml(){const me=gname(),R=myRank(),rs=rows();
  if(me&&R&&R.pts>0&&!rs.some(r=>r.h===MYH)){h+=`<div class="gz-row me"><span class="rk">${R.rank||'–'}</span><b>${zesc(me)} <small>(${zt('you')})</small></b><span class="pt">${(+R.pts).toLocaleString('en-IN')}</span></div>`;
   if(rs.length>=10)h+=`<p class="gz-gap">${zx('gap')(Math.max(1,(+rs[rs.length-1].p||0)-R.pts+1))}</p>`}
  if(BOARD.players>rs.length)h+=`<p class="gz-cnt">${zx('players')(BOARD.players)}</p>`;
- return `<div class="gz-lb">${h}</div>`}
+ return `<div class="gz-lb">${staleNote()}${h}</div>`}
 function cBoardHtml(c){const me=gname(),R=(ls.get('nm_gzcr')||{})[c.id],rs=c.rows||[];
  if(cSoon(c))return `<div class="gz-lb"><p class="gz-empty">${zx('cSoonB')(fmtWhen(c.start))}</p></div>`;
  if(cDone(c)&&c.winners&&c.winners.length)return `<div class="gz-lb">${c.winners.map((w,i)=>`<div class="gz-row p${Math.min(3,w.pl||i+1)}${w.h===MYH?' me':''}"><span class="rk">${w.pl||i+1}</span><b>${zesc(w.n)}${w.h===MYH?` <small>(${zt('you')})</small>`:''}</b><span class="pt">🏆 ${(+w.p||0).toLocaleString('en-IN')}</span></div>`).join('')}<p class="gz-cnt">${zx('cWinners')}</p></div>`;
