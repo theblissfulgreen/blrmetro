@@ -146,7 +146,7 @@ button[disabled]{opacity:.6}
   try{const r=await fetch(URL_,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields})});
    if(!r.ok)throw new Error('status '+r.status);
    f.hidden=true;document.getElementById('done').hidden=false;scrollTo({top:0,behavior:'smooth'})}
-  catch(x){err.textContent='Could not send. Check your internet connection and try again, or email theblissfulgreen@gmail.com.';err.hidden=false;go.disabled=false;go.textContent='Send feedback'}});
+  catch(x){err.textContent='Could not send. Check your internet connection and try again, or email support@ridevibe.live.';err.hidden=false;go.disabled=false;go.textContent='Send feedback'}});
 })();
 </script>
 </body>
