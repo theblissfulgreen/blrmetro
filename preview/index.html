@@ -2700,11 +2700,11 @@ function gsBank(){if(gsBank.c)return gsBank.c;const Q=[],ids=lineIds(),all=[...n
  for(let x=0;x<ids.length;x++)for(let y=x+1;y<ids.length;y++){const A=M.lines[ids[x]].seq.map(s=>s[0]),B=new Set(M.lines[ids[y]].seq.map(s=>s[0]));const sh=A.filter(s=>B.has(s));
   if(sh.length===1)for(const [L1,L2] of [[ids[x],ids[y]],[ids[y],ids[x]]])Q.push({k:`g${L1}${L2}`,t:'g',L:L1,L2,ok:sh[0],pool:shuf(all.filter(s=>s!==sh[0]))})}
  return gsBank.c=Q}
-const GSW={a:30,b:20,c:12,h:12,e:8,f:8,d:5,g:5};
+const GSW={a:30,b:22,c:6,h:12,e:7,f:8,d:1,g:1};
 function gsPick(){const Q=gsBank(),rec=new Set(ls0('nm_gsr')||[]),seen=G.seen;let c=Q.filter(q=>!rec.has(q.k)&&!seen.has(q.k));if(!c.length)c=Q.filter(q=>!seen.has(q.k));if(!c.length)c=Q;
  // a good mix of question kinds: pick the kind first, then a question of that kind
  const by={};for(const q of c)(by[q.t]=by[q.t]||[]).push(q);const ks=Object.keys(by);let r=Math.random()*ks.reduce((x,k)=>x+(GSW[k]||5),0),kind=ks[0];for(const k of ks){r-=GSW[k]||5;if(r<=0){kind=k;break}}
- const q=rnd(by[kind]);seen.add(q.k);const rr=(ls0('nm_gsr')||[]).filter(x=>x!==q.k);rr.push(q.k);ls1('nm_gsr',rr.slice(-600));return q}
+ const q=rnd(by[kind]);seen.add(q.k);const rr=(ls0('nm_gsr')||[]).filter(x=>x!==q.k);rr.push(q.k);ls1('nm_gsr',rr.slice(-2000));return q}
 function ls0(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function ls1(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 const gsStat=()=>`<span>★ ${G.sc}</span>${G.stk>1?`<span class="fire">🔥${G.stk}</span>`:''}<span class="gs-lives" aria-label="${gsx('lives')}: ${3-G.wr}">${'❤️'.repeat(Math.max(0,3-G.wr))}${'🤍'.repeat(Math.min(3,G.wr))}</span>`;
