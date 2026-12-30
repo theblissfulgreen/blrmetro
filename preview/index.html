@@ -1113,6 +1113,7 @@ nav.tabs a.ns[aria-current=page] .nsb::after{animation:none}
 .gz-wbtn.ghost{background:transparent;color:#3b0f45;border:1.5px solid #3b0f45}
 .gz-code{display:block;margin:8px 0;padding:10px;border-radius:10px;background:rgb(255 255 255/.6);font-size:17px;font-weight:800;letter-spacing:.06em;overflow-wrap:anywhere;color:#3b0f45}
 .gz-cact{display:flex;gap:8px}
+.gz-code.long{font-family:inherit;font-size:15px;letter-spacing:0;font-weight:700;line-height:1.4}
 .gz-prize{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 0 8px;padding:9px 12px;border-radius:12px;background:var(--tint);font-size:13.5px;font-weight:700}
 .gz-prize a{color:var(--acc);white-space:nowrap;font-weight:700}
 .gz-cnt{margin:0;padding:8px 14px;border-top:1px solid var(--ln);font-size:12.5px;color:var(--mut);text-align:center}
@@ -3125,14 +3126,14 @@ const ZX={
   gap:n=>`${n.toLocaleString('en-IN')} points more to reach the top 10`,players:n=>`${n.toLocaleString('en-IN')} players this week`,
   last:'Last week’s champion',lastOpen:'prize waiting to be claimed',lastDone:'prize claimed',
   wonT:'You won the Game Zone!',wonS:(p,d)=>`${p.toLocaleString('en-IN')} points. Claim your prize by ${d}.`,claimBtn:'Claim prize',
-  claimedT:'Prize claimed',claimedS:'We’re preparing your voucher. It will appear here and in your email within 3 days.',
-  sentT:'Your voucher is here',sentS:k=>`${k==='flipkart'?'Flipkart':'Amazon'} gift card code:`,copy:'Copy',copied:'Copied',done:'Done',
+  claimedT:'Prize claimed',claimedS:'We’re arranging your prize. The details will appear here and in your email within 3 working days.',
+  sentT:'Your prize is here',sentS:p=>p?`${p}:`:'Your prize details:',copy:'Copy',copied:'Copied',done:'Done',
   cT:'Claim your prize',cSub:'Two quick steps. This makes sure the prize reaches the real winner.',
-  c1:'Step 1 of 2: sign in with Google. We use it only to send your prize.',google:'Sign in with Google',noAuth:'Sign-in isn’t available right now. Please try again in a minute.',
-  c2:'Step 2 of 2: choose your voucher',email:'Send the voucher to',agree:'I agree to the',claim:'Claim prize',
+  c1:'Step 1 of 2: sign in with Google. We use it only to send your prize.',yourPrize:'Your prize',mob:'Mobile number (optional, needed for some tickets)',google:'Sign in with Google',noAuth:'Sign-in isn’t available right now. Please try again in a minute.',
+  c2:'Step 2 of 2: where should we send it?',email:'Email address',agree:'I agree to the',claim:'Claim prize',
   eAgree:'Please tick the box to agree to the contest rules.',eEmail:'Please enter a valid email address.',
   eLimit:'This Google account has already won a prize this month. The prize goes to the next player.',eClosed:'The claim time for this prize has ended.',
-  eSign:'Please sign in with Google again.',eNet:'Couldn’t reach the server. Check your internet and try again.',claimedOk:'Claimed! We’ll send your voucher within 3 days.',
+  eSign:'Please sign in with Google again.',ePhone:'Please enter a 10-digit mobile number, or leave it empty.',eNet:'Couldn’t reach the server. Check your internet and try again.',claimedOk:'Claimed! We’ll send your prize within 3 working days.',
   strLead:(n,p)=>`${n} leads this week with ${p.toLocaleString('en-IN')} points`,strYou:r=>`You: No. ${r}`,strEmpty:'Top player this week wins a prize. Be the first on the board.',
   strWon:'You won the Game Zone! Claim your prize',strGo:'Game Zone',daysLeft:d=>d===1?'1 day left':`${d} days left`},
  kn:{hdr:'ಈ ವಾರದ ಲೀಡರ್‌ಬೋರ್ಡ್',ends:(d,h)=>d>0?`${d} ದಿನ ${h} ಗಂಟೆಯಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ`:`${h} ಗಂಟೆಯಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ`,prizeDef:'ನಂ. 1 ಆಟಗಾರರಿಗೆ ವಾರದ ಬಹುಮಾನ',rules:'ಸ್ಪರ್ಧೆಯ ನಿಯಮಗಳು',
@@ -3140,14 +3141,14 @@ const ZX={
   gap:n=>`ಟಾಪ್ 10 ತಲುಪಲು ಇನ್ನೂ ${n.toLocaleString('en-IN')} ಅಂಕ`,players:n=>`ಈ ವಾರ ${n.toLocaleString('en-IN')} ಆಟಗಾರರು`,
   last:'ಕಳೆದ ವಾರದ ಚಾಂಪಿಯನ್',lastOpen:'ಬಹುಮಾನ ಪಡೆಯಬೇಕಿದೆ',lastDone:'ಬಹುಮಾನ ಪಡೆದಿದ್ದಾರೆ',
   wonT:'ನೀವು ಗೇಮ್ ಜೋನ್ ಗೆದ್ದಿದ್ದೀರಿ!',wonS:(p,d)=>`${p.toLocaleString('en-IN')} ಅಂಕ. ${d} ಒಳಗೆ ಬಹುಮಾನ ಪಡೆಯಿರಿ.`,claimBtn:'ಬಹುಮಾನ ಪಡೆಯಿರಿ',
-  claimedT:'ಬಹುಮಾನಕ್ಕೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಲಾಗಿದೆ',claimedS:'ನಿಮ್ಮ ವೋಚರ್ ಸಿದ್ಧವಾಗುತ್ತಿದೆ. 3 ದಿನಗಳಲ್ಲಿ ಇಲ್ಲಿ ಮತ್ತು ನಿಮ್ಮ ಇಮೇಲ್‌ನಲ್ಲಿ ಬರುತ್ತದೆ.',
-  sentT:'ನಿಮ್ಮ ವೋಚರ್ ಬಂದಿದೆ',sentS:k=>`${k==='flipkart'?'Flipkart':'Amazon'} ಗಿಫ್ಟ್ ಕಾರ್ಡ್ ಕೋಡ್:`,copy:'ನಕಲಿಸಿ',copied:'ನಕಲಾಯಿತು',done:'ಆಯಿತು',
+  claimedT:'ಬಹುಮಾನಕ್ಕೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಲಾಗಿದೆ',claimedS:'ನಿಮ್ಮ ಬಹುಮಾನ ಸಿದ್ಧವಾಗುತ್ತಿದೆ. 3 ಕೆಲಸದ ದಿನಗಳಲ್ಲಿ ವಿವರಗಳು ಇಲ್ಲಿ ಮತ್ತು ನಿಮ್ಮ ಇಮೇಲ್‌ನಲ್ಲಿ ಬರುತ್ತವೆ.',
+  sentT:'ನಿಮ್ಮ ಬಹುಮಾನ ಬಂದಿದೆ',sentS:p=>p?`${p}:`:'ಬಹುಮಾನದ ವಿವರ:',copy:'ನಕಲಿಸಿ',copied:'ನಕಲಾಯಿತು',done:'ಆಯಿತು',
   cT:'ಬಹುಮಾನ ಪಡೆಯಿರಿ',cSub:'ಎರಡು ಸುಲಭ ಹಂತಗಳು. ಬಹುಮಾನ ನಿಜವಾದ ವಿಜೇತರಿಗೆ ತಲುಪಲು.',
-  c1:'ಹಂತ 1/2: Google ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ. ಬಹುಮಾನ ಕಳುಹಿಸಲು ಮಾತ್ರ ಬಳಸುತ್ತೇವೆ.',google:'Google ಮೂಲಕ ಸೈನ್ ಇನ್',noAuth:'ಈಗ ಸೈನ್ ಇನ್ ಲಭ್ಯವಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.',
-  c2:'ಹಂತ 2/2: ವೋಚರ್ ಆರಿಸಿ',email:'ವೋಚರ್ ಕಳುಹಿಸುವ ಇಮೇಲ್',agree:'ನಾನು ಒಪ್ಪುತ್ತೇನೆ:',claim:'ಬಹುಮಾನ ಪಡೆಯಿರಿ',
+  c1:'ಹಂತ 1/2: Google ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ. ಬಹುಮಾನ ಕಳುಹಿಸಲು ಮಾತ್ರ ಬಳಸುತ್ತೇವೆ.',yourPrize:'ನಿಮ್ಮ ಬಹುಮಾನ',mob:'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (ಐಚ್ಛಿಕ, ಕೆಲವು ಟಿಕೆಟ್‌ಗಳಿಗೆ ಬೇಕು)',google:'Google ಮೂಲಕ ಸೈನ್ ಇನ್',noAuth:'ಈಗ ಸೈನ್ ಇನ್ ಲಭ್ಯವಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.',
+  c2:'ಹಂತ 2/2: ಎಲ್ಲಿಗೆ ಕಳುಹಿಸಬೇಕು?',email:'ಇಮೇಲ್ ವಿಳಾಸ',agree:'ನಾನು ಒಪ್ಪುತ್ತೇನೆ:',claim:'ಬಹುಮಾನ ಪಡೆಯಿರಿ',
   eAgree:'ಸ್ಪರ್ಧೆಯ ನಿಯಮಗಳಿಗೆ ಒಪ್ಪಿಗೆ ನೀಡಲು ಬಾಕ್ಸ್ ಟಿಕ್ ಮಾಡಿ.',eEmail:'ಸರಿಯಾದ ಇಮೇಲ್ ವಿಳಾಸ ಹಾಕಿ.',
   eLimit:'ಈ Google ಖಾತೆ ಈ ತಿಂಗಳು ಈಗಾಗಲೇ ಬಹುಮಾನ ಗೆದ್ದಿದೆ. ಬಹುಮಾನ ಮುಂದಿನ ಆಟಗಾರರಿಗೆ ಹೋಗುತ್ತದೆ.',eClosed:'ಈ ಬಹುಮಾನ ಪಡೆಯುವ ಸಮಯ ಮುಗಿದಿದೆ.',
-  eSign:'ದಯವಿಟ್ಟು ಮತ್ತೆ Google ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ.',eNet:'ಸರ್ವರ್ ಸಿಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',claimedOk:'ಆಯಿತು! 3 ದಿನಗಳಲ್ಲಿ ವೋಚರ್ ಕಳುಹಿಸುತ್ತೇವೆ.',
+  eSign:'ದಯವಿಟ್ಟು ಮತ್ತೆ Google ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ.',ePhone:'10 ಅಂಕೆಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಹಾಕಿ, ಅಥವಾ ಖಾಲಿ ಬಿಡಿ.',eNet:'ಸರ್ವರ್ ಸಿಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',claimedOk:'ಆಯಿತು! 3 ಕೆಲಸದ ದಿನಗಳಲ್ಲಿ ಬಹುಮಾನ ಕಳುಹಿಸುತ್ತೇವೆ.',
   strLead:(n,p)=>`ಈ ವಾರ ${n} ${p.toLocaleString('en-IN')} ಅಂಕಗಳೊಂದಿಗೆ ಮುಂದಿದ್ದಾರೆ`,strYou:r=>`ನೀವು: ನಂ. ${r}`,strEmpty:'ಈ ವಾರದ ಟಾಪ್ ಆಟಗಾರರಿಗೆ ಬಹುಮಾನ. ಮೊದಲಿಗರಾಗಿ.',
   strWon:'ನೀವು ಗೇಮ್ ಜೋನ್ ಗೆದ್ದಿದ್ದೀರಿ! ಬಹುಮಾನ ಪಡೆಯಿರಿ',strGo:'ಗೇಮ್ ಜೋನ್',daysLeft:d=>`${d} ದಿನ ಬಾಕಿ`}};
 const zx=k=>{const T=ZX[ZL()]||ZX.en;return T[k]??ZX.en[k]};
@@ -3173,9 +3174,9 @@ function endsIn(){const B=BOARD;let ms=B&&B.ends>Date.now()?B.ends-Date.now():da
 function prizeTxt(){return (BOARD&&BOARD.prize)||zx('prizeDef')}
 function fmtDay(ms){try{return new Date(ms).toLocaleDateString(ZL()==='kn'?'kn-IN':'en-IN',{day:'numeric',month:'short'})}catch(e){return''}}
 function winHtml(){const M=MINE;if(!M||!M.st)return'';if(M.st==='sent'&&ls.get('nm_gzwdone')===M.wk)return'';
- if(M.st==='open')return `<div class="gz-win"><span class="gz-wi" aria-hidden="true">🏆</span><div><b>${zx('wonT')}</b><small>${zesc(zx('wonS')(+M.pts||0,fmtDay(M.until)))}</small></div><button class="gz-wbtn" data-gzclaim="1">${zx('claimBtn')}</button></div>`;
+ if(M.st==='open')return `<div class="gz-win"><span class="gz-wi" aria-hidden="true">🏆</span><div><b>${zx('wonT')}</b><small>${M.prize?`🎁 ${zesc(M.prize)} · `:''}${zesc(zx('wonS')(+M.pts||0,fmtDay(M.until)))}</small></div><button class="gz-wbtn" data-gzclaim="1">${zx('claimBtn')}</button></div>`;
  if(M.st==='claimed')return `<div class="gz-win soft"><span class="gz-wi" aria-hidden="true">🎁</span><div><b>${zx('claimedT')}</b><small>${zx('claimedS')}</small></div></div>`;
- if(M.st==='sent')return `<div class="gz-win"><span class="gz-wi" aria-hidden="true">🎉</span><div><b>${zx('sentT')}</b><small>${zesc(zx('sentS')(M.kind))}</small><code class="gz-code">${zesc(M.code)}</code><span class="gz-cact"><button class="gz-wbtn" data-gzcopy="1">${zx('copy')}</button><button class="gz-wbtn ghost" data-gzdone="1">${zx('done')}</button></span></div></div>`;
+ if(M.st==='sent')return `<div class="gz-win"><span class="gz-wi" aria-hidden="true">🎉</span><div><b>${zx('sentT')}</b><small>${zesc(zx('sentS')(M.prize))}</small><code class="gz-code${String(M.code||'').length>22?' long':''}">${zesc(M.code)}</code><span class="gz-cact"><button class="gz-wbtn" data-gzcopy="1">${zx('copy')}</button><button class="gz-wbtn ghost" data-gzdone="1">${zx('done')}</button></span></div></div>`;
  return''}
 function lbHtml(){const me=gname(),R=myRank(),rs=rows();
  if(!BOARD&&BST==='loading')return `<div class="gz-lb"><p class="gz-note">${zt('loading')}</p></div>`;
@@ -3205,32 +3206,34 @@ function renderStrip(){const v=Z$('#gzStrip');if(!v)return;loadBoard();checkMine
  const top=rs[0];const left=BOARD&&BOARD.ends>Date.now()?Math.max(1,Math.ceil((BOARD.ends-Date.now())/864e5)):daysLeft();
  v.innerHTML=`<a class="gz-strip" href="#zone"><span class="gz-si" aria-hidden="true">🏆</span><span>${top?`<b>${zesc(zx('strLead')(top.n,+top.p||0))}</b>`:`<b>${zx('strEmpty')}</b>`}<small>${R&&R.rank?zx('strYou')(R.rank)+' · ':''}${zx('daysLeft')(left)} · 🎁 ${zesc(prizeTxt())}</small></span><i>${zx('strGo')} ›</i></a>`}
 /* claim sheet */
-function openClaim(){if(!MINE||MINE.st!=='open')return;CLAIM={kind:'amazon',err:'',busy:false,uid:null};drawClaim();Z$('#gzSheet').hidden=false;
+function openClaim(){if(!MINE||MINE.st!=='open')return;CLAIM={err:'',busy:false,uid:null,mob:''};drawClaim();Z$('#gzSheet').hidden=false;
  clearInterval(CLAIMT);CLAIMT=setInterval(()=>{const s=Z$('#gzSheet');if(!CLAIM||!s||s.hidden){clearInterval(CLAIMT);return}const A=window.BLRAUTH,u=A&&A.user;const id=u?u.uid:null;if(id!==CLAIM.uid){CLAIM.uid=id;drawClaim()}},700)}
 function drawClaim(){const s=Z$('#gzSheet');if(!s||!CLAIM)return;const A=window.BLRAUTH,u=A&&A.user;CLAIM.uid=u?u.uid:null;const em=(Z$('#gzEm')&&Z$('#gzEm').value)||(u&&u.email)||'';
  s.innerHTML=`<div class="gz-card gz-claim" role="dialog" aria-modal="true" aria-labelledby="gzCT"><h2 id="gzCT">🏆 ${zx('cT')}</h2><p>${zx('cSub')}</p>
  ${!u?`<p class="gz-step">${zx('c1')}</p><button class="gz-gbtn" data-gzgoogle="1" ${A&&A.busy?'disabled':''}><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>${zx('google')}</button>${!A||A.failed?`<p class="gz-err">${zx('noAuth')}</p>`:''}`
- :`<p class="gz-step">${zx('c2')}</p><div class="gz-kinds" role="radiogroup">${[['amazon','Amazon'],['flipkart','Flipkart']].map(([k,l])=>`<button class="gz-kind" role="radio" aria-checked="${CLAIM.kind===k}" data-gzkind="${k}">${l}</button>`).join('')}</div>
+ :`${MINE&&MINE.prize?`<div class="gz-prize"><span>🎁 ${zx('yourPrize')}: ${zesc(MINE.prize)}</span></div>`:''}<p class="gz-step">${zx('c2')}</p>
   <label class="gz-lbl">${zx('email')}<input id="gzEm" type="email" autocomplete="email" maxlength="120" value="${zesc(em)}"></label>
+  <label class="gz-lbl">${zx('mob')}<input id="gzMob" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" value="${zesc(CLAIM.mob||'')}"></label>
   <label class="gz-agree"><input type="checkbox" id="gzAgree"${CLAIM.agree?' checked':''}> <span>${zx('agree')} <a href="${RULES}" target="_blank" rel="noopener">${zx('rules')}</a></span></label>`}
  ${CLAIM.err?`<p class="gz-err">${zesc(CLAIM.err)}</p>`:''}
  <div class="gz-acts"><button class="gz-cancel" data-gzcancel="1">${zt('cancel')}</button>${u?`<button class="gz-save" data-gzsubmit="1"${CLAIM.busy?' disabled':''}>${CLAIM.busy?'…':zx('claim')}</button>`:'<span></span>'}</div></div>`}
 async function submitClaim(){const A=window.BLRAUTH,u=A&&A.user;if(!u||!CLAIM||CLAIM.busy)return;const em=(Z$('#gzEm')?.value||'').trim();CLAIM.agree=!!Z$('#gzAgree')?.checked;
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){CLAIM.err=zx('eEmail');drawClaim();return}
+ const mob=(Z$('#gzMob')?.value||'').replace(/\D/g,'').slice(-10);CLAIM.mob=Z$('#gzMob')?.value||'';
+ if(CLAIM.mob.trim()&&!/^[6-9]\d{9}$/.test(mob)){CLAIM.err=zx('ePhone');drawClaim();return}
  if(!CLAIM.agree){CLAIM.err=zx('eAgree');drawClaim();return}
  CLAIM.busy=true;CLAIM.err='';drawClaim();
- try{const tok=await u.getIdToken();const d=await gzPost({a:'claim',wk:MINE.wk,idToken:tok,email:em,kind:CLAIM.kind});
-  if(d&&d.ok){MINE={...MINE,st:'claimed',kind:CLAIM.kind,_got:Date.now()};ls.set('nm_gzw',MINE);CLAIM=null;Z$('#gzSheet').hidden=true;rzAll();return}
-  const e=d&&d.err;CLAIM.err=e==='limit'?zx('eLimit'):e==='signin'?zx('eSign'):e==='email'?zx('eEmail'):(e==='closed'||e==='notyou'||e==='none')?zx('eClosed'):e==='done'?zx('claimedOk'):zx('eNet');
+ try{const tok=await u.getIdToken();const d=await gzPost({a:'claim',wk:MINE.wk,idToken:tok,email:em,phone:mob||''});
+  if(d&&d.ok){MINE={...MINE,st:'claimed',_got:Date.now()};ls.set('nm_gzw',MINE);CLAIM=null;Z$('#gzSheet').hidden=true;rzAll();return}
+  const e=d&&d.err;CLAIM.err=e==='limit'?zx('eLimit'):e==='signin'?zx('eSign'):e==='email'?zx('eEmail'):e==='phone'?zx('ePhone'):(e==='closed'||e==='notyou'||e==='none')?zx('eClosed'):e==='done'?zx('claimedOk'):zx('eNet');
   if(e==='done'||e==='closed'||e==='notyou')checkMine(true)}
  catch(e){CLAIM.err=zx('eNet')}
  if(CLAIM){CLAIM.busy=false;drawClaim()}}
-document.addEventListener('click',e=>{const el=e.target.closest('[data-gzclaim],[data-gzgoogle],[data-gzsubmit],[data-gzkind],[data-gzcopy],[data-gzdone]');if(!el)return;const d=el.dataset;
+document.addEventListener('click',e=>{const el=e.target.closest('[data-gzclaim],[data-gzgoogle],[data-gzsubmit],[data-gzcopy],[data-gzdone]');if(!el)return;const d=el.dataset;
  if(d.gzclaim)openClaim();
  else if(d.gzgoogle){const A=window.BLRAUTH;if(A&&A.google&&!A.failed)A.google()}
  else if(d.gzsubmit)submitClaim();
- else if(d.gzkind&&CLAIM){CLAIM.kind=d.gzkind;CLAIM.agree=!!Z$('#gzAgree')?.checked;drawClaim()}
- else if(d.gzcopy&&MINE){try{navigator.clipboard.writeText(MINE.code||'');el.textContent=zx('copied')}catch(_){}}
+  else if(d.gzcopy&&MINE){try{navigator.clipboard.writeText(MINE.code||'');el.textContent=zx('copied')}catch(_){}}
  else if(d.gzdone&&MINE){ls.set('nm_gzwdone',MINE.wk);rzAll()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){const v=document.body.dataset.view;if(v==='zone'||v==='trip'){loadBoard();checkMine()}}});
 /* name sheet */
