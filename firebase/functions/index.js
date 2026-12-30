@@ -1125,7 +1125,8 @@ exports.selfieNudge = onDocumentCreated({ document: 'nudgeReq/{id}', region: REG
 // - Free-tier safe: no new scheduled job, board cached for 60 s, max 2 instances, daily request cap per instance.
 // =====================================================================================
 const crypto = require('crypto');
-const GZ_GAMES = { next: { max: 1300, min: 50e3 }, line: { max: 1300, min: 50e3 }, stop: { max: 4000, min: 3e3 }, word: { max: 120, min: 4e3 }, kan: { max: 400, min: 10e3 } };
+// Guess the Station (next) has no time limit: its score is checked against the number of questions answered (q)
+const GZ_GAMES = { next: { max: 1e6, min: 1500 }, line: { max: 1300, min: 50e3 }, stop: { max: 4000, min: 3e3 }, word: { max: 120, min: 4e3 }, kan: { max: 400, min: 10e3 } };
 const GZ_DAY_ROUNDS = 40;      // rounds per game per player per day that are looked at
 const GZ_DAY_POSTS = 6000;     // score posts per server instance per day (hard cap)
 const GZ_DAY_READS = 20000;    // other requests per server instance per day (hard cap)
@@ -1247,6 +1248,8 @@ exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, tim
           if (!G) why = 'game';
           else if (!Number.isFinite(sc) || sc < 0 || sc > G.max) why = 'score';
           else if (ms < G.min) why = 'fast';
+          else if (b.g === 'next' && b.q == null && (sc > 1300 || ms < 50e3)) why = 'score'; // older app version: the 60-second game
+          else if (b.g === 'next' && b.q != null && !(() => { const q = Math.floor(+b.q); if (!(q >= 1 && q <= 3000)) return false; const K = q >= 11 ? Math.floor((q - 1) / 10) : 0; return sc <= 10 * q + 25 * K * (K + 1) && ms >= q * 600; })()) why = 'score';
           else {
             const d = p.d && p.d.day === day ? p.d : { day, c: {} };
             const last = (p.last && p.last[b.g]) || 0;
