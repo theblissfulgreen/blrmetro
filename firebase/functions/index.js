@@ -1139,6 +1139,8 @@ function gzWeek(ms) {
   return { key: new Date(m).toISOString().slice(0, 10), idx: Math.floor(m / 864e5 / 7), ends: m + 7 * 864e5 - 5.5 * 3600e3 };
 }
 const gzDay = (ms) => new Date((ms || Date.now()) + 5.5 * 3600e3).toISOString().slice(0, 10);
+// gaming names are unique: 'Shibli', 'SHIBLI' and 'shib li' are the same name
+const gzNameKey = (v) => String(v || '').normalize('NFKC').toLowerCase().replace(/[\s_.\-]+/g, '').slice(0, 40);
 const gzName = (v) => { v = String(v || '').replace(/\s+/g, ' ').trim(); return v.length >= 2 && v.length <= 18 && /^[\p{L}\p{N} _.\-]+$/u.test(v) ? v : ''; };
 // contest rank key: score first, then whoever reached it earlier
 const gzKey = (score, at, start) => score > 0 ? score * 1e9 + (1e9 - 1 - Math.max(0, Math.min(1e9 - 1, Math.floor((at - start) / 1000)))) : 0;
@@ -1224,7 +1226,19 @@ exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, tim
       const out = await db().runTransaction(async (tx) => {
         const s = await tx.get(P.ref), p = s.exists ? s.data() : { kh: sha(b.key), at: now, all: 0, pts: 0, wk: w.key, wkpts: 0 };
         const cs = cons.length || a === 'name' ? await tx.get(cref) : null;
-        if (name) p.name = name;
+        // claim the name if nobody else has it
+        let nameTaken = false;
+        const nk = name ? gzNameKey(name) : '';
+        if (nk && nk !== p.nk) {
+          const nref = db().doc(`gzn/${nk}`), ns = await tx.get(nref);
+          if (ns.exists && ns.get('pid') !== b.pid) nameTaken = true;
+          else {
+            tx.set(nref, { pid: b.pid, name, at: now });
+            if (p.nk) tx.delete(db().doc(`gzn/${p.nk}`));
+            p.nk = nk; p.name = name;
+          }
+        } else if (nk) p.name = name;
+        if (nameTaken && a === 'name') return { nameTaken };
         if (!p.name) p.name = 'Player';
         if (p.wk !== w.key) { p.wk = w.key; p.pts = 0; p.wkpts = 0; p.wb = {}; p.ww = {}; }
         let ok = false, why = '', sc = 0, gain = 0; const cres = [];
@@ -1273,8 +1287,9 @@ exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, tim
         p.wkpts = p.pts > 0 && !p.ban ? w.idx * 1e7 + p.pts : 0;
         p.seen = now;
         tx.set(P.ref, p);
-        return { ok, why, gain, pts: p.pts, wkpts: p.wkpts, cres };
+        return { ok, why, gain, pts: p.pts, wkpts: p.wkpts, cres, nameTaken };
       });
+      if (a === 'name' && out.nameTaken) { res.json({ err: 'taken' }); return; }
       let rank = 0;
       if (out.wkpts > 0) { try { const c = await db().collection('gzp').where('wkpts', '>', out.wkpts).where('wkpts', '<', (w.idx + 1) * 1e7).count().get(); rank = c.data().count + 1; } catch (e) {} }
       const contests = [];
@@ -1284,7 +1299,7 @@ exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, tim
         contests.push({ id: r.id, best: r.best, rank: crank });
       }
       if (out.gain || out.cres.length) GZC.boardAt = Math.min(GZC.boardAt, Date.now() - 50e3); // refresh the board soon
-      res.json({ ok: true, counted: out.ok ? out.gain : 0, why: out.why || undefined, pts: out.pts, rank, wk: w.key, contests }); return;
+      res.json({ ok: true, counted: out.ok ? out.gain : 0, why: out.why || undefined, pts: out.pts, rank, wk: w.key, contests, nameTaken: out.nameTaken || undefined }); return;
     }
     if (a === 'mine') {
       if (!gzBudget('read')) { res.json({ paused: true }); return; }
