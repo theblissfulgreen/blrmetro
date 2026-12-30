@@ -3809,7 +3809,13 @@ function renderMain(v){if(S.chat&&MT()[S.chat]&&!S.blocked[S.chat])return render
  const nm=Object.keys(MT()).filter(id=>!S.blocked[id]).length;
  const tabs=`<div class="lm-tabs" role="tablist">${[['disc',t('tDisc')],['match',t('tMatch')+(nm?` <i>${nm}</i>`:'')],['me',t('tMe')]].map(([k,l])=>`<button role="tab" data-lmtab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join('')}<span class="lm-tabbar" style="--i:${['disc','match','me'].indexOf(S.tab)}"></span></div>`;
  const gate='';const body=S.tab==='me'?meHtml():gate?gate:S.tab==='disc'?discover():matchesHtml();
- v.innerHTML=`<div class="lm">${head()}${tabs}<div class="lm-body lm-rise">${body}</div></div>`;
+  /* background refreshes used to redraw everything and replay the entrance animation, so the screen flashed:
+    now nothing is redrawn when nothing changed, and the animation plays only when the tab changes */
+ const html=`<div class="lm">${head()}${tabs}<div class="lm-body">${body}</div></div>`,cur=v.firstElementChild;
+ if(cur&&cur.__lmH===html)return;
+ const fresh=!cur||cur.__lmK!==S.tab;
+ v.innerHTML=fresh?html.replace('<div class="lm-body">','<div class="lm-body lm-rise">'):html;
+ if(v.firstElementChild){v.firstElementChild.__lmH=html;v.firstElementChild.__lmK=S.tab}
  if(S.tab==='disc'&&!gate)bindSwipe()}
 /* ---------- CHAT ---------- */
 function renderChat(v){const id=S.chat,x=smp(id),m=MT()[id];if(m&&m.real)watchChat(id);const k=km(id),b=bandTxt(k),canStart=near(id);
