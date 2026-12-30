@@ -1770,6 +1770,21 @@ nav.tabs a.ns:not([aria-current=page]) span[data-nav]{color:var(--mut)!important
 .lm-lchip.lm-board:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,transparent 45%,rgba(18,10,6,.22) 60%) 0 0/3px 3px}
 .lm-lchip.lm-board.kn:after{display:none}
 .lm-who .lm-lchip.lm-board b{font:inherit!important;letter-spacing:inherit!important;line-height:inherit!important;text-shadow:0 0 6px currentColor}
+.lm-upbar{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgb(255 255 255/.06);font-size:13px;display:flex;flex-direction:column;gap:8px}
+.lm-upbar>span{display:flex;align-items:center;gap:8px;font-weight:700}.lm-upbar.ok{color:#57D692}.lm-upbar.err{color:#ff9b9b}.lm-upbar.err .lm-btn{align-self:flex-start}
+.lm-upt{display:block;height:6px;border-radius:6px;background:rgb(255 255 255/.12);overflow:hidden}.lm-upt b{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#E5468F,#DCB672);transition:width .4s}
+.lm-upbar.ok .lm-upt b{background:#57D692}.lm-uptip{margin:8px 0 0;font-size:12px;opacity:.7}
+.lm-utk{position:relative;height:24px;margin:2px 17px 0 6px}
+.lm-utrail,.lm-uton{position:absolute;left:0;top:15px;height:4px;border-radius:4px}.lm-utrail{right:0;background:rgb(255 255 255/.14)}
+.lm-uton{background:linear-gradient(90deg,#E5468F,#DCB672);transition:width .7s cubic-bezier(.3,.7,.2,1)}
+.lm-utst{position:absolute;top:12px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#1C1222;border:2px solid rgb(255 255 255/.3);box-sizing:border-box;transition:border-color .3s,background .3s}
+.lm-utst.on{border-color:#DCB672;background:#DCB672}
+.lm-uttrain{position:absolute;top:2px;margin-left:-30px;transition:left .7s cubic-bezier(.3,.7,.2,1);filter:drop-shadow(0 2px 4px rgb(0 0 0/.45))}
+.lm-utk.up .lm-uttrain svg{animation:lmChug .5s ease-in-out infinite alternate}
+@keyframes lmChug{from{transform:translateY(0)}to{transform:translateY(-1.5px)}}
+.lm-utk.ok .lm-uton{background:#57D692}.lm-utk.ok .lm-utst.on{border-color:#57D692;background:#57D692}
+.lm-utk.err .lm-utrail{background:rgb(255 155 155/.25)}
+@media (prefers-reduced-motion:reduce){.lm-uttrain,.lm-uton{transition:none}.lm-utk.up .lm-uttrain svg{animation:none}}
 </style>
 </head>
 <body>
@@ -3384,10 +3399,14 @@ const phSig=u=>u.length+':'+u.slice(-48);
 const PHERR={};
 window.__lmShareAgain=()=>{for(const k of Object.keys(PHURL))delete PHURL[k];PUB_SIG='';NET_AT=0;try{toast(LK()==='kn'?'ಫೋಟೋಗಳನ್ನು ಮತ್ತೆ ಹಂಚಲಾಗುತ್ತಿದೆ…':'Sharing your photos again…')}catch(e){}publish().then(()=>{SV=null;loadSV()}).catch(()=>{})};
 function shrinkData(u){return new Promise(res=>{try{const im=new Image();im.onload=()=>{try{const M=640,sc=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);let q=.82,o=c.toDataURL('image/jpeg',q);while(o.length>380000&&q>.4){q-=.12;o=c.toDataURL('image/jpeg',q)}res(o)}catch(e){res(u)}};im.onerror=()=>res(u);im.src=u}catch(e){res(u)}})}
-async function publish(){const A=netA();if(!A||!S.prof||!S.prof.done)return;if(!SV&&!loadSV.busy)try{loadSV()}catch(e){}const uid=A.user.uid,p=S.prof;
+async function publish(){if(publish.busy){publish.again=1;return}publish.busy=1;try{await publish1()}finally{publish.busy=0;if(publish.again){publish.again=0;setTimeout(publish,0)}}}
+async function publish1(){const A=netA();if(!A||!S.prof||!S.prof.done)return;if(!SV&&!loadSV.busy)try{loadSV()}catch(e){}const uid=A.user.uid,p=S.prof;
  try{const urls=[];const ph=(p.photos||[]).slice(0,4);
+  const need=ph.map((u,i)=>u&&u.startsWith('data:')&&(!PHURL[i]||PHURL[i].sig!==phSig(u))?i:-1).filter(i=>i>=0);
+  if(need.length){clearTimeout(upBar.t);UPST={state:'up',total:need.length,done:0};if(isOpen())render()}let bad=0;
   for(let i=0;i<ph.length;i++){const u=ph[i];if(!u)continue;if(!u.startsWith('data:')){urls.push(u);continue}const sg=phSig(u);
-   try{if(!PHURL[i]||PHURL[i].sig!==sg){const up=u.length>380000?await shrinkData(u):u;PHURL[i]={sig:sg,url:await A.net.putPhoto(uid,i,up)}}urls.push(PHURL[i].url);NETST.ph='';PHERR[i]=''}catch(e){NETST.ph='photo '+(e&&e.code||e);PHERR[i]=String(e&&e.code||e)}}
+   try{if(!PHURL[i]||PHURL[i].sig!==sg){const up=u.length>380000?await shrinkData(u):u;PHURL[i]={sig:sg,url:await A.net.putPhoto(uid,i,up)};if(UPST&&UPST.state==='up'){UPST.done++;if(isOpen())render()}}urls.push(PHURL[i].url);NETST.ph='';PHERR[i]=''}catch(e){bad++;NETST.ph='photo '+(e&&e.code||e);PHERR[i]=String(e&&e.code||e)}}
+  if(need.length&&UPST){UPST.state=bad?'err':'ok';if(isOpen())render();if(!bad)upBar.t=setTimeout(()=>{UPST=null;if(isOpen())render()},8000)}
   const pos=myPos();
   const d={n:String(p.name||'').slice(0,20),g:p.gender||'',a:p.age||'',see:p.see||'all',v:p.v||{},blur:!!p.blur,photos:urls,paused:!!S.paused,
    lat:pos?pos.lat:null,lng:pos?pos.lng:null,del:false};
@@ -3551,8 +3570,21 @@ function photoSlots(arr,who){const T3=[];const ex=who==='p'?rvTiles(arr):[];cons
  pend.forEach(x=>{if(T3.length<3)T3.push(`<div class="lm-slot has rv"><img src="${e_(x.url)}" alt=""><span class="lm-rvtag wait">⏳ ${e_(t('rvWait'))}</span></div>`)});
  if(BUSYPH&&BUSYPH.who===who&&T3.length<3)T3.push(`<div class="lm-slot has busy"><img src="${BUSYPH.u}" alt=""><span class="lm-rvtag busy"><i class="lm-spin"></i>${e_(BUSYPH.msg)}</span></div>`);
  if(T3.length<3&&arr.length+pend.length<MAX_PH&&!(BUSYPH&&BUSYPH.who===who)){const x=rej[rej.length-1];
-  T3.push(x?`<label class="lm-slot has rej"><img src="${e_(x.url)}" alt=""><span class="lm-rvtag no">✕ ${e_(t('rvNo'))}<b>＋ ${e_(t('rvAgain'))}</b></span><input type="file" class="lm-phin" data-who="${who}" data-rvdone="${e_(x.id)}" accept="image/*" hidden></label>`:`<label class="lm-slot add"><span>+</span><input type="file" class="lm-phin" data-who="${who}" accept="image/*" hidden></label>`)}
- while(T3.length<3)T3.push('<div class="lm-slot"></div>');return `<div class="lm-slots">${T3.join('')}</div>${who==='p'&&S.prof&&S.prof.done?sharedHtml(arr):''}`}
+  T3.push(x?`<label class="lm-slot has rej"><img src="${e_(x.url)}" alt=""><span class="lm-rvtag no">✕ ${e_(t('rvNo'))}<b>＋ ${e_(t('rvAgain'))}</b></span><input type="file" class="lm-phin" data-who="${who}" data-rvdone="${e_(x.id)}" accept="image/*" hidden></label>`:`<label class="lm-slot add"><span>+</span><input type="file" class="lm-phin" data-who="${who}" accept="image/*" multiple hidden></label>`)}
+ while(T3.length<3)T3.push('<div class="lm-slot"></div>');
+ const kn=LK()==='kn',free=3-arr.length,tip=free>1&&!(BUSYPH&&BUSYPH.who===who)?`<p class="lm-uptip">${kn?'ಸಲಹೆ: ಗ್ಯಾಲರಿಯಿಂದ ಒಮ್ಮೆಗೆ '+free+' ಫೋಟೋಗಳವರೆಗೆ ಆರಿಸಬಹುದು':'Tip: you can pick up to '+free+' photos at once from your gallery'}</p>`:'';
+ const live=who==='p'&&S.prof&&S.prof.done,bar=live?upBar():'';
+ return `<div class="lm-slots">${T3.join('')}</div>${bar||(live?sharedHtml(arr):'')}${tip}`}
+/* photo upload status: "Uploading photo 2 of 3…" → "✓ 3 photos uploaded" (or what went wrong) */
+let UPST=null;
+/* the upload bar is a little metro line: one station per photo, the train moves on as each photo uploads */
+function upTrack(pct,done,total,st){let stn='';for(let i=1;i<=total;i++)stn+=`<i class="lm-utst${i<=done?' on':''}" style="left:${(i/total*100).toFixed(1)}%"></i>`;
+ return `<div class="lm-utk ${st}" aria-hidden="true"><i class="lm-utrail"></i><i class="lm-uton" style="width:${pct}%"></i><i class="lm-utst on" style="left:0%"></i>${stn}<span class="lm-uttrain" style="left:${pct}%"><svg viewBox="0 0 40 18" width="34" height="16"><path d="M3 4.5Q3 2 5.5 2H31q5 0 7.5 5.5L39 12q.4 3-2.6 3H5.5Q3 15 3 12.5Z" fill="#E5468F"/><path d="M3 10.5h36" stroke="#DCB672" stroke-width="1.6"/><rect x="6.5" y="4.5" width="5" height="4" rx="1" fill="#fff" opacity=".92"/><rect x="13.5" y="4.5" width="5" height="4" rx="1" fill="#fff" opacity=".92"/><rect x="20.5" y="4.5" width="5" height="4" rx="1" fill="#fff" opacity=".92"/><path d="M29 4.5h2.6q3 0 4.6 4h-7.2Z" fill="#fff" opacity=".92"/><circle cx="10" cy="16" r="1.6" fill="#2a1830"/><circle cx="31" cy="16" r="1.6" fill="#2a1830"/></svg></span></div>`}
+function upBar(){const u=UPST;if(!u)return '';const kn=LK()==='kn';
+ if(u.state==='up'){const n=Math.min(u.done+1,u.total),w=Math.round((u.done+.5)/u.total*100);return `<div class="lm-upbar" role="status"><span><i class="lm-spin"></i>${kn?`ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ ${n}/${u.total}…`:u.total>1?`Uploading photo ${n} of ${u.total}…`:'Uploading photo…'}</span>${upTrack(w,u.done,u.total,'up')}</div>`}
+ if(u.state==='ok')return `<div class="lm-upbar ok" role="status"><span>✓ ${kn?(u.total>1?u.total+' ಫೋಟೋಗಳು ಅಪ್‌ಲೋಡ್ ಆದವು':'ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಆಯಿತು'):(u.total>1?u.total+' photos uploaded':'Photo uploaded')}</span>${upTrack(100,u.total,u.total,'ok')}</div>`;
+ if(u.state==='err')return `<div class="lm-upbar err" role="alert"><span>⚠ ${kn?`${u.done}/${u.total} ಫೋಟೋ ಮಾತ್ರ ಅಪ್‌ಲೋಡ್ ಆಯಿತು. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ.`:`Only ${u.done} of ${u.total} uploaded. Check your internet.`}</span>${upTrack(Math.round(u.done/u.total*100),u.done,u.total,'err')}<button class="lm-btn sm" onclick="window.__lmShareAgain()">${kn?'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ':'Try again'}</button></div>`;
+ return ''}
 function rvTiles(arr){return [];const gone=S.rvGone||[],pub=(SV&&SV.pub&&SV.pub.photos)||[];return ((SV&&SV.rv)||[]).filter(x=>x&&x.url&&!arr.includes(x.url)&&!pub.includes(x.url)&&!gone.includes(x.id)&&(x.st==='pending'||x.st==='no')).sort((a,b)=>(a.at||0)-(b.at||0))}
 function blurToggle(on,who){return `<label class="lm-switch"><input type="checkbox" data-lmblur="${who}" ${on?'checked':''}><i></i><span><b>${t('blurMine')}</b><small>${on?t('blurOnH'):t('blurOffH')}</small></span></label>`}
 /* ---------- real sign-up: Google or email link, then phone OTP (Firebase) ---------- */
@@ -4011,7 +4043,14 @@ function render(){const v=L$('#buddyV');if(!v)return;setTimeout(netTick,0);setTi
 document.addEventListener('input',e=>{const el=e.target;if(el&&el.id==='lmRef'){S.draft.ref=el.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);saveLocal()}});
 document.addEventListener('change',e=>{const el=e.target;if(!el.closest||!el.closest('.lm'))return;const D=S.draft;
  if(el.id==='lmAge'||el.id==='lmTerms'||el.id==='lmPriv'){D[el.id==='lmAge'?'age18':el.id==='lmTerms'?'terms':'priv']=el.checked;save();const b=L$('[data-lmnext="0"]');if(b)b.disabled=!(D.age18&&D.terms&&D.priv)}
- else if(el.classList.contains('lm-phin')){try{localStorage.removeItem('nm_phpick')}catch(_){}if(!el.files||!el.files[0]){phLog({st:'nothing chosen'});return}BUSYPH={who:el.dataset.who,u:'data:image/gif;base64,R0lGODlhAQABAAAAACw=',msg:LK()==='kn'?'ಫೋಟೋ ಸೇರಿಸಲಾಗುತ್ತಿದೆ…':'Adding photo…'};render();const who=el.dataset.who,arr=who==='d'?(D.photos=D.photos||[]):(S.prof.photos=S.prof.photos||[]);if(el.dataset.rvdone){S.rvGone=[...(S.rvGone||[]),el.dataset.rvdone];save()}photoFile(el.files[0],u=>gatePhoto(u,arr.length,()=>{if(arr.length<MAX_PH)arr.push(u);save();render();if(who==='p')toast(t('saved'))},who))}
+ else if(el.classList.contains('lm-phin')){try{localStorage.removeItem('nm_phpick')}catch(_){}if(!el.files||!el.files[0]){phLog({st:'nothing chosen'});return}const who=el.dataset.who,arr=who==='d'?(D.photos=D.photos||[]):(S.prof.photos=S.prof.photos||[]),kn=LK()==='kn';if(el.dataset.rvdone){S.rvGone=[...(S.rvGone||[]),el.dataset.rvdone];save()}
+  const all=[...el.files],free=Math.max(0,Math.min(3,MAX_PH)-arr.length),files=all.slice(0,free);if(all.length>free)toast(kn?`ಇನ್ನು ${free} ಫೋಟೋ ಮಾತ್ರ ಸೇರಿಸಬಹುದು – ಮೊದಲ ${free} ಸೇರಿಸಲಾಗುತ್ತಿದೆ`:`Only ${free} more photo${free===1?'':'s'} fit – adding the first ${free}`);
+  let k=0,added=0;const next=()=>{if(k>=files.length){BUSYPH=null;render();if(added){if(who==='p'){if(S.prof.done){NET_AT=0;setTimeout(netTick,50)}else toast(t('saved'))}else toast(kn?`✓ ${added} ಫೋಟೋ ಸೇರಿಸಲಾಗಿದೆ`:`✓ ${added} photo${added===1?'':'s'} added`)}return}
+   const f=files[k++];BUSYPH={who,u:'data:image/gif;base64,R0lGODlhAQABAAAAACw=',msg:kn?(files.length>1?`ಫೋಟೋ ಸೇರಿಸಲಾಗುತ್ತಿದೆ ${k}/${files.length}…`:'ಫೋಟೋ ಸೇರಿಸಲಾಗುತ್ತಿದೆ…'):(files.length>1?`Adding photo ${k} of ${files.length}…`:'Adding photo…')};render();
+   let moved=false;const go=()=>{if(moved)return;moved=true;setTimeout(next,0)};
+   photoFile(f,u=>gatePhoto(u,arr.length,()=>{if(arr.length<MAX_PH){arr.push(u);added++}save();go()},who));
+   const w=setInterval(()=>{if(!BUSYPH){clearInterval(w);go()}},400)};
+  next()}
  else if(el.dataset.lmblur){const on=el.checked;if(el.dataset.lmblur==='d')D.blur=on;else S.prof.blur=on;save();render()}});
 document.addEventListener('submit',e=>{if(e.target.id!=='lmSend')return;e.preventDefault();const i=L$('#lmMsg');if(i)sendMsg(i.value)});
 document.addEventListener('click',e=>{const d=L$('#lmDlg');if(d&&!d.hidden){const b=e.target.closest('[data-lmdlg]');if(b){const a=d._acts[+b.dataset.lmdlg];if(a&&a.validate&&a.validate()===false)return;closeDlg();a&&a.fn&&a.fn()}else if(e.target===d)closeDlg();return}
