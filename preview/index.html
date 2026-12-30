@@ -3402,7 +3402,15 @@ async function pullNet(){const A=netA();if(!A||NET_BUSY)return;NET_BUSY=true;
 setInterval(()=>{if(isOpen())netTick()},20000);
 /* calls must ring wherever the rider is in the app, not only after opening Life on a Metro */
 setInterval(()=>{try{if(netA()&&S.prof&&S.prof.done){startWatch();if(!PUSH_DONE)setupPush()}}catch(e){}},3000);
-function netTick(){if(!netA()||!S.prof||!S.prof.done)return;startWatch();unlockNear();startQuota();locate();const now=Date.now();if(now-NET_AT<15000)return;NET_AT=now;publish().then(pullNet)}
+/* riders arrive live (within a second or two) instead of being re-read every 15-20 s */
+let LIVE_UID=null,LIVE_UNSUB=null,LIVE_OK=false,PULL_AT=0,LIVE_RT=0;
+function liveRender(){clearTimeout(LIVE_RT);LIVE_RT=setTimeout(()=>{if(isOpen())render()},250)}
+function startLive(){const A=netA();if(!A||!A.net.watchProfiles)return;const me=A.user.uid;if(LIVE_UID===me&&LIVE_UNSUB)return;
+ if(LIVE_UNSUB){try{LIVE_UNSUB()}catch(e){}LIVE_UNSUB=null}LIVE_UID=me;
+ LIVE_UNSUB=A.net.watchProfiles(NET.since||0,rows=>{if(!rows){LIVE_OK=false;try{LIVE_UNSUB&&LIVE_UNSUB()}catch(e){}LIVE_UNSUB=null;return}LIVE_OK=true;if(!rows.length)return;
+  let mx=NET.since||0;rows.forEach(r=>{mx=Math.max(mx,r.at||0);if(r._gone||r.del||r.hidden)delete NET.p[r.uid];else{delete r._gone;NET.p[r.uid]=r}});NET.since=mx;netSave();NETST.pull='live';liveRender()})}
+function netTick(){if(!netA()||!S.prof||!S.prof.done)return;startWatch();startLive();unlockNear();startQuota();locate();const now=Date.now();if(now-NET_AT<15000)return;NET_AT=now;
+ publish().then(()=>{if(!LIVE_OK||now-PULL_AT>300000){PULL_AT=now;return pullNet()}})}
 function realPeople(){const A=netA();if(!A||!S.prof)return[];const me=A.user.uid,p=S.prof,pos=myPos();
  return Object.values(NET.p).filter(r=>r.uid!==me&&!r.hidden&&!r.paused&&r.n&&(r.g==='f'||r.g==='m')
    &&(p.see==='all'||p.see===(r.g==='f'?'w':'m'))&&(!r.see||r.see==='all'||r.see===(p.gender==='f'?'w':'m')))
@@ -3805,6 +3813,15 @@ function meHtml(){const p=S.prof,now=Date.now(),nameNext=(p.nameAt||0)+NAME_LOCK
  <details class="lm-tools"><summary>🧪 ${t('tools')}</summary><p>${t('toolsS')}</p><div class="lm-pair"><button class="lm-btn ghost sm" data-lmsimrep="1">${t('simRep')}</button>${S.case?`<button class="lm-btn ghost sm" data-lmpanel="1">${t('panelYes')}</button><button class="lm-btn ghost sm" data-lmpanel="0">${t('panelNo')}</button>`:''}<button class="lm-btn ghost sm" data-lmresetst="1">${t('resetSt')}</button></div></details>
  <div class="lm-safe"><b>${t('safety')}</b><ul>${t('tips').map(x=>`<li>${x}</li>`).join('')}</ul></div>
  <div class="lm-pair"><button class="lm-btn ghost" data-lmpause="${S.paused?0:1}">${S.paused?t('unpause'):t('pause')}</button><button class="lm-btn danger" data-lmdel="1">${t('del')}</button></div><div class="lm-pair lm-so2"><button class="lm-btn ghost" data-lmauth="signOut">${at('signOut')}</button></div><p class="lm-hint lm-so">${at('soHint')}</p>`}
+/* change only the pieces of the screen that differ (cards matched by rider), so photos and cards never blink */
+const lmKey=x=>x.nodeType===1?(x.id||x.getAttribute('data-id')||''):'';
+function lmAttrs(o,n){for(const a of [...o.attributes])if(!n.hasAttribute(a.name))o.removeAttribute(a.name);for(const a of [...n.attributes])if(o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value)}
+function lmMorph(o,n,d){if(o.isEqualNode(n))return o;if(o.nodeType!==1||n.nodeType!==1||o.tagName!==n.tagName||d<=0||(lmKey(o)!==lmKey(n))){o.replaceWith(n);return n}lmAttrs(o,n);
+ const oc=[...o.childNodes],nc=[...n.childNodes],byKey=new Map(),used=new Set();oc.forEach(x=>{const k=lmKey(x);if(k)byKey.set(k,x)});let pos=0;
+ const R=nc.map(c=>{const k=lmKey(c);let x=null;if(k)x=byKey.get(k)||null;else{while(pos<oc.length&&(used.has(oc[pos])||lmKey(oc[pos])))pos++;if(pos<oc.length&&oc[pos].nodeType===c.nodeType&&(c.nodeType!==1||oc[pos].tagName===c.tagName))x=oc[pos++]}
+  if(!x||used.has(x))return c;used.add(x);if(c.nodeType===3||c.nodeType===8){if(x.nodeValue!==c.nodeValue)x.nodeValue=c.nodeValue;return x}return lmMorph(x,c,d-1)});
+ oc.forEach(x=>{if(x.parentNode===o&&!R.includes(x))x.remove()});
+ for(let i=R.length-1;i>=0;i--){const want=R[i+1]||null;if(R[i].parentNode!==o||R[i].nextSibling!==want)o.insertBefore(R[i],want)}return o}
 function renderMain(v){if(S.chat&&MT()[S.chat]&&!S.blocked[S.chat])return renderChat(v);S.chat=null;stopChat();
  const nm=Object.keys(MT()).filter(id=>!S.blocked[id]).length;
  const tabs=`<div class="lm-tabs" role="tablist">${[['disc',t('tDisc')],['match',t('tMatch')+(nm?` <i>${nm}</i>`:'')],['me',t('tMe')]].map(([k,l])=>`<button role="tab" data-lmtab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join('')}<span class="lm-tabbar" style="--i:${['disc','match','me'].indexOf(S.tab)}"></span></div>`;
@@ -3813,7 +3830,10 @@ function renderMain(v){if(S.chat&&MT()[S.chat]&&!S.blocked[S.chat])return render
     now nothing is redrawn when nothing changed, and the animation plays only when the tab changes */
  const html=`<div class="lm">${head()}${tabs}<div class="lm-body">${body}</div></div>`,cur=v.firstElementChild;
  if(cur&&cur.__lmH===html)return;
- const fresh=!cur||cur.__lmK!==S.tab;
+ const fresh=!cur||cur.__lmK!==S.tab||!cur.classList.contains('lm');
+ if(!fresh){const dc=L$('#lmCard');if(dc&&dc.__drag){clearTimeout(renderMain.t);renderMain.t=setTimeout(render,400);return}
+  const tp=document.createElement('template');tp.innerHTML=html;lmMorph(cur,tp.content.firstElementChild,8);
+  cur.__lmH=html;if(S.tab==='disc'&&!gate)bindSwipe();return}
  v.innerHTML=fresh?html.replace('<div class="lm-body">','<div class="lm-body lm-rise">'):html;
  if(v.firstElementChild){v.firstElementChild.__lmH=html;v.firstElementChild.__lmK=S.tab}
  if(S.tab==='disc'&&!gate)bindSwipe()}
@@ -3858,10 +3878,10 @@ function rewind(){const h=netA()?hopState():{refs:0};if((h.refs|0)<REWIND_AT){co
 function flyOut(dir,done){const c=L$('#lmCard');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}c.style.transition='transform .38s cubic-bezier(.3,.7,.2,1),opacity .38s';c.style.transform=`translateX(${dir==='r'?130:-130}%) rotate(${dir==='r'?10:-10}deg)`;c.style.opacity='0';setTimeout(done,330)}
 let LDRAG=false;
 function cyclePic(el,ev){const id=el.dataset.pid,x=id==='me'?{...S.prof,n:S.prof.name}:smp(id);if(!x)return;const n=nPh(x);if(n<2)return;const r=el.getBoundingClientRect(),dir=(ev.clientX-r.left)<r.width/2?-1:1;PIX[id]=((PIX[id]||0)+dir+n)%n;const av=el.querySelector('.lm-av');if(av)av.outerHTML=avatar(x,0,'fill',PIX[id]);el.querySelectorAll('.lm-pdots i').forEach((d,k)=>d.classList.toggle('on',k===PIX[id]))}
-function bindSwipe(){const c=L$('#lmCard');if(!c)return;let x0=null,dx=0;
- let dt=null;c.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX;dx=0;dt=e.target;c.setPointerCapture(e.pointerId);c.style.transition='none'});
+function bindSwipe(){const c=L$('#lmCard');if(!c||c.__sw)return;c.__sw=1;let x0=null,dx=0;
+ let dt=null;c.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX;dx=0;c.__drag=1;dt=e.target;c.setPointerCapture(e.pointerId);c.style.transition='none'});
  c.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/28}deg)`;c.classList.toggle('lean-r',dx>40);c.classList.toggle('lean-l',dx<-40)});
- const end=ev=>{if(x0===null)return;x0=null;LDRAG=true;if(Math.abs(dx)<6){const ph=dt&&dt.closest&&dt.closest('.lm-ph[data-pid]');c.style.transform='';if(ph&&ev&&ev.type==='pointerup')cyclePic(ph,ev);return}const id=c.dataset.id;if(dx>95)like(id);else if(dx<-95)pass(id);else{c.style.transition='transform .3s cubic-bezier(.2,.8,.2,1)';c.style.transform='';c.classList.remove('lean-r','lean-l')}};
+ const end=ev=>{c.__drag=0;if(x0===null)return;x0=null;LDRAG=true;if(Math.abs(dx)<6){const ph=dt&&dt.closest&&dt.closest('.lm-ph[data-pid]');c.style.transform='';if(ph&&ev&&ev.type==='pointerup')cyclePic(ph,ev);return}const id=c.dataset.id;if(dx>95)like(id);else if(dx<-95)pass(id);else{c.style.transition='transform .3s cubic-bezier(.2,.8,.2,1)';c.style.transform='';c.classList.remove('lean-r','lean-l')}};
  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
 function reportSheet(id){const x=smp(id);let R=null;dialog(e_(t('repT')(x.n)),`<p>${t('repPanel')}</p>${MT()[id]?`<p class="lm-hint">${t('repRule')}</p>`:''}<div class="lm-reasons">${t('reasons').map((r,i)=>`<label class="lm-radio"><input type="radio" name="lmR" value="${i}" ${i===0?'checked':''}><span>${r}</span></label>`).join('')}</div><label class="lm-q" style="display:block;margin-top:12px"><b>${t('repWhat')}</b><textarea class="lm-in lm-ta" id="lmRepTxt" maxlength="600" rows="4" placeholder="${e_(t('repWhatPh'))}"></textarea></label><p class="lm-err" id="lmRepE" hidden></p>`,
  [{label:t('blockOnly'),cls:'ghost',fn:()=>{block(id);toast(t('blockedFull'))}},{label:t('repGo'),cls:'danger',validate:()=>{const tx=(L$('#lmRepTxt')?.value||'').trim();if(tx.length<20){const er=L$('#lmRepE');er.textContent=t('needTxt');er.hidden=false;return false}R={reason:+(document.querySelector('input[name=lmR]:checked')?.value||0),text:tx}},fn:()=>{(S.reportsMade=S.reportsMade||[]).push({id,...R,at:Date.now()});if(String(id).startsWith('u_')){const A=netA();if(A)A.net.report(String(id).slice(2),T.en.reasons[R.reason]||'',R.text,RM[id]&&RM[id].mid).catch(()=>{})}block(id);toast(t('reportedFull'))}}])}
@@ -4113,6 +4133,7 @@ A.db={
 const stg=getStorage(app);
 A.net={
  putProfile:(uid,d)=>setDoc(doc(fs,'profiles',uid),d,{merge:true}),
+ watchProfiles:(since,cb)=>onSnapshot(query(collection(fs,'profiles'),where('at','>',since||0)),s=>cb(s.docChanges().map(ch=>({uid:ch.doc.id,...ch.doc.data(),_gone:ch.type==='removed'}))),e=>{console.warn('LM live',e&&e.code);cb(null)}),
  listProfiles:async since=>{const q=query(collection(fs,'profiles'),where('at','>',since||0),limit(500));const r=await getDocs(q);return r.docs.map(x=>({uid:x.id,...x.data()}))},
  putPhoto:async(uid,i,dataUrl)=>{const r=sref(stg,`photos/${uid}/p${i}.jpg`);await uploadString(r,dataUrl,'data_url',{contentType:'image/jpeg'});return await getDownloadURL(r)},
  myFace:async uid=>{const [d,q,pp]=await Promise.all([getDoc(doc(fs,'faces',uid)),getDoc(doc(fs,'selfieReq',uid)).catch(()=>null),getDoc(doc(fs,'profiles',uid)).catch(()=>null)]);const f=d.exists()?d.data():{};if(pp&&pp.exists()){const x=pp.data();f.pub={photos:x.photos||[],phOk:x.phOk,sv:x.sv}}if(q&&q.exists()&&(q.data().at||0)>(f.at||0))return {...f,st:'pending',waiting:1};return f},
