@@ -3177,7 +3177,7 @@ const ZX={
   eSign:'Please sign in with Google again.',ePhone:'Please enter a 10-digit mobile number, or leave it empty.',eNet:'Couldn’t reach the server. Check your internet and try again.',claimedOk:'Claimed! We’ll send your prize within 3 working days.',
   strLead:(n,p)=>`${n} leads this week with ${p.toLocaleString('en-IN')} points`,strYou:r=>`You: No. ${r}`,strEmpty:'Top player this week wins a prize. Be the first on the board.',
   strWon:'You won a Game Zone prize! Claim it',strGo:'Game Zone',daysLeft:d=>d===1?'1 day left':`${d} days left`,
-  tabWk:'This week',stale:'Updating the leaderboard… this can take a few seconds.',picking:'This contest has ended. Winners are announced within an hour.',cPlayers:n=>`${n.toLocaleString('en-IN')} players in this contest`,place:n=>['1st','2nd','3rd'][n-1]||`${n}th`,contest:'CONTEST',playWin:'Play this game to win exciting prizes',soonWin:d=>`Contest starts ${d}`,endsIn:d=>`Ends in ${d}`,startsIn:d=>`Starts in ${d}`,ended:'Ended',
+  tabWk:'This week',checking:'Checking…',nameTaken:n=>`“${n}” is already taken by another player. Please choose a different gaming name.`,nameNet:'Couldn’t check this name. Check your internet and try again.',takenT:'Your gaming name is taken',takenS:'Another player already has this name, so the leaderboard can’t show it for you. Please choose a new one.',takenB:'Choose a new name',stale:'Updating the leaderboard… this can take a few seconds.',picking:'This contest has ended. Winners are announced within an hour.',cPlayers:n=>`${n.toLocaleString('en-IN')} players in this contest`,place:n=>['1st','2nd','3rd'][n-1]||`${n}th`,contest:'CONTEST',playWin:'Play this game to win exciting prizes',soonWin:d=>`Contest starts ${d}`,endsIn:d=>`Ends in ${d}`,startsIn:d=>`Starts in ${d}`,ended:'Ended',
   yourBest:(b,r)=>`Your best: ${b}${r?` (No. ${r})`:''}`,yourTot:(b,r)=>`Your contest total: ${b}${r?` (No. ${r})`:''}`,playWinM:'Part of a combo contest: play to win exciting prizes',cSoonB:d=>`The contest starts ${d}. Come back and play then.`,cWinners:'Winners of this contest',cEmpty:g=>`No scores yet. Play ${g} and be first on the board.`,
   wkRule:'Only your best round in each game counts this week. Namma Wordle: each day’s word counts once.',
   cRule:(g,a,b,w,m)=>m?`Only ${g} count, from ${a} to ${b}. Your best single game in each is added together: play again to beat any of them.`:w?`Only ${g} counts, from ${a} to ${b}. Each day’s word adds to your total.`:`Only ${g} counts, from ${a} to ${b}. Your best single round is your score: play again to beat it.`,
@@ -3197,7 +3197,7 @@ const ZX={
   eSign:'ದಯವಿಟ್ಟು ಮತ್ತೆ Google ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ.',ePhone:'10 ಅಂಕೆಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಹಾಕಿ, ಅಥವಾ ಖಾಲಿ ಬಿಡಿ.',eNet:'ಸರ್ವರ್ ಸಿಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',claimedOk:'ಆಯಿತು! 3 ಕೆಲಸದ ದಿನಗಳಲ್ಲಿ ಬಹುಮಾನ ಕಳುಹಿಸುತ್ತೇವೆ.',
   strLead:(n,p)=>`ಈ ವಾರ ${n} ${p.toLocaleString('en-IN')} ಅಂಕಗಳೊಂದಿಗೆ ಮುಂದಿದ್ದಾರೆ`,strYou:r=>`ನೀವು: ನಂ. ${r}`,strEmpty:'ಈ ವಾರದ ಟಾಪ್ ಆಟಗಾರರಿಗೆ ಬಹುಮಾನ. ಮೊದಲಿಗರಾಗಿ.',
   strWon:'ನೀವು ಗೇಮ್ ಜೋನ್ ಬಹುಮಾನ ಗೆದ್ದಿದ್ದೀರಿ! ಪಡೆಯಿರಿ',strGo:'ಗೇಮ್ ಜೋನ್',daysLeft:d=>`${d} ದಿನ ಬಾಕಿ`,
-  tabWk:'ಈ ವಾರ',stale:'ಲೀಡರ್‌ಬೋರ್ಡ್ ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ… ಕೆಲವು ಸೆಕೆಂಡು ಬೇಕಾಗಬಹುದು.',picking:'ಈ ಸ್ಪರ್ಧೆ ಮುಗಿದಿದೆ. ಒಂದು ಗಂಟೆಯೊಳಗೆ ವಿಜೇತರನ್ನು ಘೋಷಿಸಲಾಗುತ್ತದೆ.',cPlayers:n=>`ಈ ಸ್ಪರ್ಧೆಯಲ್ಲಿ ${n.toLocaleString('en-IN')} ಆಟಗಾರರು`,place:n=>`${n}ನೇ ಸ್ಥಾನ`,contest:'ಸ್ಪರ್ಧೆ',playWin:'ಈ ಆಟ ಆಡಿ, ಆಕರ್ಷಕ ಬಹುಮಾನ ಗೆಲ್ಲಿ',soonWin:d=>`ಸ್ಪರ್ಧೆ ${d} ಆರಂಭ`,endsIn:d=>`${d} ಬಾಕಿ`,startsIn:d=>`${d} ನಂತರ ಆರಂಭ`,ended:'ಮುಗಿದಿದೆ',
+  tabWk:'ಈ ವಾರ',checking:'ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…',nameTaken:n=>`“${n}” ಹೆಸರನ್ನು ಈಗಾಗಲೇ ಬೇರೆ ಆಟಗಾರರು ತೆಗೆದುಕೊಂಡಿದ್ದಾರೆ. ಬೇರೆ ಆಟದ ಹೆಸರು ಆರಿಸಿ.`,nameNet:'ಹೆಸರು ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',takenT:'ನಿಮ್ಮ ಆಟದ ಹೆಸರು ಬೇರೆಯವರದ್ದು',takenS:'ಈ ಹೆಸರು ಈಗಾಗಲೇ ಬೇರೆ ಆಟಗಾರರಿಗೆ ಇದೆ. ಹೊಸ ಹೆಸರು ಆರಿಸಿ.',takenB:'ಹೊಸ ಹೆಸರು ಆರಿಸಿ',stale:'ಲೀಡರ್‌ಬೋರ್ಡ್ ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ… ಕೆಲವು ಸೆಕೆಂಡು ಬೇಕಾಗಬಹುದು.',picking:'ಈ ಸ್ಪರ್ಧೆ ಮುಗಿದಿದೆ. ಒಂದು ಗಂಟೆಯೊಳಗೆ ವಿಜೇತರನ್ನು ಘೋಷಿಸಲಾಗುತ್ತದೆ.',cPlayers:n=>`ಈ ಸ್ಪರ್ಧೆಯಲ್ಲಿ ${n.toLocaleString('en-IN')} ಆಟಗಾರರು`,place:n=>`${n}ನೇ ಸ್ಥಾನ`,contest:'ಸ್ಪರ್ಧೆ',playWin:'ಈ ಆಟ ಆಡಿ, ಆಕರ್ಷಕ ಬಹುಮಾನ ಗೆಲ್ಲಿ',soonWin:d=>`ಸ್ಪರ್ಧೆ ${d} ಆರಂಭ`,endsIn:d=>`${d} ಬಾಕಿ`,startsIn:d=>`${d} ನಂತರ ಆರಂಭ`,ended:'ಮುಗಿದಿದೆ',
   yourBest:(b,r)=>`ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ: ${b}${r?` (ನಂ. ${r})`:''}`,yourTot:(b,r)=>`ನಿಮ್ಮ ಸ್ಪರ್ಧೆಯ ಒಟ್ಟು: ${b}${r?` (ನಂ. ${r})`:''}`,playWinM:'ಸಂಯೋಜಿತ ಸ್ಪರ್ಧೆಯ ಭಾಗ: ಆಡಿ, ಬಹುಮಾನ ಗೆಲ್ಲಿ',cSoonB:d=>`ಸ್ಪರ್ಧೆ ${d} ಆರಂಭವಾಗುತ್ತದೆ. ಆಗ ಬಂದು ಆಡಿ.`,cWinners:'ಈ ಸ್ಪರ್ಧೆಯ ವಿಜೇತರು',cEmpty:g=>`ಇನ್ನೂ ಅಂಕಗಳಿಲ್ಲ. ${g} ಆಡಿ, ಮೊದಲಿಗರಾಗಿ.`,
   wkRule:'ಈ ವಾರ ಪ್ರತಿ ಆಟದಲ್ಲಿ ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಸುತ್ತು ಮಾತ್ರ ಎಣಿಕೆ. ನಮ್ಮ ವರ್ಡಲ್: ಪ್ರತಿ ದಿನದ ಪದ ಒಮ್ಮೆ.',
   cRule:(g,a,b,w,m)=>m?`${a} ರಿಂದ ${b} ವರೆಗೆ ${g} ಮಾತ್ರ ಎಣಿಕೆ. ಪ್ರತಿ ಆಟದ ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಅಂಕಗಳನ್ನು ಒಟ್ಟು ಸೇರಿಸಲಾಗುತ್ತದೆ.`:w?`${a} ರಿಂದ ${b} ವರೆಗೆ ${g} ಮಾತ್ರ ಎಣಿಕೆ. ಪ್ರತಿ ದಿನದ ಪದ ಒಟ್ಟಿಗೆ ಸೇರುತ್ತದೆ.`:`${a} ರಿಂದ ${b} ವರೆಗೆ ${g} ಮಾತ್ರ ಎಣಿಕೆ. ಒಂದು ಸುತ್ತಿನ ಅತ್ಯುತ್ತಮ ಅಂಕವೇ ನಿಮ್ಮ ಸ್ಕೋರ್: ಮುರಿಯಲು ಮತ್ತೆ ಆಡಿ.`,
@@ -3219,8 +3219,8 @@ function checkMine(force){const L=BOARD&&BOARD.last;const maybe=(L&&MYH&&L.h===M
  MLOAD=gzPost({a:'mine'}).then(d=>{window.__gzdbg.mine='ok '+JSON.stringify(d&&d.win?{st:d.win.st,t:d.win.title}:d).slice(0,80);if(d&&'win' in d){MINE=d.win?{...d.win,_got:Date.now()}:null;ls.set('nm_gzw',MINE)}}).catch(()=>{}).finally(()=>{MLOAD=null;rzAll()})}
 /* every finished round goes to the server, which checks it and adds it to this week's board */
 window.__gzPost=(g,sc,ms,prac)=>{if(!gname())return;gzPost({a:'score',name:gname(),g,s:Math.max(0,Math.round(sc)||0),ms:Math.round(ms)||0,prac:prac?1:0})
- .then(d=>{if(d&&d.ok){ls.set('nm_gzr',{wk:d.wk,rank:d.rank,pts:d.pts,at:Date.now()});const cr=ls.get('nm_gzcr')||{};for(const c of d.contests||[])cr[c.id]={best:c.best,rank:c.rank,at:Date.now()};ls.set('nm_gzcr',cr);if(d.counted||(d.contests||[]).length)loadBoard(true)}}).catch(()=>{}).finally(rzAll)};
-function sync(){const n=gname();if(!n)return;gzPost({a:'name',name:n}).then(()=>loadBoard(true)).catch(()=>{})}
+ .then(d=>{if(d&&d.ok){ls.set('nm_gztaken',d.nameTaken?1:0);ls.set('nm_gzr',{wk:d.wk,rank:d.rank,pts:d.pts,at:Date.now()});const cr=ls.get('nm_gzcr')||{};for(const c of d.contests||[])cr[c.id]={best:c.best,rank:c.rank,at:Date.now()};ls.set('nm_gzcr',cr);if(d.counted||(d.contests||[]).length)loadBoard(true)}}).catch(()=>{}).finally(rzAll)};
+function sync(){const n=gname();if(!n)return;gzPost({a:'name',name:n}).then(d=>{if(d&&d.err==='taken'){ls.set('nm_gztaken',1);rzAll()}else if(d&&d.ok){ls.set('nm_gztaken',0);loadBoard(true)}}).catch(()=>{})}
 function myRank(){const r=ls.get('nm_gzr');return r&&r.wk===wkKey()?r:null}
 function rows(){const B=BOARD;if(!B||!Array.isArray(B.rows)||!B.ends||B.ends<Date.now())return[];return B.rows}
 function cons(){return (BOARD&&Array.isArray(BOARD.contests)?BOARD.contests:[]).filter(c=>c&&c.id)}
@@ -3263,7 +3263,7 @@ function tabs(){const C=cons();const T=C.map(c=>({k:c.id,l:c.title,c}));T.push({
 function boardSection(){const T=tabs();if(!T.find(x=>x.k===LBT))LBT=(T.find(x=>x.c&&cLive(x.c))||T[T.length-1]).k;const cur=T.find(x=>x.k===LBT),c=cur.c;
  const tabH=T.length>1?`<div class="gz-tabs" role="tablist">${T.map(x=>`<button class="gz-tab" role="tab" aria-selected="${x.k===LBT}" data-gztab="${zesc(x.k)}">${x.c&&cLive(x.c)?'🏆 ':''}${zesc(x.l)}</button>`).join('')}</div>`:'';
  if(!c)return `${tabH}<div class="hm-h"><h3>🏆 ${zx('hdr')}</h3><span class="gz-sub">${endsIn()}</span></div>
- <div class="gz-prize"><span>🎁 ${zesc(prizeTxt())}</span><a href="${RULES}" target="_blank" rel="noopener">${zx('rules')}</a></div>
+ ${BOARD&&BOARD.prize?`<div class="gz-prize"><span>🎁 ${zesc(BOARD.prize)}</span><a href="${RULES}" target="_blank" rel="noopener">${zx('rules')}</a></div>`:''}
  <p class="gz-rule">${zx('wkRule')}</p>${lbHtml()}${lastHtml()}`;
  return `${tabH}<div class="hm-h"><h3>🏆 ${zesc(c.title)}</h3><span class="gz-sub">${cLive(c)?zx('endsIn')(dur(c.end-Date.now())):cSoon(c)?zx('startsIn')(dur(c.start-Date.now())):zx('ended')}</span></div>
  <div class="gz-prize"><span>🎁 ${zesc(prizeList(c))}</span><a href="${RULES}" target="_blank" rel="noopener">${zx('rules')}</a></div>
@@ -3279,6 +3279,7 @@ function renderZone(){const v=Z$('#zoneV');if(!v)return;loadBoard();checkMine();
  const list=GAMES.map((g,i)=>({g,i})).sort((x,y)=>rank(x.g)-rank(y.g)||x.i-y.i).map(x=>x.g);
  v.innerHTML=`<div class="gz">
  ${winHtml()}
+ ${n&&ls.get('nm_gztaken')?`<div class="gz-win soft"><span class="gz-wi" aria-hidden="true">⚠️</span><div><b>${zx('takenT')}</b><small>${zx('takenS')}</small></div><button class="gz-wbtn" data-gzname="1">${zx('takenB')}</button></div>`:''}
  <section class="gz-top">${boardSection()}</section>
  <div class="gz-me"><div class="gz-av" aria-hidden="true">${n?zesc(n.trim()[0].toUpperCase()):'?'}</div><div class="gz-who"><small>${n?zt('me'):''}</small><b>${n?zesc(n):zt('noName')}</b><button class="gz-edit" data-gzname="1">${n?zt('edit'):zt('setName')}</button></div><div class="gz-pts"><b>${wk.toLocaleString('en-IN')}</b><small>${zt('wk')}</small></div></div>
  <section><div class="hm-h"><h3>${zt('games')}</h3></div><div class="gz-games">${list.map(g=>gameCard(g,L,b)).join('')}</div></section>
@@ -3329,9 +3330,18 @@ let PEND=null;
 function openName(game){PEND=game||null;const s=Z$('#gzSheet'),cur=gname(),pick=SUGG.slice().sort(()=>Math.random()-.5).slice(0,4);
  s.innerHTML=`<div class="gz-card" role="dialog" aria-modal="true" aria-labelledby="gzQ"><h2 id="gzQ">${zt('nameQ')}</h2><p>${zt('nameSub')}</p><input id="gzName" maxlength="18" autocomplete="off" placeholder="${zesc(zt('namePh'))}" value="${zesc(cur)}"><p class="gz-err" id="gzErr" hidden>${zt('nameErr')}</p><div class="gz-ideas"><small>${zt('ideas')}</small>${pick.map(x=>`<button class="gz-idea" data-gzidea="${zesc(x)}">${zesc(x)}</button>`).join('')}</div><div class="gz-acts"><button class="gz-cancel" data-gzcancel="1">${zt('cancel')}</button><button class="gz-save" data-gzsave="1">${PEND?zt('save'):zt('saveOnly')}</button></div></div>`;
  s.hidden=false;setTimeout(()=>{const i=Z$('#gzName');if(i){i.focus();i.select()}},50)}
-function saveName(){const i=Z$('#gzName');const v=(i?i.value:'').replace(/\s+/g,' ').trim();
- if(v.length<2||v.length>18||!/^[\p{L}\p{N} _.\-]+$/u.test(v)){Z$('#gzErr').hidden=false;return}
- ls.set('nm_gname',v);lastSent='';Z$('#gzSheet').hidden=true;sync();rz();
+/* gaming names are unique (capitals don't matter): the server checks before the name is saved */
+let NAMEBUSY=false;
+async function saveName(){const i=Z$('#gzName');const v=(i?i.value:'').replace(/\s+/g,' ').trim();const er=Z$('#gzErr'),sv=Z$('[data-gzsave]');
+ const bad=m=>{if(er){er.textContent=m;er.hidden=false}};
+ if(v.length<2||v.length>18||!/^[\p{L}\p{N} _.\-]+$/u.test(v)){bad(zt('nameErr'));return}
+ if(NAMEBUSY)return;NAMEBUSY=true;const old=sv?sv.textContent:'';if(sv){sv.disabled=true;sv.textContent=zx('checking')}
+ let d=null;try{d=await gzPost({a:'name',name:v})}catch(e){d=null}
+ NAMEBUSY=false;if(sv){sv.disabled=false;sv.textContent=old}
+ if(!d||(!d.ok&&!d.err)){bad(zx('nameNet'));return}
+ if(d.err==='taken'){bad(zx('nameTaken')(v));return}
+ if(d.err){bad(zx('nameNet'));return}
+ ls.set('nm_gname',v);ls.set('nm_gztaken',0);Z$('#gzSheet').hidden=true;loadBoard(true);rz();
  if(PEND){const g=PEND;PEND=null;const b=document.createElement('button');b.hidden=true;b.dataset.qgame=g;document.body.appendChild(b);b.click();b.remove()}}
 document.addEventListener('click',e=>{const q=e.target.closest('[data-qgame]');if(q&&q.isConnected&&!q.hidden&&!gname()){e.stopPropagation();e.preventDefault();openName(q.dataset.qgame);return}},true);
 document.addEventListener('click',e=>{const el=e.target.closest('[data-gzname],[data-gzidea],[data-gzsave],[data-gzcancel],[data-ctab]');if(!el)return;const d=el.dataset;
