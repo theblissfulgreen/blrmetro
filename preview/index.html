@@ -4039,7 +4039,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(b.dataset.lmcallok){const m=MT()[b.dataset.lmcallok],A=netA();if(m&&A){(m.callOk=m.callOk||{})[A.user.uid]=true;A.net.callOk(m.mid,true).then(()=>toast(t('callAllowed'))).catch(()=>{});render()}return}
  const a=b.dataset.lmcall;if(a==='accept')acceptCall();else if(a==='decline')declineCall();else if(a==='end')endCall('ended');
  else if(a==='mute'&&CALL){CALL.muted=!CALL.muted;CALL.stream.getAudioTracks().forEach(tr=>tr.enabled=!CALL.muted);callUI()}},true);
-function render(){const v=L$('#buddyV');if(!v)return;setTimeout(netTick,0);setTimeout(shieldSync,0);if(netA())setTimeout(setupPush,1500);if(!S.prof||!S.prof.done)renderSetup(v);else if(!authOk())renderGate(v);else if([2,3].includes(standI()))renderBan(v);else renderMain(v)}
+function refreshProf(){const o=L$('#lmProf');if(!o||o.hidden||!o.dataset.id)return;const x=smp(o.dataset.id);if(!x)return;const n=o.cloneNode(false);n.innerHTML=profView(x);if(!o.isEqualNode(n))lmMorph(o,n,12)}
+function render(){const v=L$('#buddyV');if(!v)return;setTimeout(refreshProf,0);setTimeout(netTick,0);setTimeout(shieldSync,0);if(netA())setTimeout(setupPush,1500);if(!S.prof||!S.prof.done)renderSetup(v);else if(!authOk())renderGate(v);else if([2,3].includes(standI()))renderBan(v);else renderMain(v)}
 /* ---------- events ---------- */
 document.addEventListener('input',e=>{const el=e.target;if(el&&el.id==='lmRef'){S.draft.ref=el.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);saveLocal()}});
 document.addEventListener('change',e=>{const el=e.target;if(!el.closest||!el.closest('.lm'))return;const D=S.draft;
@@ -4052,7 +4053,7 @@ document.addEventListener('change',e=>{const el=e.target;if(!el.closest||!el.clo
    photoFile(f,u=>gatePhoto(u,arr.length,()=>{if(arr.length<MAX_PH){arr.push(u);added++}save();go()},who));
    const w=setInterval(()=>{if(!BUSYPH){clearInterval(w);go()}},400)};
   next()}
- else if(el.dataset.lmblur){const on=el.checked;if(el.dataset.lmblur==='d')D.blur=on;else S.prof.blur=on;save();render()}});
+ else if(el.dataset.lmblur){const on=el.checked;if(el.dataset.lmblur==='d')D.blur=on;else{S.prof.blur=on;NET_AT=0;setTimeout(netTick,30)}save();render()}});
 document.addEventListener('submit',e=>{if(e.target.id!=='lmSend')return;e.preventDefault();const i=L$('#lmMsg');if(i)sendMsg(i.value)});
 document.addEventListener('click',e=>{const d=L$('#lmDlg');if(d&&!d.hidden){const b=e.target.closest('[data-lmdlg]');if(b){const a=d._acts[+b.dataset.lmdlg];if(a&&a.validate&&a.validate()===false)return;closeDlg();a&&a.fn&&a.fn()}else if(e.target===d)closeDlg();return}
  const mo=L$('#lmMatch');if(mo&&!mo.hidden){const b=e.target.closest('[data-lmmm]');if(b||e.target===mo){mo.classList.remove('on');mo.hidden=true;if(b&&b.dataset.lmmm!=='later'){S.tab='match';S.chat=b.dataset.lmmm;save();render()}}return}
