@@ -1126,7 +1126,7 @@ exports.selfieNudge = onDocumentCreated({ document: 'nudgeReq/{id}', region: REG
 // =====================================================================================
 const crypto = require('crypto');
 // Guess the Station (next) has no time limit: its score is checked against the number of questions answered (q)
-const GZ_GAMES = { next: { max: 1e6, min: 1500 }, line: { max: 1300, min: 50e3 }, stop: { max: 4000, min: 3e3 }, word: { max: 120, min: 4e3 }, kan: { max: 400, min: 10e3 } };
+const GZ_GAMES = { next: { max: 1e6, min: 1500 }, stop: { max: 4000, min: 3e3 }, kan: { max: 400, min: 10e3 } };
 const GZ_DAY_ROUNDS = 40;      // rounds per game per player per day that are looked at
 const GZ_DAY_POSTS = 6000;     // score posts per server instance per day (hard cap)
 const GZ_DAY_READS = 20000;    // other requests per server instance per day (hard cap)
@@ -1274,7 +1274,8 @@ exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, tim
             p.wb = p.wb || {}; p.ww = p.ww || {};
             if (b.g === 'word') { if (p.ww[day] == null) { p.ww[day] = sc; gain = sc; } }
             else if (sc > (p.wb[b.g] || 0)) { gain = sc - (p.wb[b.g] || 0); p.wb[b.g] = sc; }
-            p.pts = Object.values(p.wb).reduce((x, y) => x + (+y || 0), 0) + Object.values(p.ww).reduce((x, y) => x + (+y || 0), 0);
+            // only games still in the app count (Which Line? and Namma Wordle were removed)
+            p.pts = Object.entries(p.wb).reduce((x, [k, y]) => x + (GZ_GAMES[k] ? (+y || 0) : 0), 0);
             p.all = (p.all || 0) + gain;
             // contests for this game that are running now
             if (cons.length) {
