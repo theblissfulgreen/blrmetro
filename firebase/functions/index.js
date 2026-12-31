@@ -1128,7 +1128,97 @@ const crypto = require('crypto');
 // Guess the Station (next) has no time limit: its score is checked against the number of questions answered (q)
 // Metro Mind (mind): the server rebuilds every Time Attack puzzle from its number and re-checks the tracks, so the score can't be made up
 // City Dash (dash): the server replays the whole run from its start number and the player's swipes
-const GZ_GAMES = { next: { max: 1e6, min: 1500 }, mind: { max: 30000, min: 5e3 }, dash: { max: 200000, min: 3e3 }, stop: { max: 4000, min: 3e3 }, kan: { max: 400, min: 10e3 } };
+// Jungle Serpent (snake): the server replays the whole run from its start number and the player's steering
+const GZ_GAMES = { next: { max: 1e6, min: 1500 }, mind: { max: 30000, min: 5e3 }, dash: { max: 200000, min: 3e3 }, snake: { max: 2000000, min: 3e3 }, stop: { max: 4000, min: 3e3 }, kan: { max: 400, min: 10e3 } };
+/* Jungle Serpent engine: same code as in the app */
+/* Jungle Serpent engine: an exact step-by-step run (30 steps a second) shared by the app and the server.
+   The server replays a run from its start number and the player's steering, and must get the same score. */
+var JSX=(function(){
+var rng=function(a){a=a>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}};
+var hash=function(a,b,c,d){var h=(a|0)^Math.imul(b|0,0x27d4eb2d)^Math.imul(c|0,0x165667b1)^Math.imul(d|0,0x9e3779b1);h=Math.imul(h^(h>>>15),0x85ebca6b);h=Math.imul(h^(h>>>13),0xc2b2ae35);return(h^(h>>>16))>>>0};
+var HZ=30,DT=1/HZ,MAXT=HZ*60*30,HN=1024,VER=1,SP=0.3,CH=24;
+/* own sine (plain arithmetic only), so the phone and the server compute exactly the same numbers */
+var PI2=6.283185307179586;function fsin(x){x=x-Math.floor(x/PI2)*PI2;if(x>3.141592653589793)x-=PI2;var x2=x*x,t=x,s=x;for(var n=1;n<12;n++){t=-t*x2/((2*n)*(2*n+1));s+=t}return s}
+var SIN=[],COS=[];for(var i=0;i<HN;i++){SIN.push(fsin(i*PI2/HN));COS.push(fsin(i*PI2/HN+1.5707963267948966))}
+/* levels: area, time of day, weather */
+var LV=[{a:'clear',tod:0.30,w:'clear'},{a:'fern',tod:0.45,w:'clear'},{a:'stream',tod:0.58,w:'mist'},{a:'bamboo',tod:0.72,w:'rain'},{a:'rock',tod:0.90,w:'night'},{a:'canopy',tod:0.95,w:'storm'}];
+var lvInfo=function(L){return LV[(L-1)%LV.length]};
+var need=function(L){return 6+2*L}; /* food needed to finish level L */
+var speedOf=function(L){return Math.min(7.5,4+0.4*(L-1))};
+/* rivers: long gentle curves, far apart; a log bridge every 45 m along each */
+var RIV=46,RIVG=150;
+function riverAt(S,x,z){var best=1e9,bu=0;for(var k=-1;k<=1;k++){var base=Math.round(z/RIVG)*RIVG+k*RIVG+S.ro,off=base+3.2*fsin(x/RIV+S.rp)+1.5*fsin(x/17.3);var dv=z-off;if(Math.abs(dv)<Math.abs(best)){best=dv;bu=x}}
+ var onBridge=((((bu-S.bo)%45)+45)%45)<2.2;return{d:Math.abs(best),bridge:onBridge}}
+/* water: deep in the middle (slow), shallow at the edges (drink) */
+function waterKind(S,x,z){var r=riverAt(S,x,z);if(r.d>3.0)return 0;if(r.bridge)return 3;return r.d<1.6?2:1}
+function mk(seed,ver,mode){var R=rng(seed);var S={R:R,seed:seed>>>0,v:1,mode:mode==='p'?'p':'q',t:0,x:0,z:0,h:0,th:-1,boost:0,st:100,hu:100,vit:100,L:1,fe:0,food:0,len:14,cur:0,path:[],
+ sc:0,tsc:0,dead:false,end:'',chunks:{},objs:{},inv:0,ev:null,evN:HZ*14,hits:0,drink:0,dist:0,ro:0,rp:0,bo:0,eggs:0,bugs:0,fruit:0,lvAt:[0],bonus:0};
+ S.ro=Math.floor(R()*80)+60;S.rp=R()*6.28;S.bo=R()*45;S.h=Math.floor(R()*HN);
+ for(var i=0;i<S.len;i++)S.path.push([-(S.len-i)*SP*SIN[S.h]*0,-(S.len-i)*SP]);/* start straight behind */
+ S.path=[];for(i=S.len;i>0;i--)S.path.push([-i*SP*SIN[S.h],-i*SP*COS[S.h]]);S.path.push([0,0]);
+ return S}
+/* objects in a 24 m square, made the first time the snake comes near: trees, rocks, logs, thorns, food */
+/* jungle areas in rings around the start: the further you explore, the wilder it gets (contents depend only on the place) */
+var RING=70;function areaAt(x,z){return Math.floor(Math.sqrt(x*x+z*z)/RING)}
+function chunk(S,cx,cz){var key=cx+','+cz;if(S.chunks[key])return S.chunks[key];var R=rng(hash(S.seed,cx,cz,7)),x0=cx*CH,z0=cz*CH,b=areaAt(x0+CH/2,z0+CH/2),L=b+1,a=LV[b%LV.length].a,o=[];
+ var free=function(x,z,r){if(x*x+z*z<(14+r)*(14+r))return false;if(waterKind(S,x,z)>0&&riverAt(S,x,z).d<3.6+r)return false;for(var i=0;i<o.length;i++){var q=o[i],dx=q.x-x,dz=q.z-z,rr=q.r+r+0.6;if(dx*dx+dz*dz<rr*rr)return false}return true};
+ var put=function(k,n,rmin,rmax,solid){for(var i=0;i<n;i++){for(var tr=0;tr<6;tr++){var x=x0+R()*CH,z=z0+R()*CH,r=rmin+R()*(rmax-rmin);if(free(x,z,r)){o.push({k:k,x:x,z:z,r:r,s:solid?1:0,id:key+':'+o.length,v:Math.floor(R()*1000)});break}}}};
+ var nT=a==='canopy'?7:a==='bamboo'?3:a==='clear'?2:4;put(a==='bamboo'?'bamboo':a==='canopy'&&R()<0.4?'banyan':'tree',nT,a==='canopy'?0.7:0.45,a==='canopy'?1.4:0.8,true);
+ if(a==='bamboo')put('bamboo',5,0.5,0.9,true);
+ put('rock',a==='rock'?6:a==='clear'?1:2,0.6,a==='rock'?1.8:1.2,true);
+ put('log',a==='clear'?0:1+Math.floor(R()*2),0.4,0.45,true);
+ if(L>=2)put('thorn',Math.min(4,1+Math.floor((L-1)/2)+Math.floor(R()*2)),1.0,1.5,false);
+ put('bush',3+Math.floor(R()*4),0.6,1.2,false);
+ var fm=Math.max(0.45,1-0.07*(L-1));put('fruit',Math.round((2+R()*2)*fm),0.35,0.35,false);if(R()<0.35*fm)put('egg',1,0.4,0.4,false);if(R()<0.6)put('bug',1+Math.floor(R()*2),0.3,0.3,false);
+ for(var i=0;i<o.length;i++)if(o[i].k==='log'){o[i].ang=Math.floor(R()*HN);o[i].len=3+R()*3}
+ o.b=b;S.chunks[key]=o;return o}
+function near(S,x,z,fn){var cx=Math.floor(x/CH),cz=Math.floor(z/CH);for(var i=-1;i<=1;i++)for(var j=-1;j<=1;j++){var o=chunk(S,cx+i,cz+j);for(var k=0;k<o.length;k++)if(!o[k].gone)fn(o[k])}}
+function logDist(q,x,z){var dx=SIN[q.ang]*q.len/2,dz=COS[q.ang]*q.len/2,ax=q.x-dx,az=q.z-dz,bx=q.x+dx,bz=q.z+dz,vx=bx-ax,vz=bz-az,t=((x-ax)*vx+(z-az)*vz)/(vx*vx+vz*vz);t=t<0?0:t>1?1:t;var px=ax+vx*t-x,pz=az+vz*t-z;return Math.sqrt(px*px+pz*pz)}
+/* input: 1 = steer to heading (0..1023, or -1 to go straight), 2 = boost on/off */
+function input(S,kind,val){if(S.dead)return;if(kind===1)S.th=val<0?-1:((val|0)%HN+HN)%HN;else if(kind===2)S.boost=val?1:0}
+function radius(S){return 0.17+Math.min(0.13,S.food*0.003)}
+function step(S){if(S.dead)return;var L=S.L,inf=lvInfo(L);
+ /* steering */
+ if(S.th>=0){var df=((S.th-S.h+HN+HN/2)%HN)-HN/2,mx=11;S.h=(S.h+(df>mx?mx:df<-mx?-mx:df)+HN)%HN}
+ var wk=waterKind(S,S.x,S.z),sp=speedOf(L)*(S.mode==='p'?0.7:1);if(wk===1)sp*=0.45;
+ var bo=S.boost&&S.st>5;if(bo){sp*=1.7;S.st-=25*DT}else S.st=Math.min(100,S.st+12*DT);if(S.st<0)S.st=0;
+ var nx=S.x+SIN[S.h]*sp*DT,nz=S.z+COS[S.h]*sp*DT,r=radius(S),hit=null;
+ near(S,nx,nz,function(q){if(hit)return;if(q.s){var d=q.k==='log'?logDist(q,nx,nz):Math.sqrt((q.x-nx)*(q.x-nx)+(q.z-nz)*(q.z-nz));if(d<q.r+r*0.8)hit=q}});
+ if(hit){if(S.inv<=0){S.vit-=15;S.hits++;S.inv=HZ*0.7}S.h=(S.h+HN/2+((S.t*37)%120)-60+HN)%HN;nx=S.x;nz=S.z}
+ var mvd=Math.sqrt((nx-S.x)*(nx-S.x)+(nz-S.z)*(nz-S.z));S.x=nx;S.z=nz;S.dist+=mvd;
+ /* body: points every 0.3 m along the head's trail */
+ var lp=S.path[S.path.length-1],ddx=S.x-lp[0],ddz=S.z-lp[1],dd=Math.sqrt(ddx*ddx+ddz*ddz);
+ while(dd>=SP){lp=[lp[0]+ddx/dd*SP,lp[1]+ddz/dd*SP];S.path.push(lp);ddx=S.x-lp[0];ddz=S.z-lp[1];dd=Math.sqrt(ddx*ddx+ddz*ddz)}
+ if(S.cur<S.len&&S.t%3===0)S.cur++;var keep=Math.max(S.cur,14)+2;if(S.path.length>keep)S.path.splice(0,S.path.length-keep);
+ /* biting your own body ends the run (the first few points behind the head never count) */
+ var pl=S.path.length;for(var i=0;i<pl-10;i++){var p=S.path[i],ex=p[0]-S.x,ez=p[1]-S.z;if(ex*ex+ez*ez<(r*1.5)*(r*1.5)){S.dead=true;S.end='bite';break}}
+ if(S.dead)return;
+ /* eat, thorns */
+ var thorn=false;near(S,S.x,S.z,function(q){var dx=q.x-S.x,dz=q.z-S.z,d2=dx*dx+dz*dz;
+  if((q.k==='fruit'||q.k==='egg'||q.k==='bug')&&d2<(q.r+r+0.35)*(q.r+r+0.35)){q.gone=1;var m=1+0.25*(L-1),pts=q.k==='egg'?30:q.k==='bug'?6:10;S.sc+=Math.floor(pts*m);S.hu=Math.min(100,S.hu+(q.k==='egg'?40:q.k==='bug'?12:24));S.len+=q.k==='egg'?4:q.k==='bug'?1:2;S.food++;S.fe++;if(q.k==='egg')S.eggs++;else if(q.k==='bug')S.bugs++;else S.fruit++;S.vit=Math.min(100,S.vit+3)}
+  else if(q.k==='thorn'&&d2<q.r*q.r)thorn=true});
+ /* hunger and health */
+ var drain=(1.0+0.25*(L-1))*(S.mode==='p'?0.6:1);S.hu-=drain*DT;if(S.hu<0)S.hu=0;
+ if(thorn&&S.inv<=0)S.vit-=18*DT;if(S.hu<=0)S.vit-=5*DT;else if(S.hu>40)S.vit=Math.min(100,S.vit+1.5*DT);
+ if(wk===2){S.vit=Math.min(100,S.vit+10*DT);S.drink+=DT}
+ if(wk===1)S.vit-=3*DT;
+ /* telegraphed dangers: falling branches (level 4 on), a hunting bird (level 5 on) */
+ if(S.mode!=='p'){if(!S.ev){S.evN--;var can=L>=4;if(can&&S.evN<=0){var bird=L>=5&&S.R()<0.5,ahead=6+S.R()*5,lead=bird?(sp*2.0):ahead;
+    S.ev={k:bird?'bird':'branch',x:S.x+SIN[S.h]*lead,z:S.z+COS[S.h]*lead,r:bird?2.4:1.8,t:bird?HZ*2.2:HZ*1.6,T:bird?HZ*2.2:HZ*1.6}}}
+  else{S.ev.t--;if(S.ev.t<=0){var e=S.ev,ex2=e.x-S.x,ez2=e.z-S.z;if(ex2*ex2+ez2*ez2<e.r*e.r){S.vit-=e.k==='bird'?40:30;S.hits++}S.ev=null;S.evN=Math.max(HZ*4,HZ*(12-L))}}}
+ if(S.inv>0)S.inv--;
+ /* time score, levels */
+ if(S.t%HZ===0&&S.t>0)S.tsc+=L;
+ if(S.fe>=need(L)){S.fe-=need(L);S.L++;S.bonus+=250*S.L;S.lvAt.push(S.t)}
+ if(S.vit<=0){S.vit=0;S.dead=true;S.end=S.hu<=0?'hunger':'hurt'}
+ S.t++;if(S.t>=MAXT){S.dead=true;S.end='time'}}
+function score(S){return S.sc+S.tsc+S.bonus}
+/* the server replays a run: inputs is a flat list [tick,kind,value, ...] */
+function replay(seed,inputs,ver){if(!Array.isArray(inputs)||inputs.length>60000||inputs.length%3)return null;var S=mk(seed,ver,'q'),k=0,last=-1;
+ for(var i=0;i<inputs.length;i+=3){var tk=inputs[i],kd=inputs[i+1],vl=inputs[i+2];if(!(Number.isInteger(tk)&&tk>=last&&tk<MAXT&&(kd===1||kd===2)&&Number.isInteger(vl)&&vl>=-1&&vl<HN))return null;last=tk}
+ while(!S.dead){while(k<inputs.length&&inputs[k]===S.t){input(S,inputs[k+1],inputs[k+2]);k+=3}step(S)}
+ if(k<inputs.length)return null;return{score:score(S),t:S.t,L:S.L,food:S.food,S:S}}
+return{areaAt:areaAt,RING:RING,fsin:fsin,rng:rng,hash:hash,mk:mk,step:step,input:input,score:score,replay:replay,near:near,chunk:chunk,riverAt:riverAt,waterKind:waterKind,lvInfo:lvInfo,need:need,speedOf:speedOf,radius:radius,logDist:logDist,HZ:HZ,HN:HN,SIN:SIN,COS:COS,SP:SP,CH:CH,RIVG:RIVG,MAXT:MAXT,VER:VER,LV:LV}})();
 /* City Dash engine: same code as in the app */
 /* City Dash engine: an exact step-by-step run (60 steps a second). The app and the server run the same code,
    so the server can replay a run from its start number and the player's swipes and get the very same score. */
@@ -1435,6 +1525,7 @@ exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, tim
           else if (!Number.isFinite(sc) || sc < 0 || sc > G.max) why = 'score';
           else if (ms < G.min) why = 'fast';
           else if (b.g === 'next' && b.q == null && (sc > 1300 || ms < 50e3)) why = 'score'; // older app version: the 60-second game
+          else if (b.g === 'snake' && !(() => { const c = b.js || {}; const r = JSX.replay(Number(c.s) >>> 0, c.i, 1); return r && r.score === sc && ms >= (r.t / 30) * 1000 * 0.9; })()) why = 'score';
           else if (b.g === 'dash' && !(() => { const c = b.cd || {}; const r = CDX.replay(Number(c.s) >>> 0, c.i, c.v === 3 ? 3 : c.v === 2 ? 2 : 1); /* only Quick Rush runs are sent; v1/v2 = older app copies, v3 = 18-50 m/s area ladder */ return r && r.score === sc && ms >= (r.t / 60) * 1000 * 0.9; })()) why = 'score';
           else if (b.g === 'mind' && !(() => { const r = MMX.taScore(b.mm); return r && r.sc === sc && ms >= r.ok * 1200; })()) why = 'score';
           else if (b.g === 'next' && b.q != null && !(() => { const q = Math.floor(+b.q); if (!(q >= 1 && q <= 3000)) return false; const K = q >= 11 ? Math.floor((q - 1) / 10) : 0; return sc <= 10 * q + 25 * K * (K + 1) && ms >= q * 600; })()) why = 'score';
