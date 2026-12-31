@@ -1127,7 +1127,54 @@ exports.selfieNudge = onDocumentCreated({ document: 'nudgeReq/{id}', region: REG
 const crypto = require('crypto');
 // Guess the Station (next) has no time limit: its score is checked against the number of questions answered (q)
 // Metro Mind (mind): the server rebuilds every Time Attack puzzle from its number and re-checks the tracks, so the score can't be made up
-const GZ_GAMES = { next: { max: 1e6, min: 1500 }, mind: { max: 30000, min: 5e3 }, stop: { max: 4000, min: 3e3 }, kan: { max: 400, min: 10e3 } };
+// City Dash (dash): the server replays the whole run from its start number and the player's swipes
+const GZ_GAMES = { next: { max: 1e6, min: 1500 }, mind: { max: 30000, min: 5e3 }, dash: { max: 200000, min: 3e3 }, stop: { max: 4000, min: 3e3 }, kan: { max: 400, min: 10e3 } };
+/* City Dash engine: same code as in the app */
+/* City Dash engine: an exact step-by-step run (60 steps a second). The app and the server run the same code,
+   so the server can replay a run from its start number and the player's swipes and get the very same score. */
+var CDX=(function(){
+var rng=function(a){a=a>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}};
+var HZ=60,MAXT=HZ*60*15,JT=40,SL=40,LS=9,PU_T=HZ*8,VER=1;
+/* rows of 3 lanes: ' ' clear, L low (jump), H overhead (slide), B blocker (change lane) */
+var T0=['B  ',' B ','  B','L  ',' L ','  L','BB ',' BB','B B','LLL'];
+var T1=['BB ',' BB','B B','LLL','HHH','BL ','LB ',' LB','HB ','BH ','LLH','HLL','LHL','BLB','BHB','H H','L L'];
+var T2=['BB ',' BB','B B','LLL','HHH','BLH','HLB','LHB','BHL','BLB','BHB','HBL','LBH','BBL','LBB','BBH','HBB','LHL','HLH'];
+var TUT=[' B ','LLL','HHH','B B'];
+var speed=function(z){return 9+Math.min(14,z/110)};
+function mk(seed){return{R:rng(seed),seed:seed>>>0,t:0,z:0,lane:1,lp:1,jt:0,sl:0,rows:[],toks:[],pus:[],nz:46,ti:0,npu:260,dead:false,end:'',
+ tok:0,dist:0,sc:0,mult:0,mag:0,sh:0,inv:0,jumps:0,slides:0,dodges:0,shUsed:0,pups:0}}
+function safeLane(c,R){var o=[];for(var i=0;i<3;i++)if(c[i]===' ')o.push(i);if(!o.length)for(i=0;i<3;i++)if(c[i]!=='B')o.push(i);return o[Math.floor(R()*o.length)]}
+function addRow(S){var R=S.R,z=S.nz,c;
+ var tu=null;if(S.ti<TUT.length){tu=S.ti;c=TUT[S.ti++]}else{var L=z<300?T0:z<900?T1:T2;c=L[Math.floor(R()*L.length)]}
+ S.rows.push({z:z,c:c,done:false,tu:tu});var sl=safeLane(c,R),prev=S.rows.length>1?S.rows[S.rows.length-2].z:12;
+ if(R()<0.62){var n=0;for(var tz=prev+5;tz<z-4&&n<10;tz+=2.6){S.toks.push({z:tz,l:sl,got:false});n++}}
+ if(z>S.npu){S.pus.push({z:(prev+z)/2,l:sl,k:['mag','sh','x2'][Math.floor(R()*3)],got:false});S.npu=z+260+R()*200}
+ var v=speed(z);S.nz=z+v*0.85+6+R()*(z<300?10:z<900?7:5)}
+function input(S,code){if(S.dead)return;
+ if(code===1)S.lane=Math.max(0,S.lane-1);else if(code===2)S.lane=Math.min(2,S.lane+1);
+ else if(code===3){if(S.jt===0){S.jt=JT;S.sl=0}}
+ else if(code===4){S.jt=0;S.sl=SL}}
+function blocks(S,ch){if(ch==='B')return true;if(ch==='L'){var u=JT-S.jt;return !(S.jt>0&&u>=4&&u<=JT-3)}if(ch==='H')return !(S.sl>0);return false}
+function step(S){if(S.dead)return;while(S.nz<S.z+95)addRow(S);
+ var d=S.lane-S.lp;S.lp+=Math.abs(d)<=1/LS?d:(d>0?1/LS:-1/LS);
+ var z0=S.z,v=speed(S.z),dz=v/HZ;S.z+=dz;S.dist+=dz;S.sc+=dz*(S.mult>0?2:1);
+ if(S.jt>0)S.jt--;if(S.sl>0)S.sl--;if(S.mult>0)S.mult--;if(S.mag>0)S.mag--;if(S.inv>0)S.inv--;
+ for(var i=0;i<S.rows.length;i++){var r=S.rows[i];if(r.done)continue;if(r.z>S.z)break;if(r.z<=z0){r.done=true;continue}
+  r.done=true;var hit=false,ov=false;for(var k=0;k<3;k++){if(Math.abs(S.lp-k)<0.55&&r.c[k]!==' '){if(blocks(S,r.c[k]))hit=true;else ov=r.c[k]}}
+  if(hit){if(S.inv>0){}else if(S.sh){S.sh=0;S.inv=45;S.shUsed++}else{S.dead=true;S.end='hit';break}}
+  else{if(ov==='L')S.jumps++;else if(ov==='H')S.slides++;if(r.c!=='   ')S.dodges++}}
+ for(i=0;i<S.toks.length;i++){var o=S.toks[i];if(o.got)continue;if(o.z>S.z+0.5)break;if(o.z<z0-0.5)continue;if(S.mag>0||Math.abs(S.lp-o.l)<0.6){o.got=true;S.tok++}}
+ for(i=0;i<S.pus.length;i++){var p=S.pus[i];if(p.got||p.z>S.z+0.5||p.z<z0-0.5)continue;if(Math.abs(S.lp-p.l)<0.6){p.got=true;S.pups++;if(p.k==='mag')S.mag=PU_T;else if(p.k==='x2')S.mult=PU_T;else S.sh=1}}
+ if(S.t%120===0){var cut=S.z-6;while(S.rows.length&&S.rows[0].z<cut)S.rows.shift();while(S.toks.length&&S.toks[0].z<cut)S.toks.shift();while(S.pus.length&&S.pus[0].z<cut)S.pus.shift()}
+ S.t++;if(S.t>=MAXT){S.dead=true;S.end='time'}}
+function score(S){return Math.floor(S.sc)+S.tok*5}
+/* the server replays a run: inputs is a flat list [tick,code,tick,code,...] */
+function replay(seed,inputs){if(!Array.isArray(inputs)||inputs.length>40000||inputs.length%2)return null;var S=mk(seed),k=0,last=-1;
+ for(var i=0;i<inputs.length;i+=2){var tk=inputs[i],c=inputs[i+1];if(!(Number.isInteger(tk)&&tk>=last&&tk<MAXT&&(c===1||c===2||c===3||c===4)))return null;last=tk}
+ while(!S.dead){while(k<inputs.length&&inputs[k]===S.t){input(S,inputs[k+1]);k+=2}step(S)}
+ if(k<inputs.length)return null;
+ return{score:score(S),dist:Math.floor(S.dist),tok:S.tok,t:S.t,S:S}}
+return{rng:rng,mk:mk,step:step,input:input,score:score,replay:replay,speed:speed,HZ:HZ,JT:JT,SL:SL,PU_T:PU_T,MAXT:MAXT,VER:VER}})();
 /* Metro Mind engine: same code as in the app */
 /* Metro Mind engine: the same code runs in the app and on the server, so the server can re-check every Time Attack puzzle. */
 var MMX=(function(){
@@ -1362,6 +1409,7 @@ exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, tim
           else if (!Number.isFinite(sc) || sc < 0 || sc > G.max) why = 'score';
           else if (ms < G.min) why = 'fast';
           else if (b.g === 'next' && b.q == null && (sc > 1300 || ms < 50e3)) why = 'score'; // older app version: the 60-second game
+          else if (b.g === 'dash' && !(() => { const c = b.cd || {}; const r = CDX.replay(Number(c.s) >>> 0, c.i); return r && r.score === sc && ms >= (r.t / 60) * 1000 * 0.9; })()) why = 'score';
           else if (b.g === 'mind' && !(() => { const r = MMX.taScore(b.mm); return r && r.sc === sc && ms >= r.ok * 1200; })()) why = 'score';
           else if (b.g === 'next' && b.q != null && !(() => { const q = Math.floor(+b.q); if (!(q >= 1 && q <= 3000)) return false; const K = q >= 11 ? Math.floor((q - 1) / 10) : 0; return sc <= 10 * q + 25 * K * (K + 1) && ms >= q * 600; })()) why = 'score';
           else {
