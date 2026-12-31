@@ -370,6 +370,62 @@ body.gaming .rbar{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 .gover{text-align:center;padding:30px 0}
 .gbig{font-size:72px;font-weight:900;line-height:1;color:#ffd166;text-shadow:0 2px 12px rgb(255 209 102/.25)}
 .gover>p{margin:4px 0}.nbest{color:#c99a00;font-weight:900;font-size:20px}
+/* Metro Mind */
+.mm-home{display:flex;flex-direction:column;gap:14px}
+.mm-hero{text-align:center;padding:6px 0 0}.mm-art{width:min(260px,70%);height:auto;display:block;margin:0 auto}.mm-hero p{margin:6px 0 0;color:var(--mut);font-weight:600}
+.mm-cont{width:100%;min-height:52px;font-size:17px}
+.mm-modes{display:grid;gap:10px}
+.mm-mode{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;padding:14px;border-radius:18px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;cursor:pointer}
+.mm-mode b{display:block;font-size:16px}.mm-mode small{display:block;color:var(--mut);font-size:13px;line-height:1.35;margin-top:2px}
+.mm-mode.ta{border:2px solid #d4a94a;background:linear-gradient(135deg,rgb(212 169 74/.16),transparent 70%),var(--sf)}
+.mm-mi{font-size:24px;line-height:1;width:30px;text-align:center;flex:none}
+.mm-mode .pb{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:800;color:#ffd166;background:rgb(255 209 102/.12);border-radius:999px;padding:2px 10px}
+.mm-how{border:1px solid var(--ln);border-radius:14px;padding:10px 14px;background:var(--sf)}.mm-how summary{list-style:none;cursor:pointer;font-weight:700;color:#e2c178}.mm-how ul{margin:8px 0 2px;padding-left:18px}.mm-how li{margin:6px 0;line-height:1.4;font-size:14px}
+.mm-safe{text-align:center;font-size:13px}
+.mm-lvls h3{margin:18px 0 8px;font-size:15px;color:#e2c178}.mm-lvls>.btn{margin-top:18px;width:100%}
+.mm-lg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mm-lb{aspect-ratio:1;border-radius:14px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;min-height:48px}
+.mm-lb b{font-size:17px}.mm-lb small{font-size:10.5px;color:#ffd166;letter-spacing:1px}.mm-lb.dn{border-color:rgb(212 169 74/.6)}.mm-lb.lk{opacity:.45}
+.mm-obj{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;margin:0 0 8px}
+.mm-pp{display:inline-flex;align-items:center;gap:4px;font-size:13px;background:var(--sf);border:1px solid var(--ln);border-radius:999px;padding:4px 10px 4px 6px}.mm-pp b{font-weight:700}.mm-pp.ok{border-color:#57d692;color:#57d692}
+.mm-ic{width:18px;height:18px;flex:none}
+.mm-coach{margin:0 0 8px;font-size:13.5px;line-height:1.4;background:rgb(212 169 74/.12);border:1px solid rgb(212 169 74/.35);border-radius:12px;padding:8px 12px}
+.mm-wrap{position:relative}
+#mmSvg{display:block;width:100%;height:auto;max-height:calc(100dvh - 300px);touch-action:none;user-select:none;-webkit-user-select:none}
+.mm-msg{min-height:22px;margin-top:6px;text-align:center;font-size:13.5px;font-weight:700;line-height:1.35;color:#ffd166;opacity:0;transition:opacity .2s;pointer-events:none}
+.mm-msg.on{opacity:1}.mm-msg.bad{color:#ffb4b4}
+.mm-ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.mm-cb{min-height:46px;border-radius:14px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.mm-bg{fill:#1e1124;stroke:rgb(212 169 74/.25);stroke-width:2}
+.mm-lake ellipse{fill:#1d4f72;opacity:.55}.mm-lake path{fill:none;stroke:#7fb6dc;stroke-width:3;stroke-linecap:round;opacity:.7}
+.mm-pre{stroke:#8d7b5c;stroke-width:12;stroke-linecap:round}
+.mm-brk{stroke:#ff7a7a;stroke-width:8;stroke-dasharray:6 10;stroke-linecap:round}
+.mm-wt{font-size:26px;text-anchor:middle}
+.mm-trk{stroke:#d4a94a;stroke-width:13;stroke-linecap:round}
+.mm-hint{stroke:#fff;stroke-width:6;stroke-dasharray:4 10;stroke-linecap:round;opacity:.9;animation:mmDash 1s linear infinite}
+@keyframes mmDash{to{stroke-dashoffset:-28}}
+.mm-sel{fill:none;stroke:#ffd166;stroke-width:5}
+.mm-can{fill:rgb(255 209 102/.12);stroke:#ffd166;stroke-width:2;stroke-dasharray:5 6}
+.mm-hs{fill:none;stroke:#fff;stroke-width:4;animation:mmPulse 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes mmPulse{50%{opacity:.25}}
+.mm-n{fill:#f6efe2;stroke:#3a2340;stroke-width:4}
+.mm-x{fill:#f6efe2;stroke:#d4a94a;stroke-width:6}.mm-xi{fill:#d4a94a}
+.mm-b circle{fill:#4a3f4e;stroke:#6d6170;stroke-width:3}.mm-b path{stroke:#c9bfcc;stroke-width:4;stroke-linecap:round}
+.mm-ok{font-size:24px;font-weight:900;fill:#fff;text-anchor:middle}
+.mm-nm{font-size:14px;font-weight:700;fill:#e9dcc0;text-anchor:middle;paint-order:stroke;stroke:#1e1124;stroke-width:4px}
+.mm-train rect:first-child{stroke:#fff;stroke-width:2.5}
+.mm-res{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgb(10 5 12/.6);padding:20px}
+.mm-rin{width:min(380px,100%);background:#241329;border:1px solid rgb(212 169 74/.4);border-radius:22px;padding:22px;text-align:center;display:flex;flex-direction:column;gap:10px;animation:mmIn .25s ease-out}
+@keyframes mmIn{from{transform:scale(.92);opacity:0}}
+.mm-rin h2{margin:0;font-size:24px}
+.mm-stars{font-size:44px;letter-spacing:6px}.mm-stars span{color:#4a3a4f}.mm-stars span.on{color:#ffd166;display:inline-block;animation:mmStar .4s both}
+@keyframes mmStar{from{transform:scale(0)}60%{transform:scale(1.25)}}
+.mm-sb{background:rgb(255 255 255/.04);border-radius:14px;padding:8px 12px}.mm-sr{display:flex;justify-content:space-between;padding:4px 0;font-size:14px}.mm-sr.tot{border-top:1px solid var(--ln);margin-top:4px;padding-top:8px;font-size:16px}.mm-sr.tot b{color:#ffd166}
+.mm-rin .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (prefers-reduced-motion:reduce){.mm-hint,.mm-hs,.mm-stars span.on,.mm-rin{animation:none}}
+/* card art and icon */
+.a-mind{display:flex;align-items:center;justify-content:center}.a-mind svg{width:80%;height:auto}
+.gi-mind svg{width:100%;height:100%}
 .cvw{position:relative;height:min(300px,46vh);border-radius:20px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .cvw canvas{width:100%;height:100%;display:block}
 .cvmsg{position:absolute;left:0;right:0;bottom:12px;text-align:center;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -2555,7 +2611,8 @@ Object.assign(W.kn,{tabPlay:'ಆಟ',playT:'ಮೆಟ್ರೋದಲ್ಲಿ �
  knQ:'ಇದನ್ನು ಕನ್ನಡದಲ್ಲಿ ಹೇಗೆ ಹೇಳುವುದು?',knQk:'ಇದರ ಇಂಗ್ಲಿಷ್ ಅರ್ಥ ಏನು?',enter:'ಸರಿ',del:'⌫'});
 
 Object.assign(W.en,{tabGuide:'Route',chooseBoth:'Pick start and end',estNote:'Road prices are approximate.',dataNote:'Unofficial app · not affiliated with BMRCL · Times may vary a few minutes.',safe:'Stop alert',buyT:'Ticket',share:'Share',am9:'9 AM',pm6:'6 PM',allWays:'All ways, side by side',savings:'Money you save',retTrip:'Daily return trip',assume:'Petrol ₹111/litre (Bengaluru, Nov 2026). Parking at your destination not included.',playSub:'Games for your ride',g_nextD:'Metro station quiz',g_lineD:'Pick the line colour',g_stopD:'Stop at the board',g_wordD:'Guess the word',g_kanD:'Easy Kannada words',rideOff:'Plan a trip, then tap Start. We alert you before your stop.',keepOpen:'Keep the screen on for alerts.',rideOn:'Alert on. Enjoy the ride!',rideNone:'Plan a trip first.',lastAlert:'Last train:',firstLast:'This trip',noParkSt:'No parking here',busNone:'No direct bus. Take an auto or walk.',noTrain:'No trains now. Showing tomorrow’s first train.',inside:'Same ticket. Stay inside.',wdHint:'Green = right spot · Yellow = wrong spot'});Object.assign(W.kn,{tabGuide:'ದಾರಿ',chooseBoth:'ಎಲ್ಲಿಂದ, ಎಲ್ಲಿಗೆ ಆರಿಸಿ',estNote:'ರಸ್ತೆ ದರ ಅಂದಾಜು.',dataNote:'ಅನಧಿಕೃತ ಆ್ಯಪ್ · BMRCL ಜೊತೆ ಸಂಬಂಧವಿಲ್ಲ · ಸಮಯ ಸ್ವಲ್ಪ ಬದಲಾಗಬಹುದು.',safe:'ನಿಲ್ದಾಣ ಎಚ್ಚರಿಕೆ',buyT:'ಟಿಕೆಟ್',share:'ಹಂಚಿ',am9:'ಬೆಳಿಗ್ಗೆ 9',pm6:'ಸಂಜೆ 6',allWays:'ಎಲ್ಲಾ ದಾರಿಗಳ ಹೋಲಿಕೆ',savings:'ನಿಮ್ಮ ಉಳಿತಾಯ',retTrip:'ದಿನವೂ ಹೋಗಿ-ಬರುವುದು',assume:'ಪೆಟ್ರೋಲ್ ₹111/ಲೀ (ಬೆಂಗಳೂರು, ನವೆಂಬರ್ 2026). ತಲುಪುವ ಸ್ಥಳದ ನಿಲುಗಡೆ ಸೇರಿಲ್ಲ.',playSub:'ಪ್ರಯಾಣದಲ್ಲಿ ಆಟ',g_nextD:'ಮೆಟ್ರೋ ನಿಲ್ದಾಣ ರಸಪ್ರಶ್ನೆ',g_lineD:'ಮಾರ್ಗದ ಬಣ್ಣ ಆರಿಸಿ',g_stopD:'ಫಲಕದ ಬಳಿ ನಿಲ್ಲಿಸಿ',g_wordD:'ಪದ ಊಹಿಸಿ',g_kanD:'ಸುಲಭ ಕನ್ನಡ ಪದಗಳು',rideOff:'ಪ್ರಯಾಣ ಆರಿಸಿ, ಶುರು ಒತ್ತಿ. ನಿಲ್ದಾಣಕ್ಕೆ ಮೊದಲೇ ಎಚ್ಚರಿಸುತ್ತೇವೆ.',keepOpen:'ಎಚ್ಚರಿಕೆಗೆ ಸ್ಕ್ರೀನ್ ಆನ್ ಇಡಿ.',rideOn:'ಎಚ್ಚರಿಕೆ ಆನ್. ಶುಭ ಪ್ರಯಾಣ!',rideNone:'ಮೊದಲು ಪ್ರಯಾಣ ಆರಿಸಿ.',lastAlert:'ಕೊನೆಯ ರೈಲು:',firstLast:'ಈ ಪ್ರಯಾಣ',noParkSt:'ಇಲ್ಲಿ ನಿಲುಗಡೆ ಇಲ್ಲ',busNone:'ನೇರ ಬಸ್ ಇಲ್ಲ. ಆಟೋ ಅಥವಾ ನಡಿಗೆ.',noTrain:'ಈಗ ರೈಲು ಇಲ್ಲ. ನಾಳೆಯ ಮೊದಲ ರೈಲು ತೋರಿಸಲಾಗಿದೆ.',inside:'ಅದೇ ಟಿಕೆಟ್. ಒಳಗೇ ಇರಿ.',wdHint:'ಹಸಿರು = ಸರಿ ಸ್ಥಾನ · ಹಳದಿ = ಬೇರೆ ಸ್ಥಾನ'});
-const PGAMES=['next','stop','kan'];
+const PGAMES=['next','mind','stop','kan'];
+Object.assign(W.en,{g_mind:'Metro Mind',g_mindD:'Connect the city: a route puzzle'});Object.assign(W.kn,{g_mind:'ಮೆಟ್ರೋ ಮೈಂಡ್',g_mindD:'ನಗರ ಜೋಡಿಸುವ ಮಾರ್ಗ ಒಗಟು'});
 const pBest=()=>store.get('nm_best')||{},pPts=()=>+(store.get('nm_pts')||0);
 function pSave(g,sc){try{window.__gzPost&&window.__gzPost(g,sc,Date.now()-((G&&G.t0)||Date.now()),!!(G&&G.practice),G&&G.q)}catch(e){}const b=pBest(),nb=sc>(b[g]||0);if(nb){b[g]=sc;store.set('nm_best',b)}store.set('nm_pts',pPts()+Math.max(0,sc));const w=wkPts();store.set('nm_wk',{k:wkKey(),pts:w+Math.max(0,sc)});return nb}
 function wkKey(){const n=istNow(),d=new Date(Date.UTC(+n.year,+n.month-1,+n.day)),wd=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-wd);return d.toISOString().slice(0,10)}
@@ -2569,6 +2626,7 @@ const lineIds=()=>Object.keys(M.lines);
 function pArt(g){const C=lineIds().map(l=>M.lines[l].color);
  if(g==='next')return`<div class="art a-next"><span class="trk"></span>${[0,1,2,3].map(i=>`<span class="sd${i===2?' q':''}" style="left:${12+i*25}%">${i===2?'?':''}</span>`).join('')}</div>`;
  if(g==='line')return`<div class="art a-line">${C.map((c,i)=>`<span style="background:${c};animation-delay:${i*.18}s"></span>`).join('')}</div>`;
+ if(g==='mind')return`<div class="art a-mind">${mmArt()}</div>`;
  if(g==='stop')return`<div class="art a-stop"><span class="plat"></span><span class="tr"><i></i><i></i><i></i></span><span class="sb">STOP</span></div>`;
  if(g==='word')return`<div class="art a-word">${'METRO'.split('').map((c,i)=>`<span class="${['g','y','x','g','g'][i]}">${c}</span>`).join('')}</div>`;
  return`<div class="art a-kan"><b>ಕ</b><span>Namaskara!</span></div>`}
@@ -2658,7 +2716,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 /* ---------- game shell ---------- */
 let G=null,PAUSE=false;
-function openGame(g){unlockAudio();$('#gmo').hidden=false;document.body.classList.add('gaming');G={g,t0:Date.now()};({next:gNext,line:gLine,stop:gStop,word:gWord,kan:gKan})[g]()}
+function openGame(g){unlockAudio();$('#gmo').hidden=false;document.body.classList.add('gaming');G={g,t0:Date.now()};({next:gNext,mind:gMind,line:gLine,stop:gStop,word:gWord,kan:gKan})[g]()}
 function closeGame(){if(G&&G.stopLoop)G.stopLoop();clearInterval(G&&G.tm);G=null;$('#gmo').hidden=true;document.body.classList.remove('gaming');if(location.hash==='#play')renderPlay()}
 function shell(title,stats,body){$('#gmo').innerHTML=`<div class="gtop"><button class="gback" data-qact="close" aria-label="${t('back')}">‹</button><b>${title}</b><span class="gstat" id="gStat">${stats}</span></div><div class="gbody" id="gBody">${body}</div>`}
 function gameOver(g,sc,extra=''){const nb=pSave(g,sc);clearInterval(G.tm);G.over=true;$('#gBody').innerHTML=`<div class="gover"><div class="gbig">${sc}</div><p>${t('score')}</p>${nb&&sc>0?`<p class="nbest">★ ${t('newBest')}</p>`:`<p class="note">${t('yourBest')}: ${pBest()[g]||0}</p>`}${extra}<div class="row2"><button class="btn sec" data-qact="close">${t('back')}</button><button class="btn pri" data-qgame="${g}">${t('again')}</button></div></div>`}
@@ -2741,6 +2799,267 @@ function wlQ(){const ids=ORDER.filter(id=>ST[id].l&&ST[id].l.length);const id=rn
  $('#gQ').innerHTML=`<div class="qcard"><p class="ql">${t('wlQ')}</p><h3 class="qh big">${esc(sname(id))}</h3><p class="qt">${esc(sub(id))}</p></div><div class="lopts">${lineIds().map(l=>`<button class="lb2" data-qline="${l}" style="--lc:${M.lines[l].color}"><span></span>${lname(l)}</button>`).join('')}</div>`}
 function wlAns(btn){if(G.lock)return;const ok=G.ok.includes(btn.dataset.qline);G.lock=1;flash(btn,ok);if(!ok)G.ok.forEach(l=>document.querySelector(`[data-qline="${l}"]`).classList.add('ok'));
  if(ok){G.stk++;G.sc+=10+Math.min(G.stk-1,5)*2}else G.stk=0;$('#gStat').innerHTML=statHtml();const g0=G;setTimeout(()=>{if(G===g0&&!G.over){G.lock=0;wlQ()}},ok?380:900)}
+
+/* Metro Mind engine: the same code runs in the app and on the server, so the server can re-check every Time Attack puzzle. */
+var MMX=(function(){
+var rng=function(a){a=a>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}};
+var CAP={t:1,n:2,x:4,b:0};
+var K=function(a,b){return a<b?a+'-'+b:b+'-'+a};
+var xy=function(P,i){return[i%P.W,Math.floor(i/P.W)]};
+function adj(P,a,b){if(a===b||!P.st[a]||!P.st[b])return false;var p=xy(P,a),q=xy(P,b);return Math.abs(p[0]-q[0])<=1&&Math.abs(p[1]-q[1])<=1}
+function crosses(P,set,a,b){var p=xy(P,a),q=xy(P,b);if(p[0]===q[0]||p[1]===q[1])return false;var c=p[1]*P.W+q[0],d=q[1]*P.W+p[0];return !!set[K(c,d)]}
+function degs(P,edges){var d={};edges.forEach(function(e){d[e[0]]=(d[e[0]]||0)+1;d[e[1]]=(d[e[1]]||0)+1});return d}
+function allEdges(P,edges){return P.pre.concat(edges)}
+/* why a new track can't be built: '' means it can */
+function why(P,edges,a,b){if(!adj(P,a,b))return 'adj';var s1=P.st[a],s2=P.st[b];if(s1.t==='b'||s2.t==='b')return 'blk';
+ var all=allEdges(P,edges),set={};all.forEach(function(e){set[K(e[0],e[1])]=1});if(set[K(a,b)])return 'dup';
+ if(crosses(P,set,a,b))return 'cross';var d=degs(P,all);if((d[a]||0)>=CAP[s1.t])return 'full'+a;if((d[b]||0)>=CAP[s2.t])return 'full'+b;
+ if(P.lim&&edges.length>=P.lim)return 'lim';return ''}
+function reach(P,edges,a){var all=allEdges(P,edges),nb={};all.forEach(function(e){(nb[e[0]]=nb[e[0]]||[]).push(e[1]);(nb[e[1]]=nb[e[1]]||[]).push(e[0])});
+ var seen={},q=[a],pr={};seen[a]=1;while(q.length){var v=q.shift();(nb[v]||[]).forEach(function(w){if(!seen[w]){seen[w]=1;pr[w]=v;q.push(w)}})}return{seen:seen,pr:pr}}
+function pathOf(P,edges,a,b){var r=reach(P,edges,a);if(!r.seen[b])return null;var p=[b];while(p[0]!==a)p.unshift(r.pr[p[0]]);return p}
+function solvedOf(P,edges){return P.pass.map(function(p){return !!reach(P,edges,p.a).seen[p.b]})}
+function done(P,edges){return solvedOf(P,edges).every(Boolean)}
+/* replay a list of tracks: every one must be buildable in order */
+function legal(P,edges){var cur=[];for(var i=0;i<edges.length;i++){var e=edges[i];if(!Array.isArray(e)||e.length!==2)return false;var a=+e[0],b=+e[1];if(!(a>=0&&b>=0&&a<P.W*P.H&&b<P.W*P.H))return false;if(why(P,cur,a,b))return false;cur.push([a,b])}return true}
+
+/* puzzle maker: lays the routes first, so every puzzle has a solution by construction */
+function gen(spec,seed){for(var k=0;k<400;k++){var P=try1(spec,rng((seed>>>0)*7919+k*104729+1));if(P){P.seed=seed>>>0;return P}}
+ if(spec.np>1||spec.holes||spec.nb||spec.nx||spec.broken){var F=gen({W:spec.W,H:spec.H,np:1,minLen:2},seed);if(F)F.fb=1;return F}return null}
+function try1(S,R){var W=S.W,H=S.H,N=W*H,st=[],i,ri=function(n){return Math.floor(R()*n)};
+ for(i=0;i<N;i++)st.push({t:'n'});
+ var cells=[];for(i=0;i<N;i++)cells.push(i);
+ var pick=function(){for(var j=cells.length-1;j>0;j--){var r=ri(j+1),tmp=cells[j];cells[j]=cells[r];cells[r]=tmp}};pick();
+ var c=0;for(i=0;i<(S.holes||0);i++)st[cells[c++]]=null;
+ var mid=[];for(i=0;i<N;i++){var x=i%W,y=Math.floor(i/W);if(x>0&&y>0&&x<W-1&&y<H-1&&st[i])mid.push(i)}
+ for(i=0;i<(S.nx||0)&&mid.length;i++){var m=mid.splice(ri(mid.length),1)[0];st[m]={t:'x'}}
+ for(i=0;i<(S.nb||0);i++){while(c<N&&(!st[cells[c]]||st[cells[c]].t!=='n'))c++;if(c<N)st[cells[c++]]={t:'b'}}
+ var P={W:W,H:H,st:st,pass:[],pre:[],brk:[],lim:0,tt:S.time||0,sol:[]};
+ var used={},solE=[],solSet={},xuse={};
+ for(var p=0;p<S.np;p++){
+  var free=[];for(i=0;i<N;i++)if(st[i]&&st[i].t==='n'&&!used[i])free.push(i);
+  var ok=false;
+  for(var tries=0;tries<30&&!ok;tries++){
+   var a=free[ri(free.length)],b=free[ri(free.length)];if(a===undefined||a===b)continue;
+   var pa=xy(P,a),pb=xy(P,b);if(Math.max(Math.abs(pa[0]-pb[0]),Math.abs(pa[1]-pb[1]))<(S.minLen||2))continue;
+   var path=bfs(P,a,b,used,solSet,R,xuse);if(!path||path.length-1<(S.minLen||2))continue;
+   if(S.np>1&&path.length-1>(S.maxLen||99))continue;
+   path.forEach(function(v,j){if(st[v].t==='x'){xuse[v]=(xuse[v]||0)+1}else used[v]=1;if(j){var e=[path[j-1],v];solE.push(e);solSet[K(e[0],e[1])]=1}});
+   st[a]={t:'t'};st[b]={t:'t'};P.pass.push({a:a,b:b});ok=true}
+  if(!ok)return null}
+ if(S.nx){var shared=Object.keys(xuse).some(function(v){return xuse[v]>=2});if(!shared)return null;
+  /* an interchange no route needs is just a normal station */
+  for(i=0;i<N;i++)if(st[i]&&st[i].t==='x'&&!xuse[i])st[i]={t:'n'}}
+ if(S.broken){var r0=pathOf({W:W,H:H,st:st,pre:solE},[],P.pass[0].a,P.pass[0].b);if(!r0||r0.length<4)return null;
+  var gap=1+ri(r0.length-3);var pre=[],sol=[];
+  for(i=1;i<r0.length;i++){var e2=[r0[i-1],r0[i]];if(i===gap+1){sol.push(e2);P.brk.push(e2)}else pre.push(e2)}
+  var keyp={};pre.forEach(function(e){keyp[K(e[0],e[1])]=1});P.pre=pre;solE=solE.filter(function(e){return !keyp[K(e[0],e[1])]})}
+ P.sol=solE;P.tgt=solE.length;
+ if(S.limit!=null)P.lim=solE.length+S.limit;
+ if(!legal(P,P.sol)||!done(P,P.sol))return null;
+ if(done(P,[]))return null;
+ var nm=[];for(i=0;i<NAMES.length;i++)nm.push(i);for(i=nm.length-1;i>0;i--){var r2=ri(i+1),t2=nm[i];nm[i]=nm[r2];nm[r2]=t2}
+ P.pass.forEach(function(q,j){q.na=nm[2*j];q.nb=nm[2*j+1];q.sh=j});
+ return P}
+function bfs(P,a,b,used,solSet,R,xuse){var N=P.W*P.H,seen={},pr={},q=[a];seen[a]=1;
+ var dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+ while(q.length){var v=q.shift();if(v===b)break;var p=xy(P,v);
+  var ds=dirs.slice();for(var j=ds.length-1;j>0;j--){var r=Math.floor(R()*(j+1)),t=ds[j];ds[j]=ds[r];ds[r]=t}
+  /* straight moves first, so routes look like metro lines */
+  ds.sort(function(u,w){return (Math.abs(u[0])+Math.abs(u[1]))-(Math.abs(w[0])+Math.abs(w[1]))});
+  for(var d=0;d<ds.length;d++){var x=p[0]+ds[d][0],y=p[1]+ds[d][1];if(x<0||y<0||x>=P.W||y>=P.H)continue;var w=y*P.W+x;
+   if(seen[w]||!P.st[w])continue;var s=P.st[w];if(s.t==='b'||s.t==='t')continue;if(used[w])continue;if(s.t==='x'&&(xuse[w]||0)>=2)continue;
+   if(crosses(P,solSet,v,w))continue;seen[w]=1;pr[w]=v;q.push(w)}}
+ if(!seen[b])return null;var path=[b];while(path[0]!==a)path.unshift(pr[path[0]]);
+ return path}
+
+/* Time Attack: puzzle number i gets the same size for everyone */
+function tier(i){if(i<1)return{W:4,H:4,np:1,minLen:3};if(i<2)return{W:4,H:5,np:1,minLen:4,holes:2};if(i<4)return{W:4,H:5,np:2,minLen:2,holes:1};
+ if(i<6)return{W:5,H:5,np:2,minLen:3,holes:2,nb:1};if(i<9)return i%3===0?{W:5,H:6,np:2,minLen:3,holes:2,nb:1,nx:1}:{W:5,H:6,np:2,minLen:3,holes:3,nb:2};return{W:5,H:6,np:3,minLen:2,holes:2,nb:2}}
+var TA_SEC=60,TA_MAX=60;
+/* Time Attack score from the list of puzzles played, in order: [{s:seed,e:[[a,b],...]}] (no tracks = skipped) */
+function taScore(list){var sc=0,stk=0,ok=0,seen={},trk=0;if(!Array.isArray(list)||list.length>TA_MAX)return null;
+ for(var i=0;i<list.length;i++){var it=list[i]||{},s=it.s>>>0,e=Array.isArray(it.e)?it.e:[];if(seen[s])return null;seen[s]=1;if(e.length>40)return null;
+  var P=gen(tier(i),s);if(!P)return null;if(!e.length){stk=0;continue}
+  if(!legal(P,e)||!done(P,e))return null;ok++;trk+=e.length;var pts=40+20*P.pass.length;
+  if(e.length<=P.tgt){pts+=40;stk++;pts+=10*Math.min(Math.max(0,stk-1),5)}else stk=0;sc+=pts}
+ return{sc:sc,ok:ok,trk:trk}}
+
+/* Career: 50 levels in 5 chapters */
+function level(n){var c=Math.floor((n-1)/10),g=[[4,4],[4,5],[5,5],[5,6],[5,6]][c],S={W:g[0],H:g[1],np:1,minLen:2};
+ if(n<=5){S.W=3+(n>2?1:0);S.H=4;S.minLen=n<3?2:3}
+ else if(n<=10){S.minLen=3;S.holes=1+(n>8?1:0)}
+ else if(n<=15){S.broken=1;S.minLen=n<13?3:4;S.holes=1;S.np=n>12?2:1}
+ else if(n<=20){S.limit=n<18?1:0;S.np=2;S.minLen=3;S.holes=2}
+ else if(n<=25){S.nx=1;S.np=2;S.minLen=3;S.holes=1+(n>23?1:0)}
+ else if(n<=30){S.nb=1+(n>27?1:0);S.np=n>28?2:1;S.minLen=3;S.holes=1}
+ else if(n<=40){S.np=2+(n>35?1:0);S.minLen=2;S.holes=1+(n>37?1:0);S.nb=n>33?1:0;if(n%4===0)S.nx=1}
+ else{S.np=2+(n>44?1:0);S.minLen=2;S.holes=2;S.nb=1;S.time=20+(S.np*8);if(n%3===0)S.limit=1}
+ return gen(S,9001+n*131)}
+function stars(P,trk,h3){if(h3)return 1;return trk<=P.tgt?3:trk<=P.tgt+2?2:1}
+function lvScore(P,trk,sec,first){var eff=trk<=P.tgt?200:Math.max(0,200-50*(trk-P.tgt)),tb=P.tt?(sec<=P.tt?100:Math.max(0,100-Math.round((sec-P.tt)*5))):0;return{base:500,eff:eff,time:tb,first:first?50:0,total:500+eff+tb+(first?50:0)}}
+var NAMES=[['Lakeview','ಲೇಕ್‌ವ್ಯೂ'],['Silk Market','ರೇಷ್ಮೆ ಮಾರುಕಟ್ಟೆ'],['Mango Grove','ಮಾವಿನ ತೋಪು'],['Tech Gate','ಟೆಕ್ ಗೇಟ್'],['Old Fort Road','ಹಳೆ ಕೋಟೆ ರಸ್ತೆ'],['Flower Bazaar','ಹೂವಿನ ಬಜಾರ್'],['Banyan Circle','ಆಲದ ವೃತ್ತ'],['Coffee Corner','ಕಾಫಿ ಕಾರ್ನರ್'],['Jasmine Nagar','ಮಲ್ಲಿಗೆ ನಗರ'],['Rain Tree Park','ಮಳೆಮರ ಪಾರ್ಕ್'],['Lotus Pond','ತಾವರೆ ಕೊಳ'],['Kite Hill','ಗಾಳಿಪಟ ಬೆಟ್ಟ'],['Temple Street','ದೇವಸ್ಥಾನ ಬೀದಿ'],['Bamboo Lane','ಬಿದಿರು ಲೇನ್'],['Sunrise Layout','ಸೂರ್ಯೋದಯ ಲೇಔಟ್'],['Peacock Square','ನವಿಲು ಚೌಕ']];
+function daily(ymd){return gen({W:5,H:6,np:3,minLen:2,holes:2,nb:2,nx:(+ymd%2)},(+ymd)*13+7)}
+return{rng:rng,gen:gen,why:why,legal:legal,done:done,solvedOf:solvedOf,pathOf:pathOf,adj:adj,K:K,xy:xy,CAP:CAP,tier:tier,taScore:taScore,TA_SEC:TA_SEC,level:level,stars:stars,lvScore:lvScore,NAMES:NAMES,daily:daily,degs:degs}})();
+/* 6. Metro Mind: route puzzle (engine MMX is shared with the server) */
+const MMT={en:{title:'Metro Mind',tag:'Think smart. Connect fast. Master the city.',cont:n=>`Continue: level ${n}`,allDone:'All 50 levels done! Replay for 3 stars',
+ career:'Career',careerS:s=>`50 levels · ${s} of 150 ★`,daily:'Daily puzzle',dailyS:'One new puzzle every day',dailyDone:'Done today ✓ Come back tomorrow',
+ ta:'Time Attack',taS:'60 seconds, as many puzzles as you can. Counts for the leaderboard and contests.',free:'Free Play',freeS:'Endless puzzles. No clock, no score.',best:'Best',
+ safe:'Play while you sit or wait. Never while walking, crossing roads or boarding.',howT:'How to play',
+ how:['Join stations with tracks so each filled shape reaches the outlined station with the same shape.','Drag across stations to lay track, or tap one station and then the next. Tap a track to remove it.','Start and end stations take 1 track. Normal stations take 2. Interchanges ◆ take up to 4, so two routes can share them.','Tracks join stations next to each other, also diagonally, but can’t cross. ✕ stations are closed. Lakes have no station.','★★★ with the fewest tracks, ★★ with up to 2 more, ★ otherwise.'],
+ lvl:n=>`Level ${n}`,ch:['Lakeside','Silk Quarter','Garden Junction','Tech Park','Old Town'],locked:'Finish the level before to unlock this one.',levels:'Levels',
+ trk:(n,b)=>`Tracks ${n} · best ${b}`,lim:l=>`limit ${l}`,undo:'Undo',reset:'Reset',hint:'Hint',skip:'Skip',next:'Next level',replay:'Replay',home:'Metro Mind',nextP:'Next puzzle',
+ e_adj:'Tracks only join stations next to each other.',e_blk:'That station is closed.',e_dup:'These stations are already joined.',e_cross:'Tracks can’t cross.',e_t:'Start and end stations take only 1 track.',
+ e_n:'This station already has 2 tracks. Only interchanges ◆ take more.',e_x:'This interchange is full (4 tracks).',e_lim:'Track limit reached. Remove a track first.',
+ h1:'Hint: your route can pass the glowing station.',h2:'Hint: try the dotted track.',h3T:'Show the whole route?',h3B:'You can still finish, but this level then gives 1 star.',show:'Show route',cancel:'Not now',inWay:'Some of your tracks are in the way. Try Undo or Reset.',
+ rsT:'Start again?',rsB:'This removes all your tracks on this puzzle.',rsGo:'Start again',
+ solved:'Connected!',base:'Route complete',eff:'Track efficiency',time:'Time bonus',first:'First try bonus',total:'Total',newBestL:'New best for this level',
+ rush:t=>`Rush hour: finish within ${t}s for a time bonus`,dailyT:'Today’s puzzle',dailyR:'See you tomorrow for a new puzzle.',taSolved:n=>`${n} puzzle${n===1?'':'s'} solved`,
+ coach:{1:'Drag from the filled shape to the outlined shape with the same shape.',11:'The ⚠ track is broken. Tap the two stations at the gap to repair it.',16:'This level has a track limit. Plan before you build.',21:'Two routes can share an interchange ◆. Normal stations take only 2 tracks.',26:'✕ stations are closed today. Find a way round.',31:'Several passengers now. Each shape needs its own route.',41:'Rush hour: finish within the time for a bonus. There is no penalty for being slow.'},
+ taGo:'Start Time Attack',taRule:'Only Time Attack counts for the weekly leaderboard and contests. The server re-checks every puzzle you solve.',solvedN:n=>`✓ ${n}`},
+ kn:{title:'ಮೆಟ್ರೋ ಮೈಂಡ್',tag:'ಜಾಣತನದಿಂದ ಯೋಚಿಸಿ. ಬೇಗ ಜೋಡಿಸಿ. ನಗರವನ್ನು ಗೆಲ್ಲಿ.',cont:n=>`ಮುಂದುವರಿಸಿ: ಹಂತ ${n}`,allDone:'ಎಲ್ಲ 50 ಹಂತಗಳು ಮುಗಿದಿವೆ! 3 ನಕ್ಷತ್ರಕ್ಕಾಗಿ ಮತ್ತೆ ಆಡಿ',
+ career:'ಕೆರಿಯರ್',careerS:s=>`50 ಹಂತಗಳು · 150 ರಲ್ಲಿ ${s} ★`,daily:'ದಿನದ ಒಗಟು',dailyS:'ಪ್ರತಿದಿನ ಒಂದು ಹೊಸ ಒಗಟು',dailyDone:'ಇಂದಿನದು ಮುಗಿದಿದೆ ✓ ನಾಳೆ ಬನ್ನಿ',
+ ta:'ಟೈಮ್ ಅಟ್ಯಾಕ್',taS:'60 ಸೆಕೆಂಡಿನಲ್ಲಿ ಸಾಧ್ಯವಾದಷ್ಟು ಒಗಟುಗಳು. ಲೀಡರ್‌ಬೋರ್ಡ್ ಮತ್ತು ಸ್ಪರ್ಧೆಗಳಿಗೆ ಎಣಿಕೆ.',free:'ಉಚಿತ ಆಟ',freeS:'ಅಂತ್ಯವಿಲ್ಲದ ಒಗಟುಗಳು. ಗಡಿಯಾರ ಇಲ್ಲ, ಅಂಕ ಇಲ್ಲ.',best:'ಅತ್ಯುತ್ತಮ',
+ safe:'ಕುಳಿತಾಗ ಅಥವಾ ಕಾಯುವಾಗ ಆಡಿ. ನಡೆಯುವಾಗ, ರಸ್ತೆ ದಾಟುವಾಗ ಅಥವಾ ರೈಲು ಹತ್ತುವಾಗ ಬೇಡ.',howT:'ಆಡುವುದು ಹೇಗೆ',
+ how:['ಪ್ರತಿ ತುಂಬಿದ ಆಕಾರವು ಅದೇ ಆಕಾರದ ಖಾಲಿ ನಿಲ್ದಾಣ ತಲುಪುವಂತೆ ಹಳಿಗಳಿಂದ ನಿಲ್ದಾಣಗಳನ್ನು ಜೋಡಿಸಿ.','ಹಳಿ ಹಾಕಲು ನಿಲ್ದಾಣಗಳ ಮೇಲೆ ಎಳೆಯಿರಿ, ಅಥವಾ ಒಂದು ನಿಲ್ದಾಣ ನಂತರ ಮುಂದಿನದನ್ನು ಒತ್ತಿ. ಹಳಿ ತೆಗೆಯಲು ಅದನ್ನು ಒತ್ತಿ.','ಆರಂಭ ಮತ್ತು ಕೊನೆಯ ನಿಲ್ದಾಣಕ್ಕೆ 1 ಹಳಿ. ಸಾಮಾನ್ಯ ನಿಲ್ದಾಣಕ್ಕೆ 2. ಇಂಟರ್‌ಚೇಂಜ್ ◆ ಗೆ 4 ವರೆಗೆ, ಎರಡು ಮಾರ್ಗಗಳು ಹಂಚಿಕೊಳ್ಳಬಹುದು.','ಪಕ್ಕದ ನಿಲ್ದಾಣಗಳನ್ನು ಮಾತ್ರ, ಓರೆಯಾಗಿಯೂ, ಜೋಡಿಸಬಹುದು; ಹಳಿಗಳು ಅಡ್ಡ ಹಾಯುವಂತಿಲ್ಲ. ✕ ನಿಲ್ದಾಣ ಮುಚ್ಚಿದೆ. ಕೆರೆಯಲ್ಲಿ ನಿಲ್ದಾಣ ಇಲ್ಲ.','ಕಡಿಮೆ ಹಳಿಗಳಿಗೆ ★★★, 2 ಹೆಚ್ಚುವರೆಗೆ ★★, ಇಲ್ಲದಿದ್ದರೆ ★.'],
+ lvl:n=>`ಹಂತ ${n}`,ch:['ಕೆರೆ ದಂಡೆ','ರೇಷ್ಮೆ ಕ್ವಾರ್ಟರ್','ಉದ್ಯಾನ ಜಂಕ್ಷನ್','ಟೆಕ್ ಪಾರ್ಕ್','ಹಳೆ ಪೇಟೆ'],locked:'ಇದನ್ನು ತೆರೆಯಲು ಹಿಂದಿನ ಹಂತ ಮುಗಿಸಿ.',levels:'ಹಂತಗಳು',
+ trk:(n,b)=>`ಹಳಿ ${n} · ಉತ್ತಮ ${b}`,lim:l=>`ಮಿತಿ ${l}`,undo:'ಹಿಂದೆ',reset:'ಮರುಹೊಂದಿಸಿ',hint:'ಸುಳಿವು',skip:'ಬಿಡಿ',next:'ಮುಂದಿನ ಹಂತ',replay:'ಮತ್ತೆ ಆಡಿ',home:'ಮೆಟ್ರೋ ಮೈಂಡ್',nextP:'ಮುಂದಿನ ಒಗಟು',
+ e_adj:'ಪಕ್ಕದ ನಿಲ್ದಾಣಗಳನ್ನು ಮಾತ್ರ ಜೋಡಿಸಬಹುದು.',e_blk:'ಆ ನಿಲ್ದಾಣ ಮುಚ್ಚಿದೆ.',e_dup:'ಈ ನಿಲ್ದಾಣಗಳು ಈಗಾಗಲೇ ಜೋಡಿಸಲಾಗಿದೆ.',e_cross:'ಹಳಿಗಳು ಅಡ್ಡ ಹಾಯುವಂತಿಲ್ಲ.',e_t:'ಆರಂಭ ಮತ್ತು ಕೊನೆಯ ನಿಲ್ದಾಣಕ್ಕೆ 1 ಹಳಿ ಮಾತ್ರ.',
+ e_n:'ಈ ನಿಲ್ದಾಣಕ್ಕೆ ಈಗಾಗಲೇ 2 ಹಳಿಗಳಿವೆ. ಇಂಟರ್‌ಚೇಂಜ್ ◆ ಮಾತ್ರ ಹೆಚ್ಚು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ.',e_x:'ಈ ಇಂಟರ್‌ಚೇಂಜ್ ತುಂಬಿದೆ (4 ಹಳಿ).',e_lim:'ಹಳಿ ಮಿತಿ ಮುಗಿದಿದೆ. ಮೊದಲು ಒಂದು ಹಳಿ ತೆಗೆಯಿರಿ.',
+ h1:'ಸುಳಿವು: ಹೊಳೆಯುವ ನಿಲ್ದಾಣದ ಮೂಲಕ ಮಾರ್ಗ ಹೋಗಬಹುದು.',h2:'ಸುಳಿವು: ಚುಕ್ಕೆ ಹಳಿಯನ್ನು ಪ್ರಯತ್ನಿಸಿ.',h3T:'ಸಂಪೂರ್ಣ ಮಾರ್ಗ ತೋರಿಸಬೇಕೇ?',h3B:'ನೀವು ಮುಗಿಸಬಹುದು, ಆದರೆ ಈ ಹಂತಕ್ಕೆ 1 ನಕ್ಷತ್ರ ಮಾತ್ರ.',show:'ಮಾರ್ಗ ತೋರಿಸಿ',cancel:'ಈಗ ಬೇಡ',inWay:'ನಿಮ್ಮ ಕೆಲವು ಹಳಿಗಳು ಅಡ್ಡ ಬರುತ್ತಿವೆ. ಹಿಂದೆ ಅಥವಾ ಮರುಹೊಂದಿಸಿ ಪ್ರಯತ್ನಿಸಿ.',
+ rsT:'ಮತ್ತೆ ಆರಂಭಿಸಬೇಕೇ?',rsB:'ಈ ಒಗಟಿನ ನಿಮ್ಮ ಎಲ್ಲ ಹಳಿಗಳು ತೆಗೆಯಲಾಗುತ್ತವೆ.',rsGo:'ಮತ್ತೆ ಆರಂಭಿಸಿ',
+ solved:'ಜೋಡಿಸಲಾಗಿದೆ!',base:'ಮಾರ್ಗ ಪೂರ್ಣ',eff:'ಹಳಿ ದಕ್ಷತೆ',time:'ಸಮಯ ಬೋನಸ್',first:'ಮೊದಲ ಪ್ರಯತ್ನ ಬೋನಸ್',total:'ಒಟ್ಟು',newBestL:'ಈ ಹಂತದ ಹೊಸ ಅತ್ಯುತ್ತಮ',
+ rush:t=>`ರಶ್ ಅವರ್: ಸಮಯ ಬೋನಸ್‌ಗೆ ${t} ಸೆಕೆಂಡಿನೊಳಗೆ ಮುಗಿಸಿ`,dailyT:'ಇಂದಿನ ಒಗಟು',dailyR:'ಹೊಸ ಒಗಟಿಗೆ ನಾಳೆ ಬನ್ನಿ.',taSolved:n=>`${n} ಒಗಟು ಬಿಡಿಸಲಾಗಿದೆ`,
+ coach:{1:'ತುಂಬಿದ ಆಕಾರದಿಂದ ಅದೇ ಆಕಾರದ ಖಾಲಿ ನಿಲ್ದಾಣಕ್ಕೆ ಎಳೆಯಿರಿ.',11:'⚠ ಹಳಿ ಮುರಿದಿದೆ. ಸರಿಪಡಿಸಲು ಅಂತರದ ಎರಡು ನಿಲ್ದಾಣಗಳನ್ನು ಒತ್ತಿ.',16:'ಈ ಹಂತಕ್ಕೆ ಹಳಿ ಮಿತಿ ಇದೆ. ಕಟ್ಟುವ ಮೊದಲು ಯೋಜಿಸಿ.',21:'ಎರಡು ಮಾರ್ಗಗಳು ಇಂಟರ್‌ಚೇಂಜ್ ◆ ಹಂಚಿಕೊಳ್ಳಬಹುದು. ಸಾಮಾನ್ಯ ನಿಲ್ದಾಣಕ್ಕೆ 2 ಹಳಿ ಮಾತ್ರ.',26:'✕ ನಿಲ್ದಾಣಗಳು ಇಂದು ಮುಚ್ಚಿವೆ. ಸುತ್ತಿ ಹೋಗುವ ದಾರಿ ಹುಡುಕಿ.',31:'ಈಗ ಹಲವು ಪ್ರಯಾಣಿಕರು. ಪ್ರತಿ ಆಕಾರಕ್ಕೆ ಅದರದೇ ಮಾರ್ಗ ಬೇಕು.',41:'ರಶ್ ಅವರ್: ಸಮಯದೊಳಗೆ ಮುಗಿಸಿದರೆ ಬೋನಸ್. ನಿಧಾನವಾದರೆ ದಂಡ ಇಲ್ಲ.'},
+ taGo:'ಟೈಮ್ ಅಟ್ಯಾಕ್ ಆರಂಭಿಸಿ',taRule:'ಟೈಮ್ ಅಟ್ಯಾಕ್ ಮಾತ್ರ ವಾರದ ಲೀಡರ್‌ಬೋರ್ಡ್ ಮತ್ತು ಸ್ಪರ್ಧೆಗಳಿಗೆ ಎಣಿಕೆ. ನೀವು ಬಿಡಿಸಿದ ಪ್ರತಿ ಒಗಟನ್ನು ಸರ್ವರ್ ಮತ್ತೆ ಪರಿಶೀಲಿಸುತ್ತದೆ.',solvedN:n=>`✓ ${n}`}};
+const mt=k=>{const T=MMT[LANG==='kn'?'kn':'en'];return T[k]??MMT.en[k]};
+const MMC=['#22c55e','#facc15','#f472b6','#60a5fa','#c084fc'],MMSH=['circle','tri','sq','dia','hex'];
+const mmP=()=>Object.assign({lv:1,st:{},bs:{},d:{}},store.get('nm_mm')||{});
+const mmSave=p=>store.set('nm_mm',p);
+const mmName=i=>MMX.NAMES[i][LANG==='kn'?1:0];
+const mmYmd=()=>new Date(Date.now()+330*60000).toISOString().slice(0,10).replace(/-/g,'');
+const mmRM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function mmShape(k,cx,cy,r,fill,stroke,sw){const a=`fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"`,pts=(n,rot)=>[...Array(n)].map((_,i)=>{const t=rot+i*2*Math.PI/n;return(cx+r*Math.cos(t)).toFixed(1)+','+(cy+r*Math.sin(t)).toFixed(1)}).join(' ');
+ if(k==='tri')return`<polygon points="${pts(3,-Math.PI/2)}" ${a}/>`;if(k==='sq')return`<rect x="${cx-r*.8}" y="${cy-r*.8}" width="${r*1.6}" height="${r*1.6}" rx="${r*.18}" ${a}/>`;
+ if(k==='dia')return`<polygon points="${pts(4,-Math.PI/2)}" ${a}/>`;if(k==='hex')return`<polygon points="${pts(6,0)}" ${a}/>`;return`<circle cx="${cx}" cy="${cy}" r="${r*.85}" ${a}/>`}
+const mmIco=(i,filled)=>`<svg class="mm-ic" viewBox="0 0 40 40" aria-hidden="true">${mmShape(MMSH[i],20,20,15,filled?MMC[i]:'none',MMC[i],filled?0:5)}</svg>`;
+function mmArt(){return`<svg class="mm-art" viewBox="0 0 220 90" aria-hidden="true"><path d="M30 60 L80 60 L110 30 L190 30" fill="none" stroke="${MMC[0]}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 20 L110 30 L150 70" fill="none" stroke="${MMC[2]}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>${mmShape('circle',30,60,14,MMC[0],'#fff',3)}${mmShape('circle',190,30,14,'#1b0f20',MMC[0],5)}${mmShape('tri',60,20,15,MMC[2],'#fff',3)}${mmShape('tri',150,70,15,'#1b0f20',MMC[2],5)}<rect x="96" y="16" width="28" height="28" rx="6" transform="rotate(45 110 30)" fill="#f6efe2" stroke="#d4a94a" stroke-width="5"/></svg>`}
+
+function gMind(){G.stopLoop=()=>mmStop(1);mmHome()}
+function mmStop(all){const S=G&&G.mm;if(S){clearInterval(S.clk);if(S.raf)cancelAnimationFrame(S.raf)}if(all)clearInterval(G&&G.tm)}
+function mmHome(){mmStop(1);const p=mmP(),stars=Object.values(p.st).reduce((a,b)=>a+(+b||0),0),dd=p.d[mmYmd()]!=null,b=pBest().mind||0,nx=Math.min(50,p.lv);
+ G.mm=null;shell(mt('title'),'',`<div class="mm-home"><div class="mm-hero">${mmArt()}<p>${esc(mt('tag'))}</p></div>
+ <button class="btn pri mm-cont" data-mm="lv" data-n="${nx}">▶ ${esc(p.lv>50?mt('allDone'):mt('cont')(nx))}</button>
+ <div class="mm-modes">
+ <button class="mm-mode ta" data-mm="ta"><span class="mm-mi">⏱</span><span><b>${esc(mt('ta'))}</b><small>${esc(mt('taS'))}</small>${b?`<span class="pb">${esc(mt('best'))}: ${b}</span>`:''}</span></button>
+ <button class="mm-mode" data-mm="levels"><span class="mm-mi">🗺</span><span><b>${esc(mt('career'))}</b><small>${esc(mt('careerS')(stars))}</small></span></button>
+ <button class="mm-mode" data-mm="daily"><span class="mm-mi">📅</span><span><b>${esc(mt('daily'))}</b><small>${esc(dd?mt('dailyDone'):mt('dailyS'))}</small></span></button>
+ <button class="mm-mode" data-mm="free"><span class="mm-mi">🎲</span><span><b>${esc(mt('free'))}</b><small>${esc(mt('freeS'))}</small></span></button></div>
+ <details class="mm-how"><summary>${esc(mt('howT'))} ▾</summary><ul>${mt('how').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>
+ <p class="note mm-safe">🚶‍♂️ ${esc(mt('safe'))}</p></div>`)}
+function mmLevels(){mmStop(1);const p=mmP();G.mm=null;
+ shell(mt('levels'),'',`<div class="mm-lvls">${[0,1,2,3,4].map(c=>`<h3>${c+1}. ${esc(mt('ch')[c])}</h3><div class="mm-lg">${[...Array(10)].map((_,i)=>{const n=c*10+i+1,s=+p.st[n]||0,lk=n>p.lv;
+  return`<button class="mm-lb${lk?' lk':''}${s?' dn':''}" data-mm="${lk?'lock':'lv'}" data-n="${n}" aria-label="${esc(mt('lvl')(n))}${lk?' 🔒':''}"><b>${lk?'🔒':n}</b><small>${lk?'':'★'.repeat(s)+'☆'.repeat(3-s)}</small></button>`}).join('')}</div>`).join('')}
+ <button class="btn sec" data-mm="home">‹ ${esc(mt('home'))}</button></div>`)}
+
+/* one puzzle on screen */
+function mmStart(mode,P,n){mmStop();const S={mode,P,n,E:[],U:[],sel:null,hint:0,h3:false,hs:-1,hE:[],reset:false,lock:false,t0:Date.now(),hid:0};G.mm=S;
+ const ttl=mode==='lv'?mt('lvl')(n)+' · '+mt('ch')[Math.floor((n-1)/10)]:mode==='daily'?mt('dailyT'):mode==='ta'?mt('ta'):mt('free');
+ const coach=mode==='lv'?mt('coach')[n]:'';
+ shell(esc(ttl),mmStat(),`${mode==='ta'?'<div class="tbar"><i id="gBar"></i></div>':''}<div class="mm-obj" id="mmObj"></div>${coach?`<p class="mm-coach">💡 ${esc(coach)}</p>`:''}${P.tt?`<p class="mm-coach">⏱ ${esc(mt('rush')(P.tt))}</p>`:''}
+ <div class="mm-wrap"><svg id="mmSvg" viewBox="0 0 ${P.W*100} ${P.H*100+24}" role="img" aria-label="${esc(mt('title'))}"></svg><div class="mm-msg" id="mmMsg" aria-live="polite"></div></div>
+ <div class="mm-ctl"><button class="mm-cb" data-mm="undo">↶ ${esc(mt('undo'))}</button><button class="mm-cb" data-mm="reset">⟲ ${esc(mt('reset'))}</button>${mode==='ta'?`<button class="mm-cb" data-mm="skip">⏭ ${esc(mt('skip'))}</button>`:`<button class="mm-cb" data-mm="hint">💡 ${esc(mt('hint'))}</button>`}</div>`);
+ const sv=$('#mmSvg');sv.addEventListener('pointerdown',mmDown);sv.addEventListener('pointermove',mmMove);sv.addEventListener('pointerup',mmUp);sv.addEventListener('pointercancel',()=>{S.dn=null});
+ if(P.tt)S.clk=setInterval(()=>{if(G&&G.mm===S&&!S.lock)$('#gStat').innerHTML=mmStat()},500);
+ mmDraw()}
+function mmSec(S){return Math.max(0,(Date.now()-S.t0)/1000)}
+function mmStat(){const S=G.mm;if(!S)return'';if(S.mode==='ta')return`<span>★ ${G.sc||0}</span>${(G.stk||0)>1?`<span class="fire">🔥${G.stk}</span>`:''}<span>${mt('solvedN')(G.ok||0)}</span>`;
+ const P=S.P;return`<span>${esc(mt('trk')(S.E.length,P.tgt))}${P.lim?' · '+esc(mt('lim')(P.lim)):''}</span>${P.tt?`<span>⏱ ${Math.floor(mmSec(S))}s</span>`:''}`}
+function mmComp(S){const P=S.P,all=P.pre.concat(S.E),nb={};all.forEach(e=>{(nb[e[0]]=nb[e[0]]||[]).push(e[1]);(nb[e[1]]=nb[e[1]]||[]).push(e[0])});
+ const col={};P.pass.forEach((p,i)=>{if(col[p.a]!=null)return;const q=[p.a];col[p.a]=i;while(q.length){const v=q.shift();(nb[v]||[]).forEach(w=>{if(col[w]==null){col[w]=i;q.push(w)}})}});return col}
+function mmDraw(){const S=G.mm;if(!S)return;const P=S.P,sv=$('#mmSvg');if(!sv)return;const c=i=>{const p=MMX.xy(P,i);return[p[0]*100+50,p[1]*100+50]};
+ const col=mmComp(S),ok=MMX.solvedOf(P,S.E),line=(e,cls,st)=>{const a=c(e[0]),b=c(e[1]);return`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="${cls}"${st?` style="${st}"`:''}/>`};
+ let h=`<rect x="4" y="4" width="${P.W*100-8}" height="${P.H*100+14}" rx="26" class="mm-bg"/>`;
+ for(let i=0;i<P.W*P.H;i++){if(P.st[i])continue;const p=c(i);h+=`<g class="mm-lake"><ellipse cx="${p[0]}" cy="${p[1]}" rx="40" ry="32"/><path d="M${p[0]-20} ${p[1]+2} q10 -8 20 0 t20 0" /></g>`}
+ P.pre.forEach(e=>{h+=line(e,'mm-pre')});
+ P.brk.forEach(e=>{if(!S.E.some(f=>MMX.K(f[0],f[1])===MMX.K(e[0],e[1]))){h+=line(e,'mm-brk');const a=c(e[0]),b=c(e[1]);h+=`<text x="${(a[0]+b[0])/2}" y="${(a[1]+b[1])/2+8}" class="mm-wt">⚠</text>`}});
+ S.E.forEach(e=>{const k=col[e[0]]!=null?col[e[0]]:col[e[1]];h+=line(e,'mm-trk',k!=null?`stroke:${MMC[k]}`:'')});
+ S.hE.forEach(e=>{if(!S.E.some(f=>MMX.K(f[0],f[1])===MMX.K(e[0],e[1])))h+=line(e,'mm-hint')});
+ if(S.sel!=null){const p=c(S.sel);h+=`<circle cx="${p[0]}" cy="${p[1]}" r="34" class="mm-sel"/>`;
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const q=MMX.xy(P,S.sel),x=q[0]+dx,y=q[1]+dy;if(x<0||y<0||x>=P.W||y>=P.H)continue;const j=y*P.W+x;if(j!==S.sel&&P.st[j]&&!MMX.why(P,S.E,S.sel,j)){const r=c(j);h+=`<circle cx="${r[0]}" cy="${r[1]}" r="28" class="mm-can"/>`}}}
+ if(S.hs>=0){const p=c(S.hs);h+=`<circle cx="${p[0]}" cy="${p[1]}" r="32" class="mm-hs"/>`}
+ const term={};P.pass.forEach((p,i)=>{term[p.a]=[i,1];term[p.b]=[i,0]});
+ for(let i=0;i<P.W*P.H;i++){const s=P.st[i];if(!s)continue;const p=c(i);
+  if(s.t==='t'){const [k,o]=term[i];h+=mmShape(MMSH[k],p[0],p[1],25,o?MMC[k]:'#1b0f20',o?'#fff':MMC[k],o?4:8);if(!o&&ok[k])h+=`<text x="${p[0]}" y="${p[1]+8}" class="mm-ok">✓</text>`;
+   const nm=o?P.pass[k].na:P.pass[k].nb;h+=`<text x="${p[0]}" y="${p[1]+44}" class="mm-nm">${esc(mmName(nm))}</text>`}
+  else if(s.t==='x')h+=`<rect x="${p[0]-19}" y="${p[1]-19}" width="38" height="38" rx="8" transform="rotate(45 ${p[0]} ${p[1]})" class="mm-x"/><rect x="${p[0]-7}" y="${p[1]-7}" width="14" height="14" rx="3" transform="rotate(45 ${p[0]} ${p[1]})" class="mm-xi"/>`;
+  else if(s.t==='b')h+=`<g class="mm-b"><circle cx="${p[0]}" cy="${p[1]}" r="17"/><path d="M${p[0]-8} ${p[1]-8}L${p[0]+8} ${p[1]+8}M${p[0]+8} ${p[1]-8}L${p[0]-8} ${p[1]+8}"/></g>`;
+  else h+=`<circle cx="${p[0]}" cy="${p[1]}" r="15" class="mm-n"/>`}
+ h+=`<g id="mmTr"></g>`;sv.innerHTML=h;
+ $('#mmObj').innerHTML=P.pass.map((p,i)=>`<span class="mm-pp${ok[i]?' ok':''}">${mmIco(i,1)}<b>${esc(mmName(p.na))}</b> → ${mmIco(i,0)}<b>${esc(mmName(p.nb))}</b>${ok[i]?' ✓':''}</span>`).join('');
+ $('#gStat').innerHTML=mmStat()}
+function mmPt(e){const sv=$('#mmSvg'),m=sv.getScreenCTM();if(!m)return{x:-999,y:-999};const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());return{x:p.x,y:p.y}}
+function mmNear(q,r){const P=G.mm.P;let best=-1,bd=r*r;for(let i=0;i<P.W*P.H;i++){if(!P.st[i])continue;const x=(i%P.W)*100+50,y=Math.floor(i/P.W)*100+50,d=(x-q.x)**2+(y-q.y)**2;if(d<bd){bd=d;best=i}}return best}
+function mmTrkAt(q){const S=G.mm,P=S.P;let best=-1,bd=22*22;S.E.forEach((e,k)=>{const a=MMX.xy(P,e[0]),b=MMX.xy(P,e[1]),ax=a[0]*100+50,ay=a[1]*100+50,bx=b[0]*100+50,by=b[1]*100+50,dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((q.x-ax)*dx+(q.y-ay)*dy)/(dx*dx+dy*dy))),d=(ax+t*dx-q.x)**2+(ay+t*dy-q.y)**2;if(d<bd){bd=d;best=k}});return best}
+function mmDown(e){const S=G&&G.mm;if(!S||S.lock||PAUSE)return;e.preventDefault();const q=mmPt(e),i=mmNear(q,44);S.dn={i,a:i,mv:false,tk:i<0?mmTrkAt(q):-1,err:-1};try{e.target.setPointerCapture&&$('#mmSvg').setPointerCapture(e.pointerId)}catch(x){}}
+function mmMove(e){const S=G&&G.mm;if(!S||!S.dn||S.dn.a<0||S.lock)return;const j=mmNear(mmPt(e),36);if(j<0||j===S.dn.a)return;
+ if(!MMX.adj(S.P,S.dn.a,j)){return}const w=MMX.why(S.P,S.E,S.dn.a,j);if(w==='dup'){S.dn.a=j;S.dn.mv=true;return}
+ if(w){if(S.dn.err!==j){S.dn.err=j;mmErr(w)}return}S.sel=null;mmAdd(S.dn.a,j);S.dn.a=j;S.dn.mv=true}
+function mmUp(e){const S=G&&G.mm;if(!S||!S.dn)return;const d=S.dn;S.dn=null;if(S.lock||d.mv)return;
+ if(d.i>=0){if(S.sel!=null&&S.sel!==d.i){const a=S.sel;if(MMX.adj(S.P,a,d.i)){if(mmAdd(a,d.i)){S.sel=S.lock?null:d.i;mmDraw();return}}else{mmErr('adj')}S.sel=d.i;mmDraw();return}
+  S.sel=S.sel===d.i?null:d.i;mmDraw();return}
+ if(d.tk>=0){const e2=S.E.splice(d.tk,1)[0];S.U.push({t:'d',e:e2,k:d.tk});mmTick(330);mmDraw();return}
+ S.sel=null;mmDraw()}
+function mmErr(w){const m=w==='adj'?'e_adj':w==='blk'?'e_blk':w==='dup'?'e_dup':w==='cross'?'e_cross':w==='lim'?'e_lim':(()=>{const s=G.mm.P.st[+w.slice(4)];return s&&s.t==='t'?'e_t':s&&s.t==='x'?'e_x':'e_n'})();mmMsg(mt(m),1);mmTick(150)}
+function mmMsg(m,bad){const el=$('#mmMsg');if(!el)return;el.textContent=m;el.className='mm-msg on'+(bad?' bad':'');clearTimeout(mmMsg.t);mmMsg.t=setTimeout(()=>{if(el.isConnected)el.className='mm-msg'},2200)}
+function mmTick(f){try{if(!ACTX)return;const o=ACTX.createOscillator(),g=ACTX.createGain(),t0=ACTX.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.08,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+.09);o.connect(g).connect(ACTX.destination);o.start(t0);o.stop(t0+.1)}catch(x){}try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}}
+function mmAdd(a,b){const S=G.mm,w=MMX.why(S.P,S.E,a,b);if(w){mmErr(w);return false}S.E.push([a,b]);S.U.push({t:'a',e:[a,b]});mmTick(520);mmDraw();mmCheck();return true}
+function mmUndo(){const S=G.mm;if(!S||S.lock)return;const u=S.U.pop();if(!u)return;if(u.t==='a'){const k=S.E.map(e=>MMX.K(e[0],e[1])).lastIndexOf(MMX.K(u.e[0],u.e[1]));if(k>=0)S.E.splice(k,1)}else S.E.splice(u.k,0,u.e);S.sel=null;mmDraw()}
+function mmReset(force){const S=G.mm;if(!S||S.lock)return;const go=()=>{S.E=[];S.U=[];S.sel=null;S.reset=true;mmDraw()};
+ if(!force&&S.mode!=='ta'&&S.E.length>=3)dialog(esc(mt('rsT')),`<p>${esc(mt('rsB'))}</p>`,[{label:esc(mt('cancel')),cls:'ghost'},{label:esc(mt('rsGo')),cls:'pri',fn:go}]);else go()}
+function mmHint(){const S=G.mm;if(!S||S.lock||S.mode==='ta')return;const P=S.P,has=e=>S.E.some(f=>MMX.K(f[0],f[1])===MMX.K(e[0],e[1])),miss=P.sol.filter(e=>!has(e));if(!miss.length)return;
+ const blocked=miss.some(e=>MMX.why(P,S.E,e[0],e[1]));
+ if(S.hint===0){S.hint=1;const e=miss[0];S.hs=P.st[e[1]].t!=='t'?e[1]:e[0];mmMsg(mt(blocked?'inWay':'h1'));mmDraw();return}
+ if(S.hint===1){S.hint=2;S.hs=-1;S.hE=[miss[0]];mmMsg(mt(blocked?'inWay':'h2'));mmDraw();return}
+ dialog(esc(mt('h3T')),`<p>${esc(mt('h3B'))}</p>`,[{label:esc(mt('cancel')),cls:'ghost'},{label:esc(mt('show')),cls:'pri',fn:()=>{S.h3=true;S.hE=P.sol.slice();if(blocked)mmMsg(mt('inWay'),1);mmDraw()}}])}
+function mmCheck(){const S=G.mm;if(!MMX.done(S.P,S.E))return;S.lock=true;S.sel=null;const sec=mmSec(S);clearInterval(S.clk);mmDraw();mmTrains(S,()=>mmFinish(S,sec))}
+function mmTrains(S,cb){const P=S.P,paths=P.pass.map(p=>MMX.pathOf(P,S.E,p.a,p.b)).filter(Boolean),g=$('#mmTr');chime&&S.mode!=='ta'&&chime();
+ if(!g||mmRM()){setTimeout(cb,S.mode==='ta'?250:500);return}const dur=S.mode==='ta'?520:1000,t0=performance.now();
+ const pts=paths.map(p=>p.map(i=>{const q=MMX.xy(P,i);return[q[0]*100+50,q[1]*100+50]}));
+ g.innerHTML=pts.map((_,k)=>`<g class="mm-train"><rect x="-17" y="-10" width="34" height="20" rx="9" fill="${MMC[k]}"/><rect x="-10" y="-5" width="7" height="6" rx="1.5" fill="#1b0f20"/><rect x="2" y="-5" width="7" height="6" rx="1.5" fill="#1b0f20"/></g>`).join('');
+ const els=[...g.children];const step=now=>{if(!G||G.mm!==S)return;const f=Math.max(0,Math.min(1,(now-t0)/dur));pts.forEach((pp,k)=>{const n=pp.length-1,x=f*n,i=Math.min(n-1,Math.floor(x)),u=x-i,a=pp[i],b=pp[i+1]||pp[i],X=a[0]+(b[0]-a[0])*u,Y=a[1]+(b[1]-a[1])*u,ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;els[k].setAttribute('transform',`translate(${X} ${Y}) rotate(${ang})`)});
+  if(f<1)S.raf=requestAnimationFrame(step);else setTimeout(cb,S.mode==='ta'?60:250)};S.raf=requestAnimationFrame(step)}
+function mmFinish(S,sec){if(!G||G.mm!==S)return;const P=S.P;
+ if(S.mode==='ta'){G.run.push({s:P.seed,e:S.E.map(e=>[e[0],e[1]])});const r=MMX.taScore(G.run),gain=(r?r.sc:0)-(G.sc||0);G.sc=r?r.sc:G.sc;G.ok=r?r.ok:G.ok;G.stk=S.E.length<=P.tgt?(G.stk||0)+1:0;mmMsg('+'+gain);mmTaNext();return}
+ const trk=S.E.length,stars=MMX.stars(P,trk,S.h3);
+ if(S.mode==='free'){mmResult(S,stars,null);return}
+ const p=mmP();
+ if(S.mode==='daily'){const k=mmYmd();p.d[k]=Math.max(+p.d[k]||0,stars);const ks=Object.keys(p.d).sort();while(ks.length>60)delete p.d[ks.shift()];mmSave(p);mmResult(S,stars,null);return}
+ const first=!p.st[S.n]&&!S.reset&&!S.hint,sc=MMX.lvScore(P,trk,sec,first),nb=sc.total>(+p.bs[S.n]||0);
+ p.st[S.n]=Math.max(+p.st[S.n]||0,stars);if(nb)p.bs[S.n]=sc.total;p.lv=Math.max(p.lv,S.n+1);mmSave(p);mmResult(S,stars,sc,nb)}
+function mmResult(S,stars,sc,nb){const row=(k,v)=>v?`<div class="mm-sr"><span>${esc(mt(k))}</span><b>+${v}</b></div>`:'';
+ const act=S.mode==='lv'?`${S.n<50?`<button class="btn pri" data-mm="lv" data-n="${S.n+1}">${esc(mt('next'))} ›</button>`:''}<div class="row2"><button class="btn sec" data-mm="levels">${esc(mt('levels'))}</button><button class="btn sec" data-mm="lv" data-n="${S.n}">${esc(mt('replay'))}</button></div>`
+  :S.mode==='free'?`<button class="btn pri" data-mm="free">${esc(mt('nextP'))} ›</button><button class="btn sec" data-mm="home">${esc(mt('home'))}</button>`
+  :`<p class="note">${esc(mt('dailyR'))}</p><button class="btn sec" data-mm="home">${esc(mt('home'))}</button>`;
+ $('#gBody').insertAdjacentHTML('beforeend',`<div class="mm-res" role="dialog" aria-modal="true"><div class="mm-rin"><h2>${esc(mt('solved'))}</h2><div class="mm-stars" aria-label="${stars} / 3">${[0,1,2].map(i=>`<span class="${i<stars?'on':''}" style="animation-delay:${i*.15}s">★</span>`).join('')}</div>
+ ${sc?`<div class="mm-sb">${row('base',sc.base)}${row('eff',sc.eff)}${row('time',sc.time)}${row('first',sc.first)}<div class="mm-sr tot"><span>${esc(mt('total'))}</span><b>${sc.total}</b></div></div>${nb?`<p class="nbest">★ ${esc(mt('newBestL'))}</p>`:''}`:''}
+ <p class="note">${esc(mt('trk')(S.E.length,S.P.tgt))}</p>${act}</div></div>`)}
+
+/* Time Attack: the only scored mode */
+function mmTa(){mmStop(1);G.mm=null;G.run=[];G.sc=0;G.ok=0;G.stk=0;G.used={};G.over=false;mmTaNext();timer(MMX.TA_SEC,mmTaEnd)}
+function mmTaNext(){if(!G||G.over)return;let s;do{s=(Math.random()*4294967296)>>>0}while(G.used[s]||!s);G.used[s]=1;const P=MMX.gen(MMX.tier(G.run.length),s);
+ const keep=$('#gBar')&&$('#gBar').style.width;mmStart('ta',P,0);if(keep)$('#gBar').style.width=keep}
+function mmSkip(){const S=G&&G.mm;if(!S||S.mode!=='ta'||S.lock)return;G.run.push({s:S.P.seed,e:[]});G.stk=0;mmTaNext()}
+function mmTaEnd(){if(!G||G.over)return;const S=G.mm;if(S){S.lock=true;mmStop(1)}G.over=true;window.__mmRun=G.run.slice();G.mm=null;
+ gameOver('mind',G.sc||0,`<p class="note">${esc(mt('taSolved')(G.ok||0))}</p><p class="note">${esc(mt('taRule'))}</p>`)}
+document.addEventListener('visibilitychange',()=>{if(!G||G.g!=='mind')return;if(document.hidden){G.mmHid=Date.now()}else if(G.mmHid){const d=Date.now()-G.mmHid;G.mmHid=0;if(G.mm)G.mm.t0+=d;if(G.mm&&G.mm.mode==='ta')G.t0+=d}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mm]');if(!b||!G||G.g!=='mind')return;const a=b.dataset.mm,n=+b.dataset.n;
+ if(a==='home')mmHome();else if(a==='levels')mmLevels();else if(a==='lock')toast(mt('locked'));
+ else if(a==='lv'){if(n>mmP().lv){toast(mt('locked'));return}mmStart('lv',MMX.level(n),n)}
+ else if(a==='daily')mmStart('daily',MMX.daily(mmYmd()),0);
+ else if(a==='free'){const k=2+Math.floor(Math.random()*9);mmStart('free',MMX.gen(MMX.tier(k),(Math.random()*4294967296)>>>0),0)}
+ else if(a==='ta')mmTa();else if(a==='undo')mmUndo();else if(a==='reset')mmReset();else if(a==='hint')mmHint();else if(a==='skip')mmSkip()});
+window.__mmT={get G(){return G},MMX,mmStart,mmLevels,mmHome};
 
 /* 3. Stop the Train */
 function gStop(){const L=rnd(lineIds()),sq=M.lines[L].seq;Object.assign(G,{L,sq,si:Math.floor(Math.random()*Math.max(1,sq.length-12)),lv:1,lives:3,sc:0,ph:'ready',msg:''});
@@ -3201,12 +3520,15 @@ const zt=k=>ZT[ZL()][k]??ZT.en[k];
 const GAMES=[
  {k:'next',c:'#0f9a46',en:['Guess the Station','A metro quiz: stations before, after and between.',['Each question has 4 options and 1 right answer: the next station, 2 or 3 stops after or before, the station between two others, the end of a line, and more.','You have 10 seconds for each question. +10 for a right answer. −5 for a wrong answer or no answer in time, and the score can go below 0.','3 misses (wrong or out of time, in any mix) and the game is over. Streak bonus: 10 right in a row, then +50 on the 11th, +100 on the 21st, +150 on the 31st, and so on.',]],
   kn:['ನಿಲ್ದಾಣ ಊಹಿಸಿ','ಮೆಟ್ರೋ ರಸಪ್ರಶ್ನೆ: ಮೊದಲು, ನಂತರ ಮತ್ತು ನಡುವಿನ ನಿಲ್ದಾಣಗಳು.',['ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ 4 ಆಯ್ಕೆ, 1 ಸರಿ ಉತ್ತರ: ಮುಂದಿನ ನಿಲ್ದಾಣ, 2 ಅಥವಾ 3 ನಿಲ್ದಾಣ ಮೊದಲು/ನಂತರ, ಎರಡು ನಿಲ್ದಾಣಗಳ ನಡುವೆ, ಮಾರ್ಗದ ಕೊನೆ ಇತ್ಯಾದಿ.','ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ 10 ಸೆಕೆಂಡ್. ಸರಿ ಉತ್ತರಕ್ಕೆ +10. ತಪ್ಪು ಉತ್ತರ ಅಥವಾ ಸಮಯದಲ್ಲಿ ಉತ್ತರಿಸದಿದ್ದರೆ −5; ಅಂಕ 0 ಕ್ಕಿಂತ ಕಡಿಮೆಯೂ ಆಗಬಹುದು.','3 ತಪ್ಪುಗಳು (ತಪ್ಪು ಉತ್ತರ ಅಥವಾ ಸಮಯ ಮೀರಿದರೆ, ಯಾವುದೇ ಸೇರಿಕೆ) ಆದರೆ ಆಟ ಮುಗಿಯುತ್ತದೆ. ಸರಣಿ ಬೋನಸ್: ಸತತ 10 ಸರಿ, ನಂತರ 11ನೇಯದಕ್ಕೆ +50, 21ನೇಯದಕ್ಕೆ +100, 31ನೇಯದಕ್ಕೆ +150, ಹೀಗೆ.',]]},
+ {k:'mind',c:'#b8892e',en:['Metro Mind','A route puzzle: connect each passenger to their station.',['Lay tracks between stations so every filled shape reaches the outlined station with the same shape. Start and end stations take 1 track, normal stations 2, interchanges ◆ up to 4. Tracks can’t cross.','Only Time Attack counts for the leaderboard and contests: 60 seconds, as many puzzles as you can. Each puzzle: 40 + 20 per passenger, +40 if you use the fewest tracks, and a streak bonus of up to +50 for fewest-track solves in a row. Skip any puzzle you like.','Career (50 levels), the Daily puzzle and Free Play are for learning and don’t count. The server re-checks every Time Attack puzzle you solve.']],
+  kn:['ಮೆಟ್ರೋ ಮೈಂಡ್','ಮಾರ್ಗ ಒಗಟು: ಪ್ರತಿ ಪ್ರಯಾಣಿಕರನ್ನು ಅವರ ನಿಲ್ದಾಣಕ್ಕೆ ಜೋಡಿಸಿ.',['ಪ್ರತಿ ತುಂಬಿದ ಆಕಾರವು ಅದೇ ಆಕಾರದ ಖಾಲಿ ನಿಲ್ದಾಣ ತಲುಪುವಂತೆ ನಿಲ್ದಾಣಗಳ ನಡುವೆ ಹಳಿ ಹಾಕಿ. ಆರಂಭ ಮತ್ತು ಕೊನೆಯ ನಿಲ್ದಾಣಕ್ಕೆ 1 ಹಳಿ, ಸಾಮಾನ್ಯ ನಿಲ್ದಾಣಕ್ಕೆ 2, ಇಂಟರ್‌ಚೇಂಜ್ ◆ ಗೆ 4 ವರೆಗೆ. ಹಳಿಗಳು ಅಡ್ಡ ಹಾಯುವಂತಿಲ್ಲ.','ಟೈಮ್ ಅಟ್ಯಾಕ್ ಮಾತ್ರ ಲೀಡರ್‌ಬೋರ್ಡ್ ಮತ್ತು ಸ್ಪರ್ಧೆಗಳಿಗೆ ಎಣಿಕೆ: 60 ಸೆಕೆಂಡಿನಲ್ಲಿ ಸಾಧ್ಯವಾದಷ್ಟು ಒಗಟುಗಳು. ಪ್ರತಿ ಒಗಟಿಗೆ 40 + ಪ್ರತಿ ಪ್ರಯಾಣಿಕರಿಗೆ 20, ಕಡಿಮೆ ಹಳಿ ಬಳಸಿದರೆ +40, ಸತತ ಕಡಿಮೆ-ಹಳಿ ಪರಿಹಾರಗಳಿಗೆ +50 ವರೆಗೆ ಬೋನಸ್. ಯಾವ ಒಗಟನ್ನಾದರೂ ಬಿಡಬಹುದು.','ಕೆರಿಯರ್ (50 ಹಂತ), ದಿನದ ಒಗಟು ಮತ್ತು ಉಚಿತ ಆಟ ಕಲಿಕೆಗಾಗಿ, ಎಣಿಕೆಗೆ ಬರುವುದಿಲ್ಲ. ನೀವು ಬಿಡಿಸಿದ ಪ್ರತಿ ಟೈಮ್ ಅಟ್ಯಾಕ್ ಒಗಟನ್ನು ಸರ್ವರ್ ಮತ್ತೆ ಪರಿಶೀಲಿಸುತ್ತದೆ.']]},
  {k:'stop',c:'#e5468f',en:['Stop the Train','Brake at the right moment to stop at the board.',['Tap Start, then tap Brake so the train stops at the platform board.','Perfect stop 100, great 60, good 30, plus a level bonus.','Stop short or overshoot and you lose a life. You have 3, and each level is faster.']],
   kn:['ರೈಲು ನಿಲ್ಲಿಸಿ','ಸರಿಯಾದ ಕ್ಷಣದಲ್ಲಿ ಬ್ರೇಕ್ ಹಾಕಿ ಫಲಕದ ಬಳಿ ನಿಲ್ಲಿಸಿ.',['ಆರಂಭ ಒತ್ತಿ, ನಂತರ ಬ್ರೇಕ್ ಒತ್ತಿ ರೈಲನ್ನು ಫಲಕದ ಬಳಿ ನಿಲ್ಲಿಸಿ.','ಸರಿಯಾಗಿ ನಿಲ್ಲಿಸಿದರೆ 100, ಚೆನ್ನಾಗಿ 60, ಪರವಾಗಿಲ್ಲ 30, ಜೊತೆಗೆ ಹಂತದ ಬೋನಸ್.','ಹಿಂದೆ ಅಥವಾ ಮುಂದೆ ನಿಂತರೆ ಒಂದು ಜೀವ ಹೋಗುತ್ತದೆ. 3 ಜೀವ, ಪ್ರತಿ ಹಂತ ಇನ್ನಷ್ಟು ವೇಗ.']]},
  {k:'kan',c:'#1f5fbf',en:['Kannada a Minute','Everyday Kannada for autos, shops and stations.',['10 quick questions on everyday Kannada phrases.','Pick the right Kannada for each English phrase.','+10 for each right answer, plus bonuses for speed and streaks.']],
   kn:['ಒಂದು ನಿಮಿಷ ಕನ್ನಡ','ಆಟೋ, ಅಂಗಡಿ, ನಿಲ್ದಾಣದಲ್ಲಿ ಬಳಸುವ ಕನ್ನಡ.',['ದಿನನಿತ್ಯದ ಕನ್ನಡ ವಾಕ್ಯಗಳ 10 ಪ್ರಶ್ನೆಗಳು.','ಪ್ರತಿ ವಾಕ್ಯಕ್ಕೆ ಸರಿಯಾದ ಅರ್ಥ ಆರಿಸಿ.','ಪ್ರತಿ ಸರಿ ಉತ್ತರಕ್ಕೆ +10, ಬೇಗ ಉತ್ತರಿಸಿದರೆ ಮತ್ತು ಸತತ ಸರಿ ಉತ್ತರಕ್ಕೆ ಬೋನಸ್.']]}];
 const GICON={next:'<i class="gi-trk"><b></b><b></b><b class="q">?</b><b></b></i>',line:'<i class="gi-dots"><b style="--d:#0f9a46"></b><b style="--d:#f2c500"></b><b style="--d:#8e2c90"></b><b style="--d:#e5468f"></b></i>',
  stop:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="12" width="28" height="15" rx="5" fill="#fff"/><rect x="8" y="15.5" width="5" height="4.5" rx="1" fill="currentColor"/><rect x="15" y="15.5" width="5" height="4.5" rx="1" fill="currentColor"/><rect x="22" y="15.5" width="5" height="4.5" rx="1" fill="currentColor"/><path d="M2 31h36" stroke="#fff" stroke-width="2.5"/><rect x="34" y="8" width="3" height="20" rx="1.5" fill="#ffd84a"/></svg>',
+ mind:'<i class="gi-mind"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30 L20 18 L32 18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="30" r="5" fill="#22c55e" stroke="#fff" stroke-width="2"/><circle cx="32" cy="18" r="5" fill="none" stroke="#22c55e" stroke-width="3.5"/><rect x="15.5" y="13.5" width="9" height="9" rx="2" transform="rotate(45 20 18)" fill="#ffd166"/></svg></i>',
  word:'<i class="gi-word"><b class="g">M</b><b class="y">E</b><b>T</b></i>',kan:'<i class="gi-kan">ಕ</i>'};
 const SUGG=['Purple Rocket','Majestic Mango','Silk Board Ninja','Namma Speedster','Green Line Guru','Metro Maharaja','Peak Hour Pro','Byte Size Bhatt','Filter Kaapi Flash','Pink Line Panther','Yellow Line Yogi','Last Train Legend'];
 const gname=()=>{const n=ls.get('nm_gname');return typeof n==='string'&&n.trim()?n.trim():''};
@@ -3280,7 +3602,7 @@ function loadBoard(force){if(BLOAD)return BLOAD;if(!force&&BOARD&&Date.now()-(BO
 function checkMine(force){const L=BOARD&&BOARD.last,AU=window.BLRAUTH&&window.BLRAUTH.user;const maybe=AU||(L&&MYH&&L.h===MYH)||(MINE&&MINE.st)||(MYH&&((BOARD&&BOARD.contests)||[]).some(c=>(c.winners||[]).some(w=>w.h===MYH)));if(!maybe||MLOAD)return;if(!force&&MINE&&Date.now()-(MINE._got||0)<3*60e3)return;
  MLOAD=(AU&&AU.getIdToken?AU.getIdToken().catch(()=>''):Promise.resolve('')).then(tok=>gzPost(tok?{a:'mine',idToken:tok}:{a:'mine'})).then(d=>{window.__gzdbg.mine='ok '+JSON.stringify(d&&d.win?{st:d.win.st,t:d.win.title}:d).slice(0,80);if(d&&'win' in d){MINE=d.win?{...d.win,_got:Date.now()}:null;ls.set('nm_gzw',MINE)}}).catch(()=>{}).finally(()=>{MLOAD=null;rzAll()})}
 /* every finished round goes to the server, which checks it and adds it to this week's board */
-window.__gzPost=(g,sc,ms,prac,q)=>{if(!gname())return;gzPost({a:'score',name:gname(),g,s:Math.max(0,Math.round(sc)||0),ms:Math.round(ms)||0,prac:prac?1:0,...(g==='next'&&q!=null?{q}:{})})
+window.__gzPost=(g,sc,ms,prac,q)=>{if(!gname())return;gzPost({a:'score',name:gname(),g,s:Math.max(0,Math.round(sc)||0),ms:Math.round(ms)||0,prac:prac?1:0,...(g==='next'&&q!=null?{q}:{}),...(g==='mind'&&Array.isArray(window.__mmRun)?{mm:window.__mmRun}:{})})
  .then(d=>{if(d&&d.ok){ls.set('nm_gztaken',d.nameTaken?1:0);ls.set('nm_gzr',{wk:d.wk,rank:d.rank,pts:d.pts,at:Date.now()});const cr=ls.get('nm_gzcr')||{};for(const c of d.contests||[])cr[c.id]={best:c.best,rank:c.rank,at:Date.now()};ls.set('nm_gzcr',cr);if(d.counted||(d.contests||[]).length)loadBoard(true)}}).catch(()=>{}).finally(rzAll)};
 function sync(){const n=gname();if(!n)return;gzPost({a:'name',name:n}).then(d=>{if(d&&d.err==='taken'){ls.set('nm_gztaken',1);rzAll()}else if(d&&d.ok){ls.set('nm_gztaken',0);loadBoard(true)}}).catch(()=>{})}
 function myRank(){const r=ls.get('nm_gzr');return r&&r.wk===wkKey()?r:null}
@@ -5185,7 +5507,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   return `<a class="pz-box" href="#contest" aria-live="polite"><span class="pz-k">${ico2()} ${t('wp')}</span><div class="pz-rot" style="--n:${W.length}">${W.map((w,i)=>`<div class="pz-slide" style="--i:${i}"><b class="pz-big">${E(t('congrats')(w.name))}</b><span class="pz-s">${E(w.sub)}</span></div>`).join('')}</div>${W.length>1?`<span class="pz-dots">${W.map((_,i)=>`<i style="--i:${i}"></i>`).join('')}</span>`:''}<i class="pz-shine" aria-hidden="true"></i></a>`}
  function ico2(){return '<svg width="16" height="16" aria-hidden="true"><use href="#i-prize"/></svg>'}
  function page(){const v=document.getElementById('contestV');if(!v)return;const C=contests(),W=winners();
-  const gScore=k=>{try{const g=(window.__nmGames||[]).find(x=>x.k===k);const T=g?(g[L()]||g.en):null;const I={next:[1,2],line:[0,2],stop:[1,2],word:[2],kan:[0,2]}[k]||[T?T[2].length-1:0];return T?`${T[0]}: ${I.map(i=>T[2][i]).filter(Boolean).join(' ')}`:k}catch(e){return k}};
+  const gScore=k=>{try{const g=(window.__nmGames||[]).find(x=>x.k===k);const T=g?(g[L()]||g.en):null;const I={next:[1,2],mind:[1],line:[0,2],stop:[1,2],word:[2],kan:[0,2]}[k]||[T?T[2].length-1:0];return T?`${T[0]}: ${I.map(i=>T[2][i]).filter(Boolean).join(' ')}`:k}catch(e){return k}};
   const gzCard=gzOn()?`<article class="pz-card"><span class="pz-live">● ${t('live')}</span><h3>🎮 ${t('gzT')}</h3><p class="pz-prize">${ico2()} ${E(D.gz.prize)}</p><p>${t('gzD')}</p><details class="pz-how"><summary>${t('how')} ▾</summary><ol>${t('gzHow').map(x=>`<li>${E(x)}</li>`).join('')}</ol><p><b>${t('ptsHow')}</b></p><ul>${['next','line','stop','word','kan'].map(k=>`<li>${E(gScore(k))}</li>`).join('')}</ul></details><p class="pz-ends">${t('gzEnds')}</p><a class="pz-btn" href="#zone">${t('gzPlay')} ›</a></article>`:'';
   const now=Date.now(),gs=c=>(Array.isArray(c.games)&&c.games.length?c.games:[c.game]).filter(Boolean),gNs=c=>{const n=gs(c).map(gN);return n.length<2?n[0]||'':n.slice(0,-1).join(', ')+(L()==='kn'?' ಮತ್ತು ':' and ')+n[n.length-1]},gN=k=>{try{const g=(window.__nmGames||[]).find(x=>x.k===k);return g?(g[L()]||g.en)[0]:k}catch(e){return k}},dt=ms=>new Date(+ms).toLocaleString(L()==='kn'?'kn-IN':'en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
   const KC=(GK||[]).filter(c=>+c.end>now).sort((a,b)=>a.start-b.start).map(c=>{const live=+c.start<=now,P=(c.prizes||[]).filter(Boolean);return `<article class="pz-card${live?'':' pz-later'}"><span class="pz-live">${live?'● '+t('live'):'◷ '+t('soonT')}</span><h3>🏆 ${E(c.title)}</h3><p class="pz-prize">${ico2()} ${E(P.length>1?P.map((p,i)=>t('pl')(i+1)+': '+p).join(' · '):P[0]||'')}</p><p><b>${E(t('cGame')(gNs(c)))}</b>. ${gs(c).length>1?t('cRuleM'):c.game==='word'?t('cRuleW'):t('cRule')}</p><details class="pz-how"><summary>${t('how')} ▾</summary><ol><li>${E(t('cH1')(gNs(c)))}</li><li>${E(t('cH2')(dt(c.start),dt(c.end)))}</li><li>${E(gs(c).length>1?t('cH3m'):c.game==='word'?t('cH3w'):t('cH3'))}</li><li>${E(t('cH4'))}</li></ol><p><b>${t('ptsHow')}</b></p><ul>${gs(c).map(k=>`<li>${E(gScore(k))}</li>`).join('')}</ul></details><p class="pz-ends">${live?'':t('cStarts')+': <b>'+E(dt(c.start))+'</b> · '}${t('ends')}: <b>${E(dt(c.end))}</b></p>${live?`<a class="pz-btn" href="#zone">${t('gzPlay')} ›</a>`:''}</article>`}).join('');
