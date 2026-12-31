@@ -426,6 +426,36 @@ body.gaming .rbar{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 /* card art and icon */
 .a-mind{display:flex;align-items:center;justify-content:center}.a-mind svg{width:80%;height:auto}
 .gi-mind svg{width:100%;height:100%}
+/* City Dash */
+.cd-home{display:flex;flex-direction:column;gap:14px}
+.cd-hero{text-align:center}.cd-art{width:150px;height:auto;display:block;margin:0 auto}.cd-hero p{margin:4px 0 0;color:var(--mut);font-weight:700}
+.cd-go{width:100%;min-height:56px;font-size:19px}
+.cd-best{text-align:center;margin:-4px 0 0;color:var(--mut)}.cd-best b{color:#ffd166}
+.cd-box{border:1px solid var(--ln);border-radius:18px;padding:12px 14px;background:var(--sf)}
+.cd-box h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.cd-box h3 small{font-weight:600;color:var(--mut);font-size:12px}
+.cd-m{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:6px 0;font-size:14px}
+.cd-m i{grid-column:1/-1;height:6px;border-radius:9px;background:rgb(255 255 255/.08);overflow:hidden}.cd-m i b{display:block;height:100%;background:#ffd166;border-radius:9px}
+.cd-m small{color:var(--mut);font-weight:700;grid-row:1;grid-column:2}.cd-m.ok span{color:#57d692}.cd-m.ok i b{background:#57d692}
+.cd-badge{margin:6px 0 0;font-weight:800;color:#ffd166}
+.cd-sk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cd-s{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;border:1px solid var(--ln);background:rgb(255 255 255/.03);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
+.cd-s.on{border:2px solid #ffd166}.cd-s b{font-size:11.5px;line-height:1.2}.cd-s small{font-size:10.5px;color:var(--mut)}
+.cd-ic{width:52px;height:44px}
+.cd-how summary{list-style:none;cursor:pointer;font-weight:700;color:#e2c178}.cd-how summary::-webkit-details-marker{display:none}
+.cd-how ul{list-style:none;padding:0;margin:10px 0 4px}.cd-how li{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:14px;line-height:1.35}.cd-how li span{flex:none;width:34px;height:34px;border-radius:10px;background:rgb(212 169 74/.15);display:flex;align-items:center;justify-content:center;font-size:18px}
+.cd-set{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cd-wrap{position:relative;width:100%;height:min(calc(100dvh - 170px),640px);border-radius:20px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#222}
+.cd-wrap canvas{width:100%;height:100%;display:block}
+.cd-pause{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgb(20 10 24/.7);color:#fff;font-size:15px;font-weight:900;cursor:pointer}
+.cd-hud{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.cd-pu{display:flex;align-items:center;gap:6px;background:rgb(20 10 24/.7);color:#fff;border-radius:999px;padding:4px 10px 4px 8px;font-size:14px}.cd-pu b{font-size:15px}.cd-pu i{width:54px;height:5px;border-radius:9px;background:rgb(255 255 255/.2);overflow:hidden}.cd-pu em{display:block;height:100%;background:#ffd166}
+.cd-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.cd-cnt{font-size:84px;font-weight:900;color:#fff;text-shadow:0 4px 18px rgb(0 0 0/.5)}
+.cd-bump{font-size:44px;font-weight:900;color:#fff;background:rgb(225 29 72/.85);padding:6px 22px;border-radius:16px}
+.cd-pm{pointer-events:auto;background:rgb(20 10 24/.92);border:1px solid rgb(212 169 74/.4);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;width:min(280px,80%);text-align:center}.cd-pm h3{margin:0 0 4px}
+.cd-newm{color:#57d692;font-weight:700;margin:4px 0}.cd-again{width:100%;margin:10px 0 4px}
+.a-dash{display:flex;align-items:center;justify-content:center}.a-dash svg{height:90%;width:auto}
+.gi-dash svg{width:100%;height:100%}
 .cvw{position:relative;height:min(300px,46vh);border-radius:20px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .cvw canvas{width:100%;height:100%;display:block}
 .cvmsg{position:absolute;left:0;right:0;bottom:12px;text-align:center;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -2611,7 +2641,8 @@ Object.assign(W.kn,{tabPlay:'ಆಟ',playT:'ಮೆಟ್ರೋದಲ್ಲಿ �
  knQ:'ಇದನ್ನು ಕನ್ನಡದಲ್ಲಿ ಹೇಗೆ ಹೇಳುವುದು?',knQk:'ಇದರ ಇಂಗ್ಲಿಷ್ ಅರ್ಥ ಏನು?',enter:'ಸರಿ',del:'⌫'});
 
 Object.assign(W.en,{tabGuide:'Route',chooseBoth:'Pick start and end',estNote:'Road prices are approximate.',dataNote:'Unofficial app · not affiliated with BMRCL · Times may vary a few minutes.',safe:'Stop alert',buyT:'Ticket',share:'Share',am9:'9 AM',pm6:'6 PM',allWays:'All ways, side by side',savings:'Money you save',retTrip:'Daily return trip',assume:'Petrol ₹111/litre (Bengaluru, Nov 2026). Parking at your destination not included.',playSub:'Games for your ride',g_nextD:'Metro station quiz',g_lineD:'Pick the line colour',g_stopD:'Stop at the board',g_wordD:'Guess the word',g_kanD:'Easy Kannada words',rideOff:'Plan a trip, then tap Start. We alert you before your stop.',keepOpen:'Keep the screen on for alerts.',rideOn:'Alert on. Enjoy the ride!',rideNone:'Plan a trip first.',lastAlert:'Last train:',firstLast:'This trip',noParkSt:'No parking here',busNone:'No direct bus. Take an auto or walk.',noTrain:'No trains now. Showing tomorrow’s first train.',inside:'Same ticket. Stay inside.',wdHint:'Green = right spot · Yellow = wrong spot'});Object.assign(W.kn,{tabGuide:'ದಾರಿ',chooseBoth:'ಎಲ್ಲಿಂದ, ಎಲ್ಲಿಗೆ ಆರಿಸಿ',estNote:'ರಸ್ತೆ ದರ ಅಂದಾಜು.',dataNote:'ಅನಧಿಕೃತ ಆ್ಯಪ್ · BMRCL ಜೊತೆ ಸಂಬಂಧವಿಲ್ಲ · ಸಮಯ ಸ್ವಲ್ಪ ಬದಲಾಗಬಹುದು.',safe:'ನಿಲ್ದಾಣ ಎಚ್ಚರಿಕೆ',buyT:'ಟಿಕೆಟ್',share:'ಹಂಚಿ',am9:'ಬೆಳಿಗ್ಗೆ 9',pm6:'ಸಂಜೆ 6',allWays:'ಎಲ್ಲಾ ದಾರಿಗಳ ಹೋಲಿಕೆ',savings:'ನಿಮ್ಮ ಉಳಿತಾಯ',retTrip:'ದಿನವೂ ಹೋಗಿ-ಬರುವುದು',assume:'ಪೆಟ್ರೋಲ್ ₹111/ಲೀ (ಬೆಂಗಳೂರು, ನವೆಂಬರ್ 2026). ತಲುಪುವ ಸ್ಥಳದ ನಿಲುಗಡೆ ಸೇರಿಲ್ಲ.',playSub:'ಪ್ರಯಾಣದಲ್ಲಿ ಆಟ',g_nextD:'ಮೆಟ್ರೋ ನಿಲ್ದಾಣ ರಸಪ್ರಶ್ನೆ',g_lineD:'ಮಾರ್ಗದ ಬಣ್ಣ ಆರಿಸಿ',g_stopD:'ಫಲಕದ ಬಳಿ ನಿಲ್ಲಿಸಿ',g_wordD:'ಪದ ಊಹಿಸಿ',g_kanD:'ಸುಲಭ ಕನ್ನಡ ಪದಗಳು',rideOff:'ಪ್ರಯಾಣ ಆರಿಸಿ, ಶುರು ಒತ್ತಿ. ನಿಲ್ದಾಣಕ್ಕೆ ಮೊದಲೇ ಎಚ್ಚರಿಸುತ್ತೇವೆ.',keepOpen:'ಎಚ್ಚರಿಕೆಗೆ ಸ್ಕ್ರೀನ್ ಆನ್ ಇಡಿ.',rideOn:'ಎಚ್ಚರಿಕೆ ಆನ್. ಶುಭ ಪ್ರಯಾಣ!',rideNone:'ಮೊದಲು ಪ್ರಯಾಣ ಆರಿಸಿ.',lastAlert:'ಕೊನೆಯ ರೈಲು:',firstLast:'ಈ ಪ್ರಯಾಣ',noParkSt:'ಇಲ್ಲಿ ನಿಲುಗಡೆ ಇಲ್ಲ',busNone:'ನೇರ ಬಸ್ ಇಲ್ಲ. ಆಟೋ ಅಥವಾ ನಡಿಗೆ.',noTrain:'ಈಗ ರೈಲು ಇಲ್ಲ. ನಾಳೆಯ ಮೊದಲ ರೈಲು ತೋರಿಸಲಾಗಿದೆ.',inside:'ಅದೇ ಟಿಕೆಟ್. ಒಳಗೇ ಇರಿ.',wdHint:'ಹಸಿರು = ಸರಿ ಸ್ಥಾನ · ಹಳದಿ = ಬೇರೆ ಸ್ಥಾನ'});
-const PGAMES=['next','mind','stop','kan'];
+const PGAMES=['next','mind','dash','stop','kan'];
+Object.assign(W.en,{g_dash:'City Dash',g_dashD:'A city runner: dodge, jump, slide'});Object.assign(W.kn,{g_dash:'ಸಿಟಿ ಡ್ಯಾಶ್',g_dashD:'ನಗರ ಓಟ: ತಪ್ಪಿಸಿ, ಜಿಗಿಯಿರಿ, ಜಾರಿ'});
 Object.assign(W.en,{g_mind:'Metro Mind',g_mindD:'Connect the city: a route puzzle'});Object.assign(W.kn,{g_mind:'ಮೆಟ್ರೋ ಮೈಂಡ್',g_mindD:'ನಗರ ಜೋಡಿಸುವ ಮಾರ್ಗ ಒಗಟು'});
 const pBest=()=>store.get('nm_best')||{},pPts=()=>+(store.get('nm_pts')||0);
 function pSave(g,sc){try{window.__gzPost&&window.__gzPost(g,sc,Date.now()-((G&&G.t0)||Date.now()),!!(G&&G.practice),G&&G.q)}catch(e){}const b=pBest(),nb=sc>(b[g]||0);if(nb){b[g]=sc;store.set('nm_best',b)}store.set('nm_pts',pPts()+Math.max(0,sc));const w=wkPts();store.set('nm_wk',{k:wkKey(),pts:w+Math.max(0,sc)});return nb}
@@ -2627,6 +2658,7 @@ function pArt(g){const C=lineIds().map(l=>M.lines[l].color);
  if(g==='next')return`<div class="art a-next"><span class="trk"></span>${[0,1,2,3].map(i=>`<span class="sd${i===2?' q':''}" style="left:${12+i*25}%">${i===2?'?':''}</span>`).join('')}</div>`;
  if(g==='line')return`<div class="art a-line">${C.map((c,i)=>`<span style="background:${c};animation-delay:${i*.18}s"></span>`).join('')}</div>`;
  if(g==='mind')return`<div class="art a-mind">${mmArt()}</div>`;
+ if(g==='dash')return`<div class="art a-dash">${cdArt('c')}</div>`;
  if(g==='stop')return`<div class="art a-stop"><span class="plat"></span><span class="tr"><i></i><i></i><i></i></span><span class="sb">STOP</span></div>`;
  if(g==='word')return`<div class="art a-word">${'METRO'.split('').map((c,i)=>`<span class="${['g','y','x','g','g'][i]}">${c}</span>`).join('')}</div>`;
  return`<div class="art a-kan"><b>ಕ</b><span>Namaskara!</span></div>`}
@@ -2716,7 +2748,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 /* ---------- game shell ---------- */
 let G=null,PAUSE=false;
-function openGame(g){unlockAudio();$('#gmo').hidden=false;document.body.classList.add('gaming');G={g,t0:Date.now()};({next:gNext,mind:gMind,line:gLine,stop:gStop,word:gWord,kan:gKan})[g]()}
+function openGame(g){unlockAudio();$('#gmo').hidden=false;document.body.classList.add('gaming');G={g,t0:Date.now()};({next:gNext,mind:gMind,dash:gDash,line:gLine,stop:gStop,word:gWord,kan:gKan})[g]()}
 function closeGame(){if(G&&G.stopLoop)G.stopLoop();clearInterval(G&&G.tm);G=null;$('#gmo').hidden=true;document.body.classList.remove('gaming');if(location.hash==='#play')renderPlay()}
 function shell(title,stats,body){$('#gmo').innerHTML=`<div class="gtop"><button class="gback" data-qact="close" aria-label="${t('back')}">‹</button><b>${title}</b><span class="gstat" id="gStat">${stats}</span></div><div class="gbody" id="gBody">${body}</div>`}
 function gameOver(g,sc,extra=''){const nb=pSave(g,sc);clearInterval(G.tm);G.over=true;$('#gBody').innerHTML=`<div class="gover"><div class="gbig">${sc}</div><p>${t('score')}</p>${nb&&sc>0?`<p class="nbest">★ ${t('newBest')}</p>`:`<p class="note">${t('yourBest')}: ${pBest()[g]||0}</p>`}${extra}<div class="row2"><button class="btn sec" data-qact="close">${t('back')}</button><button class="btn pri" data-qgame="${g}">${t('again')}</button></div></div>`}
@@ -3060,6 +3092,194 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mm]');if(!
  else if(a==='free'){const k=2+Math.floor(Math.random()*9);mmStart('free',MMX.gen(MMX.tier(k),(Math.random()*4294967296)>>>0),0)}
  else if(a==='ta')mmTa();else if(a==='undo')mmUndo();else if(a==='reset')mmReset();else if(a==='hint')mmHint();else if(a==='skip')mmSkip()});
 window.__mmT={get G(){return G},MMX,mmStart,mmLevels,mmHome};
+
+/* City Dash engine: an exact step-by-step run (60 steps a second). The app and the server run the same code,
+   so the server can replay a run from its start number and the player's swipes and get the very same score. */
+var CDX=(function(){
+var rng=function(a){a=a>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}};
+var HZ=60,MAXT=HZ*60*15,JT=40,SL=40,LS=9,PU_T=HZ*8,VER=1;
+/* rows of 3 lanes: ' ' clear, L low (jump), H overhead (slide), B blocker (change lane) */
+var T0=['B  ',' B ','  B','L  ',' L ','  L','BB ',' BB','B B','LLL'];
+var T1=['BB ',' BB','B B','LLL','HHH','BL ','LB ',' LB','HB ','BH ','LLH','HLL','LHL','BLB','BHB','H H','L L'];
+var T2=['BB ',' BB','B B','LLL','HHH','BLH','HLB','LHB','BHL','BLB','BHB','HBL','LBH','BBL','LBB','BBH','HBB','LHL','HLH'];
+var TUT=[' B ','LLL','HHH','B B'];
+var speed=function(z){return 9+Math.min(14,z/110)};
+function mk(seed){return{R:rng(seed),seed:seed>>>0,t:0,z:0,lane:1,lp:1,jt:0,sl:0,rows:[],toks:[],pus:[],nz:46,ti:0,npu:260,dead:false,end:'',
+ tok:0,dist:0,sc:0,mult:0,mag:0,sh:0,inv:0,jumps:0,slides:0,dodges:0,shUsed:0,pups:0}}
+function safeLane(c,R){var o=[];for(var i=0;i<3;i++)if(c[i]===' ')o.push(i);if(!o.length)for(i=0;i<3;i++)if(c[i]!=='B')o.push(i);return o[Math.floor(R()*o.length)]}
+function addRow(S){var R=S.R,z=S.nz,c;
+ var tu=null;if(S.ti<TUT.length){tu=S.ti;c=TUT[S.ti++]}else{var L=z<300?T0:z<900?T1:T2;c=L[Math.floor(R()*L.length)]}
+ S.rows.push({z:z,c:c,done:false,tu:tu});var sl=safeLane(c,R),prev=S.rows.length>1?S.rows[S.rows.length-2].z:12;
+ if(R()<0.62){var n=0;for(var tz=prev+5;tz<z-4&&n<10;tz+=2.6){S.toks.push({z:tz,l:sl,got:false});n++}}
+ if(z>S.npu){S.pus.push({z:(prev+z)/2,l:sl,k:['mag','sh','x2'][Math.floor(R()*3)],got:false});S.npu=z+260+R()*200}
+ var v=speed(z);S.nz=z+v*0.85+6+R()*(z<300?10:z<900?7:5)}
+function input(S,code){if(S.dead)return;
+ if(code===1)S.lane=Math.max(0,S.lane-1);else if(code===2)S.lane=Math.min(2,S.lane+1);
+ else if(code===3){if(S.jt===0){S.jt=JT;S.sl=0}}
+ else if(code===4){S.jt=0;S.sl=SL}}
+function blocks(S,ch){if(ch==='B')return true;if(ch==='L'){var u=JT-S.jt;return !(S.jt>0&&u>=4&&u<=JT-3)}if(ch==='H')return !(S.sl>0);return false}
+function step(S){if(S.dead)return;while(S.nz<S.z+95)addRow(S);
+ var d=S.lane-S.lp;S.lp+=Math.abs(d)<=1/LS?d:(d>0?1/LS:-1/LS);
+ var z0=S.z,v=speed(S.z),dz=v/HZ;S.z+=dz;S.dist+=dz;S.sc+=dz*(S.mult>0?2:1);
+ if(S.jt>0)S.jt--;if(S.sl>0)S.sl--;if(S.mult>0)S.mult--;if(S.mag>0)S.mag--;if(S.inv>0)S.inv--;
+ for(var i=0;i<S.rows.length;i++){var r=S.rows[i];if(r.done)continue;if(r.z>S.z)break;if(r.z<=z0){r.done=true;continue}
+  r.done=true;var hit=false,ov=false;for(var k=0;k<3;k++){if(Math.abs(S.lp-k)<0.55&&r.c[k]!==' '){if(blocks(S,r.c[k]))hit=true;else ov=r.c[k]}}
+  if(hit){if(S.inv>0){}else if(S.sh){S.sh=0;S.inv=45;S.shUsed++}else{S.dead=true;S.end='hit';break}}
+  else{if(ov==='L')S.jumps++;else if(ov==='H')S.slides++;if(r.c!=='   ')S.dodges++}}
+ for(i=0;i<S.toks.length;i++){var o=S.toks[i];if(o.got)continue;if(o.z>S.z+0.5)break;if(o.z<z0-0.5)continue;if(S.mag>0||Math.abs(S.lp-o.l)<0.6){o.got=true;S.tok++}}
+ for(i=0;i<S.pus.length;i++){var p=S.pus[i];if(p.got||p.z>S.z+0.5||p.z<z0-0.5)continue;if(Math.abs(S.lp-p.l)<0.6){p.got=true;S.pups++;if(p.k==='mag')S.mag=PU_T;else if(p.k==='x2')S.mult=PU_T;else S.sh=1}}
+ if(S.t%120===0){var cut=S.z-6;while(S.rows.length&&S.rows[0].z<cut)S.rows.shift();while(S.toks.length&&S.toks[0].z<cut)S.toks.shift();while(S.pus.length&&S.pus[0].z<cut)S.pus.shift()}
+ S.t++;if(S.t>=MAXT){S.dead=true;S.end='time'}}
+function score(S){return Math.floor(S.sc)+S.tok*5}
+/* the server replays a run: inputs is a flat list [tick,code,tick,code,...] */
+function replay(seed,inputs){if(!Array.isArray(inputs)||inputs.length>40000||inputs.length%2)return null;var S=mk(seed),k=0,last=-1;
+ for(var i=0;i<inputs.length;i+=2){var tk=inputs[i],c=inputs[i+1];if(!(Number.isInteger(tk)&&tk>=last&&tk<MAXT&&(c===1||c===2||c===3||c===4)))return null;last=tk}
+ while(!S.dead){while(k<inputs.length&&inputs[k]===S.t){input(S,inputs[k+1]);k+=2}step(S)}
+ if(k<inputs.length)return null;
+ return{score:score(S),dist:Math.floor(S.dist),tok:S.tok,t:S.t,S:S}}
+return{rng:rng,mk:mk,step:step,input:input,score:score,replay:replay,speed:speed,HZ:HZ,JT:JT,SL:SL,PU_T:PU_T,MAXT:MAXT,VER:VER}})();
+/* 7. City Dash: three-lane city runner (engine CDX is shared with the server) */
+const CDT={en:{title:'City Dash',tag:'The Bengaluru Adventure',play:'Run',best:'Best',tokens:'Tokens',missions:'Today’s missions',mDone:'Done',badge:'Daily badge earned ✓',
+ m:{tok:n=>`Collect ${n} tokens today`,runs:n=>`Finish ${n} runs today`,shield:n=>`Use a shield ${n} time today`,dist:n=>`Run ${n} m in one run`,jump:n=>`Jump over ${n} obstacles in one run`,slide:n=>`Slide under ${n} arches in one run`,time:n=>`Keep going for ${n} seconds in one run`,score:n=>`Score ${n} in one run`},
+ mRew:'+40 tokens each',chars:'Runners',use:'Use',inUse:'Running',buy:n=>`Unlock · ${n} 🪙`,need:n=>`You need ${n} more tokens.`,unlocked:'Unlocked!',looksOnly:'Runners change the look only, never the score.',
+ skins:{c:'City Commuter',w:'Weekend Explorer',r:'Urban Rider',f:'Festival Star'},
+ howT:'How to play',how:[['⇆','Swipe left or right to change lane'],['⤒','Swipe up to jump over low things: cones and planters'],['⤓','Swipe down to slide under arches and banners'],['🛒','Carts block the whole lane: change lane'],['🪙','Collect tokens: +5 each. Power-ups: 🧲 magnet, 🛡 shield (one bump), ✕2 double distance']],
+ rule:'Your score: metres run (doubled while ✕2 is on) + 5 per token. Only your best run counts for the leaderboard and contests. The server replays every run to check it.',
+ snd:'Sound',vib:'Vibration',on:'On',off:'Off',safe:'Play while you sit or wait. Never while walking, crossing roads or boarding.',
+ go:'Go!',paused:'Paused',resume:'Resume',restart:'Restart',exit:'Exit',bump:'Bump!',again:'Run again ▶',m_:'m',
+ tut:['Swipe ← or → to change lane','Swipe ↑ to jump','Swipe ↓ to slide','Find the open lane'],
+ dist:'Distance',tk:'Tokens',newM:'Mission done! +40 🪙',
+ d:['Garden District','Market Street','Tech Quarter','Lakefront Boulevard','Festival Avenue'],shieldUp:'Shield saved you!'},
+ kn:{title:'ಸಿಟಿ ಡ್ಯಾಶ್',tag:'ಬೆಂಗಳೂರು ಸಾಹಸ',play:'ಓಡಿ',best:'ಅತ್ಯುತ್ತಮ',tokens:'ಟೋಕನ್',missions:'ಇಂದಿನ ಮಿಷನ್‌ಗಳು',mDone:'ಮುಗಿದಿದೆ',badge:'ದಿನದ ಬ್ಯಾಡ್ಜ್ ಸಿಕ್ಕಿದೆ ✓',
+ m:{tok:n=>`ಇಂದು ${n} ಟೋಕನ್ ಸಂಗ್ರಹಿಸಿ`,runs:n=>`ಇಂದು ${n} ಓಟ ಮುಗಿಸಿ`,shield:n=>`ಇಂದು ${n} ಬಾರಿ ಶೀಲ್ಡ್ ಬಳಸಿ`,dist:n=>`ಒಂದು ಓಟದಲ್ಲಿ ${n} ಮೀ ಓಡಿ`,jump:n=>`ಒಂದು ಓಟದಲ್ಲಿ ${n} ಅಡ್ಡಿ ಜಿಗಿಯಿರಿ`,slide:n=>`ಒಂದು ಓಟದಲ್ಲಿ ${n} ಕಮಾನಿನ ಕೆಳಗೆ ಜಾರಿ`,time:n=>`ಒಂದು ಓಟದಲ್ಲಿ ${n} ಸೆಕೆಂಡ್ ಓಡುತ್ತಿರಿ`,score:n=>`ಒಂದು ಓಟದಲ್ಲಿ ${n} ಅಂಕ ಗಳಿಸಿ`},
+ mRew:'ಪ್ರತಿಯೊಂದಕ್ಕೆ +40 ಟೋಕನ್',chars:'ಓಟಗಾರರು',use:'ಬಳಸಿ',inUse:'ಓಡುತ್ತಿದ್ದಾರೆ',buy:n=>`ತೆರೆಯಿರಿ · ${n} 🪙`,need:n=>`ಇನ್ನೂ ${n} ಟೋಕನ್ ಬೇಕು.`,unlocked:'ತೆರೆಯಲಾಗಿದೆ!',looksOnly:'ಓಟಗಾರರು ನೋಟ ಮಾತ್ರ ಬದಲಿಸುತ್ತಾರೆ, ಅಂಕವನ್ನಲ್ಲ.',
+ skins:{c:'ನಗರ ಪ್ರಯಾಣಿಕ',w:'ವಾರಾಂತ್ಯ ಅನ್ವೇಷಕ',r:'ನಗರ ಸವಾರ',f:'ಹಬ್ಬದ ತಾರೆ'},
+ howT:'ಆಡುವುದು ಹೇಗೆ',how:[['⇆','ಲೇನ್ ಬದಲಿಸಲು ಎಡಕ್ಕೆ ಅಥವಾ ಬಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ'],['⤒','ಕೋನ್ ಮತ್ತು ಕುಂಡಗಳ ಮೇಲೆ ಜಿಗಿಯಲು ಮೇಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ'],['⤓','ಕಮಾನು ಮತ್ತು ಬ್ಯಾನರ್ ಕೆಳಗೆ ಜಾರಲು ಕೆಳಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ'],['🛒','ಗಾಡಿಗಳು ಇಡೀ ಲೇನ್ ತಡೆಯುತ್ತವೆ: ಲೇನ್ ಬದಲಿಸಿ'],['🪙','ಟೋಕನ್ ಸಂಗ್ರಹಿಸಿ: ಪ್ರತಿಯೊಂದಕ್ಕೆ +5. ಪವರ್-ಅಪ್: 🧲 ಮ್ಯಾಗ್ನೆಟ್, 🛡 ಶೀಲ್ಡ್ (ಒಂದು ಡಿಕ್ಕಿ), ✕2 ದೂರ ದ್ವಿಗುಣ']],
+ rule:'ನಿಮ್ಮ ಅಂಕ: ಓಡಿದ ಮೀಟರ್ (✕2 ಇರುವಾಗ ದ್ವಿಗುಣ) + ಪ್ರತಿ ಟೋಕನ್‌ಗೆ 5. ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಓಟ ಮಾತ್ರ ಲೀಡರ್‌ಬೋರ್ಡ್ ಮತ್ತು ಸ್ಪರ್ಧೆಗಳಿಗೆ ಎಣಿಕೆ. ಸರ್ವರ್ ಪ್ರತಿ ಓಟವನ್ನು ಮತ್ತೆ ಓಡಿಸಿ ಪರಿಶೀಲಿಸುತ್ತದೆ.',
+ snd:'ಧ್ವನಿ',vib:'ಕಂಪನ',on:'ಆನ್',off:'ಆಫ್',safe:'ಕುಳಿತಾಗ ಅಥವಾ ಕಾಯುವಾಗ ಆಡಿ. ನಡೆಯುವಾಗ, ರಸ್ತೆ ದಾಟುವಾಗ ಅಥವಾ ರೈಲು ಹತ್ತುವಾಗ ಬೇಡ.',
+ go:'ಓಡಿ!',paused:'ವಿರಾಮ',resume:'ಮುಂದುವರಿಸಿ',restart:'ಮತ್ತೆ ಆರಂಭಿಸಿ',exit:'ಹೊರಗೆ',bump:'ಡಿಕ್ಕಿ!',again:'ಮತ್ತೆ ಓಡಿ ▶',m_:'ಮೀ',
+ tut:['ಲೇನ್ ಬದಲಿಸಲು ← ಅಥವಾ → ಸ್ವೈಪ್ ಮಾಡಿ','ಜಿಗಿಯಲು ↑ ಸ್ವೈಪ್ ಮಾಡಿ','ಜಾರಲು ↓ ಸ್ವೈಪ್ ಮಾಡಿ','ತೆರೆದ ಲೇನ್ ಹುಡುಕಿ'],
+ dist:'ದೂರ',tk:'ಟೋಕನ್',newM:'ಮಿಷನ್ ಮುಗಿದಿದೆ! +40 🪙',
+ d:['ಉದ್ಯಾನ ಜಿಲ್ಲೆ','ಮಾರುಕಟ್ಟೆ ಬೀದಿ','ಟೆಕ್ ಕ್ವಾರ್ಟರ್','ಕೆರೆ ದಂಡೆ ಬುಲೇವಾರ್ಡ್','ಹಬ್ಬದ ಅವೆನ್ಯೂ'],shieldUp:'ಶೀಲ್ಡ್ ನಿಮ್ಮನ್ನು ಉಳಿಸಿತು!'}};
+const ct=k=>{const T=CDT[LANG==='kn'?'kn':'en'];return T[k]??CDT.en[k]};
+const CDSK={c:{p:0,sh:'#3c8dde',pa:'#1f2a44',bg:'#f2c500',hat:''},w:{p:400,sh:'#22c55e',pa:'#3b2f2a',bg:'#7c4a1e',hat:'#f97316'},r:{p:1200,sh:'#e5468f',pa:'#222',bg:'#111',hat:'#f4f4f4'},f:{p:2500,sh:'#f59e0b',pa:'#f4efe6',bg:'#8e2c90',hat:''}};
+const CDD=[{sky:['#7cc4f0','#d8f1ff'],ground:'#4f8f3a',walk:'#c9b48a',b:['#e9d8b4','#d4b48a','#f0e2c4'],deco:'tree'},{sky:['#f59e70','#ffe0b8'],ground:'#8a6b4a',walk:'#d8c3a0',b:['#e5468f','#f2c500','#22a5a5','#ef7d32'],deco:'shop'},
+ {sky:['#5b6fb5','#c9d6ff'],ground:'#555a6e',walk:'#b9bccb',b:['#7fa6c9','#9cc3e0','#5e86ad'],deco:'glass'},{sky:['#5ab0d8','#e8f7ff'],ground:'#3f7f8f',walk:'#d6d0bf',b:['#cfe3ea','#a9cbd6'],deco:'lake'},{sky:['#3a1a5a','#a8509a'],ground:'#4a2c58',walk:'#bba0c8',b:['#8e2c90','#f2c500','#e5468f','#22c55e'],deco:'lights'}];
+const cdP=()=>{const p=Object.assign({best:0,tok:0,runs:0,skin:'c',own:['c'],snd:1,vib:1,m:null},store.get('nm_cd')||{});const day=mmYmd();if(!p.m||p.m.day!==day)p.m={day,p:{},done:{}};return p};
+const cdSave=p=>store.set('nm_cd',p);
+function cdMis(day){const R=CDX.rng(+day*97+13),K=['tok','runs','shield','dist','jump','slide','time','score'],N={tok:[75,120],runs:[3,4],shield:[1,1],dist:[400,700],jump:[6,10],slide:[5,8],time:[45,60],score:[800,1500]},out=[];
+ const k=K.slice();while(out.length<3){const i=Math.floor(R()*k.length),key=k.splice(i,1)[0];out.push({k:key,n:N[key][Math.floor(R()*2)]})}return out}
+function gDash(){G.stopLoop=cdStop;cdHome()}
+function cdStop(){const D=G&&G.cd;if(D){D.off=1;cancelAnimationFrame(D.raf)}}
+function cdHome(){cdStop();G.cd=null;const p=cdP(),ms=cdMis(p.m.day),all=ms.every(m=>p.m.done[m.k]);
+ shell(ct('title'),`<span>🪙 ${p.tok}</span>`,`<div class="cd-home"><div class="cd-hero">${cdArt(p.skin)}<p>${esc(ct('tag'))}</p></div>
+ <button class="btn pri cd-go" data-cd="run">▶ ${esc(ct('play'))}</button><p class="cd-best">${esc(ct('best'))}: <b>${p.best}</b> · 🪙 ${p.tok}</p>
+ <section class="cd-box"><h3>🎯 ${esc(ct('missions'))} <small>${esc(ct('mRew'))}</small></h3>${ms.map(m=>{const v=Math.min(m.n,+p.m.p[m.k]||0),d=!!p.m.done[m.k];return`<div class="cd-m${d?' ok':''}"><span>${esc(ct('m')[m.k](m.n))}</span><i><b style="width:${Math.round(v/m.n*100)}%"></b></i><small>${d?'✓ '+esc(ct('mDone')):v+' / '+m.n}</small></div>`}).join('')}${all?`<p class="cd-badge">🏅 ${esc(ct('badge'))}</p>`:''}</section>
+ <section class="cd-box"><h3>🏃 ${esc(ct('chars'))}</h3><div class="cd-sk">${Object.keys(CDSK).map(k=>{const own=p.own.includes(k),on=p.skin===k;return`<button class="cd-s${on?' on':''}" data-cd="${own?'skin':'buy'}" data-k="${k}">${cdArt(k,1)}<b>${esc(ct('skins')[k])}</b><small>${on?'✓ '+esc(ct('inUse')):own?esc(ct('use')):esc(ct('buy')(CDSK[k].p))}</small></button>`}).join('')}</div><p class="note">${esc(ct('looksOnly'))}</p></section>
+ <details class="cd-box cd-how"><summary>📖 ${esc(ct('howT'))} ▾</summary><ul>${ct('how').map(x=>`<li><span>${x[0]}</span>${esc(x[1])}</li>`).join('')}</ul><p class="note">${esc(ct('rule'))}</p></details>
+ <div class="cd-set"><button class="mm-cb" data-cd="snd">🔊 ${esc(ct('snd'))}: ${esc(p.snd?ct('on'):ct('off'))}</button><button class="mm-cb" data-cd="vib">📳 ${esc(ct('vib'))}: ${esc(p.vib?ct('on'):ct('off'))}</button></div>
+ <p class="note mm-safe">🚶‍♂️ ${esc(ct('safe'))}</p></div>`)}
+function cdArt(k,small){const s=CDSK[k]||CDSK.c;return`<svg class="${small?'cd-ic':'cd-art'}" viewBox="0 0 120 100" aria-hidden="true">${small?'':`<path d="M10 98 L50 20 L70 20 L110 98Z" fill="#3a2a44"/><path d="M60 24 V96" stroke="#f2e6c8" stroke-width="2" stroke-dasharray="6 6"/>`}
+ <ellipse cx="60" cy="92" rx="16" ry="4" fill="rgb(0 0 0/.3)"/><rect x="51" y="66" width="7" height="24" rx="3" fill="${s.pa}" transform="rotate(8 54 66)"/><rect x="62" y="66" width="7" height="24" rx="3" fill="${s.pa}" transform="rotate(-10 65 66)"/>
+ <rect x="47" y="40" width="26" height="30" rx="9" fill="${s.sh}"/><rect x="51" y="44" width="18" height="20" rx="5" fill="${s.bg}"/><circle cx="60" cy="31" r="10" fill="#8d5a3b"/><path d="M50 30 a10 10 0 0 1 20 0 z" fill="${s.hat||'#2a1d16'}"/>${k==='f'?`<path d="M48 44 L72 64" stroke="#8e2c90" stroke-width="4"/>`:''}</svg>`}
+
+/* a run */
+function cdRun(){cdStop();const p=cdP(),seed=((Math.random()*4294967296)>>>0)||7,S=CDX.mk(seed);
+ shell(ct('title'),'',`<div class="cd-wrap"><canvas id="cdCv" aria-label="${esc(ct('title'))}"></canvas><button class="cd-pause" data-cd="pause" aria-label="${esc(ct('paused'))}">❚❚</button><div class="cd-hud" id="cdHud"></div><div class="cd-ov" id="cdOv"></div></div>`);
+ const D={S,seed,inp:[],q:[],acc:0,last:0,st:'count',cs:performance.now(),p,off:0,tut:p.runs<3,dName:-1,dAt:0,tok0:0,msg:'',msgAt:0,hud:0,sh0:0};G.cd=D;window.__cdRun=null;
+ const cv=$('#cdCv');const fit=()=>{const r=cv.parentElement.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);D.W=r.width;D.H=r.height;cv.width=r.width*dpr;cv.height=r.height*dpr;D.cx=cv.getContext('2d');D.cx.setTransform(dpr,0,0,dpr,0,0)};fit();D.fit=fit;
+ let sx=0,sy=0,fired=true;cv.addEventListener('pointerdown',e=>{e.preventDefault();sx=e.clientX;sy=e.clientY;fired=false;try{cv.setPointerCapture(e.pointerId)}catch(x){}});
+ cv.addEventListener('pointermove',e=>{if(fired)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.hypot(dx,dy)<26)return;fired=true;cdKey(Math.abs(dx)>Math.abs(dy)?(dx<0?1:2):(dy<0?3:4))});
+ cv.addEventListener('pointerup',()=>{fired=true});cv.addEventListener('pointercancel',()=>{fired=true});
+ const loop=ts=>{if(D.off||!G||G.cd!==D)return;cdFrame(D,ts);D.raf=requestAnimationFrame(loop)};D.raf=requestAnimationFrame(loop)}
+function cdKey(c){const D=G&&G.cd;if(!D||D.st!=='run')return;D.q.push(c)}
+function cdFrame(D,ts){const S=D.S;if(D.st==='count'){const el=(ts-D.cs)/1000;if(el>=2.4){D.st='run';D.last=ts;G.t0=Date.now()}}
+ else if(D.st==='run'){if(PAUSE||document.hidden){D.last=ts}else{let dt=Math.min(0.12,(ts-D.last)/1000);D.last=ts;D.acc+=dt;let n=0;
+  while(D.acc>=1/CDX.HZ&&n<8){while(D.q.length){const c=D.q.shift();D.inp.push(S.t,c);CDX.input(S,c);if(c===3)cdBeep(330,.08,'sine',.05);else if(c===4)cdBeep(180,.08,'sine',.05)}
+   const tk=S.tok,shU=S.shUsed,pu=S.pups;CDX.step(S);D.acc-=1/CDX.HZ;n++;
+   if(S.tok>tk)cdBeep(1180,.05,'triangle',.04);if(S.pups>pu)cdBeep(660,.18,'sine',.06);if(S.shUsed>shU){D.msg=ct('shieldUp');D.msgAt=ts;cdBuzz(60)}
+   if(S.dead){D.st='dead';D.deadAt=ts;cdBeep(110,.3,'square',.06);cdBuzz(200);break}}}}
+ else if(D.st==='dead'&&ts-D.deadAt>950){D.st='done';cdEnd(D);return}
+ cdDraw(D,ts);if(++D.hud%6===0||D.st!=='run')cdHud(D)}
+function cdHud(D){const S=D.S,el=$('#gStat');if(el)el.innerHTML=`<span>★ ${CDX.score(S)}</span><span>🪙 ${S.tok}</span><span>${Math.floor(S.dist)} ${esc(ct('m_'))}</span>`;
+ const h=$('#cdHud');if(!h)return;const it=[];if(S.mag>0)it.push(['🧲',S.mag]);if(S.mult>0)it.push(['✕2',S.mult]);if(S.sh)it.push(['🛡',0]);
+ h.innerHTML=it.map(x=>`<span class="cd-pu"><b>${x[0]}</b>${x[1]?`<i><em style="width:${Math.round(x[1]/CDX.PU_T*100)}%"></em></i>`:''}</span>`).join('');
+ const ov=$('#cdOv');if(!ov)return;const n=3-Math.floor((performance.now()-D.cs)/800),key=D.st+(D.st==='count'?n:'');if(D.ovK===key)return;D.ovK=key;if(D.st==='count'){ov.innerHTML=`<b class="cd-cnt">${n>0?n:esc(ct('go'))}</b>`}
+ else if(D.st==='pause')ov.innerHTML=`<div class="cd-pm"><h3>${esc(ct('paused'))}</h3><button class="btn pri" data-cd="resume">${esc(ct('resume'))}</button><button class="btn sec" data-cd="run">${esc(ct('restart'))}</button><button class="btn sec" data-cd="home">${esc(ct('exit'))}</button></div>`;
+ else if(D.st==='dead')ov.innerHTML=`<b class="cd-bump">${esc(ct('bump'))}</b>`;else ov.innerHTML=''}
+function cdBeep(f,d,type,vol){try{if(!G||!G.cd||!G.cd.p.snd||!ACTX)return;const o=ACTX.createOscillator(),g=ACTX.createGain(),t0=ACTX.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g).connect(ACTX.destination);o.start(t0);o.stop(t0+d+.02)}catch(e){}}
+function cdBuzz(ms){try{if(G&&G.cd&&G.cd.p.vib&&navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
+const cdH=n=>{n=Math.imul(n^0x9e3779b9,0x85ebca6b);n^=n>>>13;n=Math.imul(n,0xc2b2ae35);return((n^(n>>>16))>>>0)/4294967296};
+function cdDraw(D,ts){const c=D.cx,W=D.W,H=D.H,S=D.S;if(!c)return;const RM=mmRM();const di=Math.floor(S.z/600)%5,P=CDD[di];
+ if(di!==D.dName){D.dName=di;D.dAt=ts}
+ const hy=H*0.3,py=H*0.86,f0=5,LW=W*0.27,pr=(dz,lx)=>{const s=f0/(Math.max(-f0+0.3,dz)+f0);return[W/2+lx*LW*s,hy+(py-hy)*s,s]};
+ let g=c.createLinearGradient(0,0,0,hy);g.addColorStop(0,P.sky[0]);g.addColorStop(1,P.sky[1]);c.fillStyle=g;c.fillRect(0,0,W,hy+1);
+ c.fillStyle='rgb(40 30 60/.35)';for(let i=0;i<16;i++){const h=8+cdH(i*7+di)*hy*0.32,w=W/16;c.fillRect(i*w,hy-h,w-2,h)}
+ c.fillStyle=P.ground;c.fillRect(0,hy,W,H-hy);
+ const FAR=80,SEG=4,base=Math.floor(S.z/SEG)*SEG;
+ for(let zz=base+FAR;zz>=base-SEG;zz-=SEG){const a=zz-S.z,b=a+SEG;if(b<-3)continue;const A=Math.max(-3,a),n1=pr(A,0),n2=pr(b,0),k=Math.floor(zz/SEG)%2;
+  const q=(lx1,lx2,col)=>{const p1=pr(A,lx1),p2=pr(A,lx2),p3=pr(b,lx2),p4=pr(b,lx1);c.fillStyle=col;c.beginPath();c.moveTo(p1[0],p1[1]);c.lineTo(p2[0],p2[1]);c.lineTo(p3[0],p3[1]);c.lineTo(p4[0],p4[1]);c.fill()};
+  q(-1.55,1.55,k?'#4a4457':'#524b60');q(-1.95,-1.55,P.walk);q(1.55,1.95,P.walk);
+  if(k){c.strokeStyle='rgb(255 240 210/.7)';c.lineWidth=Math.max(1,3*n1[2]);[-0.5,0.5].forEach(lx=>{const u=pr(A,lx),v=pr(b,lx);c.beginPath();c.moveTo(u[0],u[1]);c.lineTo(v[0],v[1]);c.stroke()})}}
+ /* scenery, objects: far to near */
+ const L=[];const s0=Math.floor((S.z-4)/9);for(let i=s0;i<s0+11;i++){const z=i*9;L.push({dz:z-S.z,t:'side',i})}
+ S.rows.forEach(r=>{if(r.z-S.z>-2&&r.z-S.z<FAR)for(let k=0;k<3;k++)if(r.c[k]!==' ')L.push({dz:r.z-S.z,t:r.c[k],k})});
+ S.toks.forEach(o=>{if(!o.got&&o.z-S.z>-1&&o.z-S.z<FAR)L.push({dz:o.z-S.z,t:'tok',k:o.l})});
+ S.pus.forEach(o=>{if(!o.got&&o.z-S.z>-1&&o.z-S.z<FAR)L.push({dz:o.z-S.z,t:'pu',k:o.l,pk:o.k})});
+ L.push({dz:0.01,t:'me'});L.sort((a,b)=>b.dz-a.dz);
+ for(const o of L){if(o.t==='me'){cdMe(D,c,pr,LW,ts,RM);continue}const lx=o.k-1;
+  if(o.t==='side'){if(o.dz<-4)continue;[-1,1].forEach(sd=>{const h=cdH(o.i*2+(sd>0?1:0)),x1=pr(o.dz,sd*2.2),x2=pr(o.dz,sd*(2.2+0.9+h*0.9)),s=x1[2];
+    if(P.deco==='tree'&&h<0.5){c.fillStyle='#6b4a2a';c.fillRect(x1[0]+(x2[0]-x1[0])/2-3*s,x1[1]-0.9*LW*s,6*s,0.9*LW*s);c.fillStyle=h<0.25?'#2f7d32':'#3d9a3f';c.beginPath();c.arc(x1[0]+(x2[0]-x1[0])/2,x1[1]-1.05*LW*s,0.42*LW*s,0,7);c.fill();return}
+    if(P.deco==='lake'&&h<0.45){c.fillStyle='#3f8fb8';c.fillRect(Math.min(x1[0],x2[0]),x1[1]-6*s,Math.abs(x2[0]-x1[0]),6*s);c.fillStyle='#e8e2d4';c.fillRect(Math.min(x1[0],x2[0]),x1[1]-0.3*LW*s,Math.abs(x2[0]-x1[0]),3*s);return}
+    const bh=(0.9+h*1.6)*LW*s*(P.deco==='glass'?1.5:1),xl=Math.min(x1[0],x2[0]),bw=Math.abs(x2[0]-x1[0]);c.fillStyle=P.b[Math.floor(h*P.b.length)%P.b.length];c.fillRect(xl,x1[1]-bh,bw,bh);
+    c.fillStyle=P.deco==='glass'?'rgb(255 255 255/.35)':'rgb(40 30 50/.35)';const wn=Math.max(1,Math.floor(bh/(14*s+4)));for(let w=0;w<wn&&s>0.08;w++){c.fillRect(xl+bw*0.15,x1[1]-bh+bh*(w+0.3)/wn,bw*0.7,Math.max(1,bh/wn*0.35))}
+    if(P.deco==='shop'){c.fillStyle=h<0.5?'#e5468f':'#22a5a5';c.fillRect(xl-2*s,x1[1]-0.55*LW*s,bw+4*s,0.12*LW*s)}
+    if(P.deco==='lights'&&s>0.1){for(let j=0;j<5;j++){c.fillStyle=['#ffd166','#f472b6','#60a5fa'][j%3];c.beginPath();c.arc(xl+bw*(j+.5)/5,x1[1]-bh-4*s,2.2*s+1,0,7);c.fill()}}})
+   continue}
+  const p=pr(o.dz,lx),s=p[2],w=LW*s;
+  if(o.t==='L'){c.fillStyle='rgb(0 0 0/.25)';c.beginPath();c.ellipse(p[0],p[1],w*0.42,w*0.08,0,0,7);c.fill();[-0.22,0.12].forEach((dx,i)=>{const x=p[0]+dx*w;c.fillStyle='#f97316';c.beginPath();c.moveTo(x-w*0.13,p[1]);c.lineTo(x+w*0.13,p[1]);c.lineTo(x,p[1]-w*0.36);c.fill();c.fillStyle='#fff';c.fillRect(x-w*0.07,p[1]-w*0.2,w*0.14,w*0.05)});c.fillStyle='#6b8f3a';c.fillRect(p[0]-w*0.42,p[1]-w*0.12,w*0.2,w*0.12)}
+  else if(o.t==='H'){const top=p[1]-w*0.95,bar=p[1]-w*0.62;c.fillStyle='#5a4a3a';c.fillRect(p[0]-w*0.46,top,w*0.06,w*0.95);c.fillRect(p[0]+w*0.4,top,w*0.06,w*0.95);c.fillStyle='#8e2c90';c.fillRect(p[0]-w*0.46,top,w*0.92,bar-top);
+   for(let j=0;j<6;j++){c.fillStyle=['#f2c500','#22c55e','#e5468f'][j%3];c.beginPath();const x=p[0]-w*0.42+j*w*0.15;c.moveTo(x,bar);c.lineTo(x+w*0.12,bar);c.lineTo(x+w*0.06,bar+w*0.1);c.fill()}}
+  else if(o.t==='B'){const bw=w*0.8,bh=w*0.85;c.fillStyle='rgb(0 0 0/.3)';c.beginPath();c.ellipse(p[0],p[1],bw*0.55,w*0.08,0,0,7);c.fill();c.fillStyle='#c2410c';c.fillRect(p[0]-bw/2,p[1]-bh,bw,bh*0.85);c.fillStyle='#fde68a';c.fillRect(p[0]-bw/2,p[1]-bh,bw,bh*0.14);
+   for(let j=0;j<4;j++){c.fillStyle=j%2?'#fff':'#e11d48';c.fillRect(p[0]-bw/2+j*bw/4,p[1]-bh-bh*0.12,bw/4,bh*0.12)}c.fillStyle='#1f1f1f';[-0.3,0.3].forEach(dx=>{c.beginPath();c.arc(p[0]+dx*bw,p[1]-bh*0.1,bw*0.1,0,7);c.fill()})}
+  else if(o.t==='tok'){const bob=RM?0:Math.sin(ts/180+o.dz)*w*0.04,y=p[1]-w*0.3+bob,r=w*0.14;c.fillStyle='#f5b800';c.beginPath();c.arc(p[0],y,r,0,7);c.fill();c.strokeStyle='#fff1a8';c.lineWidth=Math.max(1,r*0.2);c.stroke();c.fillStyle='#8a5a00';c.font=`900 ${Math.max(6,r*1.2)}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('B',p[0],y+r*0.05)}
+  else if(o.t==='pu'){const y=p[1]-w*0.4,r=w*0.2;c.fillStyle='rgb(255 255 255/.85)';c.beginPath();c.arc(p[0],y,r,0,7);c.fill();c.strokeStyle=o.pk==='sh'?'#22d3ee':o.pk==='mag'?'#e11d48':'#f59e0b';c.lineWidth=Math.max(1.5,r*0.18);c.stroke();c.font=`${Math.max(8,r*1.1)}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#222';c.fillText(o.pk==='sh'?'🛡':o.pk==='mag'?'🧲':'✕2',p[0],y+1)}}
+ /* district name and tips */
+ c.textAlign='center';c.textBaseline='middle';
+ if(ts-D.dAt<1800&&S.z>5){c.globalAlpha=Math.min(1,(1800-(ts-D.dAt))/500);c.fillStyle='rgb(20 10 24/.75)';const t=ct('d')[di];c.font='800 16px sans-serif';const tw=c.measureText(t).width+28;c.fillRect(W/2-tw/2,hy*0.35-16,tw,32);c.fillStyle='#ffd166';c.fillText(t,W/2,hy*0.35);c.globalAlpha=1}
+ const tip=D.tut?S.rows.find(r=>r.tu!=null&&!r.done&&r.z-S.z<38):null,msg=tip?ct('tut')[tip.tu]:(ts-D.msgAt<1400?D.msg:'');
+ if(msg){c.font='800 17px sans-serif';const tw=c.measureText(msg).width+30;c.fillStyle='rgb(20 10 24/.82)';c.fillRect(W/2-tw/2,H*0.5-20,tw,40);c.fillStyle='#fff';c.fillText(msg,W/2,H*0.5)}}
+function cdMe(D,c,pr,LW,ts,RM){const S=D.S,sk=CDSK[D.p.skin]||CDSK.c,p=pr(0,S.lp-1),k=LW*0.95;let x=p[0],y=p[1];
+ const u=S.jt>0?(CDX.JT-S.jt)/CDX.JT:0,jh=S.jt>0?4*u*(1-u)*k*0.95:0,sl=S.sl>0;
+ c.fillStyle='rgb(0 0 0/.3)';c.beginPath();c.ellipse(x,y,k*0.24*(1-jh/k*0.4),k*0.06,0,0,7);c.fill();y-=jh;
+ if(S.inv>0&&Math.floor(ts/90)%2)c.globalAlpha=0.45;
+ const ph=D.st==='run'&&!sl&&!S.jt?Math.sin(S.t*0.45):0.3;
+ if(sl){c.fillStyle=sk.pa;c.fillRect(x-k*0.2,y-k*0.14,k*0.4,k*0.1);c.fillStyle=sk.sh;c.beginPath();c.roundRect(x-k*0.18,y-k*0.36,k*0.36,k*0.24,k*0.08);c.fill();c.fillStyle=sk.bg;c.fillRect(x-k*0.12,y-k*0.34,k*0.24,k*0.14);c.fillStyle='#8d5a3b';c.beginPath();c.arc(x,y-k*0.42,k*0.1,0,7);c.fill();c.fillStyle=sk.hat||'#2a1d16';c.beginPath();c.arc(x,y-k*0.44,k*0.1,Math.PI,0);c.fill()}
+ else{c.strokeStyle=sk.pa;c.lineWidth=k*0.09;c.lineCap='round';c.beginPath();c.moveTo(x-k*0.07,y-k*0.38);c.lineTo(x-k*0.08+ph*k*0.06,y-k*0.04-Math.max(0,ph)*k*0.08);c.moveTo(x+k*0.07,y-k*0.38);c.lineTo(x+k*0.08-ph*k*0.06,y-k*0.04-Math.max(0,-ph)*k*0.08);c.stroke();
+  c.strokeStyle=sk.sh;c.lineWidth=k*0.07;c.beginPath();c.moveTo(x-k*0.15,y-k*0.66);c.lineTo(x-k*0.2,y-k*0.48+ph*k*0.05);c.moveTo(x+k*0.15,y-k*0.66);c.lineTo(x+k*0.2,y-k*0.48-ph*k*0.05);c.stroke();
+  c.fillStyle=sk.sh;c.beginPath();c.roundRect(x-k*0.16,y-k*0.72,k*0.32,k*0.36,k*0.1);c.fill();c.fillStyle=sk.bg;c.beginPath();c.roundRect(x-k*0.11,y-k*0.68,k*0.22,k*0.24,k*0.05);c.fill();
+  if(D.p.skin==='f'){c.strokeStyle='#8e2c90';c.lineWidth=k*0.05;c.beginPath();c.moveTo(x-k*0.15,y-k*0.7);c.lineTo(x+k*0.15,y-k*0.42);c.stroke()}
+  c.fillStyle='#8d5a3b';c.beginPath();c.arc(x,y-k*0.82,k*0.11,0,7);c.fill();c.fillStyle=sk.hat||'#2a1d16';c.beginPath();c.arc(x,y-k*0.84,k*0.115,Math.PI,0);c.fill();if(sk.hat&&D.p.skin==='w'){c.fillRect(x-k*0.02,y-k*0.86,k*0.16,k*0.04)}}
+ c.globalAlpha=1;if(S.sh){c.strokeStyle='rgb(34 211 238/.85)';c.lineWidth=3;c.beginPath();c.arc(x,y-k*0.45,k*0.55,0,7);c.stroke()}
+ if(S.mag>0&&!RM){c.strokeStyle='rgb(225 29 72/.35)';c.lineWidth=2;c.beginPath();c.arc(x,y-k*0.45,k*(0.7+0.1*Math.sin(ts/120)),0,7);c.stroke()}}
+function cdEnd(D){const S=D.S,p=cdP(),sc=CDX.score(S),dist=Math.floor(S.dist),sec=Math.floor(S.t/CDX.HZ),ms=cdMis(p.m.day),newM=[];
+ p.tok+=S.tok;p.runs++;p.best=Math.max(p.best,sc);
+ const add=(k,v)=>{p.m.p[k]=(+p.m.p[k]||0)+v},one=(k,v)=>{p.m.p[k]=Math.max(+p.m.p[k]||0,v)};
+ add('tok',S.tok);add('runs',1);add('shield',S.shUsed);one('dist',dist);one('jump',S.jumps);one('slide',S.slides);one('time',sec);one('score',sc);
+ ms.forEach(m=>{if(!p.m.done[m.k]&&(+p.m.p[m.k]||0)>=m.n){p.m.done[m.k]=1;p.tok+=40;newM.push(m)}});cdSave(p);
+ window.__cdRun={s:D.seed,i:D.inp.slice(),v:CDX.VER};G.cd=null;
+ gameOver('dash',sc,`<p class="note">${esc(ct('dist'))}: ${dist} ${esc(ct('m_'))} · ${esc(ct('tk'))}: 🪙 ${S.tok}</p>${newM.map(m=>`<p class="cd-newm">🎯 ${esc(ct('m')[m.k](m.n))} · ${esc(ct('newM'))}</p>`).join('')}`);
+ const ag=$('.gover [data-qgame="dash"]');if(ag){ag.removeAttribute('data-qgame');ag.dataset.cd='run'}}
+document.addEventListener('keydown',e=>{if(!G||G.g!=='dash'||!G.cd)return;const m={ArrowLeft:1,a:1,ArrowRight:2,d:2,ArrowUp:3,w:3,ArrowDown:4,s:4}[e.key];if(m){e.preventDefault();cdKey(m)}else if(e.key===' '||e.key==='Escape'){const D=G.cd;if(D.st==='run')D.st='pause';else if(D.st==='pause'){D.st='run';D.last=performance.now()}}});
+document.addEventListener('visibilitychange',()=>{const D=G&&G.g==='dash'&&G.cd;if(D&&document.hidden&&D.st==='run'){D.st='pause';cdHud(D)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cd]');if(!b||!G||G.g!=='dash')return;const a=b.dataset.cd,D=G.cd;
+ if(a==='run'){unlockAudio();cdRun()}else if(a==='home')cdHome();
+ else if(a==='pause'){if(D&&D.st==='run'){D.st='pause';cdHud(D)}}else if(a==='resume'){if(D&&D.st==='pause'){D.st='run';D.last=performance.now();cdHud(D)}}
+ else if(a==='skin'){const p=cdP();p.skin=b.dataset.k;cdSave(p);cdHome()}
+ else if(a==='buy'){const p=cdP(),k=b.dataset.k,pr=CDSK[k].p;if(p.tok<pr){toast(ct('need')(pr-p.tok));return}p.tok-=pr;p.own.push(k);p.skin=k;cdSave(p);toast(ct('unlocked'));cdHome()}
+ else if(a==='snd'||a==='vib'){const p=cdP();p[a]=p[a]?0:1;cdSave(p);cdHome()}});
+window.addEventListener('resize',()=>{const D=G&&G.g==='dash'&&G.cd;if(D&&D.fit)D.fit()});
+window.__cdT={get G(){return G},CDX,cdRun,cdHome};
 
 /* 3. Stop the Train */
 function gStop(){const L=rnd(lineIds()),sq=M.lines[L].seq;Object.assign(G,{L,sq,si:Math.floor(Math.random()*Math.max(1,sq.length-12)),lv:1,lives:3,sc:0,ph:'ready',msg:''});
@@ -3522,6 +3742,8 @@ const GAMES=[
   kn:['ನಿಲ್ದಾಣ ಊಹಿಸಿ','ಮೆಟ್ರೋ ರಸಪ್ರಶ್ನೆ: ಮೊದಲು, ನಂತರ ಮತ್ತು ನಡುವಿನ ನಿಲ್ದಾಣಗಳು.',['ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ 4 ಆಯ್ಕೆ, 1 ಸರಿ ಉತ್ತರ: ಮುಂದಿನ ನಿಲ್ದಾಣ, 2 ಅಥವಾ 3 ನಿಲ್ದಾಣ ಮೊದಲು/ನಂತರ, ಎರಡು ನಿಲ್ದಾಣಗಳ ನಡುವೆ, ಮಾರ್ಗದ ಕೊನೆ ಇತ್ಯಾದಿ.','ಪ್ರತಿ ಪ್ರಶ್ನೆಗೆ 10 ಸೆಕೆಂಡ್. ಸರಿ ಉತ್ತರಕ್ಕೆ +10. ತಪ್ಪು ಉತ್ತರ ಅಥವಾ ಸಮಯದಲ್ಲಿ ಉತ್ತರಿಸದಿದ್ದರೆ −5; ಅಂಕ 0 ಕ್ಕಿಂತ ಕಡಿಮೆಯೂ ಆಗಬಹುದು.','3 ತಪ್ಪುಗಳು (ತಪ್ಪು ಉತ್ತರ ಅಥವಾ ಸಮಯ ಮೀರಿದರೆ, ಯಾವುದೇ ಸೇರಿಕೆ) ಆದರೆ ಆಟ ಮುಗಿಯುತ್ತದೆ. ಸರಣಿ ಬೋನಸ್: ಸತತ 10 ಸರಿ, ನಂತರ 11ನೇಯದಕ್ಕೆ +50, 21ನೇಯದಕ್ಕೆ +100, 31ನೇಯದಕ್ಕೆ +150, ಹೀಗೆ.',]]},
  {k:'mind',c:'#b8892e',en:['Metro Mind','A route puzzle: connect each passenger to their station.',['Lay tracks between stations so every filled shape reaches the outlined station with the same shape. Start and end stations take 1 track, normal stations 2, interchanges ◆ up to 4. Tracks can’t cross.','Only Time Attack counts for the leaderboard and contests: 60 seconds, as many puzzles as you can. Each puzzle: 40 + 20 per passenger, +40 if you use the fewest tracks, and a streak bonus of up to +50 for fewest-track solves in a row. Skip any puzzle you like.','Career (50 levels), the Daily puzzle and Free Play are for learning and don’t count. The server re-checks every Time Attack puzzle you solve.']],
   kn:['ಮೆಟ್ರೋ ಮೈಂಡ್','ಮಾರ್ಗ ಒಗಟು: ಪ್ರತಿ ಪ್ರಯಾಣಿಕರನ್ನು ಅವರ ನಿಲ್ದಾಣಕ್ಕೆ ಜೋಡಿಸಿ.',['ಪ್ರತಿ ತುಂಬಿದ ಆಕಾರವು ಅದೇ ಆಕಾರದ ಖಾಲಿ ನಿಲ್ದಾಣ ತಲುಪುವಂತೆ ನಿಲ್ದಾಣಗಳ ನಡುವೆ ಹಳಿ ಹಾಕಿ. ಆರಂಭ ಮತ್ತು ಕೊನೆಯ ನಿಲ್ದಾಣಕ್ಕೆ 1 ಹಳಿ, ಸಾಮಾನ್ಯ ನಿಲ್ದಾಣಕ್ಕೆ 2, ಇಂಟರ್‌ಚೇಂಜ್ ◆ ಗೆ 4 ವರೆಗೆ. ಹಳಿಗಳು ಅಡ್ಡ ಹಾಯುವಂತಿಲ್ಲ.','ಟೈಮ್ ಅಟ್ಯಾಕ್ ಮಾತ್ರ ಲೀಡರ್‌ಬೋರ್ಡ್ ಮತ್ತು ಸ್ಪರ್ಧೆಗಳಿಗೆ ಎಣಿಕೆ: 60 ಸೆಕೆಂಡಿನಲ್ಲಿ ಸಾಧ್ಯವಾದಷ್ಟು ಒಗಟುಗಳು. ಪ್ರತಿ ಒಗಟಿಗೆ 40 + ಪ್ರತಿ ಪ್ರಯಾಣಿಕರಿಗೆ 20, ಕಡಿಮೆ ಹಳಿ ಬಳಸಿದರೆ +40, ಸತತ ಕಡಿಮೆ-ಹಳಿ ಪರಿಹಾರಗಳಿಗೆ +50 ವರೆಗೆ ಬೋನಸ್. ಯಾವ ಒಗಟನ್ನಾದರೂ ಬಿಡಬಹುದು.','ಕೆರಿಯರ್ (50 ಹಂತ), ದಿನದ ಒಗಟು ಮತ್ತು ಉಚಿತ ಆಟ ಕಲಿಕೆಗಾಗಿ, ಎಣಿಕೆಗೆ ಬರುವುದಿಲ್ಲ. ನೀವು ಬಿಡಿಸಿದ ಪ್ರತಿ ಟೈಮ್ ಅಟ್ಯಾಕ್ ಒಗಟನ್ನು ಸರ್ವರ್ ಮತ್ತೆ ಪರಿಶೀಲಿಸುತ್ತದೆ.']]},
+ {k:'dash',c:'#ea7a1e',en:['City Dash','Run through the city: swipe to dodge, jump and slide.',['Your runner goes on their own. Swipe left or right to change lane, up to jump over cones, down to slide under arches. Carts block the whole lane.','Your score: metres run (doubled while ✕2 is on) + 5 per token. Only your best run counts for the leaderboard and contests, and the server replays every run to check it.','Power-ups: 🧲 magnet pulls in tokens, 🛡 shield saves you from one bump, ✕2 doubles your distance points for 8 seconds. Tokens also unlock new runners and daily missions give bonus tokens.']],
+  kn:['ಸಿಟಿ ಡ್ಯಾಶ್','ನಗರದಲ್ಲಿ ಓಡಿ: ತಪ್ಪಿಸಲು, ಜಿಗಿಯಲು, ಜಾರಲು ಸ್ವೈಪ್ ಮಾಡಿ.',['ನಿಮ್ಮ ಓಟಗಾರ ತಾನೇ ಓಡುತ್ತಾರೆ. ಲೇನ್ ಬದಲಿಸಲು ಎಡ ಅಥವಾ ಬಲಕ್ಕೆ, ಕೋನ್ ಮೇಲೆ ಜಿಗಿಯಲು ಮೇಲಕ್ಕೆ, ಕಮಾನಿನ ಕೆಳಗೆ ಜಾರಲು ಕೆಳಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ. ಗಾಡಿಗಳು ಇಡೀ ಲೇನ್ ತಡೆಯುತ್ತವೆ.','ನಿಮ್ಮ ಅಂಕ: ಓಡಿದ ಮೀಟರ್ (✕2 ಇರುವಾಗ ದ್ವಿಗುಣ) + ಪ್ರತಿ ಟೋಕನ್‌ಗೆ 5. ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ಓಟ ಮಾತ್ರ ಲೀಡರ್‌ಬೋರ್ಡ್ ಮತ್ತು ಸ್ಪರ್ಧೆಗಳಿಗೆ ಎಣಿಕೆ; ಸರ್ವರ್ ಪ್ರತಿ ಓಟವನ್ನು ಮತ್ತೆ ಓಡಿಸಿ ಪರಿಶೀಲಿಸುತ್ತದೆ.','ಪವರ್-ಅಪ್: 🧲 ಮ್ಯಾಗ್ನೆಟ್ ಟೋಕನ್ ಸೆಳೆಯುತ್ತದೆ, 🛡 ಶೀಲ್ಡ್ ಒಂದು ಡಿಕ್ಕಿಯಿಂದ ಉಳಿಸುತ್ತದೆ, ✕2 8 ಸೆಕೆಂಡ್ ದೂರದ ಅಂಕ ದ್ವಿಗುಣ. ಟೋಕನ್‌ಗಳಿಂದ ಹೊಸ ಓಟಗಾರರು ತೆರೆಯುತ್ತಾರೆ; ದಿನದ ಮಿಷನ್‌ಗಳಿಗೆ ಬೋನಸ್ ಟೋಕನ್.']]},
  {k:'stop',c:'#e5468f',en:['Stop the Train','Brake at the right moment to stop at the board.',['Tap Start, then tap Brake so the train stops at the platform board.','Perfect stop 100, great 60, good 30, plus a level bonus.','Stop short or overshoot and you lose a life. You have 3, and each level is faster.']],
   kn:['ರೈಲು ನಿಲ್ಲಿಸಿ','ಸರಿಯಾದ ಕ್ಷಣದಲ್ಲಿ ಬ್ರೇಕ್ ಹಾಕಿ ಫಲಕದ ಬಳಿ ನಿಲ್ಲಿಸಿ.',['ಆರಂಭ ಒತ್ತಿ, ನಂತರ ಬ್ರೇಕ್ ಒತ್ತಿ ರೈಲನ್ನು ಫಲಕದ ಬಳಿ ನಿಲ್ಲಿಸಿ.','ಸರಿಯಾಗಿ ನಿಲ್ಲಿಸಿದರೆ 100, ಚೆನ್ನಾಗಿ 60, ಪರವಾಗಿಲ್ಲ 30, ಜೊತೆಗೆ ಹಂತದ ಬೋನಸ್.','ಹಿಂದೆ ಅಥವಾ ಮುಂದೆ ನಿಂತರೆ ಒಂದು ಜೀವ ಹೋಗುತ್ತದೆ. 3 ಜೀವ, ಪ್ರತಿ ಹಂತ ಇನ್ನಷ್ಟು ವೇಗ.']]},
  {k:'kan',c:'#1f5fbf',en:['Kannada a Minute','Everyday Kannada for autos, shops and stations.',['10 quick questions on everyday Kannada phrases.','Pick the right Kannada for each English phrase.','+10 for each right answer, plus bonuses for speed and streaks.']],
@@ -3529,6 +3751,7 @@ const GAMES=[
 const GICON={next:'<i class="gi-trk"><b></b><b></b><b class="q">?</b><b></b></i>',line:'<i class="gi-dots"><b style="--d:#0f9a46"></b><b style="--d:#f2c500"></b><b style="--d:#8e2c90"></b><b style="--d:#e5468f"></b></i>',
  stop:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="12" width="28" height="15" rx="5" fill="#fff"/><rect x="8" y="15.5" width="5" height="4.5" rx="1" fill="currentColor"/><rect x="15" y="15.5" width="5" height="4.5" rx="1" fill="currentColor"/><rect x="22" y="15.5" width="5" height="4.5" rx="1" fill="currentColor"/><path d="M2 31h36" stroke="#fff" stroke-width="2.5"/><rect x="34" y="8" width="3" height="20" rx="1.5" fill="#ffd84a"/></svg>',
  mind:'<i class="gi-mind"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30 L20 18 L32 18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="30" r="5" fill="#22c55e" stroke="#fff" stroke-width="2"/><circle cx="32" cy="18" r="5" fill="none" stroke="#22c55e" stroke-width="3.5"/><rect x="15.5" y="13.5" width="9" height="9" rx="2" transform="rotate(45 20 18)" fill="#ffd166"/></svg></i>',
+ dash:'<i class="gi-dash"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 38 L17 8 L23 8 L34 38Z" fill="rgb(255 255 255/.25)"/><circle cx="20" cy="13" r="4" fill="#fff"/><path d="M20 17 L19 26 M19 26 L14 33 M19 26 L25 32 M20 20 L14 22 M20 20 L26 18" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="12" r="3.5" fill="#ffd166"/></svg></i>',
  word:'<i class="gi-word"><b class="g">M</b><b class="y">E</b><b>T</b></i>',kan:'<i class="gi-kan">ಕ</i>'};
 const SUGG=['Purple Rocket','Majestic Mango','Silk Board Ninja','Namma Speedster','Green Line Guru','Metro Maharaja','Peak Hour Pro','Byte Size Bhatt','Filter Kaapi Flash','Pink Line Panther','Yellow Line Yogi','Last Train Legend'];
 const gname=()=>{const n=ls.get('nm_gname');return typeof n==='string'&&n.trim()?n.trim():''};
@@ -3602,7 +3825,7 @@ function loadBoard(force){if(BLOAD)return BLOAD;if(!force&&BOARD&&Date.now()-(BO
 function checkMine(force){const L=BOARD&&BOARD.last,AU=window.BLRAUTH&&window.BLRAUTH.user;const maybe=AU||(L&&MYH&&L.h===MYH)||(MINE&&MINE.st)||(MYH&&((BOARD&&BOARD.contests)||[]).some(c=>(c.winners||[]).some(w=>w.h===MYH)));if(!maybe||MLOAD)return;if(!force&&Date.now()-(checkMine.at||0)<3*60e3)return;checkMine.at=Date.now();
  MLOAD=(AU&&AU.getIdToken?AU.getIdToken().catch(()=>''):Promise.resolve('')).then(tok=>gzPost(tok?{a:'mine',idToken:tok}:{a:'mine'})).then(d=>{window.__gzdbg.mine='ok '+JSON.stringify(d&&d.win?{st:d.win.st,t:d.win.title}:d).slice(0,80);if(d&&'win' in d){MINE=d.win?{...d.win,_got:Date.now()}:null;ls.set('nm_gzw',MINE)}}).catch(()=>{}).finally(()=>{MLOAD=null;rzAll()})}
 /* every finished round goes to the server, which checks it and adds it to this week's board */
-window.__gzPost=(g,sc,ms,prac,q)=>{if(!gname())return;gzPost({a:'score',name:gname(),g,s:Math.max(0,Math.round(sc)||0),ms:Math.round(ms)||0,prac:prac?1:0,...(g==='next'&&q!=null?{q}:{}),...(g==='mind'&&Array.isArray(window.__mmRun)?{mm:window.__mmRun}:{})})
+window.__gzPost=(g,sc,ms,prac,q)=>{if(!gname())return;gzPost({a:'score',name:gname(),g,s:Math.max(0,Math.round(sc)||0),ms:Math.round(ms)||0,prac:prac?1:0,...(g==='next'&&q!=null?{q}:{}),...(g==='mind'&&Array.isArray(window.__mmRun)?{mm:window.__mmRun}:{}),...(g==='dash'&&window.__cdRun?{cd:window.__cdRun}:{})})
  .then(d=>{if(d&&d.ok){ls.set('nm_gztaken',d.nameTaken?1:0);ls.set('nm_gzr',{wk:d.wk,rank:d.rank,pts:d.pts,at:Date.now()});const cr=ls.get('nm_gzcr')||{};for(const c of d.contests||[])cr[c.id]={best:c.best,rank:c.rank,at:Date.now()};ls.set('nm_gzcr',cr);if(d.counted||(d.contests||[]).length)loadBoard(true)}}).catch(()=>{}).finally(rzAll)};
 function sync(){const n=gname();if(!n)return;gzPost({a:'name',name:n}).then(d=>{if(d&&d.err==='taken'){ls.set('nm_gztaken',1);rzAll()}else if(d&&d.ok){ls.set('nm_gztaken',0);loadBoard(true)}}).catch(()=>{})}
 function myRank(){const r=ls.get('nm_gzr');return r&&r.wk===wkKey()?r:null}
@@ -5508,7 +5731,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   return `<a class="pz-box" href="#contest" aria-live="polite"><span class="pz-k">${ico2()} ${t('wp')}</span><div class="pz-rot" style="--n:${W.length}">${W.map((w,i)=>`<div class="pz-slide" style="--i:${i}"><b class="pz-big">${E(t('congrats')(w.name))}</b><span class="pz-s">${E(w.sub)}</span></div>`).join('')}</div>${W.length>1?`<span class="pz-dots">${W.map((_,i)=>`<i style="--i:${i}"></i>`).join('')}</span>`:''}<i class="pz-shine" aria-hidden="true"></i></a>`}
  function ico2(){return '<svg width="16" height="16" aria-hidden="true"><use href="#i-prize"/></svg>'}
  function page(){const v=document.getElementById('contestV');if(!v)return;const C=contests(),W=winners();
-  const gScore=k=>{try{const g=(window.__nmGames||[]).find(x=>x.k===k);const T=g?(g[L()]||g.en):null;const I={next:[1,2],mind:[1],line:[0,2],stop:[1,2],word:[2],kan:[0,2]}[k]||[T?T[2].length-1:0];return T?`${T[0]}: ${I.map(i=>T[2][i]).filter(Boolean).join(' ')}`:k}catch(e){return k}};
+  const gScore=k=>{try{const g=(window.__nmGames||[]).find(x=>x.k===k);const T=g?(g[L()]||g.en):null;const I={next:[1,2],mind:[1],dash:[1],line:[0,2],stop:[1,2],word:[2],kan:[0,2]}[k]||[T?T[2].length-1:0];return T?`${T[0]}: ${I.map(i=>T[2][i]).filter(Boolean).join(' ')}`:k}catch(e){return k}};
   const gzCard=gzOn()?`<article class="pz-card"><span class="pz-live">● ${t('live')}</span><h3>🎮 ${t('gzT')}</h3><p class="pz-prize">${ico2()} ${E(D.gz.prize)}</p><p>${t('gzD')}</p><details class="pz-how"><summary>${t('how')} ▾</summary><ol>${t('gzHow').map(x=>`<li>${E(x)}</li>`).join('')}</ol><p><b>${t('ptsHow')}</b></p><ul>${['next','line','stop','word','kan'].map(k=>`<li>${E(gScore(k))}</li>`).join('')}</ul></details><p class="pz-ends">${t('gzEnds')}</p><a class="pz-btn" href="#zone">${t('gzPlay')} ›</a></article>`:'';
   const now=Date.now(),gs=c=>(Array.isArray(c.games)&&c.games.length?c.games:[c.game]).filter(Boolean),gNs=c=>{const n=gs(c).map(gN);return n.length<2?n[0]||'':n.slice(0,-1).join(', ')+(L()==='kn'?' ಮತ್ತು ':' and ')+n[n.length-1]},gN=k=>{try{const g=(window.__nmGames||[]).find(x=>x.k===k);return g?(g[L()]||g.en)[0]:k}catch(e){return k}},dt=ms=>new Date(+ms).toLocaleString(L()==='kn'?'kn-IN':'en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
   const KC=(GK||[]).filter(c=>+c.end>now).sort((a,b)=>a.start-b.start).map(c=>{const live=+c.start<=now,P=(c.prizes||[]).filter(Boolean);return `<article class="pz-card${live?'':' pz-later'}"><span class="pz-live">${live?'● '+t('live'):'◷ '+t('soonT')}</span><h3>🏆 ${E(c.title)}</h3><p class="pz-prize">${ico2()} ${E(P.length>1?P.map((p,i)=>t('pl')(i+1)+': '+p).join(' · '):P[0]||'')}</p><p><b>${E(t('cGame')(gNs(c)))}</b>. ${gs(c).length>1?t('cRuleM'):c.game==='word'?t('cRuleW'):t('cRule')}</p><details class="pz-how"><summary>${t('how')} ▾</summary><ol><li>${E(t('cH1')(gNs(c)))}</li><li>${E(t('cH2')(dt(c.start),dt(c.end)))}</li><li>${E(gs(c).length>1?t('cH3m'):c.game==='word'?t('cH3w'):t('cH3'))}</li><li>${E(t('cH4'))}</li></ol><p><b>${t('ptsHow')}</b></p><ul>${gs(c).map(k=>`<li>${E(gScore(k))}</li>`).join('')}</ul></details><p class="pz-ends">${live?'':t('cStarts')+': <b>'+E(dt(c.start))+'</b> · '}${t('ends')}: <b>${E(dt(c.end))}</b></p>${live?`<a class="pz-btn" href="#zone">${t('gzPlay')} ›</a>`:''}</article>`}).join('');
