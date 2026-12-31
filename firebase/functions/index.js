@@ -1126,7 +1126,111 @@ exports.selfieNudge = onDocumentCreated({ document: 'nudgeReq/{id}', region: REG
 // =====================================================================================
 const crypto = require('crypto');
 // Guess the Station (next) has no time limit: its score is checked against the number of questions answered (q)
-const GZ_GAMES = { next: { max: 1e6, min: 1500 }, stop: { max: 4000, min: 3e3 }, kan: { max: 400, min: 10e3 } };
+// Metro Mind (mind): the server rebuilds every Time Attack puzzle from its number and re-checks the tracks, so the score can't be made up
+const GZ_GAMES = { next: { max: 1e6, min: 1500 }, mind: { max: 30000, min: 5e3 }, stop: { max: 4000, min: 3e3 }, kan: { max: 400, min: 10e3 } };
+/* Metro Mind engine: same code as in the app */
+/* Metro Mind engine: the same code runs in the app and on the server, so the server can re-check every Time Attack puzzle. */
+var MMX=(function(){
+var rng=function(a){a=a>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}};
+var CAP={t:1,n:2,x:4,b:0};
+var K=function(a,b){return a<b?a+'-'+b:b+'-'+a};
+var xy=function(P,i){return[i%P.W,Math.floor(i/P.W)]};
+function adj(P,a,b){if(a===b||!P.st[a]||!P.st[b])return false;var p=xy(P,a),q=xy(P,b);return Math.abs(p[0]-q[0])<=1&&Math.abs(p[1]-q[1])<=1}
+function crosses(P,set,a,b){var p=xy(P,a),q=xy(P,b);if(p[0]===q[0]||p[1]===q[1])return false;var c=p[1]*P.W+q[0],d=q[1]*P.W+p[0];return !!set[K(c,d)]}
+function degs(P,edges){var d={};edges.forEach(function(e){d[e[0]]=(d[e[0]]||0)+1;d[e[1]]=(d[e[1]]||0)+1});return d}
+function allEdges(P,edges){return P.pre.concat(edges)}
+/* why a new track can't be built: '' means it can */
+function why(P,edges,a,b){if(!adj(P,a,b))return 'adj';var s1=P.st[a],s2=P.st[b];if(s1.t==='b'||s2.t==='b')return 'blk';
+ var all=allEdges(P,edges),set={};all.forEach(function(e){set[K(e[0],e[1])]=1});if(set[K(a,b)])return 'dup';
+ if(crosses(P,set,a,b))return 'cross';var d=degs(P,all);if((d[a]||0)>=CAP[s1.t])return 'full'+a;if((d[b]||0)>=CAP[s2.t])return 'full'+b;
+ if(P.lim&&edges.length>=P.lim)return 'lim';return ''}
+function reach(P,edges,a){var all=allEdges(P,edges),nb={};all.forEach(function(e){(nb[e[0]]=nb[e[0]]||[]).push(e[1]);(nb[e[1]]=nb[e[1]]||[]).push(e[0])});
+ var seen={},q=[a],pr={};seen[a]=1;while(q.length){var v=q.shift();(nb[v]||[]).forEach(function(w){if(!seen[w]){seen[w]=1;pr[w]=v;q.push(w)}})}return{seen:seen,pr:pr}}
+function pathOf(P,edges,a,b){var r=reach(P,edges,a);if(!r.seen[b])return null;var p=[b];while(p[0]!==a)p.unshift(r.pr[p[0]]);return p}
+function solvedOf(P,edges){return P.pass.map(function(p){return !!reach(P,edges,p.a).seen[p.b]})}
+function done(P,edges){return solvedOf(P,edges).every(Boolean)}
+/* replay a list of tracks: every one must be buildable in order */
+function legal(P,edges){var cur=[];for(var i=0;i<edges.length;i++){var e=edges[i];if(!Array.isArray(e)||e.length!==2)return false;var a=+e[0],b=+e[1];if(!(a>=0&&b>=0&&a<P.W*P.H&&b<P.W*P.H))return false;if(why(P,cur,a,b))return false;cur.push([a,b])}return true}
+
+/* puzzle maker: lays the routes first, so every puzzle has a solution by construction */
+function gen(spec,seed){for(var k=0;k<400;k++){var P=try1(spec,rng((seed>>>0)*7919+k*104729+1));if(P){P.seed=seed>>>0;return P}}
+ if(spec.np>1||spec.holes||spec.nb||spec.nx||spec.broken){var F=gen({W:spec.W,H:spec.H,np:1,minLen:2},seed);if(F)F.fb=1;return F}return null}
+function try1(S,R){var W=S.W,H=S.H,N=W*H,st=[],i,ri=function(n){return Math.floor(R()*n)};
+ for(i=0;i<N;i++)st.push({t:'n'});
+ var cells=[];for(i=0;i<N;i++)cells.push(i);
+ var pick=function(){for(var j=cells.length-1;j>0;j--){var r=ri(j+1),tmp=cells[j];cells[j]=cells[r];cells[r]=tmp}};pick();
+ var c=0;for(i=0;i<(S.holes||0);i++)st[cells[c++]]=null;
+ var mid=[];for(i=0;i<N;i++){var x=i%W,y=Math.floor(i/W);if(x>0&&y>0&&x<W-1&&y<H-1&&st[i])mid.push(i)}
+ for(i=0;i<(S.nx||0)&&mid.length;i++){var m=mid.splice(ri(mid.length),1)[0];st[m]={t:'x'}}
+ for(i=0;i<(S.nb||0);i++){while(c<N&&(!st[cells[c]]||st[cells[c]].t!=='n'))c++;if(c<N)st[cells[c++]]={t:'b'}}
+ var P={W:W,H:H,st:st,pass:[],pre:[],brk:[],lim:0,tt:S.time||0,sol:[]};
+ var used={},solE=[],solSet={},xuse={};
+ for(var p=0;p<S.np;p++){
+  var free=[];for(i=0;i<N;i++)if(st[i]&&st[i].t==='n'&&!used[i])free.push(i);
+  var ok=false;
+  for(var tries=0;tries<30&&!ok;tries++){
+   var a=free[ri(free.length)],b=free[ri(free.length)];if(a===undefined||a===b)continue;
+   var pa=xy(P,a),pb=xy(P,b);if(Math.max(Math.abs(pa[0]-pb[0]),Math.abs(pa[1]-pb[1]))<(S.minLen||2))continue;
+   var path=bfs(P,a,b,used,solSet,R,xuse);if(!path||path.length-1<(S.minLen||2))continue;
+   if(S.np>1&&path.length-1>(S.maxLen||99))continue;
+   path.forEach(function(v,j){if(st[v].t==='x'){xuse[v]=(xuse[v]||0)+1}else used[v]=1;if(j){var e=[path[j-1],v];solE.push(e);solSet[K(e[0],e[1])]=1}});
+   st[a]={t:'t'};st[b]={t:'t'};P.pass.push({a:a,b:b});ok=true}
+  if(!ok)return null}
+ if(S.nx){var shared=Object.keys(xuse).some(function(v){return xuse[v]>=2});if(!shared)return null;
+  /* an interchange no route needs is just a normal station */
+  for(i=0;i<N;i++)if(st[i]&&st[i].t==='x'&&!xuse[i])st[i]={t:'n'}}
+ if(S.broken){var r0=pathOf({W:W,H:H,st:st,pre:solE},[],P.pass[0].a,P.pass[0].b);if(!r0||r0.length<4)return null;
+  var gap=1+ri(r0.length-3);var pre=[],sol=[];
+  for(i=1;i<r0.length;i++){var e2=[r0[i-1],r0[i]];if(i===gap+1){sol.push(e2);P.brk.push(e2)}else pre.push(e2)}
+  var keyp={};pre.forEach(function(e){keyp[K(e[0],e[1])]=1});P.pre=pre;solE=solE.filter(function(e){return !keyp[K(e[0],e[1])]})}
+ P.sol=solE;P.tgt=solE.length;
+ if(S.limit!=null)P.lim=solE.length+S.limit;
+ if(!legal(P,P.sol)||!done(P,P.sol))return null;
+ if(done(P,[]))return null;
+ var nm=[];for(i=0;i<NAMES.length;i++)nm.push(i);for(i=nm.length-1;i>0;i--){var r2=ri(i+1),t2=nm[i];nm[i]=nm[r2];nm[r2]=t2}
+ P.pass.forEach(function(q,j){q.na=nm[2*j];q.nb=nm[2*j+1];q.sh=j});
+ return P}
+function bfs(P,a,b,used,solSet,R,xuse){var N=P.W*P.H,seen={},pr={},q=[a];seen[a]=1;
+ var dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+ while(q.length){var v=q.shift();if(v===b)break;var p=xy(P,v);
+  var ds=dirs.slice();for(var j=ds.length-1;j>0;j--){var r=Math.floor(R()*(j+1)),t=ds[j];ds[j]=ds[r];ds[r]=t}
+  /* straight moves first, so routes look like metro lines */
+  ds.sort(function(u,w){return (Math.abs(u[0])+Math.abs(u[1]))-(Math.abs(w[0])+Math.abs(w[1]))});
+  for(var d=0;d<ds.length;d++){var x=p[0]+ds[d][0],y=p[1]+ds[d][1];if(x<0||y<0||x>=P.W||y>=P.H)continue;var w=y*P.W+x;
+   if(seen[w]||!P.st[w])continue;var s=P.st[w];if(s.t==='b'||s.t==='t')continue;if(used[w])continue;if(s.t==='x'&&(xuse[w]||0)>=2)continue;
+   if(crosses(P,solSet,v,w))continue;seen[w]=1;pr[w]=v;q.push(w)}}
+ if(!seen[b])return null;var path=[b];while(path[0]!==a)path.unshift(pr[path[0]]);
+ return path}
+
+/* Time Attack: puzzle number i gets the same size for everyone */
+function tier(i){if(i<1)return{W:4,H:4,np:1,minLen:3};if(i<2)return{W:4,H:5,np:1,minLen:4,holes:2};if(i<4)return{W:4,H:5,np:2,minLen:2,holes:1};
+ if(i<6)return{W:5,H:5,np:2,minLen:3,holes:2,nb:1};if(i<9)return i%3===0?{W:5,H:6,np:2,minLen:3,holes:2,nb:1,nx:1}:{W:5,H:6,np:2,minLen:3,holes:3,nb:2};return{W:5,H:6,np:3,minLen:2,holes:2,nb:2}}
+var TA_SEC=60,TA_MAX=60;
+/* Time Attack score from the list of puzzles played, in order: [{s:seed,e:[[a,b],...]}] (no tracks = skipped) */
+function taScore(list){var sc=0,stk=0,ok=0,seen={},trk=0;if(!Array.isArray(list)||list.length>TA_MAX)return null;
+ for(var i=0;i<list.length;i++){var it=list[i]||{},s=it.s>>>0,e=Array.isArray(it.e)?it.e:[];if(seen[s])return null;seen[s]=1;if(e.length>40)return null;
+  var P=gen(tier(i),s);if(!P)return null;if(!e.length){stk=0;continue}
+  if(!legal(P,e)||!done(P,e))return null;ok++;trk+=e.length;var pts=40+20*P.pass.length;
+  if(e.length<=P.tgt){pts+=40;stk++;pts+=10*Math.min(Math.max(0,stk-1),5)}else stk=0;sc+=pts}
+ return{sc:sc,ok:ok,trk:trk}}
+
+/* Career: 50 levels in 5 chapters */
+function level(n){var c=Math.floor((n-1)/10),g=[[4,4],[4,5],[5,5],[5,6],[5,6]][c],S={W:g[0],H:g[1],np:1,minLen:2};
+ if(n<=5){S.W=3+(n>2?1:0);S.H=4;S.minLen=n<3?2:3}
+ else if(n<=10){S.minLen=3;S.holes=1+(n>8?1:0)}
+ else if(n<=15){S.broken=1;S.minLen=n<13?3:4;S.holes=1;S.np=n>12?2:1}
+ else if(n<=20){S.limit=n<18?1:0;S.np=2;S.minLen=3;S.holes=2}
+ else if(n<=25){S.nx=1;S.np=2;S.minLen=3;S.holes=1+(n>23?1:0)}
+ else if(n<=30){S.nb=1+(n>27?1:0);S.np=n>28?2:1;S.minLen=3;S.holes=1}
+ else if(n<=40){S.np=2+(n>35?1:0);S.minLen=2;S.holes=1+(n>37?1:0);S.nb=n>33?1:0;if(n%4===0)S.nx=1}
+ else{S.np=2+(n>44?1:0);S.minLen=2;S.holes=2;S.nb=1;S.time=20+(S.np*8);if(n%3===0)S.limit=1}
+ return gen(S,9001+n*131)}
+function stars(P,trk,h3){if(h3)return 1;return trk<=P.tgt?3:trk<=P.tgt+2?2:1}
+function lvScore(P,trk,sec,first){var eff=trk<=P.tgt?200:Math.max(0,200-50*(trk-P.tgt)),tb=P.tt?(sec<=P.tt?100:Math.max(0,100-Math.round((sec-P.tt)*5))):0;return{base:500,eff:eff,time:tb,first:first?50:0,total:500+eff+tb+(first?50:0)}}
+var NAMES=[['Lakeview','ಲೇಕ್‌ವ್ಯೂ'],['Silk Market','ರೇಷ್ಮೆ ಮಾರುಕಟ್ಟೆ'],['Mango Grove','ಮಾವಿನ ತೋಪು'],['Tech Gate','ಟೆಕ್ ಗೇಟ್'],['Old Fort Road','ಹಳೆ ಕೋಟೆ ರಸ್ತೆ'],['Flower Bazaar','ಹೂವಿನ ಬಜಾರ್'],['Banyan Circle','ಆಲದ ವೃತ್ತ'],['Coffee Corner','ಕಾಫಿ ಕಾರ್ನರ್'],['Jasmine Nagar','ಮಲ್ಲಿಗೆ ನಗರ'],['Rain Tree Park','ಮಳೆಮರ ಪಾರ್ಕ್'],['Lotus Pond','ತಾವರೆ ಕೊಳ'],['Kite Hill','ಗಾಳಿಪಟ ಬೆಟ್ಟ'],['Temple Street','ದೇವಸ್ಥಾನ ಬೀದಿ'],['Bamboo Lane','ಬಿದಿರು ಲೇನ್'],['Sunrise Layout','ಸೂರ್ಯೋದಯ ಲೇಔಟ್'],['Peacock Square','ನವಿಲು ಚೌಕ']];
+function daily(ymd){return gen({W:5,H:6,np:3,minLen:2,holes:2,nb:2,nx:(+ymd%2)},(+ymd)*13+7)}
+return{rng:rng,gen:gen,why:why,legal:legal,done:done,solvedOf:solvedOf,pathOf:pathOf,adj:adj,K:K,xy:xy,CAP:CAP,tier:tier,taScore:taScore,TA_SEC:TA_SEC,level:level,stars:stars,lvScore:lvScore,NAMES:NAMES,daily:daily,degs:degs}})();
+
 const GZ_DAY_ROUNDS = 40;      // rounds per game per player per day that are looked at
 const GZ_DAY_POSTS = 6000;     // score posts per server instance per day (hard cap)
 const GZ_DAY_READS = 20000;    // other requests per server instance per day (hard cap)
@@ -1258,6 +1362,7 @@ exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, tim
           else if (!Number.isFinite(sc) || sc < 0 || sc > G.max) why = 'score';
           else if (ms < G.min) why = 'fast';
           else if (b.g === 'next' && b.q == null && (sc > 1300 || ms < 50e3)) why = 'score'; // older app version: the 60-second game
+          else if (b.g === 'mind' && !(() => { const r = MMX.taScore(b.mm); return r && r.sc === sc && ms >= r.ok * 1200; })()) why = 'score';
           else if (b.g === 'next' && b.q != null && !(() => { const q = Math.floor(+b.q); if (!(q >= 1 && q <= 3000)) return false; const K = q >= 11 ? Math.floor((q - 1) / 10) : 0; return sc <= 10 * q + 25 * K * (K + 1) && ms >= q * 600; })()) why = 'score';
           else {
             const d = p.d && p.d.day === day ? p.d : { day, c: {} };
