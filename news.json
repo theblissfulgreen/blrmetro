@@ -1,6 +1,14 @@
 {
- "updated": "31 Dec 2026",
+ "updated": "1 Jan 2027",
  "items": [
+  {
+   "d": "1 Jan 2027",
+   "areas": [],
+   "en": "Some Metro commuters say counters refuse credit cards; BMRCL says credit and debit cards are accepted for tokens, smart cards and recharges.",
+   "kn": "ಕೌಂಟರ್‌ಗಳಲ್ಲಿ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ ಸ್ವೀಕರಿಸುತ್ತಿಲ್ಲ ಎಂದು ಕೆಲ ಮೆಟ್ರೋ ಪ್ರಯಾಣಿಕರ ದೂರು; ಟೋಕನ್, ಸ್ಮಾರ್ಟ್ ಕಾರ್ಡ್, ರೀಚಾರ್ಜ್‌ಗೆ ಕಾರ್ಡ್ ಸ್ವೀಕರಿಸುತ್ತೇವೆ ಎಂದ ಬಿಎಂಆರ್‌ಸಿಎಲ್.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/namma-metro-commuters-flag-inconsistent-acceptance-of-credit-card-payments-4273961"
+  },
   {
    "d": "31 Dec 2026",
    "areas": [],
@@ -8,27 +16,6 @@
    "kn": "ಅಪರಾಧ ತಡೆಗೆ ಕ್ಯಾಬ್‌ಗಳ ಒಳಗೆ ಡ್ಯಾಶ್‌ಕ್ಯಾಮ್ ಅಳವಡಿಸಲು ಪೊಲೀಸ್ ಆಯುಕ್ತರ ಸಲಹೆ; ಖಾಸಗಿತನ, ವೆಚ್ಚದ ಬಗ್ಗೆ ಚಾಲಕರ ಆತಂಕ.",
    "src": "Deccan Herald",
    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-inward-facing-dashboard-cams-mooted-to-check-crimes-in-cabs-4273019"
-  },
-  {
-   "d": "30 Dec 2026",
-   "areas": [
-    "MG Road",
-    "Koramangala"
-   ],
-   "en": "BMTC will run special buses on 51 routes from 12.30 am on January 1, with boarding points including Brigade Road, Trinity Circle and Koramangala.",
-   "kn": "ಜ. 1ರ ನಸುಕಿನ 12.30ರಿಂದ 51 ಮಾರ್ಗಗಳಲ್ಲಿ ಬಿಎಂಟಿಸಿ ವಿಶೇಷ ಬಸ್; ಬ್ರಿಗೇಡ್ ರಸ್ತೆ, ಟ್ರಿನಿಟಿ ವೃತ್ತ, ಕೋರಮಂಗಲದಲ್ಲಿ ಹತ್ತಬಹುದು.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-new-years-eve-what-shuts-when-where-to-go-and-how-to-get-home-4272224"
-  },
-  {
-   "d": "30 Dec 2026",
-   "en": "BMTC will run special buses from MG Road and Brigade Road between 11 pm on December 31 and 2 am on January 1.",
-   "kn": "ಡಿ. 31ರ ರಾತ್ರಿ 11ರಿಂದ ಜ. 1ರ ನಸುಕಿನ 2ರವರೆಗೆ ಎಂಜಿ ರಸ್ತೆ, ಬ್ರಿಗೇಡ್ ರಸ್ತೆಯಿಂದ ಬಿಎಂಟಿಸಿ ವಿಶೇಷ ಬಸ್‌ಗಳು.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-late-night-metro-services-special-buses-for-new-year-revellers-4271841",
-   "areas": [
-    "MG Road"
-   ]
   },
   {
    "d": "29 Dec 2026",
@@ -43,93 +30,69 @@
   },
   {
    "d": "29 Dec 2026",
-   "en": "Metro will run until 3 am on January 1; MG Road station closes from 10 pm on December 31; use Trinity or Cubbon Park.",
-   "kn": "ಜನವರಿ 1ರ ನಸುಕಿನ 3 ಗಂಟೆವರೆಗೆ ಮೆಟ್ರೋ ಸಂಚಾರ; ಡಿ. 31ರ ರಾತ್ರಿ 10ರಿಂದ ಎಂಜಿ ರಸ್ತೆ ನಿಲ್ದಾಣ ಬಂದ್, ಟ್ರಿನಿಟಿ ಅಥವಾ ಕಬ್ಬನ್ ಪಾರ್ಕ್ ಬಳಸಿ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bmrcl-extends-metro-service-timings-in-bengaluru-on-new-year-night-4271194",
-   "areas": [
-    "MG Road"
-   ]
-  },
-  {
-   "d": "29 Dec 2026",
    "en": "Some Bengaluru-division trains will be cancelled, diverted or rescheduled from December 30 to January 6 for subway work at Kyatsandra, near Tumakuru.",
    "kn": "ತುಮಕೂರು ಬಳಿಯ ಕ್ಯಾತ್ಸಂದ್ರ ಸಬ್‌ವೇ ಕಾಮಗಾರಿ: ಡಿ. 30ರಿಂದ ಜ. 6ರವರೆಗೆ ಬೆಂಗಳೂರು ವಿಭಾಗದ ಕೆಲವು ರೈಲುಗಳ ರದ್ದು, ಮಾರ್ಗ ಅಥವಾ ಸಮಯ ಬದಲಾವಣೆ.",
    "src": "The Bengaluru Live",
    "url": "https://thebengalurulive.com/bengaluru-tumakuru-mysuru-trains-cancelled-diverted-rescheduled-december-30-january-6-kyatsandra-limited-height-subway/",
    "areas": []
-  },
-  {
-   "d": "28 Dec 2026",
-   "areas": [],
-   "en": "Bengaluru has 103.6 km of operational metro, third-longest among Indian city networks after Delhi-NCR and Mumbai, the Centre told Parliament on Monday.",
-   "kn": "ಬೆಂಗಳೂರಿನಲ್ಲಿ 103.6 ಕಿ.ಮೀ. ಮೆಟ್ರೋ ಸಂಚಾರ; ದೆಹಲಿ-ಎನ್‌ಸಿಆರ್, ಮುಂಬೈ ನಂತರ ದೇಶದಲ್ಲೇ ಮೂರನೇ ಸ್ಥಾನ: ಸಂಸತ್ತಿಗೆ ಕೇಂದ್ರ ಮಾಹಿತಿ.",
-   "src": "The Bengaluru Live",
-   "url": "https://thebengalurulive.com/bengaluru-metro-103-km-operational-third-parliament-reply/"
-  },
-  {
-   "d": "28 Dec 2026",
-   "areas": [],
-   "en": "Some Bengaluru–Bhubaneswar and Mysuru–Ajmer trains will be partially cancelled or rescheduled between December 29 and February 1 because of works elsewhere.",
-   "kn": "ಇತರ ವಲಯಗಳ ಕಾಮಗಾರಿಯಿಂದ ಡಿ. 29ರಿಂದ ಫೆ. 1ರ ನಡುವೆ ಕೆಲವು ಬೆಂಗಳೂರು–ಭುವನೇಶ್ವರ, ಮೈಸೂರು–ಅಜ್ಮೀರ್ ರೈಲುಗಳು ಭಾಗಶಃ ರದ್ದು ಅಥವಾ ಸಮಯ ಬದಲಾವಣೆ.",
-   "src": "The Bengaluru Live",
-   "url": "https://thebengalurulive.com/bengaluru-bhubaneswar-mysuru-ajmer-trains-partially-cancelled-rescheduled/"
   }
  ],
  "traffic": [
   {
    "d": "31 Dec 2026",
-   "cat": "closure",
-   "areas": [
-    "MG Road"
-   ],
-   "en": "MG Road, Brigade Road and Church Street have traffic curbs from 8 pm tonight to 2 am on January 1; avoid Residency Road too.",
-   "kn": "ಇಂದು ರಾತ್ರಿ 8ರಿಂದ ಜ. 1ರ ನಸುಕಿನ 2ರವರೆಗೆ ಎಂಜಿ ರಸ್ತೆ, ಬ್ರಿಗೇಡ್ ರಸ್ತೆ, ಚರ್ಚ್ ಸ್ಟ್ರೀಟ್‌ನಲ್ಲಿ ಸಂಚಾರ ನಿರ್ಬಂಧ; ರೆಸಿಡೆನ್ಸಿ ರಸ್ತೆಯನ್ನೂ ತಪ್ಪಿಸಿ.",
-   "src": "The Bengaluru Live",
-   "url": "https://thebengalurulive.com/bengaluru-new-year-2027-traffic-advisory-mg-road-brigade-road-church-street-8pm-2am-parking/"
+   "cat": "advisory",
+   "areas": [],
+   "en": "Revised towing charges take effect across Bengaluru from January 1: Rs 500 for two-wheelers and Rs 1,000 for cars.",
+   "kn": "ಜ. 1ರಿಂದ ಬೆಂಗಳೂರಿನಾದ್ಯಂತ ಪರಿಷ್ಕೃತ ಟೋಯಿಂಗ್ ಶುಲ್ಕ ಜಾರಿ: ದ್ವಿಚಕ್ರ ವಾಹನಕ್ಕೆ ₹500, ಕಾರಿಗೆ ₹1,000.",
+   "src": "Asianet Newsable",
+   "url": "https://newsable.asianetnews.com/karnataka-news/bengaluru-new-year-1482-drunk-driving-cases-in-one-week-police-high-alert-articleshow-ivzqz4e"
   },
   {
    "d": "31 Dec 2026",
+   "cat": "works",
+   "areas": [
+    "Peenya",
+    "RR Nagar",
+    "Kengeri"
+   ],
+   "en": "Bengaluru West’s commissioner ordered pothole repairs, zebra crossings, dividers and speed control at accident-prone spots on Tumakuru Road, Ring Road and Ullal Main Road.",
+   "kn": "ತುಮಕೂರು ರಸ್ತೆ, ರಿಂಗ್ ರಸ್ತೆ, ಉಳ್ಳಾಲ ಮುಖ್ಯ ರಸ್ತೆಯ ಅಪಘಾತ ಸ್ಥಳಗಳಲ್ಲಿ ಗುಂಡಿ ದುರಸ್ತಿ, ಜೀಬ್ರಾ ಕ್ರಾಸಿಂಗ್, ಡಿವೈಡರ್, ವೇಗ ನಿಯಂತ್ರಣಕ್ಕೆ ಪಶ್ಚಿಮ ಪಾಲಿಕೆ ಆಯುಕ್ತರ ಸೂಚನೆ.",
+   "src": "The Bengaluru Live",
+   "url": "https://thebengalurulive.com/shilpa-nag-bengaluru-west-accident-spots-tumakuru-road-ring-road-inspection/"
+  },
+  {
+   "d": "31 Dec 2026",
+   "cat": "advisory",
+   "areas": [],
+   "en": "Traffic police booked 241 drunk-driving cases after checking over 13,963 vehicles across the city on December 30; the checks will continue.",
+   "kn": "ಡಿ. 30ರಂದು ನಗರದಾದ್ಯಂತ 13,963ಕ್ಕೂ ಹೆಚ್ಚು ವಾಹನ ತಪಾಸಣೆ; 241 ಮದ್ಯಪಾನ ಚಾಲನೆ ಪ್ರಕರಣ ದಾಖಲು. ತಪಾಸಣೆ ಮುಂದುವರಿಯಲಿದೆ.",
+   "src": "The Bengaluru Live",
+   "url": "https://thebengalurulive.com/bengaluru-drunk-driving-drive-241-cases-13963-vehicles-checked/"
+  },
+  {
+   "d": "31 Dec 2026",
+   "cat": "advisory",
+   "areas": [],
+   "en": "Karnataka police are checking for drunk driving near toll plazas on state and national highways until January 4.",
+   "kn": "ರಾಜ್ಯ ಮತ್ತು ರಾಷ್ಟ್ರೀಯ ಹೆದ್ದಾರಿಗಳ ಟೋಲ್ ಪ್ಲಾಜಾಗಳ ಬಳಿ ಜ. 4ರವರೆಗೆ ಮದ್ಯಪಾನ ಚಾಲನೆ ತಪಾಸಣೆ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/karnataka-now-drive-to-check-drunk-driving-on-state-national-highways-4273030"
+  },
+  {
+   "d": "29 Dec 2026",
    "cat": "event",
    "areas": [
-    "Electronic City"
+    "Majestic",
+    "MG Road",
+    "Domlur",
+    "Marathahalli",
+    "ITPL",
+    "Whitefield"
    ],
-   "en": "The New Year traffic map for Neeladri Road in Electronic City applies from 5 pm on December 31 to 2 am on January 1.",
-   "kn": "ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿಯ ನೀಲಾದ್ರಿ ರಸ್ತೆಯ ಹೊಸ ವರ್ಷದ ಸಂಚಾರ ವ್ಯವಸ್ಥೆ ಡಿ. 31ರ ಸಂಜೆ 5ರಿಂದ ಜ. 1ರ ನಸುಕಿನ 2ರವರೆಗೆ.",
+   "en": "A 27-km footpath walk from Majestic to ITPL runs 7 am to 6 pm on January 1, via Trinity, Domlur and Marathahalli.",
+   "kn": "ಜ. 1ರಂದು ಬೆಳಿಗ್ಗೆ 7ರಿಂದ ಸಂಜೆ 6ರವರೆಗೆ ಮೆಜೆಸ್ಟಿಕ್‌ನಿಂದ ಐಟಿಪಿಎಲ್‌ವರೆಗೆ 27 ಕಿ.ಮೀ. ಪಾದಚಾರಿ ಮಾರ್ಗ ನಡಿಗೆ; ಟ್ರಿನಿಟಿ, ದೊಮ್ಮಲೂರು, ಮಾರತ್ತಹಳ್ಳಿ ಮೂಲಕ.",
    "src": "The Bengaluru Live",
-   "url": "https://thebengalurulive.com/bengaluru-new-year-2027-traffic-advisory-mg-road-brigade-road-church-street-8pm-2am-parking/"
-  },
-  {
-   "d": "30 Dec 2026",
-   "cat": "closure",
-   "areas": [],
-   "en": "All flyovers in Bengaluru will be closed to vehicles from 11 pm on December 31 to 6 am on January 1.",
-   "kn": "ಡಿ. 31ರ ರಾತ್ರಿ 11ರಿಂದ ಜ. 1ರ ಬೆಳಿಗ್ಗೆ 6ರವರೆಗೆ ಬೆಂಗಳೂರಿನ ಎಲ್ಲಾ ಮೇಲ್ಸೇತುವೆಗಳಲ್ಲಿ ವಾಹನ ಸಂಚಾರ ಬಂದ್.",
-   "src": "The South First",
-   "url": "https://thesouthfirst.com/karnataka/over-20000-police-personnel-to-be-deployed-across-bengaluru-for-new-year-celebrations-flyovers-to-be-shut-from-11-pm/"
-  },
-  {
-   "d": "30 Dec 2026",
-   "cat": "closure",
-   "areas": [
-    "Koramangala"
-   ],
-   "en": "Koramangala’s Y.D. Mutt Road and connecting roads close from 5 pm on December 31 until police reopen them.",
-   "kn": "ಕೋರಮಂಗಲದ ವೈ.ಡಿ. ಮಠ ರಸ್ತೆ ಮತ್ತು ಸಂಪರ್ಕ ರಸ್ತೆಗಳು ಡಿ. 31ರ ಸಂಜೆ 5ರಿಂದ ಪೊಲೀಸರು ತೆರೆಯುವವರೆಗೆ ಬಂದ್.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-new-years-eve-what-shuts-when-where-to-go-and-how-to-get-home-4272224"
-  },
-  {
-   "d": "30 Dec 2026",
-   "cat": "advisory",
-   "areas": [
-    "Indiranagar",
-    "Domlur"
-   ],
-   "en": "Expect slow-moving traffic in Indiranagar from noon on December 31 until 6 am on January 1.",
-   "kn": "ಡಿ. 31ರ ಮಧ್ಯಾಹ್ನ 12ರಿಂದ ಜ. 1ರ ಬೆಳಿಗ್ಗೆ 6ರವರೆಗೆ ಇಂದಿರಾನಗರದಲ್ಲಿ ನಿಧಾನಗತಿಯ ಸಂಚಾರ ಸಾಧ್ಯತೆ.",
-   "src": "The South First",
-   "url": "https://thesouthfirst.com/karnataka/over-20000-police-personnel-to-be-deployed-across-bengaluru-for-new-year-celebrations-flyovers-to-be-shut-from-11-pm/"
+   "url": "https://thebengalurulive.com/bengaluru-new-year-day-27km-footpath-walk-majestic-to-whitefield/"
   },
   {
    "d": "29 Dec 2026",
@@ -151,54 +114,37 @@
    "src": "The Bengaluru Live",
    "url": "https://thebengalurulive.com/gba-3000-km-road-asphalting-daily-inspections-cat-eyes-krishna-byre-gowda/",
    "areas": []
-  },
-  {
-   "d": "28 Dec 2026",
-   "cat": "works",
-   "areas": [
-    "Yelahanka",
-    "Hebbal"
-   ],
-   "en": "Jakkur Double Road will be widened to 30 metres, with improvements at Jakkur Kempegowda Circle and Krishnasagar Junction, the GBA chief directed.",
-   "kn": "ಜಕ್ಕೂರು ಡಬಲ್ ರಸ್ತೆ 30 ಮೀಟರ್‌ಗೆ ವಿಸ್ತರಣೆ; ಜಕ್ಕೂರು ಕೆಂಪೇಗೌಡ ವೃತ್ತ, ಕೃಷ್ಣಸಾಗರ ಜಂಕ್ಷನ್ ಅಭಿವೃದ್ಧಿಗೆ ಜಿಬಿಎ ಮುಖ್ಯ ಆಯುಕ್ತರ ಸೂಚನೆ.",
-   "src": "The Bengaluru Live",
-   "url": "https://thebengalurulive.com/jakkur-double-road-30-metre-widening-kempegowda-circle-gba/"
-  },
-  {
-   "d": "28 Dec 2026",
-   "cat": "advisory",
-   "areas": [
-    "Rajajinagar",
-    "Kengeri"
-   ],
-   "en": "West division traffic police booked five wheelie cases in two days, including at Jnanabharathi and Rajajinagar, and warned riders of the danger.",
-   "kn": "ಪಶ್ಚಿಮ ವಿಭಾಗದ ಸಂಚಾರ ಪೊಲೀಸರಿಂದ ಜ್ಞಾನಭಾರತಿ, ರಾಜಾಜಿನಗರ ಸೇರಿ ಎರಡು ದಿನದಲ್ಲಿ ಐದು ವೀಲಿ ಪ್ರಕರಣ ದಾಖಲು; ಸವಾರರಿಗೆ ಎಚ್ಚರಿಕೆ.",
-   "src": "The Bengaluru Live",
-   "url": "https://thebengalurulive.com/bengaluru-west-traffic-police-5-wheelie-cases-two-days/"
   }
  ],
  "sec": {
   "blr": [
    {
-    "d": "31 Dec 2026",
-    "en": "KG Halli police are investigating a woman’s complaint that her three children, missing for six years, were sold and sent abroad.",
-    "kn": "ಆರು ವರ್ಷಗಳಿಂದ ನಾಪತ್ತೆಯಾದ ಮೂವರು ಮಕ್ಕಳನ್ನು ಮಾರಿ ವಿದೇಶಕ್ಕೆ ಕಳುಹಿಸಲಾಗಿದೆ ಎಂದು ತಾಯಿ ದೂರು; ಕೆ.ಜಿ. ಹಳ್ಳಿ ಪೊಲೀಸರ ತನಿಖೆ.",
+    "d": "1 Jan 2027",
+    "en": "Bengaluru’s police chief inspected Brigade Road on New Year’s Eve to check deployment; celebrations stayed peaceful under tight security, Deccan Herald reported.",
+    "kn": "ಹೊಸ ವರ್ಷದ ಮುನ್ನಾದಿನ ಬ್ರಿಗೇಡ್ ರಸ್ತೆಯಲ್ಲಿ ನಗರ ಪೊಲೀಸ್ ಮುಖ್ಯಸ್ಥರ ಪರಿಶೀಲನೆ; ಬಿಗಿ ಭದ್ರತೆಯಲ್ಲಿ ಶಾಂತಿಯುತ ಸಂಭ್ರಮಾಚರಣೆ.",
     "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/karnataka/bengaluru-3-minor-kids-missing-for-6-years-mother-alleges-they-were-sold-4273039"
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-police-chief-inspects-brigade-road-as-tight-security-keeps-new-year-celebrations-peaceful-4273945"
    },
    {
-    "d": "30 Dec 2026",
-    "en": "Over 20,000 police personnel will be deployed across Bengaluru on December 31 for New Year celebrations.",
-    "kn": "ಹೊಸ ವರ್ಷಾಚರಣೆ: ಡಿ. 31ರಂದು ಬೆಂಗಳೂರಿನಾದ್ಯಂತ 20,000ಕ್ಕೂ ಹೆಚ್ಚು ಪೊಲೀಸರ ನಿಯೋಜನೆ.",
-    "src": "The South First",
-    "url": "https://thesouthfirst.com/karnataka/over-20000-police-personnel-to-be-deployed-across-bengaluru-for-new-year-celebrations-flyovers-to-be-shut-from-11-pm/"
-   },
-   {
-    "d": "30 Dec 2026",
-    "en": "Karnataka health officials inspected 296 food outlets statewide in two days before New Year and issued notices to 78.",
-    "kn": "ಹೊಸ ವರ್ಷಕ್ಕೂ ಮುನ್ನ ರಾಜ್ಯದಲ್ಲಿ ಎರಡು ದಿನಗಳಲ್ಲಿ 296 ಆಹಾರ ಮಳಿಗೆಗಳ ತಪಾಸಣೆ; 78 ಮಳಿಗೆಗಳಿಗೆ ನೋಟಿಸ್.",
+    "d": "31 Dec 2026",
+    "en": "Chief Minister D.K. Shivakumar’s January 1 schedule includes a preliminary 2027-28 budget meeting and the launch of a new BDA logo.",
+    "kn": "ಜ. 1ರಂದು ಸಿಎಂ ಡಿ.ಕೆ. ಶಿವಕುಮಾರ್ ಅವರಿಂದ 2027-28ರ ಬಜೆಟ್ ಪೂರ್ವಭಾವಿ ಸಭೆ, ಬಿಡಿಎ ಹೊಸ ಲೋಗೋ ಬಿಡುಗಡೆ ನಿಗದಿ.",
     "src": "The Bengaluru Live",
-    "url": "https://thebengalurulive.com/karnataka-new-year-food-safety-drive-296-establishments-inspected-52-samples-78-notices-khader/"
+    "url": "https://thebengalurulive.com/cm-shivakumar-january-1-2027-budget-meeting-bda-new-logo-launch/"
+   },
+   {
+    "d": "31 Dec 2026",
+    "en": "Bengaluru Urban officials cleared encroachments on government land worth about Rs 83 crore at Chikkajala, Jaraganahalli and Arakere.",
+    "kn": "ಚಿಕ್ಕಜಾಲ, ಜರಗನಹಳ್ಳಿ, ಅರಕೆರೆಯಲ್ಲಿ ಸುಮಾರು ₹83 ಕೋಟಿ ಮೌಲ್ಯದ ಸರ್ಕಾರಿ ಜಮೀನಿನ ಒತ್ತುವರಿ ತೆರವು.",
+    "src": "The Bengaluru Live",
+    "url": "https://thebengalurulive.com/bengaluru-government-land-encroachment-cleared-83-crore-chikkajala-jaraganahalli-arakere/"
+   },
+   {
+    "d": "31 Dec 2026",
+    "en": "IMD maps suggest a warmer-than-normal January and below-normal January-March rain across most of Karnataka, The Bengaluru Live reported.",
+    "kn": "ಜನವರಿಯಲ್ಲಿ ವಾಡಿಕೆಗಿಂತ ಹೆಚ್ಚು ತಾಪಮಾನ, ಜನವರಿ-ಮಾರ್ಚ್‌ನಲ್ಲಿ ರಾಜ್ಯದ ಬಹುತೇಕ ಕಡೆ ಕಡಿಮೆ ಮಳೆ ಸಾಧ್ಯತೆ: ಐಎಂಡಿ ನಕ್ಷೆಗಳು.",
+    "src": "The Bengaluru Live",
+    "url": "https://thebengalurulive.com/imd-karnataka-january-march-2027-below-normal-rain-warmer-january/"
    },
    {
     "d": "30 Dec 2026",
@@ -206,66 +152,66 @@
     "kn": "ಬೆಂಗಳೂರಿನ ಐದು ನಗರ ಪಾಲಿಕೆಗಳ ಚುನಾವಣೆಗೆ ಇವಿಎಂ ಬದಲು ಮತಪತ್ರ ಬಳಸಲು ರಾಜ್ಯ ಚುನಾವಣಾ ಆಯೋಗ ಆದೇಶ.",
     "src": "Deccan Herald",
     "url": "https://www.deccanherald.com/india/karnataka/bengaluru/ballot-papers-to-be-used-in-bengaluru-civic-polls-sec-4271843"
-   },
-   {
-    "d": "30 Dec 2026",
-    "en": "GBA’s chief commissioner ordered a task force for Peenya Industrial Area after industrialists threatened a strike over infrastructure problems.",
-    "kn": "ಮೂಲಸೌಕರ್ಯ ಸಮಸ್ಯೆ ಕುರಿತು ಉದ್ಯಮಿಗಳು ಮುಷ್ಕರದ ಎಚ್ಚರಿಕೆ ನೀಡಿದ ಬಳಿಕ ಪೀಣ್ಯ ಕೈಗಾರಿಕಾ ಪ್ರದೇಶಕ್ಕೆ ಕಾರ್ಯಪಡೆ ರಚಿಸಲು ಜಿಬಿಎ ಸೂಚನೆ.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/gba-to-constitute-task-force-to-address-peenya-industrial-area-woes-4271834"
    }
   ],
   "india": [
+   {
+    "d": "31 Dec 2026",
+    "en": "The Sensex rose 702.77 points to 82,249.19 on Thursday, but both the Sensex and Nifty ended 2026 down over 3%.",
+    "kn": "ಗುರುವಾರ ಸೆನ್ಸೆಕ್ಸ್ 702.77 ಅಂಕ ಏರಿ 82,249.19ಕ್ಕೆ; ಆದರೆ 2026ರಲ್ಲಿ ಸೆನ್ಸೆಕ್ಸ್, ನಿಫ್ಟಿ ಎರಡೂ ಶೇ 3ಕ್ಕಿಂತ ಹೆಚ್ಚು ಕುಸಿತ.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/business/markets/markets-wrap-up-last-trading-session-of-2026-on-bullish-note-sensex-nifty-down-over-3-annually-4273424"
+   },
+   {
+    "d": "31 Dec 2026",
+    "en": "Retired Supreme Court judge Satish Chandra Sharma took charge as chairperson of the newly constituted Delimitation Commission.",
+    "kn": "ಹೊಸದಾಗಿ ರಚನೆಯಾದ ಕ್ಷೇತ್ರ ಮರುವಿಂಗಡಣಾ ಆಯೋಗದ ಅಧ್ಯಕ್ಷರಾಗಿ ಸುಪ್ರೀಂ ಕೋರ್ಟ್ ನಿವೃತ್ತ ನ್ಯಾಯಮೂರ್ತಿ ಸತೀಶ್ ಚಂದ್ರ ಶರ್ಮಾ ಅಧಿಕಾರ ಸ್ವೀಕಾರ.",
+    "src": "ANI",
+    "url": "https://www.aninews.in/news/national/general-news/justice-satish-chandra-sharma-takes-charge-as-chairperson-of-delimitation-commission20261231124025/"
+   },
+   {
+    "d": "31 Dec 2026",
+    "en": "Opposition leaders objected to the Chief Election Commissioner sitting on the Delimitation Commission; BJP leaders said it follows a defined democratic process.",
+    "kn": "ಮರುವಿಂಗಡಣಾ ಆಯೋಗದಲ್ಲಿ ಮುಖ್ಯ ಚುನಾವಣಾ ಆಯುಕ್ತರ ಸೇರ್ಪಡೆಗೆ ವಿಪಕ್ಷಗಳ ಆಕ್ಷೇಪ; ನಿಗದಿತ ಪ್ರಜಾಸತ್ತಾತ್ಮಕ ಪ್ರಕ್ರಿಯೆಯಂತೆಯೇ ರಚನೆ ಎಂದ ಬಿಜೆಪಿ ನಾಯಕರು.",
+    "src": "ANI",
+    "url": "https://www.aninews.in/news/national/politics/delimitation-commission-sparks-political-slugfest-bjp-hails-nari-shakti-push-opposition-questions-credibility20261231210037/"
+   },
+   {
+    "d": "30 Dec 2026",
+    "en": "The Centre sanctioned Rs 3,957.83 crore for drought relief in Karnataka, which had sought Rs 22,400 crore.",
+    "kn": "ಕರ್ನಾಟಕದ ಬರ ಪರಿಹಾರಕ್ಕೆ ಕೇಂದ್ರದಿಂದ ₹3,957.83 ಕೋಟಿ ಮಂಜೂರು; ರಾಜ್ಯ ಕೇಳಿದ್ದು ₹22,400 ಕೋಟಿ.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/karnataka/centre-sanctions-rs-3957-crore-drought-aid-for-karnataka-4272909"
+   },
    {
     "d": "30 Dec 2026",
     "en": "Parliament’s Winter Session ended on Wednesday after seven sittings; Lok Sabha productivity was about 141% and Rajya Sabha 119%.",
     "kn": "ಏಳು ದಿನಗಳ ಕಲಾಪದ ಬಳಿಕ ಸಂಸತ್ತಿನ ಚಳಿಗಾಲದ ಅಧಿವೇಶನ ಬುಧವಾರ ಮುಕ್ತಾಯ; ಉತ್ಪಾದಕತೆ ಲೋಕಸಭೆ ಶೇ 141, ರಾಜ್ಯಸಭೆ ಶೇ 119.",
     "src": "ANI",
     "url": "https://www.aninews.in/news/national/general-news/parliaments-winter-session-ends-after-seven-sittings-lok-sabha-records-141-pc-productivity20261230181948/"
-   },
-   {
-    "d": "30 Dec 2026",
-    "en": "The Sensex fell about 636 points on Wednesday and the Nifty closed at 25,079, a second straight day of losses.",
-    "kn": "ಬುಧವಾರ ಸೆನ್ಸೆಕ್ಸ್ ಸುಮಾರು 636 ಅಂಕ ಕುಸಿತ, ನಿಫ್ಟಿ 25,079ಕ್ಕೆ ಮುಕ್ತಾಯ; ಸತತ ಎರಡನೇ ದಿನ ನಷ್ಟ.",
-    "src": "Business Standard",
-    "url": "https://www.business-standard.com/amp/markets/news/stock-market-live-december-30-nse-bse-sensex-today-nifty50-gift-nifty-sagar-defence-engineering-share-price-ipo-today-126123000078_1.html"
-   },
-   {
-    "d": "30 Dec 2026",
-    "en": "Samajwadi Party chief Akhilesh Yadav said an alliance with Congress for the 2027 Uttar Pradesh polls could be announced in the New Year.",
-    "kn": "2027ರ ಉತ್ತರ ಪ್ರದೇಶ ಚುನಾವಣೆಗೆ ಕಾಂಗ್ರೆಸ್ ಜತೆ ಮೈತ್ರಿ ಹೊಸ ವರ್ಷದಲ್ಲಿ ಘೋಷಣೆ ಸಾಧ್ಯ: ಅಖಿಲೇಶ್ ಯಾದವ್.",
-    "src": "ANI",
-    "url": "https://www.aninews.in/news/national/politics/everything-will-be-new-akhilesh-yadav-hints-at-sp-congress-alliance-announcement-in-new-year20261230200355/"
-   },
-   {
-    "d": "30 Dec 2026",
-    "en": "Six more bodies were recovered on Tuesday in Kashmir’s Gurez, taking the avalanche toll there to 11; stranded people were airlifted.",
-    "kn": "ಕಾಶ್ಮೀರದ ಗುರೇಜ್‌ನಲ್ಲಿ ಮಂಗಳವಾರ ಇನ್ನೂ ಆರು ಶವ ಪತ್ತೆ, ಅಲ್ಲಿನ ಹಿಮಕುಸಿತ ಸಾವಿನ ಸಂಖ್ಯೆ 11ಕ್ಕೆ; ಸಿಲುಕಿದ್ದವರ ಏರ್‌ಲಿಫ್ಟ್.",
-    "src": "Kashmir Reader",
-    "url": "https://kashmirreader.com/2026/12/30/avalanche-relief-operations-underway-across-kashmirs-snowbound-areas/"
-   },
-   {
-    "d": "28 Dec 2026",
-    "en": "The Rajya Sabha passed the Railways (Amendment) Bill by voice vote amid an opposition walkout; it sets a framework for high-speed rail.",
-    "kn": "ವಿಪಕ್ಷಗಳ ಸಭಾತ್ಯಾಗದ ನಡುವೆ ರೈಲ್ವೆ ತಿದ್ದುಪಡಿ ಮಸೂದೆಗೆ ರಾಜ್ಯಸಭೆ ಧ್ವನಿಮತದ ಅಂಗೀಕಾರ; ಹೈಸ್ಪೀಡ್ ರೈಲಿಗೆ ಕಾನೂನು ಚೌಕಟ್ಟು.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/rajya-sabha-passes-railways-amendment-bill-2026-to-bolster-safety-enable-high-speed-rail-4270621"
    }
   ],
   "world": [
    {
-    "d": "30 Dec 2026",
-    "en": "Ukraine said Russia fired 55 missiles and 350 drones, targeting its power grid, on the eve of a US-backed New Year truce.",
-    "kn": "ಅಮೆರಿಕ ಬೆಂಬಲಿತ ಹೊಸ ವರ್ಷದ ಕದನ ವಿರಾಮಕ್ಕೂ ಮುನ್ನ ರಷ್ಯಾದಿಂದ ವಿದ್ಯುತ್ ಜಾಲದ ಮೇಲೆ 55 ಕ್ಷಿಪಣಿ, 350 ಡ್ರೋನ್ ದಾಳಿ: ಉಕ್ರೇನ್.",
-    "src": "The Defense Post",
-    "url": "https://thedefensepost.com/2026/12/30/ukraine-says-russia-fired-55-missiles-350-drones-at-grid-before-new-year-truce/"
+    "d": "31 Dec 2026",
+    "en": "A two-day New Year ceasefire between Russia and Ukraine took effect, with the two sides set to swap more prisoners.",
+    "kn": "ರಷ್ಯಾ-ಉಕ್ರೇನ್ ನಡುವೆ ಎರಡು ದಿನಗಳ ಹೊಸ ವರ್ಷದ ಕದನ ವಿರಾಮ ಜಾರಿ; ಮತ್ತಷ್ಟು ಕೈದಿಗಳ ವಿನಿಮಯಕ್ಕೆ ಸಿದ್ಧತೆ.",
+    "src": "US News",
+    "url": "https://www.usnews.com/news/world/articles/2026-12-31/russia-and-ukraine-enter-2-day-new-year-ceasefire-set-to-swap-more-prisoners"
+   },
+   {
+    "d": "31 Dec 2026",
+    "en": "Auckland and Sydney welcomed 2027 with fireworks as New Year celebrations began in the South Pacific.",
+    "kn": "ಆಕ್ಲೆಂಡ್, ಸಿಡ್ನಿಯಲ್ಲಿ ಪಟಾಕಿ ಪ್ರದರ್ಶನದೊಂದಿಗೆ 2027ಕ್ಕೆ ಸ್ವಾಗತ; ದಕ್ಷಿಣ ಪೆಸಿಫಿಕ್‌ನಲ್ಲಿ ಹೊಸ ವರ್ಷದ ಸಂಭ್ರಮ ಆರಂಭ.",
+    "src": "Daily Sabah",
+    "url": "https://www.dailysabah.com/world/asia-pacific/south-pacific-rings-in-2027-fireworks-light-up-auckland-sydney"
    },
    {
     "d": "30 Dec 2026",
-    "en": "Trump said the US was having “extremely good talks” with Cuba after its strikes, as other countries warned against further attacks.",
-    "kn": "ದಾಳಿ ಬಳಿಕ ಕ್ಯೂಬಾ ಜತೆ ‘ಅತ್ಯುತ್ತಮ ಮಾತುಕತೆ’ ನಡೆಯುತ್ತಿದೆ ಎಂದ ಟ್ರಂಪ್; ಮತ್ತೆ ದಾಳಿ ಬೇಡವೆಂದು ಇತರ ದೇಶಗಳ ಎಚ್ಚರಿಕೆ.",
-    "src": "Dawn",
-    "url": "https://www.dawn.com/news/2054744/trump-hails-extremely-good-cuba-talks-as-world-warns-against-more-strikes"
+    "en": "Trump formally notified Congress of the US strikes on Cuba, calling them “limited, measured, planned”.",
+    "kn": "ಕ್ಯೂಬಾ ಮೇಲಿನ ದಾಳಿ ಬಗ್ಗೆ ಅಮೆರಿಕ ಕಾಂಗ್ರೆಸ್‌ಗೆ ಟ್ರಂಪ್ ಅಧಿಕೃತ ಮಾಹಿತಿ; ದಾಳಿ ‘ಸೀಮಿತ, ಯೋಜಿತ’ ಎಂದು ಹೇಳಿಕೆ.",
+    "src": "PBS News",
+    "url": "https://www.pbs.org/newshour/politics/trump-calls-cuba-strikes-limited-measured-planned-in-formal-notification-to-congress"
    },
    {
     "d": "30 Dec 2026",
@@ -273,13 +219,6 @@
     "kn": "ಜನವರಿ 1ರಿಂದ ಗ್ರೀಸ್‌ನಲ್ಲಿ 15 ವರ್ಷದೊಳಗಿನ ಮಕ್ಕಳಿಗೆ ಸಾಮಾಜಿಕ ಜಾಲತಾಣ ನಿಷೇಧ; ವಯಸ್ಸು ದೃಢೀಕರಣ ಕಡ್ಡಾಯ.",
     "src": "Al Jazeera",
     "url": "https://www.aljazeera.com/news/2026/12/30/greece-to-enforce-social-media-ban-for-under-15s-from-january-1"
-   },
-   {
-    "d": "29 Dec 2026",
-    "en": "The UN Security Council held an emergency meeting on US strikes in Cuba; the US defended them, many members criticised them; no vote followed.",
-    "kn": "ಕ್ಯೂಬಾ ಮೇಲಿನ ಅಮೆರಿಕ ದಾಳಿ ಕುರಿತು ವಿಶ್ವಸಂಸ್ಥೆ ಭದ್ರತಾ ಮಂಡಳಿ ತುರ್ತು ಸಭೆ; ಅಮೆರಿಕ ಸಮರ್ಥನೆ, ಹಲವು ಸದಸ್ಯರ ಟೀಕೆ, ಮತದಾನವಿಲ್ಲ.",
-    "src": "NPR",
-    "url": "https://www.npr.org/2026/12/29/nx-s1-6095061/un-security-council-emergency-meeting-trump-cuba-attack"
    },
    {
     "d": "29 Dec 2026",
@@ -291,18 +230,34 @@
   ],
   "page3": [
    {
+    "d": "1 Jan 2027",
+    "sub": "hollywood",
+    "en": "Denis Villeneuve said he is directing the next James Bond film for joy, not for awards.",
+    "kn": "ಮುಂದಿನ ಜೇಮ್ಸ್ ಬಾಂಡ್ ಚಿತ್ರವನ್ನು ಪ್ರಶಸ್ತಿಗಾಗಿ ಅಲ್ಲ, ಖುಷಿಗಾಗಿ ನಿರ್ದೇಶಿಸುತ್ತಿದ್ದೇನೆ ಎಂದ ಡೆನಿಸ್ ವಿಲ್‌ನೆವ್.",
+    "src": "Variety",
+    "url": "https://au.variety.com/2027/film/news/denis-villeneuve-james-bond-oscars-director-glory-44120"
+   },
+   {
+    "d": "1 Jan 2027",
+    "sub": "tollywood",
+    "en": "The pre-teaser of Prabhas and Triptii Dimri’s Spirit was released at New Year; the film is due on October 29, 2027.",
+    "kn": "ಪ್ರಭಾಸ್, ತೃಪ್ತಿ ದಿಮ್ರಿ ನಟನೆಯ ‘ಸ್ಪಿರಿಟ್’ ಪ್ರೀ-ಟೀಸರ್ ಹೊಸ ವರ್ಷಕ್ಕೆ ಬಿಡುಗಡೆ; ಚಿತ್ರ 2027ರ ಅ. 29ಕ್ಕೆ ತೆರೆಗೆ.",
+    "src": "India TV",
+    "url": "https://www.indiatvnews.com/entertainment/regional-cinema/spirit-pre-teaser-out-prabhas-triptii-dimri-bring-romance-and-intensity-in-title-track-dhadkan-teri-2027-01-01-1063333"
+   },
+   {
     "d": "31 Dec 2026",
     "sub": "bollywood",
-    "en": "Shah Rukh Khan’s King added about Rs 11.25 crore net on day seven, taking its India total to Rs 209.95 crore, per Sacnilk.",
-    "kn": "ಶಾರುಖ್ ಖಾನ್ ಅವರ ‘ಕಿಂಗ್’ ಏಳನೇ ದಿನ ಸುಮಾರು ₹11.25 ಕೋಟಿ ಗಳಿಕೆ; ಭಾರತದಲ್ಲಿ ಒಟ್ಟು ₹209.95 ಕೋಟಿ (ಸ್ಯಾಕ್‌ನಿಲ್ಕ್).",
+    "en": "Shah Rukh Khan’s King earned about Rs 10.11 crore net on day eight, taking its India total to Rs 220.56 crore, per Sacnilk.",
+    "kn": "ಶಾರುಖ್ ಖಾನ್ ‘ಕಿಂಗ್’ 8ನೇ ದಿನ ಸುಮಾರು ₹10.11 ಕೋಟಿ ಗಳಿಕೆ; ಭಾರತದಲ್ಲಿ ಒಟ್ಟು ₹220.56 ಕೋಟಿ: ಸ್ಯಾಕ್ನಿಲ್ಕ್.",
     "src": "Sacnilk",
-    "url": "https://www.sacnilk.com/quicknews/King_2026_Box_Office_Collection_Day_7"
+    "url": "https://www.sacnilk.com/quicknews/King_2026_Box_Office_Collection_Day_8"
    },
    {
     "d": "31 Dec 2026",
     "sub": "sandalwood",
-    "en": "Kannada suspense thriller Samudra Manthana, directed by Sachin Shetty and starring Skanda Ashok, is scheduled for release on December 31.",
-    "kn": "ಸಚಿನ್ ಶೆಟ್ಟಿ ನಿರ್ದೇಶನದ, ಸ್ಕಂದ ಅಶೋಕ್ ನಟನೆಯ ಸಸ್ಪೆನ್ಸ್ ಥ್ರಿಲ್ಲರ್ ‘ಸಮುದ್ರ ಮಂಥನ’ ಡಿ. 31ರಂದು ಬಿಡುಗಡೆ.",
+    "en": "Kannada suspense thriller Samudra Manthana, directed by Sachin Shetty and starring Skanda Ashok, was listed for release on December 31.",
+    "kn": "ಸಚಿನ್ ಶೆಟ್ಟಿ ನಿರ್ದೇಶನದ, ಸ್ಕಂದ ಅಶೋಕ್ ನಟನೆಯ ಕನ್ನಡ ಸಸ್ಪೆನ್ಸ್ ಥ್ರಿಲ್ಲರ್ ‘ಸಮುದ್ರ ಮಂಥನ’ ಡಿ. 31ಕ್ಕೆ ಬಿಡುಗಡೆ ನಿಗದಿಯಾಗಿತ್ತು.",
     "src": "IMDb",
     "url": "https://www.imdb.com/title/tt35485974/"
    },
@@ -315,39 +270,39 @@
     "url": "https://deadline.com/2026/12/box-office-doomsday-dune-3-global-milestone-1237260145/"
    },
    {
-    "d": "30 Dec 2026",
-    "sub": "hollywood",
-    "en": "Hollywood has 148 wide releases dated for 2027, up from 111 this year, Deadline’s box office preview said.",
-    "kn": "2027ಕ್ಕೆ ಹಾಲಿವುಡ್‌ನ 148 ದೊಡ್ಡ ಬಿಡುಗಡೆಗಳು ನಿಗದಿ; ಈ ವರ್ಷ 111 ಇದ್ದವು: ಡೆಡ್‌ಲೈನ್.",
-    "src": "Deadline",
-    "url": "https://deadline.com/2026/12/box-office-2027-preview-1237259239"
-   },
-   {
     "d": "29 Dec 2026",
     "sub": "tollywood",
     "en": "Bangaru Ravanamma, the second song from Chiranjeevi’s Kaaka, was launched in Srikakulam; the film releases on January 13.",
     "kn": "ಚಿರಂಜೀವಿ ಅವರ ‘ಕಾಕಾ’ ಚಿತ್ರದ ಎರಡನೇ ಹಾಡು ‘ಬಂಗಾರು ರವಣಮ್ಮ’ ಶ್ರೀಕಾಕುಳಂನಲ್ಲಿ ಬಿಡುಗಡೆ; ಚಿತ್ರ ಜ. 13ಕ್ಕೆ ತೆರೆಗೆ.",
     "src": "The Hans India",
     "url": "https://www.thehansindia.com/cinema/megastar-chiranjeevis-bangaru-ravanamma-song-wins-hearts-1157564"
-   },
-   {
-    "d": "28 Dec 2026",
-    "sub": "tollywood",
-    "en": "Balakrishna’s Dada has collected about Rs 24.8 crore net in India in five days, according to Sacnilk’s estimates.",
-    "kn": "ಬಾಲಕೃಷ್ಣ ಅಭಿನಯದ ‘ದಾದಾ’ ಐದು ದಿನಗಳಲ್ಲಿ ಭಾರತದಲ್ಲಿ ಸುಮಾರು ₹24.8 ಕೋಟಿ ನಿವ್ವಳ ಗಳಿಕೆ: ಸ್ಯಾಕ್ನಿಲ್ಕ್ ಅಂದಾಜು.",
-    "src": "Sacnilk",
-    "url": "https://www.sacnilk.com/quicknews/Dada_2026_Box_Office_Collection_Day_6"
-   },
-   {
-    "d": "28 Dec 2026",
-    "sub": "sandalwood",
-    "en": "Hombale Films announced a new Kannada film starring Ganesh with a first-look poster; the title and release date are yet to be revealed.",
-    "kn": "ಗಣೇಶ್ ನಾಯಕರಾಗಿ ಹೊಸ ಕನ್ನಡ ಚಿತ್ರ ಘೋಷಿಸಿದ ಹೊಂಬಾಳೆ ಫಿಲ್ಮ್ಸ್; ಫಸ್ಟ್ ಲುಕ್ ಬಿಡುಗಡೆ, ಶೀರ್ಷಿಕೆ ಮತ್ತು ಬಿಡುಗಡೆ ದಿನಾಂಕ ಇನ್ನೂ ಗೌಪ್ಯ.",
-    "src": "ANI",
-    "url": "https://www.aninews.in/news/entertainment/bollywood/hombale-films-announces-new-kannada-movie-with-ganesh-in-lead16020261228164404/"
    }
   ],
   "sports": [
+   {
+    "d": "31 Dec 2026",
+    "sub": "blr",
+    "en": "Karnataka’s Vrinda Dinesh hit 201 against Assam in the Senior Women’s One Day Trophy, a List A double century.",
+    "kn": "ಸೀನಿಯರ್ ಮಹಿಳಾ ಏಕದಿನ ಟ್ರೋಫಿಯಲ್ಲಿ ಅಸ್ಸಾಂ ವಿರುದ್ಧ ಕರ್ನಾಟಕದ ವೃಂದಾ ದಿನೇಶ್ 201 ರನ್; ಲಿಸ್ಟ್ ಎ ದ್ವಿಶತಕ.",
+    "src": "CREX",
+    "url": "https://crex.com/cricket-news/rcbs-vrinda-dinesh-smashes-historic-double-century-in-womens-list-a-cricket-6b36163892e79dc824cb1151"
+   },
+   {
+    "d": "31 Dec 2026",
+    "sub": "world",
+    "en": "Magnus Carlsen beat Ediz Gurel 2.5-0.5 in Istanbul to retain the World Blitz chess title; China’s Zhu Jiner won the women’s crown.",
+    "kn": "ಇಸ್ತಾಂಬುಲ್‌ನಲ್ಲಿ ಎಡಿಜ್ ಗುರೆಲ್ ವಿರುದ್ಧ 2.5-0.5 ಜಯ; ವಿಶ್ವ ಬ್ಲಿಟ್ಜ್ ಚೆಸ್ ಕಿರೀಟ ಉಳಿಸಿಕೊಂಡ ಕಾರ್ಲ್‌ಸನ್. ಮಹಿಳೆಯರಲ್ಲಿ ಚೀನಾದ ಝು ಜಿನರ್ ಚಾಂಪಿಯನ್.",
+    "src": "ANI",
+    "url": "https://www.aninews.in/news/sports/others/carlsen-retains-world-blitz-chess-crown-in-turkiye-zhu-jiner-wins-women8217s-title20261231020834/"
+   },
+   {
+    "d": "31 Dec 2026",
+    "sub": "world",
+    "en": "San Antonio Spurs beat Charlotte Hornets 115-93 in the NBA; Victor Wembanyama scored 31 points.",
+    "kn": "ಎನ್‌ಬಿಎ: ಷಾರ್ಲೆಟ್ ಹಾರ್ನೆಟ್ಸ್ ವಿರುದ್ಧ ಸ್ಯಾನ್ ಆಂಟೋನಿಯೊ ಸ್ಪರ್ಸ್‌ಗೆ 115-93 ಜಯ; ವೆಂಬನ್ಯಾಮಾ 31 ಅಂಕ.",
+    "src": "ESPN",
+    "url": "https://www.espn.com/nba/game/_/gameId/401910226/spurs-hornets"
+   },
    {
     "d": "31 Dec 2026",
     "sub": "blr",
@@ -381,20 +336,12 @@
     "url": "https://www.espn.com/soccer/report/_/gameId/401879191"
    },
    {
-    "d": "30 Dec 2026",
-    "sub": "world",
-    "en": "Liverpool came from 2-0 down to win 5-2 at 10-man Aston Villa in the Premier League.",
-    "kn": "ಪ್ರೀಮಿಯರ್ ಲೀಗ್: 0-2 ಹಿನ್ನಡೆಯಿಂದ ಚೇತರಿಸಿ 10 ಆಟಗಾರರ ಆಸ್ಟನ್ ವಿಲ್ಲಾ ವಿರುದ್ಧ 5-2ರಿಂದ ಗೆದ್ದ ಲಿವರ್‌ಪೂಲ್.",
-    "src": "ESPN",
-    "url": "https://www.espn.com/soccer/report/_/gameId/401879194"
-   },
-   {
-    "d": "30 Dec 2026",
-    "sub": "world",
-    "en": "The rain-affected third Test between Australia and New Zealand in Melbourne ended in a draw; Tom Blundell was player of the match.",
-    "kn": "ಮಳೆ ಬಾಧಿತ ಆಸ್ಟ್ರೇಲಿಯಾ-ನ್ಯೂಜಿಲೆಂಡ್ ಮೂರನೇ ಟೆಸ್ಟ್ ಮೆಲ್ಬರ್ನ್‌ನಲ್ಲಿ ಡ್ರಾ; ಟಾಮ್ ಬ್ಲಂಡೆಲ್ ಪಂದ್ಯಶ್ರೇಷ್ಠ.",
-    "src": "ESPN",
-    "url": "https://www.espn.co.uk/cricket/series/24270/report/1528713/australia-vs-new-zealand-3rd-test-24270"
+    "d": "29 Dec 2026",
+    "sub": "india",
+    "en": "President Droupadi Murmu congratulated Indian Grandmaster Pranav Venkatesh on winning the World Rapid Chess Championship.",
+    "kn": "ವಿಶ್ವ ರ‍್ಯಾಪಿಡ್ ಚೆಸ್ ಚಾಂಪಿಯನ್‌ಶಿಪ್ ಗೆದ್ದ ಭಾರತದ ಗ್ರ್ಯಾಂಡ್‌ಮಾಸ್ಟರ್ ಪ್ರಣವ್ ವೆಂಕಟೇಶ್‌ಗೆ ರಾಷ್ಟ್ರಪತಿ ಮುರ್ಮು ಅಭಿನಂದನೆ.",
+    "src": "ANI",
+    "url": "https://www.aninews.in/news/sports/others/president-murmu-vp-radhakrishnan-congratulate-gm-pranav-venkatesh-on-world-rapid-chess-championship-triumph20261229202354/"
    },
    {
     "d": "29 Dec 2026",
@@ -408,89 +355,89 @@
  },
  "top": [
   {
-   "cat": "bengaluru",
-   "d": "30 Dec 2026",
-   "en": "All flyovers in Bengaluru will be closed to vehicles from 11 pm on December 31 to 6 am on January 1.",
-   "kn": "ಡಿ. 31ರ ರಾತ್ರಿ 11ರಿಂದ ಜ. 1ರ ಬೆಳಿಗ್ಗೆ 6ರವರೆಗೆ ಬೆಂಗಳೂರಿನ ಎಲ್ಲಾ ಮೇಲ್ಸೇತುವೆಗಳಲ್ಲಿ ವಾಹನ ಸಂಚಾರ ಬಂದ್.",
-   "src": "The South First",
-   "url": "https://thesouthfirst.com/karnataka/over-20000-police-personnel-to-be-deployed-across-bengaluru-for-new-year-celebrations-flyovers-to-be-shut-from-11-pm/"
+   "cat": "metro",
+   "d": "1 Jan 2027",
+   "en": "Some Metro commuters say counters refuse credit cards; BMRCL says credit and debit cards are accepted for tokens, smart cards and recharges.",
+   "kn": "ಕೌಂಟರ್‌ಗಳಲ್ಲಿ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ ಸ್ವೀಕರಿಸುತ್ತಿಲ್ಲ ಎಂದು ಕೆಲ ಮೆಟ್ರೋ ಪ್ರಯಾಣಿಕರ ದೂರು; ಟೋಕನ್, ಸ್ಮಾರ್ಟ್ ಕಾರ್ಡ್, ರೀಚಾರ್ಜ್‌ಗೆ ಕಾರ್ಡ್ ಸ್ವೀಕರಿಸುತ್ತೇವೆ ಎಂದ ಬಿಎಂಆರ್‌ಸಿಎಲ್.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/namma-metro-commuters-flag-inconsistent-acceptance-of-credit-card-payments-4273961"
   },
   {
-   "cat": "metro",
-   "d": "29 Dec 2026",
-   "en": "Metro will run until 3 am on January 1; MG Road station closes from 10 pm on December 31; use Trinity or Cubbon Park.",
-   "kn": "ಜನವರಿ 1ರ ನಸುಕಿನ 3 ಗಂಟೆವರೆಗೆ ಮೆಟ್ರೋ ಸಂಚಾರ; ಡಿ. 31ರ ರಾತ್ರಿ 10ರಿಂದ ಎಂಜಿ ರಸ್ತೆ ನಿಲ್ದಾಣ ಬಂದ್, ಟ್ರಿನಿಟಿ ಅಥವಾ ಕಬ್ಬನ್ ಪಾರ್ಕ್ ಬಳಸಿ.",
+   "cat": "bengaluru",
+   "d": "1 Jan 2027",
+   "en": "Bengaluru’s police chief inspected Brigade Road on New Year’s Eve to check deployment; celebrations stayed peaceful under tight security, Deccan Herald reported.",
+   "kn": "ಹೊಸ ವರ್ಷದ ಮುನ್ನಾದಿನ ಬ್ರಿಗೇಡ್ ರಸ್ತೆಯಲ್ಲಿ ನಗರ ಪೊಲೀಸ್ ಮುಖ್ಯಸ್ಥರ ಪರಿಶೀಲನೆ; ಬಿಗಿ ಭದ್ರತೆಯಲ್ಲಿ ಶಾಂತಿಯುತ ಸಂಭ್ರಮಾಚರಣೆ.",
    "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bmrcl-extends-metro-service-timings-in-bengaluru-on-new-year-night-4271194"
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-police-chief-inspects-brigade-road-as-tight-security-keeps-new-year-celebrations-peaceful-4273945"
+  },
+  {
+   "cat": "hollywood",
+   "d": "1 Jan 2027",
+   "en": "Denis Villeneuve said he is directing the next James Bond film for joy, not for awards.",
+   "kn": "ಮುಂದಿನ ಜೇಮ್ಸ್ ಬಾಂಡ್ ಚಿತ್ರವನ್ನು ಪ್ರಶಸ್ತಿಗಾಗಿ ಅಲ್ಲ, ಖುಷಿಗಾಗಿ ನಿರ್ದೇಶಿಸುತ್ತಿದ್ದೇನೆ ಎಂದ ಡೆನಿಸ್ ವಿಲ್‌ನೆವ್.",
+   "src": "Variety",
+   "url": "https://au.variety.com/2027/film/news/denis-villeneuve-james-bond-oscars-director-glory-44120"
   },
   {
    "cat": "india",
-   "d": "30 Dec 2026",
-   "en": "Parliament’s Winter Session ended on Wednesday after seven sittings; Lok Sabha productivity was about 141% and Rajya Sabha 119%.",
-   "kn": "ಏಳು ದಿನಗಳ ಕಲಾಪದ ಬಳಿಕ ಸಂಸತ್ತಿನ ಚಳಿಗಾಲದ ಅಧಿವೇಶನ ಬುಧವಾರ ಮುಕ್ತಾಯ; ಉತ್ಪಾದಕತೆ ಲೋಕಸಭೆ ಶೇ 141, ರಾಜ್ಯಸಭೆ ಶೇ 119.",
+   "d": "31 Dec 2026",
+   "en": "Retired Supreme Court judge Satish Chandra Sharma took charge as chairperson of the newly constituted Delimitation Commission.",
+   "kn": "ಹೊಸದಾಗಿ ರಚನೆಯಾದ ಕ್ಷೇತ್ರ ಮರುವಿಂಗಡಣಾ ಆಯೋಗದ ಅಧ್ಯಕ್ಷರಾಗಿ ಸುಪ್ರೀಂ ಕೋರ್ಟ್ ನಿವೃತ್ತ ನ್ಯಾಯಮೂರ್ತಿ ಸತೀಶ್ ಚಂದ್ರ ಶರ್ಮಾ ಅಧಿಕಾರ ಸ್ವೀಕಾರ.",
    "src": "ANI",
-   "url": "https://www.aninews.in/news/national/general-news/parliaments-winter-session-ends-after-seven-sittings-lok-sabha-records-141-pc-productivity20261230181948/"
+   "url": "https://www.aninews.in/news/national/general-news/justice-satish-chandra-sharma-takes-charge-as-chairperson-of-delimitation-commission20261231124025/"
   },
   {
    "cat": "world",
-   "d": "30 Dec 2026",
-   "en": "Ukraine said Russia fired 55 missiles and 350 drones, targeting its power grid, on the eve of a US-backed New Year truce.",
-   "kn": "ಅಮೆರಿಕ ಬೆಂಬಲಿತ ಹೊಸ ವರ್ಷದ ಕದನ ವಿರಾಮಕ್ಕೂ ಮುನ್ನ ರಷ್ಯಾದಿಂದ ವಿದ್ಯುತ್ ಜಾಲದ ಮೇಲೆ 55 ಕ್ಷಿಪಣಿ, 350 ಡ್ರೋನ್ ದಾಳಿ: ಉಕ್ರೇನ್.",
-   "src": "The Defense Post",
-   "url": "https://thedefensepost.com/2026/12/30/ukraine-says-russia-fired-55-missiles-350-drones-at-grid-before-new-year-truce/"
-  },
-  {
-   "cat": "bengaluru",
-   "d": "30 Dec 2026",
-   "en": "Over 20,000 police personnel will be deployed across Bengaluru on December 31 for New Year celebrations.",
-   "kn": "ಹೊಸ ವರ್ಷಾಚರಣೆ: ಡಿ. 31ರಂದು ಬೆಂಗಳೂರಿನಾದ್ಯಂತ 20,000ಕ್ಕೂ ಹೆಚ್ಚು ಪೊಲೀಸರ ನಿಯೋಜನೆ.",
-   "src": "The South First",
-   "url": "https://thesouthfirst.com/karnataka/over-20000-police-personnel-to-be-deployed-across-bengaluru-for-new-year-celebrations-flyovers-to-be-shut-from-11-pm/"
+   "d": "31 Dec 2026",
+   "en": "A two-day New Year ceasefire between Russia and Ukraine took effect, with the two sides set to swap more prisoners.",
+   "kn": "ರಷ್ಯಾ-ಉಕ್ರೇನ್ ನಡುವೆ ಎರಡು ದಿನಗಳ ಹೊಸ ವರ್ಷದ ಕದನ ವಿರಾಮ ಜಾರಿ; ಮತ್ತಷ್ಟು ಕೈದಿಗಳ ವಿನಿಮಯಕ್ಕೆ ಸಿದ್ಧತೆ.",
+   "src": "US News",
+   "url": "https://www.usnews.com/news/world/articles/2026-12-31/russia-and-ukraine-enter-2-day-new-year-ceasefire-set-to-swap-more-prisoners"
   },
   {
    "cat": "business",
-   "d": "30 Dec 2026",
-   "en": "The Sensex fell about 636 points on Wednesday and the Nifty closed at 25,079, a second straight day of losses.",
-   "kn": "ಬುಧವಾರ ಸೆನ್ಸೆಕ್ಸ್ ಸುಮಾರು 636 ಅಂಕ ಕುಸಿತ, ನಿಫ್ಟಿ 25,079ಕ್ಕೆ ಮುಕ್ತಾಯ; ಸತತ ಎರಡನೇ ದಿನ ನಷ್ಟ.",
-   "src": "Business Standard",
-   "url": "https://www.business-standard.com/amp/markets/news/stock-market-live-december-30-nse-bse-sensex-today-nifty50-gift-nifty-sagar-defence-engineering-share-price-ipo-today-126123000078_1.html"
+   "d": "31 Dec 2026",
+   "en": "The Sensex rose 702.77 points to 82,249.19 on Thursday, but both the Sensex and Nifty ended 2026 down over 3%.",
+   "kn": "ಗುರುವಾರ ಸೆನ್ಸೆಕ್ಸ್ 702.77 ಅಂಕ ಏರಿ 82,249.19ಕ್ಕೆ; ಆದರೆ 2026ರಲ್ಲಿ ಸೆನ್ಸೆಕ್ಸ್, ನಿಫ್ಟಿ ಎರಡೂ ಶೇ 3ಕ್ಕಿಂತ ಹೆಚ್ಚು ಕುಸಿತ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/business/markets/markets-wrap-up-last-trading-session-of-2026-on-bullish-note-sensex-nifty-down-over-3-annually-4273424"
+  },
+  {
+   "cat": "bengaluru",
+   "d": "31 Dec 2026",
+   "en": "Chief Minister D.K. Shivakumar’s January 1 schedule includes a preliminary 2027-28 budget meeting and the launch of a new BDA logo.",
+   "kn": "ಜ. 1ರಂದು ಸಿಎಂ ಡಿ.ಕೆ. ಶಿವಕುಮಾರ್ ಅವರಿಂದ 2027-28ರ ಬಜೆಟ್ ಪೂರ್ವಭಾವಿ ಸಭೆ, ಬಿಡಿಎ ಹೊಸ ಲೋಗೋ ಬಿಡುಗಡೆ ನಿಗದಿ.",
+   "src": "The Bengaluru Live",
+   "url": "https://thebengalurulive.com/cm-shivakumar-january-1-2027-budget-meeting-bda-new-logo-launch/"
   },
   {
    "cat": "world",
-   "d": "30 Dec 2026",
-   "en": "Trump said the US was having “extremely good talks” with Cuba after its strikes, as other countries warned against further attacks.",
-   "kn": "ದಾಳಿ ಬಳಿಕ ಕ್ಯೂಬಾ ಜತೆ ‘ಅತ್ಯುತ್ತಮ ಮಾತುಕತೆ’ ನಡೆಯುತ್ತಿದೆ ಎಂದ ಟ್ರಂಪ್; ಮತ್ತೆ ದಾಳಿ ಬೇಡವೆಂದು ಇತರ ದೇಶಗಳ ಎಚ್ಚರಿಕೆ.",
-   "src": "Dawn",
-   "url": "https://www.dawn.com/news/2054744/trump-hails-extremely-good-cuba-talks-as-world-warns-against-more-strikes"
-  },
-  {
-   "cat": "india",
-   "d": "30 Dec 2026",
-   "en": "Samajwadi Party chief Akhilesh Yadav said an alliance with Congress for the 2027 Uttar Pradesh polls could be announced in the New Year.",
-   "kn": "2027ರ ಉತ್ತರ ಪ್ರದೇಶ ಚುನಾವಣೆಗೆ ಕಾಂಗ್ರೆಸ್ ಜತೆ ಮೈತ್ರಿ ಹೊಸ ವರ್ಷದಲ್ಲಿ ಘೋಷಣೆ ಸಾಧ್ಯ: ಅಖಿಲೇಶ್ ಯಾದವ್.",
-   "src": "ANI",
-   "url": "https://www.aninews.in/news/national/politics/everything-will-be-new-akhilesh-yadav-hints-at-sp-congress-alliance-announcement-in-new-year20261230200355/"
+   "d": "31 Dec 2026",
+   "en": "Auckland and Sydney welcomed 2027 with fireworks as New Year celebrations began in the South Pacific.",
+   "kn": "ಆಕ್ಲೆಂಡ್, ಸಿಡ್ನಿಯಲ್ಲಿ ಪಟಾಕಿ ಪ್ರದರ್ಶನದೊಂದಿಗೆ 2027ಕ್ಕೆ ಸ್ವಾಗತ; ದಕ್ಷಿಣ ಪೆಸಿಫಿಕ್‌ನಲ್ಲಿ ಹೊಸ ವರ್ಷದ ಸಂಭ್ರಮ ಆರಂಭ.",
+   "src": "Daily Sabah",
+   "url": "https://www.dailysabah.com/world/asia-pacific/south-pacific-rings-in-2027-fireworks-light-up-auckland-sydney"
   },
   {
    "cat": "bollywood",
    "d": "31 Dec 2026",
-   "en": "Shah Rukh Khan’s King added about Rs 11.25 crore net on day seven, taking its India total to Rs 209.95 crore, per Sacnilk.",
-   "kn": "ಶಾರುಖ್ ಖಾನ್ ಅವರ ‘ಕಿಂಗ್’ ಏಳನೇ ದಿನ ಸುಮಾರು ₹11.25 ಕೋಟಿ ಗಳಿಕೆ; ಭಾರತದಲ್ಲಿ ಒಟ್ಟು ₹209.95 ಕೋಟಿ (ಸ್ಯಾಕ್‌ನಿಲ್ಕ್).",
+   "en": "Shah Rukh Khan’s King earned about Rs 10.11 crore net on day eight, taking its India total to Rs 220.56 crore, per Sacnilk.",
+   "kn": "ಶಾರುಖ್ ಖಾನ್ ‘ಕಿಂಗ್’ 8ನೇ ದಿನ ಸುಮಾರು ₹10.11 ಕೋಟಿ ಗಳಿಕೆ; ಭಾರತದಲ್ಲಿ ಒಟ್ಟು ₹220.56 ಕೋಟಿ: ಸ್ಯಾಕ್ನಿಲ್ಕ್.",
    "src": "Sacnilk",
-   "url": "https://www.sacnilk.com/quicknews/King_2026_Box_Office_Collection_Day_7"
+   "url": "https://www.sacnilk.com/quicknews/King_2026_Box_Office_Collection_Day_8"
   },
   {
-   "cat": "hollywood",
+   "cat": "india",
    "d": "30 Dec 2026",
-   "en": "Avengers: Doomsday has reached about $1.63 billion worldwide, while Dune: Part Three has passed $400 million, Deadline reported.",
-   "kn": "‘ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ’ ಜಾಗತಿಕ ಗಳಿಕೆ ಸುಮಾರು $1.63 ಶತಕೋಟಿ; ‘ಡ್ಯೂನ್ 3’ $400 ಮಿಲಿಯನ್ ದಾಟಿದೆ: ಡೆಡ್‌ಲೈನ್.",
-   "src": "Deadline",
-   "url": "https://deadline.com/2026/12/box-office-doomsday-dune-3-global-milestone-1237260145/"
+   "en": "The Centre sanctioned Rs 3,957.83 crore for drought relief in Karnataka, which had sought Rs 22,400 crore.",
+   "kn": "ಕರ್ನಾಟಕದ ಬರ ಪರಿಹಾರಕ್ಕೆ ಕೇಂದ್ರದಿಂದ ₹3,957.83 ಕೋಟಿ ಮಂಜೂರು; ರಾಜ್ಯ ಕೇಳಿದ್ದು ₹22,400 ಕೋಟಿ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/centre-sanctions-rs-3957-crore-drought-aid-for-karnataka-4272909"
   }
  ],
  "fuel": {
   "petrol": 111.68,
-  "d": "30 Dec 2026",
+  "d": "1 Jan 2027",
   "src": "CarDekho",
   "url": "https://www.cardekho.com/petrol-price"
  },
@@ -506,18 +453,6 @@
    "price": "",
    "src": "bengalurucakeshow.in",
    "url": "https://bengalurucakeshow.in/"
-  },
-  {
-   "title": "Euphoria 2027 – Open Air New Year Eve Party",
-   "kn": "ಯುಫೋರಿಯಾ 2027 – ಹೊಸ ವರ್ಷದ ಪಾರ್ಟಿ",
-   "cat": "festival",
-   "date": "31 Dec 2026",
-   "time": "8:00 pm",
-   "venue": "Publik",
-   "area": "Bellandur",
-   "price": "From Rs 999",
-   "src": "district.in",
-   "url": "https://www.district.in/events/biggest-open-air-new-year-eve-party-euphoria-2027-dec31-2026-buy-tickets"
   },
   {
    "title": "Polite Banter by Abijit Ganguly",
@@ -566,6 +501,18 @@
    "price": "",
    "src": "rasafestival.com",
    "url": "https://rasafestival.com/booking"
+  },
+  {
+   "title": "Don’t Give Your Best by Rahul Subramanian",
+   "kn": "ರಾಹುಲ್ ಸುಬ್ರಮಣಿಯನ್ ಸ್ಟ್ಯಾಂಡ್‌ಅಪ್ ಕಾಮಿಡಿ",
+   "cat": "comedy",
+   "date": "9-10 Jan 2027",
+   "time": "",
+   "venue": "The Comedy Theatre",
+   "area": "Indiranagar",
+   "price": "From Rs 499",
+   "src": "Local Samosa",
+   "url": "https://www.localsamosa.com/explore/bengaluru-events-in-january-2027-12956654"
   },
   {
    "title": "Yohani Live in Concert",
@@ -618,6 +565,56 @@
  ],
  "jobs": [
   {
+   "role": "Software Engineer, New Grad",
+   "company": "Stripe",
+   "sector": "tech",
+   "exp": "Freshers",
+   "area": "",
+   "posted": "31 Dec",
+   "src": "jobfound.org",
+   "url": "https://jobfound.org/job/stripe-is-hiring-for-software-engineer-new-grad-bengaluru-india-31-december-2026"
+  },
+  {
+   "role": "Software Engineer",
+   "company": "PayPal",
+   "sector": "tech",
+   "exp": "1-3 yrs",
+   "area": "",
+   "posted": "31 Dec",
+   "src": "jobfound.org",
+   "url": "https://jobfound.org/job/paypal-is-hiring-for-software-engineer-bangalore-karnataka-hybrid-india-31-december-2026"
+  },
+  {
+   "role": "Software Engineer",
+   "company": "Moody’s",
+   "sector": "finance",
+   "exp": "3-5 yrs",
+   "area": "",
+   "posted": "31 Dec",
+   "src": "jobfound.org",
+   "url": "https://jobfound.org/job/moodys-is-hiring-for-software-engineer-bengaluru-india-31-december-2026"
+  },
+  {
+   "role": "Backend Engineer – SDE 2",
+   "company": "Primetrace",
+   "sector": "startup",
+   "exp": "",
+   "area": "",
+   "posted": "31 Dec",
+   "src": "jobfound.org",
+   "url": "https://jobfound.org/job/primetrace-is-hiring-for-backend-engineer-sde-2-bengaluru-karnataka-india-31-december-2026"
+  },
+  {
+   "role": "Full-Stack Engineer (AI-Native Development)",
+   "company": "Duruper",
+   "sector": "startup",
+   "exp": "3-5 yrs",
+   "area": "",
+   "posted": "31 Dec",
+   "src": "jobfound.org",
+   "url": "https://jobfound.org/job/duruper-is-hiring-for-full-stack-engineer-ai-native-development-bengaluru-karnataka-india-31-december-2026"
+  },
+  {
    "role": "Site Reliability Engineer – Big Data",
    "company": "PhonePe",
    "sector": "startup",
@@ -628,16 +625,6 @@
    "url": "https://jobfound.org/job/phonepe-limited-is-hiring-for-site-reliability-engineer-big-data-bengaluru-karnataka-india-30-december-2026"
   },
   {
-   "role": "Software Engineer",
-   "company": "ACI Worldwide",
-   "sector": "tech",
-   "exp": "3-5 yrs",
-   "area": "",
-   "posted": "30 Dec",
-   "src": "jobfound.org",
-   "url": "https://jobfound.org/job/aci-worldwide-is-hiring-for-software-engineer-bangalore-karnataka-hybrid-india-30-december-2026"
-  },
-  {
    "role": "Web Developer",
    "company": "Mouser Electronics",
    "sector": "tech",
@@ -646,16 +633,6 @@
    "posted": "30 Dec",
    "src": "jobfound.org",
    "url": "https://jobfound.org/job/mouser-electronics-is-hiring-for-web-developer-bengaluru-karnataka-hybrid-india-30-december-2026"
-  },
-  {
-   "role": "Software Development Engineer II",
-   "company": "JioStar",
-   "sector": "tech",
-   "exp": "",
-   "area": "",
-   "posted": "29 Dec",
-   "src": "jobfound.org",
-   "url": "https://jobfound.org/job/jiostar-is-hiring-for-software-development-engineer-ii-bengaluru-india-29-december-2026"
   },
   {
    "role": "Python Developer",
@@ -676,36 +653,6 @@
    "posted": "29 Dec",
    "src": "jobfound.org",
    "url": "https://jobfound.org/job/societe-generale-global-solution-centre-is-hiring-for-software-engineer-erp-configurator-bengaluru-karnataka-india-29-december-2026"
-  },
-  {
-   "role": "Analyst, Forward Deployed Quality Engineer",
-   "company": "MUFG",
-   "sector": "finance",
-   "exp": "3-5 yrs",
-   "area": "",
-   "posted": "28 Dec",
-   "src": "jobfound.org",
-   "url": "https://jobfound.org/job/mufg-is-hiring-for-analyst-forward-deployed-quality-engineer-bengaluru-india-remote-28-december-2026"
-  },
-  {
-   "role": "Software Engineer (Backend)",
-   "company": "Convin",
-   "sector": "startup",
-   "exp": "1-3 yrs",
-   "area": "",
-   "posted": "28 Dec",
-   "src": "jobfound.org",
-   "url": "https://jobfound.org/job/convin-is-hiring-for-software-engineer-bengaluru-karnataka-india-28-december-2026"
-  },
-  {
-   "role": "Software Engineer (on-site)",
-   "company": "21K School",
-   "sector": "startup",
-   "exp": "1-2 yrs",
-   "area": "",
-   "posted": "24 Dec",
-   "src": "jobfound.org",
-   "url": "https://jobfound.org/job/21k-school-is-hiring-for-software-engineer-bengaluru-india-24-december-2026"
   },
   {
    "role": "General Manager (Law), DGM (Law) & Legal Advisor (3 posts)",
@@ -746,14 +693,6 @@
    "deadline": "3 Jan 2027",
    "src": "The Bengaluru Live",
    "url": "https://thebengalurulive.com/bengaluru-sustainability-summit-2027-startup-challenge-deadline-january-3/"
-  },
-  {
-   "title": "VentuRISE Global Startup Challenge 2027",
-   "en": "Karnataka’s startup challenge offers US$300,000 in prizes across three tracks; applications close on December 31.",
-   "kn": "ಮೂರು ವಿಭಾಗಗಳಲ್ಲಿ 3 ಲಕ್ಷ ಡಾಲರ್ ಬಹುಮಾನದ ಕರ್ನಾಟಕ ಸ್ಟಾರ್ಟ್‌ಅಪ್ ಸ್ಪರ್ಧೆ; ಅರ್ಜಿಗೆ ಡಿ. 31 ಕೊನೆಯ ದಿನ.",
-   "deadline": "31 Dec 2026",
-   "src": "Sahyadri Startups",
-   "url": "https://sahyadristartups.com/apply-now/venturise-2027-global-startup-challenge/"
   },
   {
    "title": "ELEVATE Unnati 2026 – Startup Karnataka",
