@@ -1224,7 +1224,7 @@ return{areaAt:areaAt,RING:RING,fsin:fsin,rng:rng,hash:hash,mk:mk,step:step,input
    so the server can replay a run from its start number and the player's swipes and get the very same score. */
 var CDX=(function(){
 var rng=function(a){a=a>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}};
-var HZ=60,MAXT=HZ*60*15,JT=40,SL=40,LS=9,PU_T=HZ*8,VER=3,GC=120,AL=450;
+var HZ=60,MAXT=HZ*60*15,JT=40,SL=40,LS=9,PU_T=HZ*8,VER=4,GC=120,AL=450;
 /* rows of 3 lanes: ' ' clear, L low (jump), H overhead (slide), B blocker (change lane) */
 var T0=['B  ',' B ','  B','L  ',' L ','  L','BB ',' BB','B B','LLL'];
 var T1=['BB ',' BB','B B','LLL','HHH','BL ','LB ',' LB','HB ','BH ','LLH','HLL','LHL','BLB','BHB','H H','L L'];
@@ -1250,19 +1250,35 @@ var A3=[
  ['BLH','HLB','LHB','BHL','BLB','BHB','HBL','LBH','BBL','LBB','BBH','HBB','GB ',' BG','LHL','HLH']];
 
 /* ver 1: first release; ver 2 adds timed gates (G). mode: q Quick Rush (counts), t Time Trial (60 s), p Practice (slower) */
-function mk(seed,ver,mode){return{R:rng(seed),seed:seed>>>0,v:ver===3?3:ver===2?2:1,area:0,ab:0,mode:mode==='t'||mode==='p'?mode:'q',maxT:mode==='t'?HZ*60:MAXT,t:0,z:0,lane:1,lp:1,jt:0,sl:0,rows:[],toks:[],pus:[],nz:46,ti:0,npu:260,dead:false,end:'',
+function mk(seed,ver,mode){return{R:rng(seed),R2:rng((seed^0x5bd1e995)>>>0),veh:[],auto:0,metro:0,slow:0,smash:0,cb:0,npu2:240,seed:seed>>>0,v:ver===4?4:ver===3?3:ver===2?2:1,area:0,ab:0,mode:mode==='t'||mode==='p'?mode:'q',maxT:mode==='t'?HZ*60:MAXT,t:0,z:0,lane:1,lp:1,jt:0,sl:0,rows:[],toks:[],pus:[],nz:46,ti:0,npu:260,dead:false,end:'',
  tok:0,dist:0,sc:0,mult:0,mag:0,sh:0,inv:0,jumps:0,slides:0,dodges:0,shUsed:0,pups:0,gates:0}}
 function safeLane(c,R){var o=[];for(var i=0;i<3;i++)if(c[i]===' ')o.push(i);if(!o.length)for(i=0;i<3;i++)if(c[i]!=='B')o.push(i);return o[Math.floor(R()*o.length)]}
 function addRow(S){var R=S.R,z=S.nz,c;
  var tu=null;if(S.ti<TUT.length){tu=S.ti;c=TUT[S.ti++]}else if(S.v>=3){var a=Math.min(9,area3(z)),L3=A3[a];c=L3[Math.floor(R()*L3.length)];if(S.mode==='p')c=c.replace(/G/g,'B')}else{var L=z<300?T0:z<900?T1:T2;c=L[Math.floor(R()*L.length)]}
  var gp=0;if(S.v>=3){if(c.indexOf('G')>=0)gp=Math.floor(R()*GC)}else if(S.v>=2&&S.mode!=='p'&&tu==null&&z>=500&&c.indexOf('B')>=0&&R()<0.2){var bi=[];for(var q=0;q<3;q++)if(c[q]==='B')bi.push(q);var gi=bi[Math.floor(R()*bi.length)];c=c.slice(0,gi)+'G'+c.slice(gi+1);gp=Math.floor(R()*GC)}
  S.rows.push({z:z,c:c,done:false,tu:tu,gp:gp});var sl=safeLane(c,R),prev=S.rows.length>1?S.rows[S.rows.length-2].z:12;
+ if(S.v>=4&&tu==null&&S.rows.length>1&&S.rows[S.rows.length-2].tu==null)traffic(S,prev,z,c,S.rows[S.rows.length-2].c);
  if(R()<0.62){var n=0;for(var tz=prev+5;tz<z-4&&n<10;tz+=2.6){S.toks.push({z:tz,l:sl,got:false});n++}}
- if(z>S.npu){S.pus.push({z:(prev+z)/2,l:sl,k:['mag','sh','x2'][Math.floor(R()*3)],got:false});S.npu=z+260+R()*200}
+ if(S.v>=4){if(z>S.npu2&&tu==null){var a4=area3(z),W4=[['mag',2],['sh',2],['x2',2],['auto',a4>=1?1.6:0],['metro',a4>=2?1.3:0],['coffee',a4>=3?1.6:0]],tw=0,q4;for(q4=0;q4<W4.length;q4++)tw+=W4[q4][1];var pick=S.R2()*tw,kk='mag';for(q4=0;q4<W4.length;q4++){pick-=W4[q4][1];if(pick<0){kk=W4[q4][0];break}}
+   S.pus.push({z:(prev+z)/2,l:sl,k:kk,got:false});S.npu2=z+220+S.R2()*160}}
+ else if(z>S.npu){S.pus.push({z:(prev+z)/2,l:sl,k:['mag','sh','x2'][Math.floor(R()*3)],got:false});S.npu=z+260+R()*200}
  if(S.v>=3){var v3=spdOf(S,z),a3=Math.min(9,area3(z)),tg=Math.max(0.74,0.98-a3*0.027);
   /* chains from BTM Layout on: the next row comes at the shortest safe gap */
   var chain=tu==null&&a3>=5&&R()<0.12+a3*0.03;S.nz=z+v3*(chain?0.74:tg)+4+R()*v3*(chain?0.04:0.18);if(S.mode==='p')S.nz+=6;return}
  var v=speed(z);S.nz=z+v*0.85+6+R()*(z<300?10:z<900?7:5)}
+/* ver 4: oncoming traffic. A vehicle is planned to meet the runner in the middle of the gap between two rows.
+   It always leaves at least one lane clear, and a lane changer signals for a second before it moves over. */
+var VK={bike:{len:1.8,v:[10,14],jump:1},auto:{len:2.7,v:[8,12]},car:{len:4.3,v:[14,20]},bus:{len:11,v:[10,13]},lorry:{len:9,v:[11,14]}};
+var VP=[0.26,0.4,0.5,0.56,0,0.64,0.72,0.7,0.7,0.78];
+function traffic(S,z,nz,c,pc){/* c = the row at the end of this gap */var R=S.R2,a=area3(z),zi=a%10,p=a<10?VP[zi]:0.66+Math.min(0.1,(a-10)*0.01);if(S.mode==='p')p*=0.5;if(zi===4||R()>=p)return;
+ var gap=nz-z,vp=spdOf(S,z),zm=z+gap/2,pool=a<1?['bike','auto','car','bike']:a<3?['bike','auto','car','auto']:a<6?['bike','auto','car','bus','lorry']:['car','car','bus','lorry','auto','bike'];
+ /* keep one lane clear that also gets you through the next row, so you can stay in it */
+ var okL=[0,1,2].filter(function(x){return c[x]!=='B'&&c[x]!=='G'&&pc[x]!=='B'&&pc[x]!=='G'});if(!okL.length)return;var f=okL[Math.floor(R()*okL.length)],rest=[0,1,2].filter(function(x){return x!==f});
+ if(R()<0.5)rest.reverse();var two=a>=5&&R()<0.15+0.02*Math.min(10,a),use=two?rest:[rest[0]];
+ for(var u=0;u<use.length;u++){var k=pool[Math.floor(R()*pool.length)],V=VK[k];if((k==='bus'||k==='lorry')&&gap<vp*0.9)k='car',V=VK.car;/* a bike you hop over must leave room to land and jump again before the next row */if(k==='bike'&&gap/2<vp*JT/HZ*1.25+4)k='auto',V=VK.auto;
+  var vs=V.v[0]+R()*(V.v[1]-V.v[0]),l1=use[u],l0=l1,lc=a>=2&&!two&&R()<0.14+0.03*Math.min(8,a);if(lc){/* swerves between the two busy lanes; the clear lane never shows a vehicle */l0=rest[0]===l1?rest[1]:rest[0]}
+  /* time for the runner to reach the meeting point, following the real speed ladder */var tt=0,zz=S.z;while(zz<zm){var st=Math.min(5,zm-zz);tt+=st/Math.max(1,spdOf(S,zz+st/2));zz+=st}S.veh.push({k:k,len:V.len,vs:vs,l0:l0,l1:l1,lp:l0,zv:zm+vs*tt,jump:!!V.jump,lc:lc,sw:0,done:false,id:S.vid=(S.vid||0)+1})}}
+function timed(S){return S.mag>0||S.mult>0||S.auto>0||S.metro>0||S.slow>0}
 function input(S,code){if(S.dead)return;
  if(code===1)S.lane=Math.max(0,S.lane-1);else if(code===2)S.lane=Math.min(2,S.lane+1);
  else if(code===3){if(S.jt===0){S.jt=JT;S.sl=0}}
@@ -1271,18 +1287,25 @@ function gateOpen(S,r){return ((S.t+r.gp)%GC)<GC/2}
 function blocks(S,ch,r){if(ch==='B')return true;if(ch==='G')return !gateOpen(S,r);if(ch==='L'){var u=JT-S.jt;return !(S.jt>0&&u>=4&&u<=JT-3)}if(ch==='H')return !(S.sl>0);return false}
 function step(S){if(S.dead)return;while(S.nz<S.z+(S.v>=3?170:95))addRow(S);
  var d=S.lane-S.lp;S.lp+=Math.abs(d)<=1/LS?d:(d>0?1/LS:-1/LS);
- var z0=S.z,v=spdOf(S,S.z),dz=v/HZ;S.z+=dz;S.dist+=dz;S.sc+=dz*(S.mult>0?2:1);
+ var sf=S.slow>0?0.6:1,z0=S.z,v=spdOf(S,S.z)*sf,dz=v/HZ;S.z+=dz;S.dist+=dz;S.sc+=dz*(S.mult>0?2:1);
  if(S.v>=3){var na=area3(S.z);if(na>S.area){S.area=na;if(S.mode!=='p'){S.ab+=100*na}}}
- if(S.jt>0)S.jt--;if(S.sl>0)S.sl--;if(S.mult>0)S.mult--;if(S.mag>0)S.mag--;if(S.inv>0)S.inv--;
+ if(S.jt>0)S.jt--;if(S.sl>0)S.sl--;if(S.mult>0)S.mult--;if(S.mag>0)S.mag--;if(S.inv>0)S.inv--;if(S.auto>0)S.auto--;if(S.metro>0)S.metro--;if(S.slow>0)S.slow--;var pw=S.auto>0||S.metro>0;
  for(var i=0;i<S.rows.length;i++){var r=S.rows[i];if(r.done)continue;if(r.z>S.z)break;if(r.z<=z0){r.done=true;continue}
   r.done=true;var hit=false,ov=false;for(var k=0;k<3;k++){if(Math.abs(S.lp-k)<0.55&&r.c[k]!==' '){if(blocks(S,r.c[k],r))hit=true;else ov=r.c[k]}}
+  if(hit&&S.v>=4&&pw){hit=false;if(S.auto>0){S.smash+=25;r.sm=1}}
   if(hit){if(S.inv>0){}else if(S.sh){S.sh=0;S.inv=45;S.shUsed++}else{S.dead=true;S.end='hit';break}}
   else{if(ov==='L')S.jumps++;else if(ov==='G')S.gates++;else if(ov==='H')S.slides++;if(r.c!=='   ')S.dodges++}}
- for(i=0;i<S.toks.length;i++){var o=S.toks[i];if(o.got)continue;if(o.z>S.z+0.5)break;if(o.z<z0-0.5)continue;if(S.mag>0||Math.abs(S.lp-o.l)<0.6){o.got=true;S.tok++}}
- for(i=0;i<S.pus.length;i++){var p=S.pus[i];if(p.got||p.z>S.z+0.5||p.z<z0-0.5)continue;if(Math.abs(S.lp-p.l)<0.6){p.got=true;S.pups++;if(p.k==='mag')S.mag=PU_T;else if(p.k==='x2')S.mult=PU_T;else S.sh=1}}
+ if(S.v>=4&&!S.dead){for(i=0;i<S.veh.length;i++){var w=S.veh[i];w.zv-=w.vs*sf/HZ;
+   if(w.lc&&!w.sw&&(w.zv-S.z)/Math.max(1,v+w.vs*sf)<=1.3)w.sw=1;if(w.sw){var dl=w.l1-w.lp;w.lp+=Math.abs(dl)<=1/12?dl:(dl>0?1/12:-1/12)}
+   if(w.done)continue;if(S.z+0.4>=w.zv&&S.z-0.4<=w.zv+w.len&&Math.abs(S.lp-w.lp)<0.55){var air=S.jt>0&&(JT-S.jt)>=4&&(JT-S.jt)<=JT-3;
+    if(w.jump&&air){w.done=true;S.jumps++}else if(pw){w.done=true;w.sm=1;if(S.auto>0)S.smash+=40}else{w.done=true;if(S.inv>0){}else if(S.sh){S.sh=0;S.inv=45;S.shUsed++}else{S.dead=true;S.end='hit';break}}}
+   else if(w.zv+w.len<S.z-0.5&&!w.done){w.done=true;S.dodges++}}
+  if(S.t%120===0){while(S.veh.length&&S.veh[0].zv+S.veh[0].len<S.z-12)S.veh.shift()}}
+ for(i=0;i<S.toks.length;i++){var o=S.toks[i];if(o.got)continue;if(o.z>S.z+0.5)break;if(o.z<z0-0.5)continue;if(S.mag>0||S.metro>0||Math.abs(S.lp-o.l)<0.6){o.got=true;S.tok++}}
+ for(i=0;i<S.pus.length;i++){var p=S.pus[i];if(p.got||p.z>S.z+0.5||p.z<z0-0.5)continue;if(Math.abs(S.lp-p.l)<0.6||(S.v>=4&&S.metro>0)){p.got=true;S.pups++;if(S.v>=4&&p.k!=='sh'&&timed(S))S.cb+=200;if(p.k==='mag')S.mag=PU_T;else if(p.k==='x2')S.mult=PU_T;else if(p.k==='auto')S.auto=HZ*6;else if(p.k==='metro')S.metro=HZ*5;else if(p.k==='coffee')S.slow=HZ*5;else S.sh=1}}
  if(S.t%120===0){var cut=S.z-6;while(S.rows.length&&S.rows[0].z<cut)S.rows.shift();while(S.toks.length&&S.toks[0].z<cut)S.toks.shift();while(S.pus.length&&S.pus[0].z<cut)S.pus.shift()}
  S.t++;if(S.t>=S.maxT){S.dead=true;S.end='time'}}
-function score(S){return Math.floor(S.sc)+S.tok*5+(S.ab||0)}
+function score(S){return Math.floor(S.sc)+S.tok*5+(S.ab||0)+(S.smash||0)+(S.cb||0)}
 /* the server replays a run: inputs is a flat list [tick,code,tick,code,...] */
 function replay(seed,inputs,ver){if(!Array.isArray(inputs)||inputs.length>40000||inputs.length%2)return null;var S=mk(seed,ver,'q'),k=0,last=-1;
  for(var i=0;i<inputs.length;i+=2){var tk=inputs[i],c=inputs[i+1];if(!(Number.isInteger(tk)&&tk>=last&&tk<MAXT&&(c===1||c===2||c===3||c===4)))return null;last=tk}
@@ -1290,7 +1313,7 @@ function replay(seed,inputs,ver){if(!Array.isArray(inputs)||inputs.length>40000|
  if(k<inputs.length)return null;
  return{score:score(S),dist:Math.floor(S.dist),tok:S.tok,t:S.t,S:S}}
 function daySeed(ymd){return((+ymd)*2654435761)>>>0}
-return{spdOf:spdOf,spd3:spd3,area3:area3,AL:AL,gateOpen:gateOpen,GC:GC,daySeed:daySeed,rng:rng,mk:mk,step:step,input:input,score:score,replay:replay,speed:speed,HZ:HZ,JT:JT,SL:SL,PU_T:PU_T,MAXT:MAXT,VER:VER}})();
+return{VK:VK,timed:timed,spdOf:spdOf,spd3:spd3,area3:area3,AL:AL,gateOpen:gateOpen,GC:GC,daySeed:daySeed,rng:rng,mk:mk,step:step,input:input,score:score,replay:replay,speed:speed,HZ:HZ,JT:JT,SL:SL,PU_T:PU_T,MAXT:MAXT,VER:VER}})();
 /* Metro Mind engine: same code as in the app */
 /* Metro Mind engine: the same code runs in the app and on the server, so the server can re-check every Time Attack puzzle. */
 var MMX=(function(){
@@ -1526,7 +1549,7 @@ exports.gz = onRequest({ region: REGION, invoker: 'public', maxInstances: 2, tim
           else if (ms < G.min) why = 'fast';
           else if (b.g === 'next' && b.q == null && (sc > 1300 || ms < 50e3)) why = 'score'; // older app version: the 60-second game
           else if (b.g === 'snake' && !(() => { const c = b.js || {}; const r = JSX.replay(Number(c.s) >>> 0, c.i, 1); return r && r.score === sc && ms >= (r.t / 30) * 1000 * 0.9; })()) why = 'score';
-          else if (b.g === 'dash' && !(() => { const c = b.cd || {}; const r = CDX.replay(Number(c.s) >>> 0, c.i, c.v === 3 ? 3 : c.v === 2 ? 2 : 1); /* only Quick Rush runs are sent; v1/v2 = older app copies, v3 = 18-50 m/s area ladder */ return r && r.score === sc && ms >= (r.t / 60) * 1000 * 0.9; })()) why = 'score';
+          else if (b.g === 'dash' && !(() => { const c = b.cd || {}; const r = CDX.replay(Number(c.s) >>> 0, c.i, c.v === 4 ? 4 : c.v === 3 ? 3 : c.v === 2 ? 2 : 1); /* only Quick Rush runs are sent; v1/v2 = older app copies, v3 = 18-50 m/s area ladder, v4 = oncoming traffic + Auto Ride, Metro Rush, Filter Coffee */ return r && r.score === sc && ms >= (r.t / 60) * 1000 * 0.9; })()) why = 'score';
           else if (b.g === 'mind' && !(() => { const r = MMX.taScore(b.mm); return r && r.sc === sc && ms >= r.ok * 1200; })()) why = 'score';
           else if (b.g === 'next' && b.q != null && !(() => { const q = Math.floor(+b.q); if (!(q >= 1 && q <= 3000)) return false; const K = q >= 11 ? Math.floor((q - 1) / 10) : 0; return sc <= 10 * q + 25 * K * (K + 1) && ms >= q * 600; })()) why = 'score';
           else {
