@@ -1271,13 +1271,16 @@ function addRow(S){var R=S.R,z=S.nz,c;
 var VK={bike:{len:1.8,v:[10,14],jump:1},auto:{len:2.7,v:[8,12]},car:{len:4.3,v:[14,20]},bus:{len:11,v:[10,13]},lorry:{len:9,v:[11,14]}};
 var VP=[0.26,0.4,0.5,0.56,0,0.64,0.72,0.7,0.7,0.78];
 function traffic(S,z,nz,c,pc){/* c = the row at the end of this gap */var R=S.R2,a=area3(z),zi=a%10,p=a<10?VP[zi]:0.66+Math.min(0.1,(a-10)*0.01);if(S.mode==='p')p*=0.5;if(zi===4||R()>=p)return;
- var gap=nz-z,vp=spdOf(S,z),zm=z+gap/2,pool=a<1?['bike','auto','car','bike']:a<3?['bike','auto','car','auto']:a<6?['bike','auto','car','bus','lorry']:['car','car','bus','lorry','auto','bike'];
+ var gap=nz-z,vp=spdOf(S,z),zm=z+gap/2,pool=a<1?['bike','auto','car','bike']:a<3?['bike','auto','car','auto','bike','bus']:a<6?['bike','auto','car','bus','lorry','bus','bike']:['car','bus','lorry','auto','bike','bus','bike'];
  /* keep one lane clear that also gets you through the next row, so you can stay in it */
  var okL=[0,1,2].filter(function(x){return c[x]!=='B'&&c[x]!=='G'&&pc[x]!=='B'&&pc[x]!=='G'});if(!okL.length)return;var f=okL[Math.floor(R()*okL.length)],rest=[0,1,2].filter(function(x){return x!==f});
  if(R()<0.5)rest.reverse();var two=a>=5&&R()<0.15+0.02*Math.min(10,a),use=two?rest:[rest[0]];
- for(var u=0;u<use.length;u++){var k=pool[Math.floor(R()*pool.length)],V=VK[k];if((k==='bus'||k==='lorry')&&gap<vp*0.9)k='car',V=VK.car;/* a bike you hop over must leave room to land and jump again before the next row */if(k==='bike'&&gap/2<vp*JT/HZ*1.25+4)k='auto',V=VK.auto;
-  var vs=V.v[0]+R()*(V.v[1]-V.v[0]),l1=use[u],l0=l1,lc=a>=2&&!two&&R()<0.14+0.03*Math.min(8,a);if(lc){/* swerves between the two busy lanes; the clear lane never shows a vehicle */l0=rest[0]===l1?rest[1]:rest[0]}
-  /* time for the runner to reach the meeting point, following the real speed ladder */var tt=0,zz=S.z;while(zz<zm){var st=Math.min(5,zm-zz);tt+=st/Math.max(1,spdOf(S,zz+st/2));zz+=st}S.veh.push({k:k,len:V.len,vs:vs,l0:l0,l1:l1,lp:l0,zv:zm+vs*tt,jump:!!V.jump,lc:lc,sw:0,done:false,id:S.vid=(S.vid||0)+1})}}
+ /* never park a vehicle in a lane you have to cross to reach the clear lane */use=use.filter(function(l){for(var q=0;q<3;q++){if(pc[q]==='B'||pc[q]==='G')continue;if((q<l&&l<f)||(f<l&&l<q))return false}return true});if(!use.length)return;
+ for(var u=0;u<use.length;u++){var k=pool[Math.floor(R()*pool.length)],V=VK[k];if((k==='bus'||k==='lorry')&&gap<vp*0.9)k='car',V=VK.car;
+  var vs=V.v[0]+R()*(V.v[1]-V.v[0]);/* from area 2 some vehicles drive the same way as you, slower, so you catch up with them */if(a>=1&&R()<0.35){var fv=Math.min(vs*0.75,vp*0.42),ovd=V.len*vp/(vp-fv)+6;if(gap/2>=ovd)vs=-fv}
+  var l1=use[u],l0=l1,zmv=zm;if(k==='bike'){/* a bike you hop over leaves room to land before, and to jump again after, if a low barrier is next to it */var jl=spdOf(S,z)*JT/HZ+3,b0=pc[l1]==='L'||pc[l1]==='H'?jl:6,b1=c[l1]==='L'||c[l1]==='H'?jl:6;if(gap>=b0+b1){zmv=z+b0+(gap-b0-b1)*0.5}else{k='auto';V=VK.auto;if(vs>0)vs=V.v[0]+(vs-VK.bike.v[0])*0.5;else vs=-Math.min(-vs,V.v[0]*0.75)}}
+  var lc=k!=='bike'&&a>=2&&!two&&R()<0.14+0.03*Math.min(8,a);if(lc){/* swerves between the two busy lanes; the clear lane never shows a vehicle */l0=rest[0]===l1?rest[1]:rest[0]}
+  /* time for the runner to reach the meeting point, following the real speed ladder */var tt=0,zz=S.z;while(zz<zmv){var st=Math.min(5,zmv-zz);tt+=st/Math.max(1,spdOf(S,zz+st/2));zz+=st}S.veh.push({k:k,len:V.len,vs:vs,l0:l0,l1:l1,lp:l0,zv:zmv+vs*tt,jump:!!V.jump,lc:lc,sw:0,done:false,id:S.vid=(S.vid||0)+1})}}
 function timed(S){return S.mag>0||S.mult>0||S.auto>0||S.metro>0||S.slow>0}
 function input(S,code){if(S.dead)return;
  if(code===1)S.lane=Math.max(0,S.lane-1);else if(code===2)S.lane=Math.min(2,S.lane+1);
@@ -1285,7 +1288,7 @@ function input(S,code){if(S.dead)return;
  else if(code===4){S.jt=0;S.sl=SL}}
 function gateOpen(S,r){return ((S.t+r.gp)%GC)<GC/2}
 function blocks(S,ch,r){if(ch==='B')return true;if(ch==='G')return !gateOpen(S,r);if(ch==='L'){var u=JT-S.jt;return !(S.jt>0&&u>=4&&u<=JT-3)}if(ch==='H')return !(S.sl>0);return false}
-function step(S){if(S.dead)return;while(S.nz<S.z+(S.v>=3?170:95))addRow(S);
+function step(S){if(S.dead)return;while(S.nz<S.z+(S.v>=4?240:S.v>=3?170:95))addRow(S);
  var d=S.lane-S.lp;S.lp+=Math.abs(d)<=1/LS?d:(d>0?1/LS:-1/LS);
  var sf=S.slow>0?0.6:1,z0=S.z,v=spdOf(S,S.z)*sf,dz=v/HZ;S.z+=dz;S.dist+=dz;S.sc+=dz*(S.mult>0?2:1);
  if(S.v>=3){var na=area3(S.z);if(na>S.area){S.area=na;if(S.mode!=='p'){S.ab+=100*na}}}
