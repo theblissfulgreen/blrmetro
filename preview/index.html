@@ -3291,10 +3291,11 @@ const CDTR=(()=>{let T=null,ren=null,scene,cam,hemi,dir,geo={},mats={},texs={},p
  function loadThree(){if(window.CDTHREE)return Promise.resolve(window.CDTHREE);if(loading.three)return loading.three;
   return loading.three=cd3Fetch(CD3F.three).then(r=>r.text()).then(tx=>{const s=document.createElement('script');s.textContent=tx;document.head.appendChild(s);if(!window.CDTHREE)throw new Error('no three');return window.CDTHREE})}
  function parse(buf){return new Promise((res,rej)=>{const L=new T.GLTFLoader();L.setMeshoptDecoder(T.MeshoptDecoder);L.parse(buf,'',res,rej)})}
- function loadClips(){if(loading.clips)return loading.clips;return loading.clips=Promise.all(['run','jump','slide','fall'].map(k=>cd3Fetch(CD3F[k]).then(r=>r.arrayBuffer()).then(parse).then(g=>{const c=g.animations[0];c.name=k;clips[k]=c})))}
+ function loadClips(){if(loading.clips)return loading.clips;return loading.clips=Promise.all(['run','jump','slide','fall'].map(k=>cd3Fetch(CD3F[k]).then(r=>r.arrayBuffer()).then(parse).then(g=>{const c=g.animations[0];c.name=k;let hy=0;g.scene.traverse(o=>{if(!hy&&/Hips$/.test(o.name))hy=o.position.y});c.userData={hy};clips[k]=c})))}
+ function hc(h,k){if(h.cl[k])return h.cl[k];const c=clips[k],r=(h.hy&&c.userData&&c.userData.hy)?h.hy/c.userData.hy:1;if(Math.abs(r-1)<0.02)return h.cl[k]=c;const d=c.clone();d.tracks.forEach(t=>{if(/Hips\.position$/.test(t.name)){const v=t.values;for(let i=0;i<v.length;i++)v[i]*=r}});return h.cl[k]=d}
  function loadHero(n){if(heroes[n])return Promise.resolve(heroes[n]);if(loading[n])return loading[n];
   return loading[n]=cd3Fetch(CD3F[n]).then(r=>r.arrayBuffer()).then(parse).then(g=>{const o=g.scene;const b=new T.Box3().setFromObject(o),h=b.max.y-b.min.y||1,s=2.05/h;o.scale.setScalar(s);
-   o.traverse(m=>{if(m.isMesh){m.frustumCulled=false;m.castShadow=true;if(m.material){m.material.metalness=0;m.material.roughness=0.75}}});const grp=new T.Group();grp.add(o);const mixer=new T.AnimationMixer(o);heroes[n]={grp,mixer,acts:{},cur:''};return heroes[n]})}
+   o.traverse(m=>{if(m.isMesh){m.frustumCulled=false;m.castShadow=true;if(m.material){m.material.metalness=0;m.material.roughness=0.75}}});let hy=0;o.traverse(m=>{if(!hy&&/Hips$/.test(m.name))hy=m.position.y});const grp=new T.Group();grp.add(o);const mixer=new T.AnimationMixer(o);heroes[n]={grp,mixer,acts:{},cur:'',hy,cl:{}};return heroes[n]})}
  /* start downloading in the background; resolves when the engine, movements and this runner are ready */
  function prepare(n){return loadThree().then(t=>{T=t;return Promise.all([loadClips(),loadHero(n)])}).then(()=>true)}
  function ready(n){return !!(T&&heroes[n]&&clips.run&&clips.fall)}
@@ -3333,7 +3334,7 @@ const CDTR=(()=>{let T=null,ren=null,scene,cam,hemi,dir,geo={},mats={},texs={},p
  /* the runner: picks the movement from the run's state (drawing only, the score never depends on it) */
  function hero(n,S,px,jy,ts,show){const h=heroes[n];if(!h)return false;const now=ts/1000,dt=lastT?Math.min(0.1,now-lastT):0;lastT=now;
   const want=S.dead?'fall':S.jt>0?'jump':S.sl>0?'slide':'run';
-  if(want!==h.cur){const a=h.acts[want]||(h.acts[want]=h.mixer.clipAction(clips[want]));a.reset();a.setLoop(want==='run'?T.LoopRepeat:T.LoopOnce,want==='run'?Infinity:1);a.clampWhenFinished=true;
+  if(want!==h.cur){const a=h.acts[want]||(h.acts[want]=h.mixer.clipAction(hc(h,want)));a.reset();a.setLoop(want==='run'?T.LoopRepeat:T.LoopOnce,want==='run'?Infinity:1);a.clampWhenFinished=true;
    a.timeScale=want==='jump'?clips.jump.duration/(CDX.JT/CDX.HZ):want==='slide'?clips.slide.duration/(CDX.SL/CDX.HZ)*0.9:want==='fall'?1.4:1;
    const prev=h.cur&&h.acts[h.cur];a.play();if(prev)prev.crossFadeTo(a,want==='fall'?0.08:0.12,false);h.cur=want}
   if(h.acts.run)h.acts.run.timeScale=S.dead?0:0.8+Math.min(1,CDX.spdOf(S,S.z)/50)*0.95;
@@ -3347,7 +3348,7 @@ const CDTR=(()=>{let T=null,ren=null,scene,cam,hemi,dir,geo={},mats={},texs={},p
    pv.pads={};['remy','sophie'].forEach(n=>{const m=new T.Mesh(new T.CylinderGeometry(0.9,0.9,0.12,32),new T.MeshLambertMaterial({color:0x777777}));pv.scene.add(m);pv.pads[n]=m})}
   let last=0;const loop=t=>{if(!cv.isConnected)return;const dt=last?Math.min(0.1,(t-last)/1000):0;last=t;const sel=getSel(),W=cv.clientWidth,H=cv.clientHeight;
    pv.ren.setPixelRatio(Math.min(2,window.devicePixelRatio||1));pv.ren.setSize(W,H,false);pv.cam.aspect=W/H;pv.cam.updateProjectionMatrix();pv.cam.position.set(0,1.7,7.2);pv.cam.lookAt(0,1.0,0);
-   ['remy','sophie'].forEach((n,i)=>{const h=heroes[n],x=i?1.05:-1.05,on=sel===n;let a=h.acts.run||(h.acts.run=h.mixer.clipAction(clips.run));if(h.cur!=='run'){Object.values(h.acts).forEach(o=>o.stop());a.reset().setLoop(T.LoopRepeat,Infinity).play();a.timeScale=0.9;h.cur='run'}
+   ['remy','sophie'].forEach((n,i)=>{const h=heroes[n],x=i?1.05:-1.05,on=sel===n;let a=h.acts.run||(h.acts.run=h.mixer.clipAction(hc(h,'run')));if(h.cur!=='run'){Object.values(h.acts).forEach(o=>o.stop());a.reset().setLoop(T.LoopRepeat,Infinity).play();a.timeScale=0.9;h.cur='run'}
     h.grp.position.set(x,0.06,on?0.5:0);h.grp.rotation.set(0,0,0);h.grp.visible=true;pv.scene.add(h.grp);h.mixer.update(dt);pv.pads[n].position.set(x,0,on?0.5:0);pv.pads[n].material.color.set(on?0xffd166:0x6b6470)});
    pv.ren.render(pv.scene,pv.cam);requestAnimationFrame(loop)};requestAnimationFrame(loop);return true}
  function end(){for(let i=pi;i<pool.length;i++)pool[i].visible=false;ren.render(scene,cam)}
