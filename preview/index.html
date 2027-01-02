@@ -6117,39 +6117,51 @@ if(!window.IS_LOCAL&&'serviceWorker' in navigator&&(location.protocol==='https:'
 .nf-done{width:100%;margin-top:16px;padding:12px;border:0;border-radius:14px;background:#8e2c90;color:#fff;font:inherit;font-weight:800;font-size:16px}
 </style>
 <script>
-/* App updates: the app opens from the copy inside the phone and checks for a newer version.
-   - Found while the app is starting (loading screen): download it (about 2 MB) and switch to it straight away.
-   - Found when the app comes back after 5+ minutes away: switch to it straight away.
-   - Otherwise (short switch away, or a slow download): download quietly and switch the next time.
-   If a new version ever fails to start, the updater goes back to the previous working one by itself. */
+/* App updates: the app opens from the copy inside the phone, checks for a newer version and switches to it by itself
+   (right away while it opens, or the moment the app goes to the background). See the notes inside. */
 window.APP_VERSION='__APP_VERSION__';window.APP_AT='__APP_AT__';
 (async()=>{if(!window.IS_LOCAL)return;const C=window.Capacitor,U=C.Plugins&&C.Plugins.CapacitorUpdater,H=C.Plugins&&C.Plugins.CapacitorHttp,AP=C.Plugins&&C.Plugins.App;
+ /* Updates reach everyone without closing the app:
+    1) On opening: if a newer version exists, it downloads (about 2 MB, up to 25 s) behind an "Updating" screen and switches straight away,
+       unless the person has already started tapping around.
+    2) Otherwise it is kept ready and switched in the moment the app goes to the background (home button, other app, screen off),
+       so the next time they look at it, it is the new version. No need to close and reopen.
+    3) It also checks again every time the app comes back, and every 30 minutes while open.
+    If a new version ever fails to start, the updater goes back to the previous working one by itself. */
  const log=(step,err)=>{try{localStorage.setItem('blr_upd',JSON.stringify({at:Date.now(),step,err:err?String(err&&err.message||err).slice(0,160):''}))}catch(e){}};
  if(!U){log('no updater');return}
  try{await U.notifyAppReady()}catch(e){}
  if(!H){log('no http');return}
- const BOOT=Date.now();let busy=false,awayAt=0;
+ const BOOT=Date.now();let busy=false,touched=false,pend=null,ov=null;
+ ['pointerdown','keydown'].forEach(t=>window.addEventListener(t,()=>{touched=true},{capture:true,passive:true}));
  const within=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r('slow'),ms))]);
+ const tries=v=>{try{const o=JSON.parse(localStorage.getItem('blr_upd_try2')||'{}');return o.v===v?o.n:0}catch(e){return 0}};
+ const tried=v=>{try{localStorage.setItem('blr_upd_try2',JSON.stringify({v,n:tries(v)+1}))}catch(e){}};
+ const showOv=on=>{try{if(on&&!ov){ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#2a0f31;color:#fff;font:700 17px system-ui,sans-serif;text-align:center;padding:24px';
+   const kn=(()=>{try{return JSON.parse(localStorage.getItem('nm_lang')||'""')==='kn'}catch(e){return false}})();ov.innerHTML='<div style="width:42px;height:42px;border-radius:50%;border:4px solid rgb(255 255 255/.25);border-top-color:#d9b36a;animation:blrspin 0.9s linear infinite"></div><div>'+(kn?'ಹೊಸ ಆವೃತ್ತಿ ಸಿದ್ಧವಾಗುತ್ತಿದೆ…':'Getting the latest version…')+'</div><div style="font-weight:500;font-size:13px;opacity:.7">'+(kn?'ಕೆಲವೇ ಕ್ಷಣಗಳು':'Just a few seconds')+'</div><style>@keyframes blrspin{to{transform:rotate(360deg)}}</style>';document.body.appendChild(ov)}
+   else if(!on&&ov){ov.remove();ov=null}}catch(e){}};
+ async function apply(b,v,why){if(tries(v)>=3){log('skipped '+v+' (tried 3 times)');return false}tried(v);log('applying '+v+' ('+why+')');try{await U.set({id:b.id});return true}catch(e){log('apply failed',e);return false}}
  async function check(mode){if(busy)return;busy=true;
   try{log('checking ('+mode+')');
-   /* updates come from ridevibe.live first; GitHub only as a backup (its file servers stall on some Indian networks). Every step has a time limit. */
+   /* updates come from ridevibe.live first; GitHub only as a backup. Every step has a time limit. */
    const getJ=async u=>{const r=await within(H.get({url:u+'?t='+Date.now(),connectTimeout:8000,readTimeout:8000}),10000);if(r==='slow')throw new Error('slow: '+u.split('/')[2]);
     const x=typeof r.data==='string'?JSON.parse(r.data):r.data;if(!x||!x.version||!x.url)throw new Error('no info (http '+(r&&r.status)+')');return x};
    let j;try{j=await getJ('https://ridevibe.live/ota/latest.json')}catch(e1){try{j=await getJ('https://github.com/theblissfulgreen/blrmetro/releases/download/ota/latest.json')}catch(e2){log('no info',e2);return}}
-   if(j.version===window.APP_VERSION||(+j.at&&+window.APP_AT&&+j.at<=+window.APP_AT)){log('up to date');return}
+   if(j.version===window.APP_VERSION||(+j.at&&+window.APP_AT&&+j.at<=+window.APP_AT)){log('up to date');pend=null;return}
    const l=await U.list().catch(()=>({bundles:[]}));let b=(l.bundles||[]).find(x=>x.version===j.version&&x.status!=='error');
-   let prof=null;try{prof=localStorage.getItem('nm_profile')}catch(e){}const now=(mode==='start'||mode==='back')&&!!prof&&prof!=='null';
+   const early=mode==='start'&&!touched&&Date.now()-BOOT<8000;
    if(!b){log('downloading '+j.version);const dlFrom=u=>U.download({url:u,version:j.version,checksum:j.checksum||''});const dl=dlFrom(j.url).catch(e=>{if(!j.url2)throw e;log('backup download '+j.version,e);return dlFrom(j.url2)});
-    const got=now?await within(dl,mode==='start'?12000:8000):await dl;
-    if(got==='slow'){dl.then(x=>{if(x&&x.id)U.next({id:x.id}).then(()=>log('ready '+j.version+' – applies next time')).catch(()=>{})}).catch(e=>log('failed',e));log('slow download – applies next time');return}
-    b=got}
+    if(early){showOv(1);const got=await within(dl,25000);showOv(0);if(got==='slow'){dl.then(x=>{if(x&&x.id){pend={b:x,v:j.version};U.next({id:x.id}).catch(()=>{});log('ready '+j.version+' – switches when the app goes to the background')}}).catch(e=>log('failed',e));log('slow download');return}b=got}
+    else b=await dl}
    if(!b||!b.id){log('download gave no bundle');return}
-   let tried='';try{tried=localStorage.getItem('blr_upd_try')||''}catch(e){}
-   if(now&&tried!==j.version&&(mode==='back'||Date.now()-BOOT<20000)){try{localStorage.setItem('blr_upd_try',j.version)}catch(e){}log('applying '+j.version);await U.set({id:b.id});return}
-   await U.next({id:b.id});log('ready '+j.version+' – applies next time')
-  }catch(e){log('failed',e);console.warn('app update',e&&e.message||e)}finally{busy=false}}
- check('start');
- if(AP&&AP.addListener)AP.addListener('appStateChange',({isActive})=>{if(!isActive){awayAt=Date.now();return}if(!awayAt)return;const away=Date.now()-awayAt;awayAt=0;check(away>=5*60e3?'back':'quick')});
+   /* switch now if nobody has touched the app yet (just opened) or it came back after a long break; else at the next background moment */
+   if((mode==='start'&&(!touched||early))||mode==='back'){showOv(1);const ok=await apply(b,j.version,mode);if(!ok)showOv(0);if(ok)return}
+   pend={b,v:j.version};await U.next({id:b.id}).catch(()=>{});log('ready '+j.version+' – switches when the app goes to the background')
+  }catch(e){showOv(0);log('failed',e);console.warn('app update',e&&e.message||e)}finally{busy=false}}
+ check('start');setInterval(()=>{if(!document.hidden)check('timer')},30*60e3);
+ if(AP&&AP.addListener)AP.addListener('appStateChange',({isActive})=>{
+  if(!isActive){window.__blrAway=Date.now();if(pend){const p=pend;pend=null;apply(p.b,p.v,'background')}return}
+  const away=window.__blrAway?Date.now()-window.__blrAway:0;window.__blrAway=0;touched=false;check(away>=5*60e3?'back':'resume')});
 })();
 </script>
 
