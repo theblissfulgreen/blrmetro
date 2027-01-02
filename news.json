@@ -1,6 +1,14 @@
 {
- "updated": "1 Jan 2027",
+ "updated": "2 Jan 2027",
  "items": [
+  {
+   "d": "1 Jan 2027",
+   "en": "Karnataka’s revised cab fares took effect on January 1: hatchback minimum Rs 100 for the first 4 km, with surge pricing capped at 20%.",
+   "kn": "ರಾಜ್ಯದಲ್ಲಿ ಪರಿಷ್ಕೃತ ಕ್ಯಾಬ್ ದರ ಜನವರಿ 1ರಿಂದ ಜಾರಿ: ಹ್ಯಾಚ್‌ಬ್ಯಾಕ್‌ಗೆ ಮೊದಲ 4 ಕಿ.ಮೀ.ಗೆ ಕನಿಷ್ಠ ₹100; ಸರ್ಜ್ ದರಕ್ಕೆ ಶೇ 20ರ ಮಿತಿ.",
+   "src": "The Bengaluru Live",
+   "url": "https://thebengalurulive.com/karnataka-new-taxi-cab-fares-notification-surge-cap-20-percent/",
+   "areas": []
+  },
   {
    "d": "1 Jan 2027",
    "areas": [],
@@ -10,34 +18,38 @@
    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/namma-metro-commuters-flag-inconsistent-acceptance-of-credit-card-payments-4273961"
   },
   {
+   "d": "1 Jan 2027",
+   "en": "MG Road metro station, shut from 10 pm on New Year’s Eve for crowd control, reopened at 1.15 am on January 1, BMRCL said.",
+   "kn": "ಹೊಸ ವರ್ಷದ ಜನದಟ್ಟಣೆ ಕಾರಣ ಡಿ. 31ರ ರಾತ್ರಿ 10ರಿಂದ ಮುಚ್ಚಿದ್ದ ಎಂ.ಜಿ. ರಸ್ತೆ ಮೆಟ್ರೋ ನಿಲ್ದಾಣ ಜ. 1ರ ಬೆಳಗಿನ ಜಾವ 1.15ಕ್ಕೆ ಪುನರಾರಂಭ: ಬಿಎಂಆರ್‌ಸಿಎಲ್.",
+   "src": "The Bengaluru Live",
+   "url": "https://thebengalurulive.com/bengaluru-metro-new-year-2027-last-train-timings-mg-road-station-closed/",
+   "areas": [
+    "MG Road"
+   ]
+  },
+  {
    "d": "31 Dec 2026",
    "areas": [],
    "en": "Bengaluru’s police chief suggested trying inward-facing dashcams in cabs to curb crime; drivers raised privacy and cost concerns.",
    "kn": "ಅಪರಾಧ ತಡೆಗೆ ಕ್ಯಾಬ್‌ಗಳ ಒಳಗೆ ಡ್ಯಾಶ್‌ಕ್ಯಾಮ್ ಅಳವಡಿಸಲು ಪೊಲೀಸ್ ಆಯುಕ್ತರ ಸಲಹೆ; ಖಾಸಗಿತನ, ವೆಚ್ಚದ ಬಗ್ಗೆ ಚಾಲಕರ ಆತಂಕ.",
    "src": "Deccan Herald",
    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-inward-facing-dashboard-cams-mooted-to-check-crimes-in-cabs-4273019"
-  },
-  {
-   "d": "29 Dec 2026",
-   "areas": [
-    "Jayanagar",
-    "Basavanagudi"
-   ],
-   "en": "A train snag near South End Circle hit Green Line services from 5.48 pm on Tuesday; normal service resumed at 6.15 pm.",
-   "kn": "ಸೌತ್ ಎಂಡ್ ಸರ್ಕಲ್ ಬಳಿ ರೈಲಿನಲ್ಲಿ ತಾಂತ್ರಿಕ ದೋಷ; ಮಂಗಳವಾರ ಸಂಜೆ 5.48ರಿಂದ ಹಸಿರು ಮಾರ್ಗದಲ್ಲಿ ವ್ಯತ್ಯಯ, 6.15ಕ್ಕೆ ಸೇವೆ ಸಹಜ.",
-   "src": "The Bengaluru Live",
-   "url": "https://thebengalurulive.com/namma-metro-green-line-technical-snag-south-end-circle-two-trains-short-looped-rv-road-normal-by-6-15-pm/"
-  },
-  {
-   "d": "29 Dec 2026",
-   "en": "Some Bengaluru-division trains will be cancelled, diverted or rescheduled from December 30 to January 6 for subway work at Kyatsandra, near Tumakuru.",
-   "kn": "ತುಮಕೂರು ಬಳಿಯ ಕ್ಯಾತ್ಸಂದ್ರ ಸಬ್‌ವೇ ಕಾಮಗಾರಿ: ಡಿ. 30ರಿಂದ ಜ. 6ರವರೆಗೆ ಬೆಂಗಳೂರು ವಿಭಾಗದ ಕೆಲವು ರೈಲುಗಳ ರದ್ದು, ಮಾರ್ಗ ಅಥವಾ ಸಮಯ ಬದಲಾವಣೆ.",
-   "src": "The Bengaluru Live",
-   "url": "https://thebengalurulive.com/bengaluru-tumakuru-mysuru-trains-cancelled-diverted-rescheduled-december-30-january-6-kyatsandra-limited-height-subway/",
-   "areas": []
   }
  ],
  "traffic": [
+  {
+   "d": "1 Jan 2027",
+   "cat": "advisory",
+   "areas": [
+    "Vijayanagar",
+    "Bannerghatta Road",
+    "Electronic City"
+   ],
+   "en": "Five deaths were reported in separate road accidents across Bengaluru, including in Kamakshipalya, Bannerghatta and Electronic City; one person was injured.",
+   "kn": "ಕಾಮಾಕ್ಷಿಪಾಳ್ಯ, ಬನ್ನೇರುಘಟ್ಟ, ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ ಸೇರಿ ಬೆಂಗಳೂರಿನ ಪ್ರತ್ಯೇಕ ರಸ್ತೆ ಅಪಘಾತಗಳಲ್ಲಿ ಐವರ ಸಾವು, ಒಬ್ಬರಿಗೆ ಗಾಯ.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/five-killed-one-injured-in-separate-road-accidents-across-bengaluru-4273959"
+  },
   {
    "d": "31 Dec 2026",
    "cat": "advisory",
@@ -79,95 +91,84 @@
    "url": "https://www.deccanherald.com/india/karnataka/karnataka-now-drive-to-check-drunk-driving-on-state-national-highways-4273030"
   },
   {
-   "d": "29 Dec 2026",
-   "cat": "event",
+   "d": "30 Dec 2026",
+   "cat": "works",
    "areas": [
-    "Majestic",
-    "MG Road",
-    "Domlur",
-    "Marathahalli",
-    "ITPL",
-    "Whitefield"
+    "Malleshwaram",
+    "Majestic"
    ],
-   "en": "A 27-km footpath walk from Majestic to ITPL runs 7 am to 6 pm on January 1, via Trinity, Domlur and Marathahalli.",
-   "kn": "ಜ. 1ರಂದು ಬೆಳಿಗ್ಗೆ 7ರಿಂದ ಸಂಜೆ 6ರವರೆಗೆ ಮೆಜೆಸ್ಟಿಕ್‌ನಿಂದ ಐಟಿಪಿಎಲ್‌ವರೆಗೆ 27 ಕಿ.ಮೀ. ಪಾದಚಾರಿ ಮಾರ್ಗ ನಡಿಗೆ; ಟ್ರಿನಿಟಿ, ದೊಮ್ಮಲೂರು, ಮಾರತ್ತಹಳ್ಳಿ ಮೂಲಕ.",
+   "en": "Central City Corporation ordered drain-slab repairs, road-edge markings and removal of abandoned vehicles on roads in the Gandhinagar division, including Sirur Park Road.",
+   "kn": "ಗಾಂಧಿನಗರ ವಿಭಾಗದ ಸಿರೂರ್ ಪಾರ್ಕ್ ರಸ್ತೆ ಸೇರಿ ಹಲವೆಡೆ ಚರಂಡಿ ಸ್ಲ್ಯಾಬ್ ದುರಸ್ತಿ, ರಸ್ತೆ ಗುರುತು, ಅನಾಥ ವಾಹನ ತೆರವಿಗೆ ಕೇಂದ್ರ ನಗರ ಪಾಲಿಕೆ ಸೂಚನೆ.",
    "src": "The Bengaluru Live",
-   "url": "https://thebengalurulive.com/bengaluru-new-year-day-27km-footpath-walk-majestic-to-whitefield/"
-  },
-  {
-   "d": "29 Dec 2026",
-   "cat": "works",
-   "en": "GBA’s chief gave officials 20 days to finish and open the Wind Tunnel Road underpass, and sought faster widening of Nallurahalli main road.",
-   "kn": "ವಿಂಡ್ ಟನಲ್ ರಸ್ತೆ ಅಂಡರ್‌ಪಾಸ್ ಪೂರ್ಣಗೊಳಿಸಲು 20 ದಿನಗಳ ಗಡುವು; ನಲ್ಲೂರಹಳ್ಳಿ ಮುಖ್ಯರಸ್ತೆ ವಿಸ್ತರಣೆ ಚುರುಕುಗೊಳಿಸಲು ಜಿಬಿಎ ಮುಖ್ಯ ಆಯುಕ್ತರ ಸೂಚನೆ.",
-   "src": "The Bengaluru Live",
-   "url": "https://thebengalurulive.com/gba-wind-tunnel-road-underpass-20-days-nallurahalli-road-widening/",
-   "areas": [
-    "Domlur",
-    "Whitefield"
-   ]
-  },
-  {
-   "d": "29 Dec 2026",
-   "cat": "works",
-   "en": "Minister Krishna Byre Gowda ordered daily site inspections of the 3,000-km road asphalting work across Bengaluru’s five city corporations.",
-   "kn": "ಐದು ನಗರ ಪಾಲಿಕೆಗಳ 3,000 ಕಿ.ಮೀ. ರಸ್ತೆ ಡಾಂಬರೀಕರಣದ ಸ್ಥಳದಲ್ಲಿ ಪ್ರತಿದಿನ ಪರಿಶೀಲನೆಗೆ ಸಚಿವ ಕೃಷ್ಣ ಬೈರೇಗೌಡ ಸೂಚನೆ.",
-   "src": "The Bengaluru Live",
-   "url": "https://thebengalurulive.com/gba-3000-km-road-asphalting-daily-inspections-cat-eyes-krishna-byre-gowda/",
-   "areas": []
+   "url": "https://thebengalurulive.com/bengaluru-central-city-corporation-venkatachalapathi-gandhinagar-division-road-works-md-block-drain-slabs-abandoned-vehicles/"
   }
  ],
  "sec": {
   "blr": [
+   {
+    "d": "2 Jan 2027",
+    "en": "CM D.K. Shivakumar said deputy commissioners and engineers can now give administrative approval for works costing up to Rs 10 crore.",
+    "kn": "₹10 ಕೋಟಿವರೆಗಿನ ಕಾಮಗಾರಿಗಳಿಗೆ ಜಿಲ್ಲಾಧಿಕಾರಿಗಳು, ಎಂಜಿನಿಯರ್‌ಗಳೇ ಆಡಳಿತಾತ್ಮಕ ಅನುಮೋದನೆ ನೀಡಬಹುದು: ಸಿಎಂ ಡಿ.ಕೆ. ಶಿವಕುಮಾರ್.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/deputy-commissioners-engineers-get-rs-10-cr-approval-powers-as-cm-shivakumar-pushes-decentralisation-4274940"
+   },
+   {
+    "d": "2 Jan 2027",
+    "en": "Many Bengaluru pub and bar owners told Deccan Herald that New Year business was down by at least 50%.",
+    "kn": "ಹೊಸ ವರ್ಷದ ವ್ಯಾಪಾರ ಕನಿಷ್ಠ ಶೇ 50ರಷ್ಟು ಕುಸಿದಿದೆ ಎಂದ ಬೆಂಗಳೂರಿನ ಹಲವು ಪಬ್, ಬಾರ್ ಮಾಲೀಕರು.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/new-year-hangover-for-bengaluru-pubs-and-bars-report-up-to-50-dip-in-business-4274952"
+   },
+   {
+    "d": "1 Jan 2027",
+    "en": "The BDA unveiled a new logo featuring Kempegowda on horseback at Vidhana Soudha to mark its golden jubilee.",
+    "kn": "ಸುವರ್ಣ ಮಹೋತ್ಸವದ ಅಂಗವಾಗಿ ಕುದುರೆ ಮೇಲಿನ ಕೆಂಪೇಗೌಡರ ಚಿತ್ರವಿರುವ ಹೊಸ ಲೋಗೋ ವಿಧಾನಸೌಧದಲ್ಲಿ ಅನಾವರಣಗೊಳಿಸಿದ ಬಿಡಿಎ.",
+    "src": "The Bengaluru Live",
+    "url": "https://thebengalurulive.com/bda-golden-jubilee-new-logo-unveiled-cm-shivakumar-vidhana-soudha/"
+   },
+   {
+    "d": "1 Jan 2027",
+    "en": "Civic workers cleared 10 tonnes of waste from the city’s main New Year celebration roads before 7 am on Friday.",
+    "kn": "ಹೊಸ ವರ್ಷಾಚರಣೆ ನಡೆದ ಪ್ರಮುಖ ರಸ್ತೆಗಳಿಂದ ಶುಕ್ರವಾರ ಬೆಳಿಗ್ಗೆ 7ರೊಳಗೆ 10 ಟನ್ ಕಸ ತೆರವು.",
+    "src": "The Bengaluru Live",
+    "url": "https://thebengalurulive.com/bengaluru-new-year-2027-cleanup-10-tonnes-waste-mg-road-brigade-road-church-street/"
+   },
    {
     "d": "1 Jan 2027",
     "en": "Bengaluru’s police chief inspected Brigade Road on New Year’s Eve to check deployment; celebrations stayed peaceful under tight security, Deccan Herald reported.",
     "kn": "ಹೊಸ ವರ್ಷದ ಮುನ್ನಾದಿನ ಬ್ರಿಗೇಡ್ ರಸ್ತೆಯಲ್ಲಿ ನಗರ ಪೊಲೀಸ್ ಮುಖ್ಯಸ್ಥರ ಪರಿಶೀಲನೆ; ಬಿಗಿ ಭದ್ರತೆಯಲ್ಲಿ ಶಾಂತಿಯುತ ಸಂಭ್ರಮಾಚರಣೆ.",
     "src": "Deccan Herald",
     "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-police-chief-inspects-brigade-road-as-tight-security-keeps-new-year-celebrations-peaceful-4273945"
-   },
-   {
-    "d": "31 Dec 2026",
-    "en": "Chief Minister D.K. Shivakumar’s January 1 schedule includes a preliminary 2027-28 budget meeting and the launch of a new BDA logo.",
-    "kn": "ಜ. 1ರಂದು ಸಿಎಂ ಡಿ.ಕೆ. ಶಿವಕುಮಾರ್ ಅವರಿಂದ 2027-28ರ ಬಜೆಟ್ ಪೂರ್ವಭಾವಿ ಸಭೆ, ಬಿಡಿಎ ಹೊಸ ಲೋಗೋ ಬಿಡುಗಡೆ ನಿಗದಿ.",
-    "src": "The Bengaluru Live",
-    "url": "https://thebengalurulive.com/cm-shivakumar-january-1-2027-budget-meeting-bda-new-logo-launch/"
-   },
-   {
-    "d": "31 Dec 2026",
-    "en": "Bengaluru Urban officials cleared encroachments on government land worth about Rs 83 crore at Chikkajala, Jaraganahalli and Arakere.",
-    "kn": "ಚಿಕ್ಕಜಾಲ, ಜರಗನಹಳ್ಳಿ, ಅರಕೆರೆಯಲ್ಲಿ ಸುಮಾರು ₹83 ಕೋಟಿ ಮೌಲ್ಯದ ಸರ್ಕಾರಿ ಜಮೀನಿನ ಒತ್ತುವರಿ ತೆರವು.",
-    "src": "The Bengaluru Live",
-    "url": "https://thebengalurulive.com/bengaluru-government-land-encroachment-cleared-83-crore-chikkajala-jaraganahalli-arakere/"
-   },
-   {
-    "d": "31 Dec 2026",
-    "en": "IMD maps suggest a warmer-than-normal January and below-normal January-March rain across most of Karnataka, The Bengaluru Live reported.",
-    "kn": "ಜನವರಿಯಲ್ಲಿ ವಾಡಿಕೆಗಿಂತ ಹೆಚ್ಚು ತಾಪಮಾನ, ಜನವರಿ-ಮಾರ್ಚ್‌ನಲ್ಲಿ ರಾಜ್ಯದ ಬಹುತೇಕ ಕಡೆ ಕಡಿಮೆ ಮಳೆ ಸಾಧ್ಯತೆ: ಐಎಂಡಿ ನಕ್ಷೆಗಳು.",
-    "src": "The Bengaluru Live",
-    "url": "https://thebengalurulive.com/imd-karnataka-january-march-2027-below-normal-rain-warmer-january/"
-   },
-   {
-    "d": "30 Dec 2026",
-    "en": "The State Election Commission has ordered ballot papers and boxes, not EVMs, for elections to Bengaluru’s five city corporations.",
-    "kn": "ಬೆಂಗಳೂರಿನ ಐದು ನಗರ ಪಾಲಿಕೆಗಳ ಚುನಾವಣೆಗೆ ಇವಿಎಂ ಬದಲು ಮತಪತ್ರ ಬಳಸಲು ರಾಜ್ಯ ಚುನಾವಣಾ ಆಯೋಗ ಆದೇಶ.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/ballot-papers-to-be-used-in-bengaluru-civic-polls-sec-4271843"
    }
   ],
   "india": [
    {
-    "d": "31 Dec 2026",
-    "en": "The Sensex rose 702.77 points to 82,249.19 on Thursday, but both the Sensex and Nifty ended 2026 down over 3%.",
-    "kn": "ಗುರುವಾರ ಸೆನ್ಸೆಕ್ಸ್ 702.77 ಅಂಕ ಏರಿ 82,249.19ಕ್ಕೆ; ಆದರೆ 2026ರಲ್ಲಿ ಸೆನ್ಸೆಕ್ಸ್, ನಿಫ್ಟಿ ಎರಡೂ ಶೇ 3ಕ್ಕಿಂತ ಹೆಚ್ಚು ಕುಸಿತ.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/business/markets/markets-wrap-up-last-trading-session-of-2026-on-bullish-note-sensex-nifty-down-over-3-annually-4273424"
+    "d": "2 Jan 2027",
+    "en": "PM Modi is scheduled to distribute over 71,000 appointment letters by video conference at the 21st Rozgar Mela on January 2.",
+    "kn": "ಜ. 2ರ 21ನೇ ರೋಜ್‌ಗಾರ್ ಮೇಳದಲ್ಲಿ 71 ಸಾವಿರಕ್ಕೂ ಹೆಚ್ಚು ನೇಮಕಾತಿ ಪತ್ರಗಳನ್ನು ವಿಡಿಯೊ ಕಾನ್ಫರೆನ್ಸ್ ಮೂಲಕ ವಿತರಿಸಲಿರುವ ಪ್ರಧಾನಿ ಮೋದಿ.",
+    "src": "The Hans India",
+    "url": "https://www.thehansindia.com/news/national/pm-modi-to-distribute-over-71000-appointment-letters-at-21st-rozgar-mela-today-1158588"
    },
    {
-    "d": "31 Dec 2026",
-    "en": "Retired Supreme Court judge Satish Chandra Sharma took charge as chairperson of the newly constituted Delimitation Commission.",
-    "kn": "ಹೊಸದಾಗಿ ರಚನೆಯಾದ ಕ್ಷೇತ್ರ ಮರುವಿಂಗಡಣಾ ಆಯೋಗದ ಅಧ್ಯಕ್ಷರಾಗಿ ಸುಪ್ರೀಂ ಕೋರ್ಟ್ ನಿವೃತ್ತ ನ್ಯಾಯಮೂರ್ತಿ ಸತೀಶ್ ಚಂದ್ರ ಶರ್ಮಾ ಅಧಿಕಾರ ಸ್ವೀಕಾರ.",
+    "d": "1 Jan 2027",
+    "en": "Gross GST collections for December 2026 rose 24% from a year earlier to over Rs 2.16 lakh crore, provisional data showed.",
+    "kn": "ಡಿಸೆಂಬರ್ 2026ರ ಒಟ್ಟು ಜಿಎಸ್‌ಟಿ ಸಂಗ್ರಹ ಶೇ 24ರಷ್ಟು ಏರಿ ₹2.16 ಲಕ್ಷ ಕೋಟಿ ದಾಟಿದೆ: ತಾತ್ಕಾಲಿಕ ಅಂಕಿಅಂಶ.",
+    "src": "The Tribune",
+    "url": "https://www.tribuneindia.com/news/business/gst-revenue-rises-24-to-over-2-16-lakh-crore"
+   },
+   {
+    "d": "1 Jan 2027",
+    "en": "Snowfall left 172 roads, including two national highways, closed across Himachal Pradesh and disrupted power and water supply schemes.",
+    "kn": "ಹಿಮಪಾತ: ಹಿಮಾಚಲ ಪ್ರದೇಶದಲ್ಲಿ ಎರಡು ರಾಷ್ಟ್ರೀಯ ಹೆದ್ದಾರಿ ಸೇರಿ 172 ರಸ್ತೆ ಬಂದ್; ವಿದ್ಯುತ್, ನೀರು ಪೂರೈಕೆಗೂ ಅಡ್ಡಿ.",
     "src": "ANI",
-    "url": "https://www.aninews.in/news/national/general-news/justice-satish-chandra-sharma-takes-charge-as-chairperson-of-delimitation-commission20261231124025/"
+    "url": "https://www.aninews.in/news/national/general-news/172-roads-including-two-national-highways-remain-closed-across-himachal-after-snowfall-94-transformers-and-22-water-schemes-hit20270101215218/"
+   },
+   {
+    "d": "1 Jan 2027",
+    "en": "The Sensex slipped 94.64 points to 82,154.55 and the Nifty fell 34.40 to 25,275.50 on the first trading day of 2027.",
+    "kn": "2027ರ ಮೊದಲ ವಹಿವಾಟಿನಲ್ಲಿ ಸೆನ್ಸೆಕ್ಸ್ 94.64 ಅಂಶ ಇಳಿದು 82,154.55ಕ್ಕೆ, ನಿಫ್ಟಿ 34.40 ಅಂಶ ಇಳಿದು 25,275.50ಕ್ಕೆ.",
+    "src": "The Hawk",
+    "url": "https://www.thehawk.in/share-market-today/2027-01-01"
    },
    {
     "d": "31 Dec 2026",
@@ -175,29 +176,29 @@
     "kn": "ಮರುವಿಂಗಡಣಾ ಆಯೋಗದಲ್ಲಿ ಮುಖ್ಯ ಚುನಾವಣಾ ಆಯುಕ್ತರ ಸೇರ್ಪಡೆಗೆ ವಿಪಕ್ಷಗಳ ಆಕ್ಷೇಪ; ನಿಗದಿತ ಪ್ರಜಾಸತ್ತಾತ್ಮಕ ಪ್ರಕ್ರಿಯೆಯಂತೆಯೇ ರಚನೆ ಎಂದ ಬಿಜೆಪಿ ನಾಯಕರು.",
     "src": "ANI",
     "url": "https://www.aninews.in/news/national/politics/delimitation-commission-sparks-political-slugfest-bjp-hails-nari-shakti-push-opposition-questions-credibility20261231210037/"
-   },
-   {
-    "d": "30 Dec 2026",
-    "en": "The Centre sanctioned Rs 3,957.83 crore for drought relief in Karnataka, which had sought Rs 22,400 crore.",
-    "kn": "ಕರ್ನಾಟಕದ ಬರ ಪರಿಹಾರಕ್ಕೆ ಕೇಂದ್ರದಿಂದ ₹3,957.83 ಕೋಟಿ ಮಂಜೂರು; ರಾಜ್ಯ ಕೇಳಿದ್ದು ₹22,400 ಕೋಟಿ.",
-    "src": "Deccan Herald",
-    "url": "https://www.deccanherald.com/india/karnataka/centre-sanctions-rs-3957-crore-drought-aid-for-karnataka-4272909"
-   },
-   {
-    "d": "30 Dec 2026",
-    "en": "Parliament’s Winter Session ended on Wednesday after seven sittings; Lok Sabha productivity was about 141% and Rajya Sabha 119%.",
-    "kn": "ಏಳು ದಿನಗಳ ಕಲಾಪದ ಬಳಿಕ ಸಂಸತ್ತಿನ ಚಳಿಗಾಲದ ಅಧಿವೇಶನ ಬುಧವಾರ ಮುಕ್ತಾಯ; ಉತ್ಪಾದಕತೆ ಲೋಕಸಭೆ ಶೇ 141, ರಾಜ್ಯಸಭೆ ಶೇ 119.",
-    "src": "ANI",
-    "url": "https://www.aninews.in/news/national/general-news/parliaments-winter-session-ends-after-seven-sittings-lok-sabha-records-141-pc-productivity20261230181948/"
    }
   ],
   "world": [
    {
+    "d": "1 Jan 2027",
+    "en": "The US and Israel launched new joint strikes on Iran; Iranian state media said Iran fired missiles towards Israel in response.",
+    "kn": "ಇರಾನ್ ಮೇಲೆ ಅಮೆರಿಕ, ಇಸ್ರೇಲ್ ಹೊಸ ಜಂಟಿ ದಾಳಿ; ಪ್ರತಿಯಾಗಿ ಇಸ್ರೇಲ್‌ನತ್ತ ಕ್ಷಿಪಣಿ ಹಾರಿಸಿದ್ದಾಗಿ ಇರಾನ್ ಸರ್ಕಾರಿ ಮಾಧ್ಯಮ.",
+    "src": "OPB",
+    "url": "https://www.opb.org/article/2027/01/01/the-us-and-israel-launch-new-joint-strikes-on-iran-tehran-fires-missiles-and-other-mideast-news/"
+   },
+   {
+    "d": "1 Jan 2027",
+    "en": "The two-day New Year truce between Russia and Ukraine ended on Friday night; both sides accused each other of violations.",
+    "kn": "ರಷ್ಯಾ–ಉಕ್ರೇನ್ ನಡುವಿನ ಎರಡು ದಿನಗಳ ಹೊಸ ವರ್ಷದ ಕದನ ವಿರಾಮ ಶುಕ್ರವಾರ ರಾತ್ರಿ ಅಂತ್ಯ; ಉಲ್ಲಂಘನೆ ಬಗ್ಗೆ ಪರಸ್ಪರ ಆರೋಪ.",
+    "src": "Yahoo News",
+    "url": "https://www.yahoo.com/news/world/articles/years-ceasefire-ends-ukraine-braces-000319597.html"
+   },
+   {
     "d": "31 Dec 2026",
-    "en": "A two-day New Year ceasefire between Russia and Ukraine took effect, with the two sides set to swap more prisoners.",
-    "kn": "ರಷ್ಯಾ-ಉಕ್ರೇನ್ ನಡುವೆ ಎರಡು ದಿನಗಳ ಹೊಸ ವರ್ಷದ ಕದನ ವಿರಾಮ ಜಾರಿ; ಮತ್ತಷ್ಟು ಕೈದಿಗಳ ವಿನಿಮಯಕ್ಕೆ ಸಿದ್ಧತೆ.",
-    "src": "US News",
-    "url": "https://www.usnews.com/news/world/articles/2026-12-31/russia-and-ukraine-enter-2-day-new-year-ceasefire-set-to-swap-more-prisoners"
+    "en": "Trump announced a tariff increase on Canadian cars and auto parts to 35%; Canadian PM Mark Carney criticised the decision.",
+    "kn": "ಕೆನಡಾದ ಕಾರು, ವಾಹನ ಬಿಡಿಭಾಗಗಳ ಮೇಲಿನ ಸುಂಕ ಶೇ 35ಕ್ಕೆ ಏರಿಕೆ: ಟ್ರಂಪ್ ಘೋಷಣೆ; ಕೆನಡಾ ಪ್ರಧಾನಿ ಮಾರ್ಕ್ ಕಾರ್ನಿ ಟೀಕೆ.",
+    "src": "NBC News",
+    "url": "https://www.nbcnews.com/business/economy/trump-hit-canadian-cars-auto-parts-35-tariff-rcna617286"
    },
    {
     "d": "31 Dec 2026",
@@ -208,27 +209,45 @@
    },
    {
     "d": "30 Dec 2026",
-    "en": "Trump formally notified Congress of the US strikes on Cuba, calling them “limited, measured, planned”.",
-    "kn": "ಕ್ಯೂಬಾ ಮೇಲಿನ ದಾಳಿ ಬಗ್ಗೆ ಅಮೆರಿಕ ಕಾಂಗ್ರೆಸ್‌ಗೆ ಟ್ರಂಪ್ ಅಧಿಕೃತ ಮಾಹಿತಿ; ದಾಳಿ ‘ಸೀಮಿತ, ಯೋಜಿತ’ ಎಂದು ಹೇಳಿಕೆ.",
-    "src": "PBS News",
-    "url": "https://www.pbs.org/newshour/politics/trump-calls-cuba-strikes-limited-measured-planned-in-formal-notification-to-congress"
-   },
-   {
-    "d": "30 Dec 2026",
     "en": "Greece will enforce a social media ban for children under 15 from January 1, requiring platforms to verify users’ ages.",
     "kn": "ಜನವರಿ 1ರಿಂದ ಗ್ರೀಸ್‌ನಲ್ಲಿ 15 ವರ್ಷದೊಳಗಿನ ಮಕ್ಕಳಿಗೆ ಸಾಮಾಜಿಕ ಜಾಲತಾಣ ನಿಷೇಧ; ವಯಸ್ಸು ದೃಢೀಕರಣ ಕಡ್ಡಾಯ.",
     "src": "Al Jazeera",
     "url": "https://www.aljazeera.com/news/2026/12/30/greece-to-enforce-social-media-ban-for-under-15s-from-january-1"
-   },
-   {
-    "d": "29 Dec 2026",
-    "en": "Yemen’s Houthi-run Saba agency said a Saudi strike on the port city of Mocha killed at least 15; the toll was not independently verified.",
-    "kn": "ಯೆಮೆನ್‌ನ ಮೋಖಾ ಬಂದರು ನಗರದ ಮೇಲೆ ಸೌದಿ ದಾಳಿಯಲ್ಲಿ ಕನಿಷ್ಠ 15 ಸಾವು ಎಂದು ಹೌತಿ ನಿಯಂತ್ರಿತ ಸಬಾ ಸಂಸ್ಥೆ; ಸ್ವತಂತ್ರವಾಗಿ ದೃಢಪಟ್ಟಿಲ್ಲ.",
-    "src": "The Defense Post",
-    "url": "https://thedefensepost.com/2026/12/29/saudi-strike-yemen-mocha/"
    }
   ],
   "page3": [
+   {
+    "d": "2 Jan 2027",
+    "sub": "tollywood",
+    "en": "Rashmika Mandanna’s Telugu film Mysaa collected about Rs 3.90 crore net in India on its opening day, Great Andhra reported.",
+    "kn": "ರಶ್ಮಿಕಾ ಮಂದಣ್ಣ ಅಭಿನಯದ ತೆಲುಗು ಚಿತ್ರ ‘ಮೈಸಾ’ ಮೊದಲ ದಿನ ಭಾರತದಲ್ಲಿ ಸುಮಾರು ₹3.90 ಕೋಟಿ ನಿವ್ವಳ ಗಳಿಕೆ.",
+    "src": "Great Andhra",
+    "url": "https://www.greatandhra.com/movies/movie-news/day-1-rashmikas-mysaa-off-to-a-decent-start/"
+   },
+   {
+    "d": "1 Jan 2027",
+    "en": "Shah Rukh Khan’s King has crossed Rs 225 crore net in India after nine days, according to trade estimates.",
+    "kn": "ಶಾರುಖ್ ಖಾನ್ ಅಭಿನಯದ ‘ಕಿಂಗ್’ ಒಂಬತ್ತು ದಿನಗಳಲ್ಲಿ ಭಾರತದಲ್ಲಿ ₹225 ಕೋಟಿ ನಿವ್ವಳ ಗಳಿಕೆ ದಾಟಿದೆ: ಅಂದಾಜು ವರದಿ.",
+    "src": "Dainik Jagran English",
+    "url": "https://english.dainikjagranmpcg.com/entertainment/-king-box-office-collection-day-9-shah-rukh-khan/article-55893",
+    "sub": "bollywood"
+   },
+   {
+    "d": "1 Jan 2027",
+    "sub": "bollywood",
+    "en": "The title, first-look poster and teaser of Enigma, a two-part film on Sukesh Chandra Shekar, were unveiled; release is planned in 2027.",
+    "kn": "ಸುಕೇಶ್ ಚಂದ್ರಶೇಖರ್ ಕುರಿತ ಎರಡು ಭಾಗಗಳ ಚಿತ್ರ ‘ಎನಿಗ್ಮಾ’ದ ಶೀರ್ಷಿಕೆ, ಫಸ್ಟ್ ಲುಕ್, ಟೀಸರ್ ಬಿಡುಗಡೆ; 2027ರಲ್ಲಿ ತೆರೆಗೆ.",
+    "src": "Bollywood Hungama",
+    "url": "https://www.bollywoodhungama.com/news/features/sukesh-chandra-shekar-film-titled-enigma-first-look-poster-and-teaser-unveiled-watch/"
+   },
+   {
+    "d": "1 Jan 2027",
+    "en": "Marvel Cinematic Universe films earned about $4.4 billion worldwide in 2026, led by Spider-Man: Brand New Day and Avengers: Doomsday, Deadline reported.",
+    "kn": "2026ರಲ್ಲಿ ಮಾರ್ವೆಲ್ ಚಿತ್ರಗಳ ಜಾಗತಿಕ ಗಳಿಕೆ ಸುಮಾರು $4.4 ಬಿಲಿಯನ್; ‘ಸ್ಪೈಡರ್-ಮ್ಯಾನ್: ಬ್ರ್ಯಾಂಡ್ ನ್ಯೂ ಡೇ’, ‘ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ’ ಮುಂಚೂಣಿಯಲ್ಲಿ.",
+    "src": "Deadline",
+    "url": "https://deadline.com/2027/01/box-office-2026-mcu-doomsday-spider-man-1237261227/",
+    "sub": "hollywood"
+   },
    {
     "d": "1 Jan 2027",
     "sub": "hollywood",
@@ -246,12 +265,12 @@
     "url": "https://www.indiatvnews.com/entertainment/regional-cinema/spirit-pre-teaser-out-prabhas-triptii-dimri-bring-romance-and-intensity-in-title-track-dhadkan-teri-2027-01-01-1063333"
    },
    {
-    "d": "31 Dec 2026",
-    "sub": "bollywood",
-    "en": "Shah Rukh Khan’s King earned about Rs 10.11 crore net on day eight, taking its India total to Rs 220.56 crore, per Sacnilk.",
-    "kn": "ಶಾರುಖ್ ಖಾನ್ ‘ಕಿಂಗ್’ 8ನೇ ದಿನ ಸುಮಾರು ₹10.11 ಕೋಟಿ ಗಳಿಕೆ; ಭಾರತದಲ್ಲಿ ಒಟ್ಟು ₹220.56 ಕೋಟಿ: ಸ್ಯಾಕ್ನಿಲ್ಕ್.",
-    "src": "Sacnilk",
-    "url": "https://www.sacnilk.com/quicknews/King_2026_Box_Office_Collection_Day_8"
+    "d": "1 Jan 2027",
+    "sub": "sandalwood",
+    "en": "Deccan Herald’s review of Kannada cinema in 2026 named Premada Oorali the year’s biggest hit, while Yash’s Toxic underperformed.",
+    "kn": "2026ರ ಕನ್ನಡ ಚಿತ್ರರಂಗದ ಹಿನ್ನೋಟ: ‘ಪ್ರೇಮದ ಊರಲಿ’ ವರ್ಷದ ಅತಿ ದೊಡ್ಡ ಹಿಟ್; ಯಶ್ ಅಭಿನಯದ ‘ಟಾಕ್ಸಿಕ್’ ನಿರೀಕ್ಷೆ ಮುಟ್ಟಲಿಲ್ಲ.",
+    "src": "Deccan Herald",
+    "url": "https://www.deccanherald.com/entertainment/kannada-cinema-in-2026-the-hits-misses-and-films-that-dared-to-experiment-4274757"
    },
    {
     "d": "31 Dec 2026",
@@ -260,25 +279,41 @@
     "kn": "ಸಚಿನ್ ಶೆಟ್ಟಿ ನಿರ್ದೇಶನದ, ಸ್ಕಂದ ಅಶೋಕ್ ನಟನೆಯ ಕನ್ನಡ ಸಸ್ಪೆನ್ಸ್ ಥ್ರಿಲ್ಲರ್ ‘ಸಮುದ್ರ ಮಂಥನ’ ಡಿ. 31ಕ್ಕೆ ಬಿಡುಗಡೆ ನಿಗದಿಯಾಗಿತ್ತು.",
     "src": "IMDb",
     "url": "https://www.imdb.com/title/tt35485974/"
-   },
-   {
-    "d": "30 Dec 2026",
-    "sub": "hollywood",
-    "en": "Avengers: Doomsday has reached about $1.63 billion worldwide, while Dune: Part Three has passed $400 million, Deadline reported.",
-    "kn": "‘ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ’ ಜಾಗತಿಕ ಗಳಿಕೆ ಸುಮಾರು $1.63 ಶತಕೋಟಿ; ‘ಡ್ಯೂನ್ 3’ $400 ಮಿಲಿಯನ್ ದಾಟಿದೆ: ಡೆಡ್‌ಲೈನ್.",
-    "src": "Deadline",
-    "url": "https://deadline.com/2026/12/box-office-doomsday-dune-3-global-milestone-1237260145/"
-   },
-   {
-    "d": "29 Dec 2026",
-    "sub": "tollywood",
-    "en": "Bangaru Ravanamma, the second song from Chiranjeevi’s Kaaka, was launched in Srikakulam; the film releases on January 13.",
-    "kn": "ಚಿರಂಜೀವಿ ಅವರ ‘ಕಾಕಾ’ ಚಿತ್ರದ ಎರಡನೇ ಹಾಡು ‘ಬಂಗಾರು ರವಣಮ್ಮ’ ಶ್ರೀಕಾಕುಳಂನಲ್ಲಿ ಬಿಡುಗಡೆ; ಚಿತ್ರ ಜ. 13ಕ್ಕೆ ತೆರೆಗೆ.",
-    "src": "The Hans India",
-    "url": "https://www.thehansindia.com/cinema/megastar-chiranjeevis-bangaru-ravanamma-song-wins-hearts-1157564"
    }
   ],
   "sports": [
+   {
+    "d": "1 Jan 2027",
+    "sub": "world",
+    "en": "Leeds beat Everton 3-1 in the Premier League on New Year’s Day, with Okafor, Longstaff and Calvert-Lewin scoring.",
+    "kn": "ಪ್ರೀಮಿಯರ್ ಲೀಗ್: ಹೊಸ ವರ್ಷದ ದಿನ ಎವರ್ಟನ್ ವಿರುದ್ಧ ಲೀಡ್ಸ್‌ಗೆ 3-1 ಗೆಲುವು; ಒಕಾಫೋರ್, ಲಾಂಗ್‌ಸ್ಟಾಫ್, ಕ್ಯಾಲ್ವರ್ಟ್-ಲೆವಿನ್ ಗೋಲು.",
+    "src": "ESPN",
+    "url": "https://www.espn.com/soccer/report/_/gameId/401879182"
+   },
+   {
+    "d": "1 Jan 2027",
+    "sub": "india",
+    "en": "The Sports Ministry has called all IPL franchises to a meeting in New Delhi on January 13.",
+    "kn": "ಜ. 13ರಂದು ನವದೆಹಲಿಯಲ್ಲಿ ಸಭೆಗೆ ಎಲ್ಲಾ ಐಪಿಎಲ್ ಫ್ರಾಂಚೈಸಿಗಳನ್ನು ಆಹ್ವಾನಿಸಿದ ಕ್ರೀಡಾ ಸಚಿವಾಲಯ.",
+    "src": "ANI",
+    "url": "https://www.aninews.in/news/sports/cricket/sports-ministry-calls-meeting-with-all-ipl-franchises-on-january-13-in-new-delhi20270101184530/"
+   },
+   {
+    "d": "1 Jan 2027",
+    "sub": "india",
+    "en": "Batting coach Hrishikesh Kanitkar praised Kohli and Rohit’s influence on younger players; India’s ODI series against Zimbabwe starts January 3 in Kolkata.",
+    "kn": "ಯುವ ಆಟಗಾರರ ಮೇಲೆ ಕೊಹ್ಲಿ, ರೋಹಿತ್ ಪ್ರಭಾವ ಶ್ಲಾಘಿಸಿದ ಬ್ಯಾಟಿಂಗ್ ಕೋಚ್ ಕಾನಿಟ್ಕರ್; ಜಿಂಬಾಬ್ವೆ ಏಕದಿನ ಸರಣಿ ಜ. 3ರಿಂದ ಕೋಲ್ಕತ್ತದಲ್ಲಿ.",
+    "src": "ANI",
+    "url": "https://www.aninews.in/news/sports/cricket/they-are-exemplary-kanitkar-lauds-kohli-rohits-influence-on-indias-next-generation-ahead-of-zimbabwe-odis20270101213630/"
+   },
+   {
+    "d": "1 Jan 2027",
+    "sub": "india",
+    "en": "Savita Punia and Neha Goyal will co-captain Soorma Hockey Club’s women in the Hockey India League, which starts January 3.",
+    "kn": "ಜ. 3ರಿಂದ ಆರಂಭವಾಗುವ ಹಾಕಿ ಇಂಡಿಯಾ ಲೀಗ್‌ನಲ್ಲಿ ಸೂರ್ಮಾ ಮಹಿಳಾ ತಂಡಕ್ಕೆ ಸವಿತಾ ಪುನಿಯಾ, ನೇಹಾ ಗೋಯಲ್ ಜಂಟಿ ನಾಯಕಿಯರು.",
+    "src": "ANI",
+    "url": "https://www.aninews.in/news/sports/hockey/strong-bond-shared-ambition-neha-goyal-savita-punia-ready-to-lead-soorma-hockey-club-in-hil-202720270101155722"
+   },
    {
     "d": "31 Dec 2026",
     "sub": "blr",
@@ -310,50 +345,42 @@
     "kn": "ಬೆಂಗಳೂರು ಫುಟ್‌ಬಾಲ್ ಕ್ರೀಡಾಂಗಣದಲ್ಲಿ ಪುಟ್ಟಯ್ಯ ಸ್ಮಾರಕ ಕಪ್ ಗೆದ್ದ ಜುನೊ ಎಫ್‌ಸಿ; ಪೆನಾಲ್ಟಿಯಲ್ಲಿ ಎಂಪೈರ್ ಎಫ್‌ಸಿ ವಿರುದ್ಧ 6-5 ಜಯ.",
     "src": "Deccan Herald",
     "url": "https://www.deccanherald.com/sports/juno-fc-clinch-puttaiah-cup-4272987"
-   },
-   {
-    "d": "31 Dec 2026",
-    "sub": "india",
-    "en": "South Africa Women beat India by seven wickets in the third T20I to win the series 2-1.",
-    "kn": "ಮೂರನೇ ಟಿ20ಯಲ್ಲಿ ಭಾರತ ಮಹಿಳಾ ತಂಡದ ವಿರುದ್ಧ ದಕ್ಷಿಣ ಆಫ್ರಿಕಾಗೆ 7 ವಿಕೆಟ್ ಜಯ; ಸರಣಿ 2-1ರಿಂದ ಕೈವಶ.",
-    "src": "ANI",
-    "url": "https://www.aninews.in/news/sports/cricket/3rd-t20i-south-africa-women-clinch-t20i-series-2-1-with-7-wicket-victory-over-india20261231010014/"
-   },
-   {
-    "d": "30 Dec 2026",
-    "sub": "india",
-    "en": "Vijay Hazare Trophy quarter-finals are set: Karnataka-Gujarat, Mumbai-Uttar Pradesh, Punjab-Andhra and Vidarbha-Chhattisgarh.",
-    "kn": "ವಿಜಯ್ ಹಜಾರೆ ಟ್ರೋಫಿ ಕ್ವಾರ್ಟರ್ ಫೈನಲ್: ಕರ್ನಾಟಕ-ಗುಜರಾತ್, ಮುಂಬೈ-ಉತ್ತರ ಪ್ರದೇಶ, ಪಂಜಾಬ್-ಆಂಧ್ರ, ವಿದರ್ಭ-ಛತ್ತೀಸ್‌ಗಢ.",
-    "src": "The Shillong Times",
-    "url": "https://theshillongtimes.com/2026/12/30/eight-teams-seal-quarter-final-spots/"
-   },
-   {
-    "d": "30 Dec 2026",
-    "sub": "world",
-    "en": "Arsenal came from behind to win 2-1 at Fulham and restore their six-point lead at the top of the Premier League.",
-    "kn": "ಫುಲ್‌ಹ್ಯಾಮ್ ವಿರುದ್ಧ ಹಿನ್ನಡೆಯಿಂದ ಚೇತರಿಸಿ 2-1ರಿಂದ ಗೆದ್ದ ಆರ್ಸೆನಲ್; ಪ್ರೀಮಿಯರ್ ಲೀಗ್‌ನಲ್ಲಿ ಮತ್ತೆ 6 ಅಂಕಗಳ ಮುನ್ನಡೆ.",
-    "src": "ESPN",
-    "url": "https://www.espn.com/soccer/report/_/gameId/401879191"
-   },
-   {
-    "d": "29 Dec 2026",
-    "sub": "india",
-    "en": "President Droupadi Murmu congratulated Indian Grandmaster Pranav Venkatesh on winning the World Rapid Chess Championship.",
-    "kn": "ವಿಶ್ವ ರ‍್ಯಾಪಿಡ್ ಚೆಸ್ ಚಾಂಪಿಯನ್‌ಶಿಪ್ ಗೆದ್ದ ಭಾರತದ ಗ್ರ್ಯಾಂಡ್‌ಮಾಸ್ಟರ್ ಪ್ರಣವ್ ವೆಂಕಟೇಶ್‌ಗೆ ರಾಷ್ಟ್ರಪತಿ ಮುರ್ಮು ಅಭಿನಂದನೆ.",
-    "src": "ANI",
-    "url": "https://www.aninews.in/news/sports/others/president-murmu-vp-radhakrishnan-congratulate-gm-pranav-venkatesh-on-world-rapid-chess-championship-triumph20261229202354/"
-   },
-   {
-    "d": "29 Dec 2026",
-    "sub": "blr",
-    "en": "Karnataka beat Odisha by six runs in the Vijay Hazare Trophy to finish the league stage unbeaten; Karun Nair hit 140.",
-    "kn": "ವಿಜಯ್ ಹಜಾರೆ ಟ್ರೋಫಿ: ಒಡಿಶಾ ವಿರುದ್ಧ ಕರ್ನಾಟಕಕ್ಕೆ 6 ರನ್ ಜಯ, ಲೀಗ್‌ನಲ್ಲಿ ಅಜೇಯ; ಕರುಣ್ ನಾಯರ್ 140.",
-    "src": "ANI",
-    "url": "https://www.aninews.in/news/sports/cricket/vijay-hazare-trophy-jaiswal-rinku-vikalp-manvanth-karun-performances-highlight-last-set-of-league-stage-matches20261229180419/"
    }
   ]
  },
  "top": [
+  {
+   "cat": "bengaluru",
+   "d": "2 Jan 2027",
+   "en": "CM D.K. Shivakumar said deputy commissioners and engineers can now give administrative approval for works costing up to Rs 10 crore.",
+   "kn": "₹10 ಕೋಟಿವರೆಗಿನ ಕಾಮಗಾರಿಗಳಿಗೆ ಜಿಲ್ಲಾಧಿಕಾರಿಗಳು, ಎಂಜಿನಿಯರ್‌ಗಳೇ ಆಡಳಿತಾತ್ಮಕ ಅನುಮೋದನೆ ನೀಡಬಹುದು: ಸಿಎಂ ಡಿ.ಕೆ. ಶಿವಕುಮಾರ್.",
+   "src": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/deputy-commissioners-engineers-get-rs-10-cr-approval-powers-as-cm-shivakumar-pushes-decentralisation-4274940"
+  },
+  {
+   "cat": "india",
+   "d": "2 Jan 2027",
+   "en": "PM Modi is scheduled to distribute over 71,000 appointment letters by video conference at the 21st Rozgar Mela on January 2.",
+   "kn": "ಜ. 2ರ 21ನೇ ರೋಜ್‌ಗಾರ್ ಮೇಳದಲ್ಲಿ 71 ಸಾವಿರಕ್ಕೂ ಹೆಚ್ಚು ನೇಮಕಾತಿ ಪತ್ರಗಳನ್ನು ವಿಡಿಯೊ ಕಾನ್ಫರೆನ್ಸ್ ಮೂಲಕ ವಿತರಿಸಲಿರುವ ಪ್ರಧಾನಿ ಮೋದಿ.",
+   "src": "The Hans India",
+   "url": "https://www.thehansindia.com/news/national/pm-modi-to-distribute-over-71000-appointment-letters-at-21st-rozgar-mela-today-1158588"
+  },
+  {
+   "cat": "bengaluru",
+   "d": "1 Jan 2027",
+   "en": "Karnataka’s revised cab fares took effect on January 1: hatchback minimum Rs 100 for the first 4 km, with surge pricing capped at 20%.",
+   "kn": "ರಾಜ್ಯದಲ್ಲಿ ಪರಿಷ್ಕೃತ ಕ್ಯಾಬ್ ದರ ಜನವರಿ 1ರಿಂದ ಜಾರಿ: ಹ್ಯಾಚ್‌ಬ್ಯಾಕ್‌ಗೆ ಮೊದಲ 4 ಕಿ.ಮೀ.ಗೆ ಕನಿಷ್ಠ ₹100; ಸರ್ಜ್ ದರಕ್ಕೆ ಶೇ 20ರ ಮಿತಿ.",
+   "src": "The Bengaluru Live",
+   "url": "https://thebengalurulive.com/karnataka-new-taxi-cab-fares-notification-surge-cap-20-percent/"
+  },
+  {
+   "cat": "world",
+   "d": "1 Jan 2027",
+   "en": "The US and Israel launched new joint strikes on Iran; Iranian state media said Iran fired missiles towards Israel in response.",
+   "kn": "ಇರಾನ್ ಮೇಲೆ ಅಮೆರಿಕ, ಇಸ್ರೇಲ್ ಹೊಸ ಜಂಟಿ ದಾಳಿ; ಪ್ರತಿಯಾಗಿ ಇಸ್ರೇಲ್‌ನತ್ತ ಕ್ಷಿಪಣಿ ಹಾರಿಸಿದ್ದಾಗಿ ಇರಾನ್ ಸರ್ಕಾರಿ ಮಾಧ್ಯಮ.",
+   "src": "OPB",
+   "url": "https://www.opb.org/article/2027/01/01/the-us-and-israel-launch-new-joint-strikes-on-iran-tehran-fires-missiles-and-other-mideast-news/"
+  },
   {
    "cat": "metro",
    "d": "1 Jan 2027",
@@ -363,76 +390,44 @@
    "url": "https://www.deccanherald.com/india/karnataka/bengaluru/namma-metro-commuters-flag-inconsistent-acceptance-of-credit-card-payments-4273961"
   },
   {
-   "cat": "bengaluru",
+   "cat": "business",
    "d": "1 Jan 2027",
-   "en": "Bengaluru’s police chief inspected Brigade Road on New Year’s Eve to check deployment; celebrations stayed peaceful under tight security, Deccan Herald reported.",
-   "kn": "ಹೊಸ ವರ್ಷದ ಮುನ್ನಾದಿನ ಬ್ರಿಗೇಡ್ ರಸ್ತೆಯಲ್ಲಿ ನಗರ ಪೊಲೀಸ್ ಮುಖ್ಯಸ್ಥರ ಪರಿಶೀಲನೆ; ಬಿಗಿ ಭದ್ರತೆಯಲ್ಲಿ ಶಾಂತಿಯುತ ಸಂಭ್ರಮಾಚರಣೆ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-police-chief-inspects-brigade-road-as-tight-security-keeps-new-year-celebrations-peaceful-4273945"
+   "en": "Gross GST collections for December 2026 rose 24% from a year earlier to over Rs 2.16 lakh crore, provisional data showed.",
+   "kn": "ಡಿಸೆಂಬರ್ 2026ರ ಒಟ್ಟು ಜಿಎಸ್‌ಟಿ ಸಂಗ್ರಹ ಶೇ 24ರಷ್ಟು ಏರಿ ₹2.16 ಲಕ್ಷ ಕೋಟಿ ದಾಟಿದೆ: ತಾತ್ಕಾಲಿಕ ಅಂಕಿಅಂಶ.",
+   "src": "The Tribune",
+   "url": "https://www.tribuneindia.com/news/business/gst-revenue-rises-24-to-over-2-16-lakh-crore"
+  },
+  {
+   "cat": "world",
+   "d": "1 Jan 2027",
+   "en": "The two-day New Year truce between Russia and Ukraine ended on Friday night; both sides accused each other of violations.",
+   "kn": "ರಷ್ಯಾ–ಉಕ್ರೇನ್ ನಡುವಿನ ಎರಡು ದಿನಗಳ ಹೊಸ ವರ್ಷದ ಕದನ ವಿರಾಮ ಶುಕ್ರವಾರ ರಾತ್ರಿ ಅಂತ್ಯ; ಉಲ್ಲಂಘನೆ ಬಗ್ಗೆ ಪರಸ್ಪರ ಆರೋಪ.",
+   "src": "Yahoo News",
+   "url": "https://www.yahoo.com/news/world/articles/years-ceasefire-ends-ukraine-braces-000319597.html"
+  },
+  {
+   "cat": "india",
+   "d": "1 Jan 2027",
+   "en": "Snowfall left 172 roads, including two national highways, closed across Himachal Pradesh and disrupted power and water supply schemes.",
+   "kn": "ಹಿಮಪಾತ: ಹಿಮಾಚಲ ಪ್ರದೇಶದಲ್ಲಿ ಎರಡು ರಾಷ್ಟ್ರೀಯ ಹೆದ್ದಾರಿ ಸೇರಿ 172 ರಸ್ತೆ ಬಂದ್; ವಿದ್ಯುತ್, ನೀರು ಪೂರೈಕೆಗೂ ಅಡ್ಡಿ.",
+   "src": "ANI",
+   "url": "https://www.aninews.in/news/national/general-news/172-roads-including-two-national-highways-remain-closed-across-himachal-after-snowfall-94-transformers-and-22-water-schemes-hit20270101215218/"
   },
   {
    "cat": "hollywood",
    "d": "1 Jan 2027",
-   "en": "Denis Villeneuve said he is directing the next James Bond film for joy, not for awards.",
-   "kn": "ಮುಂದಿನ ಜೇಮ್ಸ್ ಬಾಂಡ್ ಚಿತ್ರವನ್ನು ಪ್ರಶಸ್ತಿಗಾಗಿ ಅಲ್ಲ, ಖುಷಿಗಾಗಿ ನಿರ್ದೇಶಿಸುತ್ತಿದ್ದೇನೆ ಎಂದ ಡೆನಿಸ್ ವಿಲ್‌ನೆವ್.",
-   "src": "Variety",
-   "url": "https://au.variety.com/2027/film/news/denis-villeneuve-james-bond-oscars-director-glory-44120"
-  },
-  {
-   "cat": "india",
-   "d": "31 Dec 2026",
-   "en": "Retired Supreme Court judge Satish Chandra Sharma took charge as chairperson of the newly constituted Delimitation Commission.",
-   "kn": "ಹೊಸದಾಗಿ ರಚನೆಯಾದ ಕ್ಷೇತ್ರ ಮರುವಿಂಗಡಣಾ ಆಯೋಗದ ಅಧ್ಯಕ್ಷರಾಗಿ ಸುಪ್ರೀಂ ಕೋರ್ಟ್ ನಿವೃತ್ತ ನ್ಯಾಯಮೂರ್ತಿ ಸತೀಶ್ ಚಂದ್ರ ಶರ್ಮಾ ಅಧಿಕಾರ ಸ್ವೀಕಾರ.",
-   "src": "ANI",
-   "url": "https://www.aninews.in/news/national/general-news/justice-satish-chandra-sharma-takes-charge-as-chairperson-of-delimitation-commission20261231124025/"
-  },
-  {
-   "cat": "world",
-   "d": "31 Dec 2026",
-   "en": "A two-day New Year ceasefire between Russia and Ukraine took effect, with the two sides set to swap more prisoners.",
-   "kn": "ರಷ್ಯಾ-ಉಕ್ರೇನ್ ನಡುವೆ ಎರಡು ದಿನಗಳ ಹೊಸ ವರ್ಷದ ಕದನ ವಿರಾಮ ಜಾರಿ; ಮತ್ತಷ್ಟು ಕೈದಿಗಳ ವಿನಿಮಯಕ್ಕೆ ಸಿದ್ಧತೆ.",
-   "src": "US News",
-   "url": "https://www.usnews.com/news/world/articles/2026-12-31/russia-and-ukraine-enter-2-day-new-year-ceasefire-set-to-swap-more-prisoners"
-  },
-  {
-   "cat": "business",
-   "d": "31 Dec 2026",
-   "en": "The Sensex rose 702.77 points to 82,249.19 on Thursday, but both the Sensex and Nifty ended 2026 down over 3%.",
-   "kn": "ಗುರುವಾರ ಸೆನ್ಸೆಕ್ಸ್ 702.77 ಅಂಕ ಏರಿ 82,249.19ಕ್ಕೆ; ಆದರೆ 2026ರಲ್ಲಿ ಸೆನ್ಸೆಕ್ಸ್, ನಿಫ್ಟಿ ಎರಡೂ ಶೇ 3ಕ್ಕಿಂತ ಹೆಚ್ಚು ಕುಸಿತ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/business/markets/markets-wrap-up-last-trading-session-of-2026-on-bullish-note-sensex-nifty-down-over-3-annually-4273424"
-  },
-  {
-   "cat": "bengaluru",
-   "d": "31 Dec 2026",
-   "en": "Chief Minister D.K. Shivakumar’s January 1 schedule includes a preliminary 2027-28 budget meeting and the launch of a new BDA logo.",
-   "kn": "ಜ. 1ರಂದು ಸಿಎಂ ಡಿ.ಕೆ. ಶಿವಕುಮಾರ್ ಅವರಿಂದ 2027-28ರ ಬಜೆಟ್ ಪೂರ್ವಭಾವಿ ಸಭೆ, ಬಿಡಿಎ ಹೊಸ ಲೋಗೋ ಬಿಡುಗಡೆ ನಿಗದಿ.",
-   "src": "The Bengaluru Live",
-   "url": "https://thebengalurulive.com/cm-shivakumar-january-1-2027-budget-meeting-bda-new-logo-launch/"
-  },
-  {
-   "cat": "world",
-   "d": "31 Dec 2026",
-   "en": "Auckland and Sydney welcomed 2027 with fireworks as New Year celebrations began in the South Pacific.",
-   "kn": "ಆಕ್ಲೆಂಡ್, ಸಿಡ್ನಿಯಲ್ಲಿ ಪಟಾಕಿ ಪ್ರದರ್ಶನದೊಂದಿಗೆ 2027ಕ್ಕೆ ಸ್ವಾಗತ; ದಕ್ಷಿಣ ಪೆಸಿಫಿಕ್‌ನಲ್ಲಿ ಹೊಸ ವರ್ಷದ ಸಂಭ್ರಮ ಆರಂಭ.",
-   "src": "Daily Sabah",
-   "url": "https://www.dailysabah.com/world/asia-pacific/south-pacific-rings-in-2027-fireworks-light-up-auckland-sydney"
+   "en": "Marvel Cinematic Universe films earned about $4.4 billion worldwide in 2026, led by Spider-Man: Brand New Day and Avengers: Doomsday, Deadline reported.",
+   "kn": "2026ರಲ್ಲಿ ಮಾರ್ವೆಲ್ ಚಿತ್ರಗಳ ಜಾಗತಿಕ ಗಳಿಕೆ ಸುಮಾರು $4.4 ಬಿಲಿಯನ್; ‘ಸ್ಪೈಡರ್-ಮ್ಯಾನ್: ಬ್ರ್ಯಾಂಡ್ ನ್ಯೂ ಡೇ’, ‘ಅವೆಂಜರ್ಸ್: ಡೂಮ್ಸ್‌ಡೇ’ ಮುಂಚೂಣಿಯಲ್ಲಿ.",
+   "src": "Deadline",
+   "url": "https://deadline.com/2027/01/box-office-2026-mcu-doomsday-spider-man-1237261227/"
   },
   {
    "cat": "bollywood",
-   "d": "31 Dec 2026",
-   "en": "Shah Rukh Khan’s King earned about Rs 10.11 crore net on day eight, taking its India total to Rs 220.56 crore, per Sacnilk.",
-   "kn": "ಶಾರುಖ್ ಖಾನ್ ‘ಕಿಂಗ್’ 8ನೇ ದಿನ ಸುಮಾರು ₹10.11 ಕೋಟಿ ಗಳಿಕೆ; ಭಾರತದಲ್ಲಿ ಒಟ್ಟು ₹220.56 ಕೋಟಿ: ಸ್ಯಾಕ್ನಿಲ್ಕ್.",
-   "src": "Sacnilk",
-   "url": "https://www.sacnilk.com/quicknews/King_2026_Box_Office_Collection_Day_8"
-  },
-  {
-   "cat": "india",
-   "d": "30 Dec 2026",
-   "en": "The Centre sanctioned Rs 3,957.83 crore for drought relief in Karnataka, which had sought Rs 22,400 crore.",
-   "kn": "ಕರ್ನಾಟಕದ ಬರ ಪರಿಹಾರಕ್ಕೆ ಕೇಂದ್ರದಿಂದ ₹3,957.83 ಕೋಟಿ ಮಂಜೂರು; ರಾಜ್ಯ ಕೇಳಿದ್ದು ₹22,400 ಕೋಟಿ.",
-   "src": "Deccan Herald",
-   "url": "https://www.deccanherald.com/india/karnataka/centre-sanctions-rs-3957-crore-drought-aid-for-karnataka-4272909"
+   "d": "1 Jan 2027",
+   "en": "Shah Rukh Khan’s King has crossed Rs 225 crore net in India after nine days, according to trade estimates.",
+   "kn": "ಶಾರುಖ್ ಖಾನ್ ಅಭಿನಯದ ‘ಕಿಂಗ್’ ಒಂಬತ್ತು ದಿನಗಳಲ್ಲಿ ಭಾರತದಲ್ಲಿ ₹225 ಕೋಟಿ ನಿವ್ವಳ ಗಳಿಕೆ ದಾಟಿದೆ: ಅಂದಾಜು ವರದಿ.",
+   "src": "Dainik Jagran English",
+   "url": "https://english.dainikjagranmpcg.com/entertainment/-king-box-office-collection-day-9-shah-rukh-khan/article-55893"
   }
  ],
  "fuel": {
@@ -565,6 +560,26 @@
  ],
  "jobs": [
   {
+   "role": "Python Full Stack Developer",
+   "company": "Infosys",
+   "sector": "tech",
+   "exp": "Freshers",
+   "area": "",
+   "posted": "1 Jan",
+   "src": "jobfound.org",
+   "url": "https://jobfound.org/job/infosys-is-hiring-for-python-full-stack-developer-bengaluru-east-karnataka-india-1-january-2027"
+  },
+  {
+   "role": "QA Engineer",
+   "company": "Cliperact",
+   "sector": "startup",
+   "exp": "0-2 yrs",
+   "area": "",
+   "posted": "1 Jan",
+   "src": "jobfound.org",
+   "url": "https://jobfound.org/job/cliperact-is-hiring-for-qa-engineer-bengaluru-hybrid-india-1-january-2027"
+  },
+  {
    "role": "Software Engineer, New Grad",
    "company": "Stripe",
    "sector": "tech",
@@ -605,16 +620,6 @@
    "url": "https://jobfound.org/job/primetrace-is-hiring-for-backend-engineer-sde-2-bengaluru-karnataka-india-31-december-2026"
   },
   {
-   "role": "Full-Stack Engineer (AI-Native Development)",
-   "company": "Duruper",
-   "sector": "startup",
-   "exp": "3-5 yrs",
-   "area": "",
-   "posted": "31 Dec",
-   "src": "jobfound.org",
-   "url": "https://jobfound.org/job/duruper-is-hiring-for-full-stack-engineer-ai-native-development-bengaluru-karnataka-india-31-december-2026"
-  },
-  {
    "role": "Site Reliability Engineer – Big Data",
    "company": "PhonePe",
    "sector": "startup",
@@ -623,16 +628,6 @@
    "posted": "30 Dec",
    "src": "jobfound.org",
    "url": "https://jobfound.org/job/phonepe-limited-is-hiring-for-site-reliability-engineer-big-data-bengaluru-karnataka-india-30-december-2026"
-  },
-  {
-   "role": "Web Developer",
-   "company": "Mouser Electronics",
-   "sector": "tech",
-   "exp": "1-3 yrs",
-   "area": "",
-   "posted": "30 Dec",
-   "src": "jobfound.org",
-   "url": "https://jobfound.org/job/mouser-electronics-is-hiring-for-web-developer-bengaluru-karnataka-hybrid-india-30-december-2026"
   },
   {
    "role": "Python Developer",
@@ -701,6 +696,22 @@
    "deadline": "4 Jan 2027, 5 pm",
    "src": "Startup Karnataka",
    "url": "https://elevate.startupkarnataka.in/"
+  },
+  {
+   "title": "AI India Expo 2027",
+   "en": "B2B technology exhibition for AI companies, startups and solution providers at KTPO, Bengaluru.",
+   "kn": "ಎಐ ಕಂಪನಿಗಳು, ಸ್ಟಾರ್ಟ್‌ಅಪ್‌ಗಳಿಗಾಗಿ ಬೆಂಗಳೂರಿನ ಕೆಟಿಪಿಒನಲ್ಲಿ ಬಿ2ಬಿ ತಂತ್ರಜ್ಞಾನ ಪ್ರದರ್ಶನ.",
+   "deadline": "11-13 Jan 2027",
+   "src": "TradeIndia",
+   "url": "https://www.tradeindia.com/tradeshows/150869/ai-india-expo.html"
+  },
+  {
+   "title": "DCC India Expo 2027",
+   "en": "Trade expo on data-centre, digital and AI infrastructure at KTPO, Bengaluru.",
+   "kn": "ಬೆಂಗಳೂರಿನ ಕೆಟಿಪಿಒನಲ್ಲಿ ಡೇಟಾ ಸೆಂಟರ್, ಡಿಜಿಟಲ್ ಮತ್ತು ಎಐ ಮೂಲಸೌಕರ್ಯ ಕುರಿತ ವ್ಯಾಪಾರ ಮೇಳ.",
+   "deadline": "11-13 Jan 2027",
+   "src": "TradeIndia",
+   "url": "https://www.tradeindia.com/tradeshows/156711/dcc-india-expo.html"
   },
   {
    "title": "Bakers Technology Fair & India HoReCa Expo 2027",
